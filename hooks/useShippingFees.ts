@@ -14,8 +14,9 @@ export function useShippingFees(enabled = true) {
 	return {
 		fees: data || [],
 		error,
-		loading: !data && !error,
+		loading: isLoading && data === undefined,
 		isLoading,
+		state: error ? ("error" as const) : data === undefined ? ("loading" as const) : ("ready" as const),
 		mutate,
 	};
 }

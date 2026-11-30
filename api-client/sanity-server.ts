@@ -1,12 +1,15 @@
 import { createClient } from "@sanity/client";
 import {
 	CreateLighterOrderResponse,
-	CreateOrderLighterInput,
 	OrderLighter,
 } from "@/models/cart";
 import {
-	stripServerManagedSpxFields,
-} from "@/utils/spx/sync";
+	authoritativeLighterOrder,
+	LighterOrderError,
+	parseLighterOrderInput,
+	semanticLighterOrderInput,
+	type LighterPricingRecords,
+} from "@/utils/lighterOrder";
 
 const serverClient = createClient({
 	projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
@@ -15,6 +18,15 @@ const serverClient = createClient({
 	apiVersion: "2022-09-19",
 	useCdn: false,
 });
+
+type LighterOrderClient = {
+	getDocument: (id: string) => Promise<unknown>;
+	fetch: <T>(query: string, params: Record<string, unknown>) => Promise<T>;
+	mutate: (
+		mutations: Array<Record<string, unknown>>,
+		options: Record<string, unknown>,
+	) => Promise<{ results?: Array<{ operation?: string }> }>;
+};
 
 function generateOrderNumber(prefix: string): string {
 	const currentTime = new Date();
@@ -30,37 +42,114 @@ function generateOrderNumber(prefix: string): string {
 	return `${prefix}-${dateStr}${randomDigit}`;
 }
 
-export async function createLighterOrder(
-	orderData: CreateOrderLighterInput,
+export async function createLighterOrderWithClient(
+	client: LighterOrderClient,
+	value: unknown,
 	idempotencyKey: string
 ): Promise<CreateLighterOrderResponse> {
-	const customerOrderData = stripServerManagedSpxFields(
-		orderData as unknown as Record<string, unknown>
-	) as unknown as CreateOrderLighterInput;
+	const input = parseLighterOrderInput(value);
+	const orderId = `lighter-order-${idempotencyKey}`;
+	const existing = (await client.getDocument(orderId)) as OrderLighter | undefined;
+	if (existing) {
+		if (existing._type !== "ordersLighter" ||
+			semanticLighterOrderInput(existing) !== semanticLighterOrderInput(input)) {
+			throw new LighterOrderError(
+				"IDEMPOTENCY_CONFLICT",
+				"Mã đặt hàng đã được sử dụng cho thông tin đơn khác.",
+				409,
+			);
+		}
+		return { order: existing, created: false };
+	}
+
+	const productIds = [...new Set(input.orderItems.map((item) => item.product._ref))];
+	const typeIds = [...new Set(input.orderItems.map((item) => item.lighterType._ref))];
+	const records = await client.fetch<LighterPricingRecords>(
+		`{
+			"products": *[_type == "lighterProducts" &&
+				!(_id in path("drafts.**")) && !(_id in path("versions.**")) &&
+				_id in $productIds]{
+				_id,
+				name,
+				"lighterTypeId": lighterType._ref
+			},
+			"types": *[_type == "lighterType" &&
+				!(_id in path("drafts.**")) && !(_id in path("versions.**")) &&
+				_id in $typeIds]{
+				_id,
+				name,
+				priceTiers[]{quantity, price}
+			},
+			"shipping": *[_type == "shippingFee" &&
+				!(_id in path("drafts.**")) && !(_id in path("versions.**")) &&
+				slug.current in ["da-nang", "toan-quoc"]]{
+				_id,
+				name,
+				fee,
+				"slug": slug.current,
+				note
+			}
+		}`,
+		{ productIds, typeIds },
+	);
+	const authoritative = authoritativeLighterOrder(input, records);
 	const orderNumber = generateOrderNumber("LIGHTER");
 	const newOrder = {
-		_id: `lighter-order-${idempotencyKey}`,
-		...customerOrderData,
+		_id: orderId,
+		...authoritative,
 		_type: "ordersLighter",
 		orderNumber,
-		orderDate: customerOrderData.orderDate || new Date().toISOString(),
+		orderDate: new Date().toISOString(),
 	};
 
 	// Ask Sanity for the mutation result so concurrent requests can distinguish
 	// the one that created the document from idempotent replays.
-	const mutationResult = await serverClient.mutate(
+	const mutationResult = await client.mutate(
 		[{ createIfNotExists: newOrder }],
 		{ returnDocuments: false, returnFirst: true, visibility: "sync" }
 	);
-	const order = (await serverClient.getDocument(newOrder._id)) as OrderLighter | undefined;
+	const order = (await client.getDocument(newOrder._id)) as OrderLighter | undefined;
 	if (!order) {
 		throw new Error("Order was not available after idempotent create");
+	}
+	const created = mutationResult.results?.[0]?.operation === "create";
+	if (
+		!created &&
+		semanticLighterOrderInput(order) !== semanticLighterOrderInput(input)
+	) {
+		throw new LighterOrderError(
+			"IDEMPOTENCY_CONFLICT",
+			"Mã đặt hàng đã được sử dụng cho thông tin đơn khác.",
+			409,
+		);
 	}
 
 	return {
 		order,
-		created: mutationResult.results?.[0]?.operation === "create",
+		created,
 	};
+}
+
+export async function createLighterOrder(
+	value: unknown,
+	idempotencyKey: string,
+): Promise<CreateLighterOrderResponse> {
+	return createLighterOrderWithClient(
+		serverClient as unknown as LighterOrderClient,
+		value,
+		idempotencyKey,
+	);
+}
+
+export async function getLighterOrderById(id: string): Promise<OrderLighter> {
+	if (!/^lighter-order-[A-Za-z0-9_-]{16,100}$/.test(id)) {
+		throw new LighterOrderError("INVALID_ORDER_ID", "Mã nội bộ đơn hàng không hợp lệ.", 400);
+	}
+	const order = (await serverClient.getDocument(id)) as OrderLighter | undefined;
+	if (!order || order._type !== "ordersLighter") {
+		throw new LighterOrderError("ORDER_NOT_FOUND", "Không tìm thấy đơn hàng.", 404);
+	}
+	return order;
 }
 
 export async function updateOrderStatus(

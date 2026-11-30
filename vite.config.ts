@@ -68,8 +68,8 @@ export default defineConfig({
 		deployedPaths(),
 		patchCssModules({ exportMode: "default" }),
 		browserFsFallback(),
-		vinext({ cache: { cdn: staticAssetsAdapter() }, prerender: { routes: "*", concurrency: 2 } }),
 		cloudflare(),
+		vinext({ cache: { cdn: staticAssetsAdapter() }, prerender: { routes: "*", concurrency: 2 } }),
 		...(process.env.ANALYZE === "true"
 			? [
 					visualizer({

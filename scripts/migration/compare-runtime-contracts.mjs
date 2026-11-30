@@ -28,6 +28,7 @@ const retiredEndpoints = [
 	{ path: "/api/income/create", method: "POST", expectedStatus: 404 },
 	{ path: "/api/search?q=sticker", method: "GET", expectedStatus: 404 },
 	{ path: "/api/creativa/orders/analytics-claim", method: "POST", expectedStatus: 405 },
+	{ path: "/api/telegram/send-order-notification", method: "POST", expectedStatus: 410 },
 ];
 
 function fixtureUrl(baseUrl, fixture) {

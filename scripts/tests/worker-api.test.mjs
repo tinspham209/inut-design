@@ -35,6 +35,7 @@ test("Worker upload handlers retain format, exact bytes, error and request-guard
 			assert.equal(failed.writes, 1);
 			for (const [headers, status] of [
 				[{ origin: "https://not-allowed.test" }, 403],
+				[{ origin: "http://fixture.test" }, 403],
 				[{ "content-type": "text/plain" }, 415],
 			]) {
 				const result = await send(runtime, uploadRequest(route, png, { headers }));

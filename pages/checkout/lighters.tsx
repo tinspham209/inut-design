@@ -29,16 +29,14 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { useTelegramNotification } from "@/hooks/useTelegramNotification";
 import { useTelegramAbandonedCheckoutNotification } from "@/hooks/useTelegramAbandonedCheckoutNotification";
 import { useShippingFees } from "@/hooks/useShippingFees";
-import { detectShippingFee } from "@/utils/shippingDetection";
+import { resolveShippingFee } from "@/utils/shippingDetection";
 import { SendAbandonedCheckoutNotificationRequest } from "@/utils/telegram/telegram.types";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { debounce } from "lodash";
 
 type CheckoutFormData = {
 	customerName: string;
@@ -47,7 +45,6 @@ type CheckoutFormData = {
 	deliveryAddress?: string;
 	notes?: string;
 	paymentMethod: "cod" | "bank_transfer";
-	selectedFeeId?: string;
 };
 
 const LighterCheckout: NextPageWithLayout = () => {
@@ -60,14 +57,12 @@ const LighterCheckout: NextPageWithLayout = () => {
 	const submissionLockRef = useRef(false);
 	const idempotencyKeyRef = useRef<string | null>(null);
 	const purchaseTrackedRef = useRef(false);
-	const { sendNotification } = useTelegramNotification();
 	const { sendNotification: sendAbandonedCheckoutNotification, sendNotificationKeepAlive } =
 		useTelegramAbandonedCheckoutNotification();
 	const {
 		control,
 		handleSubmit,
 		watch,
-		setValue,
 		formState: { errors },
 	} = useForm<CheckoutFormData>({
 		defaultValues: {
@@ -77,69 +72,27 @@ const LighterCheckout: NextPageWithLayout = () => {
 			deliveryAddress: "",
 			notes: "",
 			paymentMethod: "bank_transfer",
-			selectedFeeId: "",
 		},
 	});
 
 	// Shipping fees state
-	const { fees, loading: feesLoading } = useShippingFees(true);
+	const { fees, error: shippingError, loading: feesLoading, mutate: refreshShippingFees } =
+		useShippingFees(true);
 	const deliveryAddress = watch("deliveryAddress");
-	const selectedFeeId = watch("selectedFeeId");
-
-	// Derive selected fee from form value
-	const selectedFee = useMemo(
-		() => fees.find((f) => f._id === selectedFeeId) || null,
-		[fees, selectedFeeId]
+	const shippingResolution = useMemo(
+		() =>
+			resolveShippingFee(deliveryAddress, fees, {
+				loading: feesLoading,
+				error: shippingError,
+			}),
+		[deliveryAddress, fees, feesLoading, shippingError]
 	);
+	const selectedFee = shippingResolution.status === "resolved" ? shippingResolution.fee : null;
 
 	// Handle hydration - set mounted flag
 	useEffect(() => {
 		setMounted(true);
 	}, []);
-
-	// Memoized debounced detection function
-	const detectAndSetFee = useMemo(
-		() =>
-			debounce((address: string, feesList: typeof fees) => {
-				if (!feesList.length) return;
-
-				const getFallback = () =>
-					feesList.find((f) => f.slug === "toan-quoc") || feesList[0] || null;
-
-				if (!address) {
-					const fallback = getFallback();
-					setValue("selectedFeeId", fallback?._id || "");
-					return;
-				}
-
-				const detected = detectShippingFee(address, feesList);
-				if (detected) {
-					setValue("selectedFeeId", detected._id);
-				}
-			}, 300),
-		[setValue]
-	);
-
-	// Initialize and detect shipping fee based on address (client-side only)
-	useEffect(() => {
-		if (!mounted || !fees.length) return;
-
-		const getFallback = () => fees.find((f) => f.slug === "toan-quoc") || fees[0] || null;
-
-		// Initialize with fallback if no fee selected yet
-		if (!selectedFeeId) {
-			const fallback = getFallback();
-			setValue("selectedFeeId", fallback?._id || "");
-			return;
-		}
-
-		// Trigger debounced detection
-		detectAndSetFee(deliveryAddress || "", fees);
-
-		return () => {
-			detectAndSetFee.cancel();
-		};
-	}, [mounted, deliveryAddress, fees, selectedFeeId, setValue, detectAndSetFee]);
 
 	// Refs for abandoned checkout tracking
 	const hasSubmittedRef = useRef(false);
@@ -246,14 +199,18 @@ const LighterCheckout: NextPageWithLayout = () => {
 	]);
 
 	// Calculate shipping fee and totals for display (memoized)
-	const shippingFeeValue = useMemo(() => selectedFee?.fee || 0, [selectedFee]);
+	const shippingFeeValue = selectedFee?.fee;
 	const discountValue = 0; // Placeholder for future discounts
 	const finalAmountDisplay = useMemo(
-		() => totalAmount + shippingFeeValue - discountValue,
+		() => (shippingFeeValue === undefined ? null : totalAmount + shippingFeeValue - discountValue),
 		[totalAmount, shippingFeeValue, discountValue]
 	);
 
 	const onSubmit = async (data: CheckoutFormData) => {
+		if (!selectedFee || shippingFeeValue === undefined) {
+			toast.error("Vui lòng nhập địa chỉ và xác nhận phí vận chuyển trước khi đặt hàng.");
+			return;
+		}
 		if (submissionLockRef.current) return;
 		submissionLockRef.current = true;
 		setIsLoading(true);
@@ -268,7 +225,7 @@ const LighterCheckout: NextPageWithLayout = () => {
 		try {
 			// Prepare order items for Sanity (convert to reference format)
 			const orderItems = await Promise.all(
-				items.map(async (item, index) => {
+				items.map(async (item) => {
 					const appOrigin = window.location.origin;
 					let designImage = undefined;
 					let designSourceUrl = item.designImage || undefined;
@@ -308,20 +265,16 @@ const LighterCheckout: NextPageWithLayout = () => {
 					}
 
 					return {
-						_key: `${item.productId}-${item.lighterTypeId}-${Date.now()}-${index}`, // Unique key for each item
+						_key: `${item.productId}-${item.lighterTypeId}`,
 						product: {
 							_ref: item.productId,
 							_type: "reference" as const,
 						},
-						productName: item.productName,
 						lighterType: {
 							_ref: item.lighterTypeId,
 							_type: "reference" as const,
 						},
-						lighterTypeName: item.lighterTypeName,
 						quantity: item.quantity,
-						unitPrice: item.unitPrice,
-						subtotal: item.subtotal,
 						designImage,
 						designSourceUrl,
 						designPreview,
@@ -330,26 +283,17 @@ const LighterCheckout: NextPageWithLayout = () => {
 				})
 			);
 
-			// Calculate final amount with shipping fee & discount
-			const shippingFee = selectedFee?.fee || 0;
-			const discount = 0;
-			const finalAmount = totalAmount + shippingFee - discount;
-
 			// Create order input for Sanity
 			const orderInput: CreateOrderLighterInput = {
-				status: "pending",
 				orderItems,
 				customerName: data.customerName,
 				customerPhone: data.customerPhone,
 				customerEmail: data.customerEmail,
-				deliveryAddress: data.deliveryAddress,
-				totalAmount,
-				shippingFee,
-				discount,
-				finalAmount,
+				deliveryAddress: data.deliveryAddress || "",
+				shippingCode:
+					selectedFee.slug === "da-nang" ? "da-nang" : ("toan-quoc" as const),
 				notes: data.notes,
 				paymentMethod: data.paymentMethod,
-				paymentStatus: "pending",
 			};
 			// Submit order to Sanity using SWR mutation
 			const orderRequest: CreateLighterOrderRequest = {
@@ -369,32 +313,21 @@ const LighterCheckout: NextPageWithLayout = () => {
 			if (!purchaseTrackedRef.current) {
 				trackPurchase(
 					createdOrder.orderNumber,
-					items.map((item) => ({
-						id: item.productId,
-						name: item.productName,
+					createdOrder.orderItems.map((item) => ({
+						id: item.product._ref,
+						name: item.productName || "Sản phẩm",
 						category: "Lighters",
 						variant: item.lighterTypeName,
 						price: item.unitPrice,
 						quantity: item.quantity,
 					})),
-					finalAmount
+					createdOrder.finalAmount
 				);
 				purchaseTrackedRef.current = true;
 			}
 
 			// Show success message
 			toast.success("Đặt hàng thành công!");
-
-			// Notifications are a side effect and must not make a persisted order retryable.
-			if (orderResult.created) {
-				void sendNotification({
-					orderNumber: createdOrder.orderNumber,
-					orderData: createdOrder,
-					orderId: createdOrder._id,
-				}).catch((error) => {
-					console.error("Failed to send order notification:", error);
-				});
-			}
 
 			// Redirect to order tracking page with order number and justOrdered param
 			await router.push(`/order-tracking/lighters/${createdOrder.orderNumber}?justOrdered=1`);
@@ -551,16 +484,23 @@ const LighterCheckout: NextPageWithLayout = () => {
 											<Controller
 												name="deliveryAddress"
 												control={control}
+												rules={{
+													required: "Vui lòng nhập địa chỉ giao hàng",
+													validate: (value) =>
+														(value || "").trim().length >= 3 || "Địa chỉ giao hàng chưa đủ chi tiết",
+												}}
 												render={({ field }) => (
 													<TextField
 														{...field}
 														id="address"
 														label="Địa chỉ"
 														fullWidth
+														required
 														multiline
 														rows={2}
 														placeholder="Số nhà, tên đường, phường, quận, thành phố, thông tin cũ trước sáp nhập"
 														helperText={errors.deliveryAddress?.message || ""}
+														error={!!errors.deliveryAddress}
 													/>
 												)}
 											/>
@@ -568,26 +508,39 @@ const LighterCheckout: NextPageWithLayout = () => {
 											{/* Shipping fee detection info */}
 											{mounted && (
 												<>
-													{feesLoading ? (
+													{shippingResolution.status === "loading" ? (
 														<Typography variant="caption" color="text.secondary" sx={{ mt: 1 }}>
 															Đang tải phí vận chuyển...
 														</Typography>
-													) : deliveryAddress ? (
-														selectedFee && (
-															<Alert severity="info" sx={{ mt: 2 }}>
-																<Typography variant="body2" fontWeight="bold">
-																	Phí vận chuyển: {formatPrice(selectedFee.fee)}
-																</Typography>
-																<Typography variant="caption" color="text.secondary">
-																	{selectedFee.name}
-																	{selectedFee.note && ` - ${selectedFee.note}`}
-																</Typography>
-															</Alert>
-														)
-													) : (
+													) : shippingResolution.status === "error" ? (
+														<Alert
+															severity="error"
+															sx={{ mt: 2 }}
+															action={
+																<Button color="inherit" size="small" onClick={() => void refreshShippingFees()}>
+																	Thử lại
+																</Button>
+															}
+														>
+															Không thể xác nhận phí vận chuyển. Vui lòng tải lại cấu hình trước khi đặt hàng.
+														</Alert>
+													) : shippingResolution.status === "unresolved" ? (
 														<Alert severity="warning" sx={{ mt: 2 }}>
 															<Typography variant="caption">
-																Nhập địa chỉ chính xác để hiển thị chi phí vận chuyển...
+																{shippingResolution.reason === "address_required"
+																	? "Nhập địa chỉ giao hàng chính xác để xác nhận phí vận chuyển."
+																	: "Chưa thể xác nhận cấu hình phí vận chuyển. Vui lòng thử lại hoặc liên hệ INUT."}
+															</Typography>
+														</Alert>
+													) : (
+														<Alert severity="info" sx={{ mt: 2 }}>
+															<Typography variant="body2" fontWeight="bold">
+																Phí vận chuyển: {formatPrice(shippingResolution.fee.fee)}
+															</Typography>
+															<Typography variant="caption" color="text.secondary">
+																{shippingResolution.fee.name}
+																{shippingResolution.fee.note &&
+																	` - ${shippingResolution.fee.note}`}
 															</Typography>
 														</Alert>
 													)}
@@ -759,7 +712,9 @@ const LighterCheckout: NextPageWithLayout = () => {
 										<Stack direction="row" justifyContent="space-between">
 											<Typography variant="body2">Phí vận chuyển:</Typography>
 											<Typography variant="body2" fontWeight="bold">
-												{formatPrice(shippingFeeValue)}
+												{shippingFeeValue === undefined
+													? "Chưa xác định"
+													: formatPrice(shippingFeeValue)}
 											</Typography>
 										</Stack>
 
@@ -770,7 +725,9 @@ const LighterCheckout: NextPageWithLayout = () => {
 												Thành tiền:
 											</Typography>
 											<Typography variant="subtitle1" fontWeight="bold" color="primary">
-												{formatPrice(finalAmountDisplay)}
+												{finalAmountDisplay === null
+													? "Chưa xác định"
+													: formatPrice(finalAmountDisplay)}
 											</Typography>
 										</Stack>
 
@@ -789,7 +746,11 @@ const LighterCheckout: NextPageWithLayout = () => {
 										color="primary"
 										fullWidth
 										size="large"
-										disabled={isMutating || isLoading}
+										disabled={
+											isMutating ||
+											isLoading ||
+											shippingResolution.status !== "resolved"
+										}
 										startIcon={
 											isMutating || isLoading ? <CircularProgress size={20} /> : <CheckCircleIcon />
 										}

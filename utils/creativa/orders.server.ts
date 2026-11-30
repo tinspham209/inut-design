@@ -37,6 +37,29 @@ export class QuoteChanged extends CreativaError {
 	}
 }
 
+export function assertCreativaIntentFingerprint(
+	intent: Pick<StoredIntent, "fingerprint">,
+	fingerprint?: string,
+): void {
+	if (intent.fingerprint && fingerprint && intent.fingerprint !== fingerprint) {
+		throw new CreativaError("INTENT_CONFLICT", "Mã đặt hàng đã gắn với thông tin khác.", 409);
+	}
+}
+
+export function assertCreativaQuoteMatches(
+	request: CreativaCheckoutRequest,
+	quote: CreativaQuote,
+): void {
+	if (
+		request.reviewedQuote.digest !== quote.digest ||
+		request.reviewedQuote.merchandiseTotal !== quote.merchandiseTotal ||
+		request.reviewedQuote.shippingFee !== quote.shippingFee ||
+		request.reviewedQuote.finalAmount !== quote.finalAmount
+	) {
+		throw new QuoteChanged(quote);
+	}
+}
+
 function shouldShowBankInstructions(
 	order: Pick<StoredOrder, "paymentMethod" | "status" | "paymentStatus">
 ): boolean {
@@ -242,9 +265,7 @@ async function resume(
 	depth = 0
 ): Promise<CreativaAccepted> {
 	if (depth > 4) throw unavailable();
-	if (intent.fingerprint && fingerprint && intent.fingerprint !== fingerprint) {
-		throw new CreativaError("INTENT_CONFLICT", "Mã đặt hàng đã gắn với thông tin khác.", 409);
-	}
+	assertCreativaIntentFingerprint(intent, fingerprint);
 	if (intent.state === "accepted") return accepted(intent, false);
 	if (intent.state === "rejected") terminalRejection(intent);
 	if (intent.state !== "pending" || !intent.request) throw unavailable();
@@ -256,13 +277,7 @@ async function resume(
 			address: request.customer.address,
 			paymentMethod: request.paymentMethod,
 		});
-		if (
-			request.reviewedQuote.digest !== evaluation.quote.digest ||
-			request.reviewedQuote.merchandiseTotal !== evaluation.quote.merchandiseTotal ||
-			request.reviewedQuote.shippingFee !== evaluation.quote.shippingFee ||
-			request.reviewedQuote.finalAmount !== evaluation.quote.finalAmount
-		)
-			throw new QuoteChanged(evaluation.quote);
+		assertCreativaQuoteMatches(request, evaluation.quote);
 	} catch (error) {
 		if (!(error instanceof CreativaError) || error.status >= 500) throw error;
 		const rejection = {

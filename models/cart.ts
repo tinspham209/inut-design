@@ -138,19 +138,27 @@ export type OrderLighter = {
 	readonly spxSyncError?: string;
 };
 
-export type CreateOrderLighterInput = Omit<
-	OrderLighter,
-	| "_type"
-	| "orderNumber"
-	| "orderDate"
-	| "spxSyncNote"
-	| "spxTrackingNumber"
-	| "spxTrackingStatus"
-	| "spxTrackingEventCode"
-	| "spxTrackingEventAt"
-	| "spxSyncError"
-> & {
-	orderDate?: string;
+export type CreateOrderItemLighterInput = Pick<
+	OrderItemLighter,
+	| "_key"
+	| "product"
+	| "lighterType"
+	| "quantity"
+	| "designImage"
+	| "designPreview"
+	| "builderPreviewUrl"
+	| "designSourceUrl"
+>;
+
+export type CreateOrderLighterInput = {
+	orderItems: CreateOrderItemLighterInput[];
+	customerName: string;
+	customerPhone: string;
+	customerEmail?: string;
+	deliveryAddress: string;
+	shippingCode: "da-nang" | "toan-quoc";
+	notes?: string;
+	paymentMethod: "cod" | "bank_transfer";
 };
 
 export type CreateLighterOrderRequest = {

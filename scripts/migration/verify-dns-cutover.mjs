@@ -4,6 +4,7 @@ import process from "node:process";
 
 const domain = process.env.DOMAIN || "inutdesign.com";
 const baseUrl = process.env.PRODUCTION_URL || `https://${domain}`;
+const httpBaseUrl = baseUrl.replace(/^https:/, "http:");
 const expectedNameservers = ["giancarlo.ns.cloudflare.com", "zainab.ns.cloudflare.com"];
 const apiManifest = JSON.parse(
 	await readFile(new URL("../../artifacts/migration/baseline/apis.json", import.meta.url), "utf8"),
@@ -72,6 +73,27 @@ for (const path of [
 		if (response.status >= 400) throw new Error(`HTTP ${response.status}`);
 		const text = response.headers.get("content-type")?.includes("json") ? await response.json() : null;
 		return { status: response.status, contentType: response.headers.get("content-type"), bodyShape: text };
+	});
+}
+for (const path of ["/checkout/lighters", "/api/orders/lighters", "/api/creativa/quote", "/api/creativa/orders"]) {
+	await check(`http-redirect:${path}`, async () => {
+		const isWrite = path.startsWith("/api/");
+		const response = await fetch(`${httpBaseUrl}${path}`, {
+			method: isWrite ? "POST" : "GET",
+			redirect: "manual",
+			...(isWrite && {
+				headers: { "content-type": "application/json", origin: httpBaseUrl },
+				body: JSON.stringify({}),
+			}),
+		});
+		const location = response.headers.get("location");
+		if (![301, 308].includes(response.status)) {
+			throw new Error(`Expected permanent HTTPS redirect, received HTTP ${response.status}`);
+		}
+		if (location !== `${baseUrl}${path}`) {
+			throw new Error(`Unexpected redirect location: ${location}`);
+		}
+		return { status: response.status, location };
 	});
 }
 for (const record of apiManifest.apis) {

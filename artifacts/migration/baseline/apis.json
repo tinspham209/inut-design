@@ -208,15 +208,16 @@
       "methods": [
         "POST"
       ],
-      "authMode": "public",
+      "authMode": "canonical-browser-origin",
       "bodyLimit": "Next default 1 MB",
-      "inputSchema": "JSON object: validated customer, items and totals",
+      "inputSchema": "JSON object: allow-listed customer, item references, quantities and shipping input",
       "successShape": "JSON object: created order and confirmation",
       "errorShape": "object with an error message or stable error code",
       "rateLimit": "order-rate-limit",
       "idempotency": "idempotency-key",
       "sideEffects": [
-        "sanity-write"
+        "sanity-write",
+        "telegram-notification"
       ],
       "allowedTestMode": "mock-sanity",
       "expectedCache": "no-store",
@@ -284,17 +285,15 @@
       "methods": [
         "POST"
       ],
-      "authMode": "browser-route-origin",
+      "authMode": "retired-browser-relay",
       "bodyLimit": "Next default 1 MB",
-      "inputSchema": "JSON object: allow-listed order notification fields",
-      "successShape": "JSON object: notification acceptance",
+      "inputSchema": "JSON object: none; browser order snapshots are not accepted",
+      "successShape": "JSON object: HTTP 410 retirement response",
       "errorShape": "object with an error message or stable error code",
-      "rateLimit": "notification-rate-limit",
-      "idempotency": "deduplicate-identifier",
-      "sideEffects": [
-        "telegram-notification"
-      ],
-      "allowedTestMode": "mock-telegram",
+      "rateLimit": "not-applicable",
+      "idempotency": "not-applicable",
+      "sideEffects": [],
+      "allowedTestMode": "fixture",
       "expectedCache": "no-store",
       "file": "pages/api/telegram/send-order-notification.ts"
     },
