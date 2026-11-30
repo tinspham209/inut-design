@@ -47,7 +47,7 @@ const ProductsIndexPage: NextPageWithLayout<Props> = ({ currentPath, currentRout
 						currentRoute.meta?.description ||
 						"Khám phá các sản phẩm cá nhân hóa, sticker and quà tặng độc bản tại INUT Design Đà Nẵng.",
 					url: `https://inutdesign.com${currentPath}`,
-					thumbnailUrl: currentRoute.meta?.image || "/branding/ogImage.jpg",
+					thumbnailUrl: currentRoute.meta?.image || "/branding/ogImage.avif",
 				}}
 			/>
 
@@ -60,11 +60,13 @@ const ProductsIndexPage: NextPageWithLayout<Props> = ({ currentPath, currentRout
 					}}
 				>
 					<MuiLink
-							sx={{ color: COLOR_CODE.TEXT_SOFT, "&:hover": { color: COLOR_CODE.WHITE } }}
-							underline="hover"
-						 component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						sx={{ color: COLOR_CODE.TEXT_SOFT, "&:hover": { color: COLOR_CODE.WHITE } }}
+						underline="hover"
+						component={Link}
+						href="/"
+					>
+						Trang chủ
+					</MuiLink>
 					<Typography sx={{ color: COLOR_CODE.TEXT_MUTED }}>Sản phẩm</Typography>
 				</Breadcrumbs>
 
@@ -142,7 +144,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 	const cards = mapChildRoutesToCards(currentPath);
 	validateStaticPathSegments(
 		cards.map((card) => card.href.split("/").filter(Boolean)),
-		"san-pham route tree",
+		"san-pham route tree"
 	);
 
 	return {

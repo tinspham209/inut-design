@@ -19,8 +19,6 @@ import TimerIcon from "@mui/icons-material/Timer";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 
-const HERO_IMAGE = "/cover-web.webp";
-
 export const IN_CARD_VISIT_DATA: ProductPageData = {
 	id: "in-card-visit",
 	name: "In Card Visit",
@@ -49,11 +47,6 @@ export const IN_CARD_VISIT_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "100000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -268,11 +261,6 @@ export const CATALOGUE_BROCHURE_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "500000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -482,11 +470,6 @@ export const IN_VOUCHER_VE_MOI_SU_KIEN_THE_TICH_DIEM_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},

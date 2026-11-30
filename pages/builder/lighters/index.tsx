@@ -23,7 +23,7 @@ const LighterBuilderPage: NextPageWithLayout = () => {
 					description:
 						"Thiết kế bật lửa theo ý bạn với công cụ 3D của INUT Design. Tải ảnh lên, xem trước trên mô hình 3D rồi đặt hàng ngay.",
 					url: "https://inutdesign.com/builder/lighters",
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<LighterBuilder />

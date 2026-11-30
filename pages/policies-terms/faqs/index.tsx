@@ -2,9 +2,7 @@ import { Seo } from "@/components/common";
 import { MainLayout } from "@/components/layout";
 import { NextPageWithLayout } from "@/models/common";
 import { trackEvent, trackUmamiEvent } from "@/utils";
-import {
-	ExpandMore,
-} from "@mui/icons-material";
+import { ExpandMore } from "@mui/icons-material";
 import {
 	Accordion,
 	AccordionDetails,
@@ -46,17 +44,17 @@ const FaqsPage: NextPageWithLayout = () => {
 					title: `${PAGE_TITLE} - INUT Design`,
 					description: "FAQS - Câu hỏi thường gặp về INUT Design",
 					url: `https://inutdesign.com${PAGE_PATH}`,
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="md">
 				<Breadcrumbs sx={{ mb: 4 }}>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						Trang chủ
+					</MuiLink>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">
-							Chính sách và Điều khoản
-						</MuiLink>
+						Chính sách và Điều khoản
+					</MuiLink>
 					<Typography color="text.primary">{PAGE_TITLE}</Typography>
 				</Breadcrumbs>
 

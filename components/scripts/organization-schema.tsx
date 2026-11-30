@@ -12,7 +12,6 @@ export function GlobalSchema() {
 		priceRange: "$$",
 		currenciesAccepted: "VND",
 		paymentAccepted: "Cash, Bank Transfer, QR Code",
-		openingHours: ["Mo-Sa 08:00-18:00"],
 		hasMap: "https://maps.google.com/?q=K574/5+Ong+Ich+Khiem+Da+Nang+Vietnam",
 		contactPoint: {
 			"@type": "ContactPoint",

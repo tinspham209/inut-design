@@ -5,11 +5,9 @@ import { Seo } from "@/components/common";
 import BlockContentWrapper from "@/components/common/block-content";
 import { Portal } from "@/components/common/Portal";
 import { MainLayout } from "@/components/layout";
-import { FAQSchema } from "@/components/scripts";
 import { StaticContentEachPage } from "@/models";
 import { Product, Products } from "@/models/products";
 import { trackOrderButtonClick, trackViewProduct } from "@/utils/analytics";
-import { MACNUT_FAQ, MERCHANT_LISTING_CONFIG } from "@/utils/seo-constants";
 import { COLOR_CODE } from "@/utils";
 import {
 	Box,
@@ -78,12 +76,6 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 				priceCurrency: "VND",
 				availability: "https://schema.org/InStock",
 				url: `https://inutdesign.com/san-pham/skin-nut-phim/${product.slug.current}`,
-				...MERCHANT_LISTING_CONFIG,
-			},
-			aggregateRating: {
-				"@type": "AggregateRating",
-				ratingValue: "4.7",
-				reviewCount: "56",
 			},
 		});
 	}, [product]);
@@ -113,7 +105,6 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 					],
 				}}
 			/>
-			<FAQSchema items={MACNUT_FAQ} />
 			{isOpenLightBox && (
 				<Portal>
 					<Lightbox
@@ -219,6 +210,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 						<Grid item xs={12} md={6}>
 							<Typography
 								variant="h3"
+								component="h1"
 								fontWeight="bold"
 								mt={{
 									xs: 2,

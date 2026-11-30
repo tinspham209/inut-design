@@ -20,6 +20,7 @@ export const IntroductionSection: React.FC<IntroductionSectionProps> = ({
 				<Box sx={{ mb: 6, textAlign: "center" }}>
 					<Typography
 						variant="h3"
+						component="h2"
 						fontWeight={900}
 						gutterBottom
 						sx={{ fontSize: { xs: "2rem", md: "2.75rem" } }}
@@ -122,7 +123,7 @@ export const IntroductionSection: React.FC<IntroductionSectionProps> = ({
 											})}
 										</Box>
 										<Box>
-											<Typography variant="h6" fontWeight={800} gutterBottom sx={{ fontSize: "1.2rem" }}>
+											<Typography variant="h6" component="h3" fontWeight={800} gutterBottom sx={{ fontSize: "1.2rem" }}>
 												{highlight.title}
 											</Typography>
 											<Typography

@@ -136,17 +136,17 @@ const PaymentInfoPage: NextPageWithLayout = () => {
 					description:
 						"Hướng dẫn các phương thức thanh toán an toàn và tiện lợi khi mua sắm tại INUT Design.",
 					url: `https://inutdesign.com${PAGE_PATH}`,
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="md">
 				<Breadcrumbs sx={{ mb: 4 }}>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						Trang chủ
+					</MuiLink>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">
-							Chính sách và Điều khoản
-						</MuiLink>
+						Chính sách và Điều khoản
+					</MuiLink>
 					<Typography color="text.primary">{PAGE_TITLE}</Typography>
 				</Breadcrumbs>
 

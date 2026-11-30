@@ -65,7 +65,9 @@ const LightersPageContainer: React.FC<LightersPageContainerProps> = ({
 					catalog.items
 						.filter((lighter) => !lighter._id.includes("drafts"))
 						.map((lighter) => {
-							const lighterType = lighterTypes.find((type) => type._id === lighter.lighterType?._ref);
+							const lighterType = lighterTypes.find(
+								(type) => type._id === lighter.lighterType?._ref
+							);
 							return {
 								...lighter,
 								typeName: lighterType?.name || "",
@@ -171,7 +173,7 @@ const LightersPageContainer: React.FC<LightersPageContainerProps> = ({
 					url: "https://inutdesign.com/san-pham/lighters",
 					thumbnailUrl:
 						(banner && !isEmpty(banner) && sanityImageUrl(banner[0]?.image, "seo")) ||
-						`/branding/ogImage.jpg`,
+						`/branding/ogImage.avif`,
 				}}
 			/>
 
@@ -213,7 +215,9 @@ const LightersPageContainer: React.FC<LightersPageContainerProps> = ({
 				{hasMore && (
 					<Box display="flex" justifyContent="center" py={2}>
 						<Box ref={sentinelRef} minHeight={56}>
-							{isLoading && <Typography color="text.secondary">Đang tải thêm sản phẩm...</Typography>}
+							{isLoading && (
+								<Typography color="text.secondary">Đang tải thêm sản phẩm...</Typography>
+							)}
 							{error && (
 								<Button color="primary" onClick={retry}>
 									Không tải được. Thử lại

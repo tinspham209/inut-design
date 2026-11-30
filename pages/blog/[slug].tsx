@@ -30,6 +30,31 @@ export default function BlogDetailPage({ post }: BlogPageProps) {
 	}, [post]);
 
 	if (!post) return null;
+	const postUrl = `${SITE_URL}/blog/${post.slug}`;
+	const articleStructuredData = JSON.stringify({
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: post.title,
+		description: post.description,
+		datePublished: post.publishedDate,
+		mainEntityOfPage: postUrl,
+		...(post.ogImage ? { image: post.ogImage } : {}),
+		author: post.author
+			? {
+					"@type": "Person",
+					name: post.author.name,
+					url: post.author.profileUrl || undefined,
+				}
+			: undefined,
+		publisher: {
+			"@type": "Organization",
+			name: "INUT Design",
+			logo: {
+				"@type": "ImageObject",
+				url: `${SITE_URL}/branding/logo.avif`,
+			},
+		},
+	});
 
 	return (
 		<Box my={6}>
@@ -37,10 +62,16 @@ export default function BlogDetailPage({ post }: BlogPageProps) {
 				data={{
 					title: post.title + " - Blog - INUT Design",
 					description: post.description,
-					url: `${SITE_URL}/blog/${post.slug}`,
+					url: postUrl,
 					thumbnailUrl:
 						post.ogImage ||
 						"https://res.cloudinary.com/dmspucdtf/image/upload/v1663573733/294864835_731768937929745_7146257828673250026_n_fv3uhz.webp",
+					productStructuredData: articleStructuredData,
+					breadcrumbs: [
+						{ name: "Trang chủ", item: "/" },
+						{ name: "Blog", item: "/blog" },
+						{ name: post.title, item: `/blog/${post.slug}` },
+					],
 				}}
 			/>
 
@@ -55,6 +86,8 @@ export default function BlogDetailPage({ post }: BlogPageProps) {
 					<Typography>{post.title}</Typography>
 				</Breadcrumbs>
 				<PostItem
+					headingComponent="h1"
+					showByline
 					post={{
 						id: post.id,
 						slug: post.slug,
@@ -62,6 +95,7 @@ export default function BlogDetailPage({ post }: BlogPageProps) {
 						description: "",
 						publishedDate: post.publishedDate,
 						tagList: post.tagList,
+						author: post.author,
 					}}
 				/>
 

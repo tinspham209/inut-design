@@ -23,8 +23,6 @@ import TimerIcon from "@mui/icons-material/Timer";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 
-const HERO_IMAGE = "/cover-web.webp";
-
 export const SAN_PHAM_DECOR_DATA: ProductPageData = {
 	id: "san-pham-decor",
 	name: "Sản Phẩm Decor Nhà Hàng, Quán Cà Phê",
@@ -54,11 +52,6 @@ export const SAN_PHAM_DECOR_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -263,7 +256,7 @@ export const THIET_KE_IN_MENU_DATA: ProductPageData = {
 	seo: {
 		title: "Thiết Kế & In Menu Nhà Hàng, Quán Cà Phê tại Đà Nẵng – Đa Dạng Chất Liệu | INUT Design",
 		description:
-			"Dịch vụ thiết kế và in menu nhà hàng, quán cà phê tại Đà Nẵng. Menu giấy, menu nhựa, menu mica, menu gỗ, menu da — thiết kế đẹp, in sắc nét, tư vấn chất liệu phù hợp. Lấy nhanh 3–4 ngày.",
+			"Dịch vụ thiết kế và in menu tại Đà Nẵng. So sánh menu giấy, nhựa, mica, gỗ và da theo cách phục vụ, tần suất cập nhật và nhu cầu lau chùi.",
 		url: "https://inutdesign.com/services/an-pham-fb/thiet-ke-in-menu",
 		thumbnailUrl: `/services/an-pham-fb/thumbnail/thiet-ke-in-menu.avif`,
 		breadcrumbs: [
@@ -285,19 +278,20 @@ export const THIET_KE_IN_MENU_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
-			},
 		},
 	},
+	guides: [
+		{
+			label: "Chọn chất liệu menu theo cách phục vụ của quán",
+			href: "/blog/chon-chat-lieu-menu-theo-cach-phuc-vu",
+		},
+	],
 	hero: {
 		title: "Thiết Kế & In Menu Nhà Hàng, Quán Cà Phê",
 		description:
 			"Menu đẹp không chỉ để nhìn — nó giúp khách chọn món nhanh hơn, upsell tự nhiên hơn và cảm nhận rõ hơn phong cách của quán. INUT thiết kế đúng chất, in đúng chất liệu.",
 		image: `/services/an-pham-fb/thumbnail/thiet-ke-in-menu.avif`,
-		chips: ["Thiết kế theo concept", "Đa dạng chất liệu", "Lấy nhanh 3–4 ngày"],
+		chips: ["Thiết kế theo concept", "Đa dạng chất liệu", "Rà soát cách phục vụ"],
 		secondaryCtaLabel: "Xem portfolio",
 		ticker: [
 			"Menu Giấy Cao Cấp",
@@ -305,12 +299,7 @@ export const THIET_KE_IN_MENU_DATA: ProductPageData = {
 			"Menu Mica & Gỗ",
 			"Thiết Kế Đúng Thương Hiệu",
 		],
-		stats: [
-			{ value: "300", unit: "+", label: "Mô hình F&B tin dùng" },
-			{ value: "10", unit: " cái", label: "Số lượng tối thiểu" },
-			{ value: "5.0", unit: "★", label: "Đánh giá từ khách hàng" },
-			{ value: "3–4", unit: " ngày", label: "Sản xuất tiêu chuẩn" },
-		],
+		stats: [],
 	},
 	introduction: {
 		eyebrow: "Ấn phẩm F&B quan trọng nhất",
@@ -514,11 +503,6 @@ export const PHIEU_VE_HOA_DON_GTGT_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -745,11 +729,6 @@ export const TAM_LOT_BAN_AN_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},

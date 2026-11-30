@@ -32,6 +32,11 @@ export function Seo({ data }: SeoProps) {
 	} = data;
 	const resolvedUrl = resolveSiteUrl(url);
 	const resolvedCanonical = canonical ? resolveSiteUrl(canonical) : resolvedUrl;
+	const resolvedThumbnailUrl = resolveSiteUrl(
+		thumbnailUrl === "/branding/ogImage.jpg"
+			? "/branding/og-image/root.jpg"
+			: thumbnailUrl,
+	);
 
 	const breadcrumbStructuredData = React.useMemo(() => {
 		if (!breadcrumbs || breadcrumbs.length === 0) return null;
@@ -66,14 +71,14 @@ export function Seo({ data }: SeoProps) {
 			<meta property="og:url" content={resolvedUrl} />
 			<meta property="og:title" content={title} />
 			<meta property="og:description" content={description} />
-			<meta property="og:image" content={thumbnailUrl} />
+			<meta property="og:image" content={resolvedThumbnailUrl} />
 			<meta property="og:image:alt" content={title} />
 
 			<meta property="twitter:card" content="summary_large_image" />
 			<meta property="twitter:url" content={resolvedUrl} />
 			<meta property="twitter:title" content={title} />
 			<meta property="twitter:description" content={description} />
-			<meta property="twitter:image" content={thumbnailUrl} />
+			<meta property="twitter:image" content={resolvedThumbnailUrl} />
 
 			{productStructuredData && (
 				<script

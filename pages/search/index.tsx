@@ -68,12 +68,7 @@ const SearchResultCard = ({ result }: { result: SearchResult }) => (
 	>
 		<CardContent>
 			<Stack direction="row" justifyContent="space-between" alignItems="flex-start" gap={1} mb={1}>
-				<Typography
-					variant="h6"
-					component="h2"
-					sx={{ color: COLOR_CODE.WHITE }}
-					fontWeight="bold"
-				>
+				<Typography variant="h6" component="h2" sx={{ color: COLOR_CODE.WHITE }} fontWeight="bold">
 					{result.title}
 				</Typography>
 				<Chip
@@ -113,7 +108,10 @@ const Search: NextPageWithLayout = () => {
 			})
 			.catch((error) => {
 				if (controller.signal.aborted) return;
-				console.error("Public search index unavailable", error instanceof Error ? error.message : "unknown error");
+				console.error(
+					"Public search index unavailable",
+					error instanceof Error ? error.message : "unknown error"
+				);
 				setStatus("error");
 			});
 		return () => controller.abort();
@@ -132,7 +130,7 @@ const Search: NextPageWithLayout = () => {
 				page: "1",
 				pageSize: String(SEARCH_DEFAULT_PAGE_SIZE * loadedPages),
 			}),
-		[activeFacet, loadedPages, query],
+		[activeFacet, loadedPages, query]
 	);
 	const page = React.useMemo(() => {
 		if (!index || parsed.status !== "valid") return null;
@@ -162,7 +160,7 @@ const Search: NextPageWithLayout = () => {
 			(entries) => {
 				if (entries.some((entry) => entry.isIntersecting)) loadNextPage();
 			},
-			{ rootMargin: "600px 0px" },
+			{ rootMargin: "600px 0px" }
 		);
 		observer.observe(sentinel);
 		return () => observer.disconnect();
@@ -185,13 +183,18 @@ const Search: NextPageWithLayout = () => {
 		status === "error" ? "error" : !query ? "prompt" : !index ? "loading" : "success";
 
 	return (
-		<Box component="section" sx={{ bgcolor: COLOR_CODE.INK, color: COLOR_CODE.WHITE }} pt={4} pb={8}>
+		<Box
+			component="section"
+			sx={{ bgcolor: COLOR_CODE.INK, color: COLOR_CODE.WHITE }}
+			pt={4}
+			pb={8}
+		>
 			<Seo
 				data={{
 					title: "Tìm kiếm - INUT Design",
 					description: "Khám phá sản phẩm, dịch vụ, bài viết và thông tin hữu ích từ INUT Design.",
 					url: "https://inutdesign.com/search",
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 					noindex: true,
 				}}
 			/>

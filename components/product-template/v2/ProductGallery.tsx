@@ -27,6 +27,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
 			<Box sx={{ mb: 6, textAlign: "center" }}>
 				<Typography
 					variant="h3"
+					component="h2"
 					fontWeight={900}
 					gutterBottom
 					sx={{ fontSize: { xs: "2rem", md: "2.75rem" } }}

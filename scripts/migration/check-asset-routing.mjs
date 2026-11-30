@@ -12,10 +12,11 @@ const staticRules = [...section.matchAll(/"([^"]+)"/g)]
 const hasConditionalProdSeo =
   section.includes('deploymentChannel === "production"') &&
   section.includes('!/robots.txt') &&
-  section.includes('!/sitemap.xml');
+  section.includes('!/sitemap.xml') &&
+  section.includes('!/llms.txt');
 
 if (!hasConditionalProdSeo) {
-  throw new Error('cloudflare.config.ts must bypass /robots.txt and /sitemap.xml only in production');
+  throw new Error('cloudflare.config.ts must bypass SEO artifacts only in production');
 }
 
 const walk = (dir) =>
@@ -54,7 +55,7 @@ const protectedPaths = [
 
 function validateChannel(channel) {
   const production = channel !== 'preview';
-  const rules = staticRules.filter((r) => production || !['!/robots.txt', '!/sitemap.xml'].includes(r));
+  const rules = staticRules.filter((r) => production || !['!/robots.txt', '!/sitemap.xml', '!/llms.txt'].includes(r));
   if (rules.length > 100 || rules.some((r) => r.length >= 100) || new Set(rules).size !== rules.length || !rules.includes('/*')) {
     throw new Error(`[${channel}] Invalid routing rule count, length, duplicates, or missing root rule`);
   }
@@ -63,13 +64,14 @@ function validateChannel(channel) {
     .map((r) => new RegExp('^' + r.slice(1).split('*').map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$'));
   const bypass = (url) => negative.some((pattern) => pattern.test(url));
 
-  for (const p of [...protectedPaths, ...(production ? [] : ['/robots.txt', '/sitemap.xml'])]) {
+  for (const p of [...protectedPaths, ...(production ? [] : ['/robots.txt', '/sitemap.xml', '/llms.txt'])]) {
     if (bypass(p)) throw new Error(`[${channel}] Worker path is bypassed: ${p}`);
   }
-  if (production && (!bypass('/robots.txt') || !bypass('/sitemap.xml'))) {
-    throw new Error(`[${channel}] Production SEO assets are not eligible for bypass`);
+  if (production && (!bypass('/robots.txt') || !bypass('/sitemap.xml') || !bypass('/llms.txt'))) {
+    throw new Error(`[${channel}] Production SEO discovery assets are not eligible for bypass`);
   }
-  const uncovered = files.filter((p) => !bypass('/' + p));
+  const workerFirstFiles = production ? [] : ['robots.txt', 'sitemap.xml', 'llms.txt'];
+  const uncovered = files.filter((p) => !workerFirstFiles.includes(p) && !bypass('/' + p));
   if (uncovered.length) throw new Error(`[${channel}] Public files without bypass: ${uncovered.join(', ')}`);
   return rules.length;
 }

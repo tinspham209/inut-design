@@ -2,6 +2,7 @@
 
 import { readFileSync, existsSync } from "fs";
 import { join, resolve } from "path";
+import { PRIVATE_ROUTE_PREFIXES, REDIRECT_ROUTE_PREFIXES } from "../lib/seo-policy.mjs";
 
 const ROOT = resolve(process.argv[2] || process.cwd());
 const ROBOTS_PATH = join(ROOT, "public", "robots.txt");
@@ -15,16 +16,34 @@ const pass = (msg) => { console.log("  ✓ " + msg); };
 function assertRobotsTxt(content) {
 	console.log("\n[robots.txt]");
 
-	if (content.includes("Disallow: /*.avif$")) {
-		pass("Disallow: /*.avif$ present");
+	if (!content.includes("Disallow: /*.avif$")) {
+		pass("Public AVIF assets are crawlable");
 	} else {
-		fail("Missing Disallow: /*.avif$");
+		fail("Public AVIF assets are blocked");
+	}
+
+	if (!content.includes("Disallow: /_next/static/")) {
+		pass("Next static resources are crawlable");
+	} else {
+		fail("Next static resources are blocked");
 	}
 
 	if (content.includes("Disallow: /_next/image")) {
 		pass("Disallow: /_next/image present");
 	} else {
 		fail("Missing Disallow: /_next/image");
+	}
+
+	if (/User-agent: OAI-SearchBot[\s\S]*?Allow: \//.test(content)) {
+		pass("OAI-SearchBot is allowed");
+	} else {
+		fail("Missing OAI-SearchBot allow policy");
+	}
+
+	if (/User-agent: GPTBot[\s\S]*?Allow: \//.test(content)) {
+		pass("GPTBot policy remains allowed");
+	} else {
+		fail("GPTBot policy changed unexpectedly");
 	}
 
 	if (content.includes("Allow: /")) {
@@ -69,6 +88,19 @@ function assertSitemapXml(content) {
 		pass("No query-parameter URLs in sitemap");
 	} else {
 		fail(`Found ${queryParamUrls.length} query-parameter URL(s) in sitemap`);
+	}
+
+	const disallowedPrefixes = [...PRIVATE_ROUTE_PREFIXES, ...REDIRECT_ROUTE_PREFIXES];
+	const exposedOperational = urls.filter((url) => {
+		const pathname = new URL(url).pathname;
+		return disallowedPrefixes.some(
+			(prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+		);
+	});
+	if (exposedOperational.length === 0) {
+		pass("Operational and redirect routes excluded from sitemap");
+	} else {
+		fail(`Found non-public route(s) in sitemap: ${exposedOperational.slice(0, 5).join(", ")}`);
 	}
 
 	const expected = [

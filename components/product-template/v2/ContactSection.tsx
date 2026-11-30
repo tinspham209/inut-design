@@ -48,6 +48,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 		<Box id="order" sx={{ scrollMarginTop: "100px", textAlign: "center" }}>
 			<Typography
 				variant="h3"
+				component="h2"
 				fontWeight={900}
 				gutterBottom
 				sx={{ fontSize: { xs: "2rem", md: "2.75rem" }, color: "inherit" }}
@@ -56,6 +57,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 			</Typography>
 			<Typography
 				variant="h6"
+				component="p"
 				sx={{ mb: 6, maxWidth: 700, mx: "auto", fontWeight: 400, opacity: 0.9, color: "inherit" }}
 			>
 				{description}

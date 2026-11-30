@@ -90,17 +90,17 @@ const PrintApprovalPolicyPage: NextPageWithLayout = () => {
 					description:
 						"Chính sách duyệt in và sản xuất tại INUT Design: xác nhận duyệt in, sai lệch màu sắc, trách nhiệm sau duyệt in và kiểm tra, khiếu nại sản phẩm.",
 					url: `https://inutdesign.com${PAGE_PATH}`,
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="md">
 				<Breadcrumbs sx={{ mb: 4 }}>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						Trang chủ
+					</MuiLink>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">
-							Chính sách và Điều khoản
-						</MuiLink>
+						Chính sách và Điều khoản
+					</MuiLink>
 					<Typography color="text.primary">{PAGE_TITLE}</Typography>
 				</Breadcrumbs>
 

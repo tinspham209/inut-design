@@ -20,7 +20,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	seo: {
 		title: "In Sticker Diecut theo yêu cầu tại Đà Nẵng - Cắt Rời Sắc Nét, Chống Nước | INUT Design",
 		description:
-			"Sticker Diecut cắt rời theo thiết kế — chống nước bền màu, đặt từ 10 cái, giao trong 24h. In UV sắc nét, hỗ trợ vẽ cutline miễn phí. Báo giá nhanh tại INUT Design Đà Nẵng.",
+			"Sticker Diecut cắt rời theo đường viền thiết kế, phù hợp artwork và logo cần phát từng miếng. Xem cách chuẩn bị file, cutline và tư vấn chất liệu tại Đà Nẵng.",
 		url: "https://inutdesign.com/services/sticker/sticker-diecut",
 		thumbnailUrl: `/services/sticker/thumbnail/sticker-diecut.avif`,
 		breadcrumbs: [
@@ -42,28 +42,23 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "10000",
-				priceCurrency: "VND",
-			},
 		},
 	},
+	guides: [
+		{
+			label: "Sticker Diecut và Kisscut khác nhau như thế nào?",
+			href: "/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut",
+		},
+	],
 	hero: {
 		title: "Sticker Diecut",
 		description:
 			"Sticker Diecut không chỉ là miếng dán — đó là cách thương hiệu và cá tính của bạn xuất hiện trên mọi thứ bạn chạm vào. Sticker Diecut cắt rời hoàn toàn theo đường viền thiết kế — sắc nét từng chi tiết, chống nước tuyệt đối, bóc ra là dán được ngay.",
 		image: `/services/sticker/thumbnail/sticker-diecut.avif`,
-		chips: ["Cắt rời hoàn toàn", "Chống nước 100%", "In sắc nét"],
+		chips: ["Cắt rời theo thiết kế", "Tư vấn cutline", "Nhiều lựa chọn decal"],
 		ctaLabel: "Nhận báo giá nhanh",
 		secondaryCtaLabel: "Xem portfolio",
-		ticker: ["Cắt Rời Theo Thiết Kế", "Chống Nước Tuyệt Đối", "In Sắc Nét", "Đặt Từ 10 Cái"],
-		stats: [
-			{ value: "100.000", unit: "+", label: "Sticker đã xuất xưởng" },
-			{ value: "500", unit: "+", label: "Shop tin dùng" },
-			{ value: "100", unit: "%", label: "Chống nước" },
-			{ value: "24", unit: "h", label: "Sản xuất nhanh nhất" },
-		],
+		ticker: ["Cắt Rời Theo Thiết Kế", "Rà Soát Cutline", "Lựa Chọn Chất Liệu", "Dùng Theo Nhu Cầu"],
 	},
 	introduction: {
 		eyebrow: "Sticker cắt rời",
@@ -74,7 +69,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 			"Cắt rời hoàn toàn theo đường viền thiết kế — logo, nhân vật, icon hay artwork phức tạp đều xử lý được.",
 			"In UV kết hợp cán màng bảo vệ: màu sắc rực rỡ, chống nước, chống trầy và không bị phai dưới nắng.",
 			"Cutline chính xác đến từng milimet nhờ máy cắt kỹ thuật số — không răng cưa, không lệch đường viền.",
-			"Đặt hàng linh hoạt từ 10 cái — phù hợp cả shop nhỏ lẫn chiến dịch thương hiệu lớn.",
+			"Gửi kích thước, mục đích sử dụng và số lượng dự kiến để INUT tư vấn phương án in phù hợp.",
 			"Hỗ trợ vẽ cutline miễn phí và tư vấn chất liệu phù hợp nhất với mục đích sử dụng của bạn.",
 		],
 		highlights: [
@@ -99,7 +94,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 			{
 				title: "Đặt ít, nhận nhiều",
 				description:
-					"Tối thiểu 10 cái, không cần đặt số lượng lớn — lý tưởng để test mẫu trước khi tăng đơn.",
+					"Phương án cho đơn thử hoặc số lượng lớn được xác nhận khi báo giá theo file và chất liệu.",
 				icon: <BoltIcon fontSize="small" />,
 			},
 		],
@@ -135,18 +130,18 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 		eyebrow: "Chất lượng từ xưởng",
 		title: "Vì sao chọn dịch vụ tại INUT Design?",
 		description:
-			"Không phải ai cũng in sticker đẹp — nhưng INUT làm điều đó mỗi ngày, với từng đơn hàng 10 cái hay 10.000 cái.",
+			"Rà soát artwork, cutline, chất liệu và cách sử dụng trước khi chốt phương án sản xuất.",
 		productionProcess: {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Giao nhanh, đúng hẹn",
-					description: "Sản xuất từ 2–4 ngày, có thể rút ngắn khi cần gấp.",
+					title: "Xác nhận tiến độ theo đơn",
+					description: "Tiến độ phụ thuộc số lượng, vật liệu và độ phức tạp; xác nhận trước khi sản xuất.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
-					title: "Đặt ít vẫn được",
-					description: "Tối thiểu chỉ 10 cái — không ép số lượng lớn.",
+					title: "Rà soát số lượng",
+					description: "Kiểm tra số lượng và cách sử dụng để chọn quy cách phù hợp.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -238,7 +233,7 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 	seo: {
 		title: "In Sticker Kisscut theo yêu cầu tại Đà Nẵng - Cắt Chuẩn, Bóc Dễ, Bền Màu | INUT Design",
 		description:
-			"Sticker Kisscut in theo yêu cầu tại Đà Nẵng — chỉ cắt lớp decal, giữ nguyên lớp đế, bóc từng hình lẻ không rách, chống nước bền màu, đặt từ 10 cái. Báo giá nhanh tại INUT Design.",
+			"Sticker Kisscut chỉ cắt lớp decal và giữ nguyên lớp đế, phù hợp bộ nhiều hình cần bóc từng mẫu. Xem cách chuẩn bị file và phân biệt với Diecut.",
 		url: "https://inutdesign.com/services/sticker/sticker-kisscut",
 		thumbnailUrl: HERO_IMAGE,
 		breadcrumbs: [
@@ -260,13 +255,14 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "15000",
-				priceCurrency: "VND",
-			},
 		},
 	},
+	guides: [
+		{
+			label: "Chọn Diecut hay Kisscut theo cách sử dụng?",
+			href: "/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut",
+		},
+	],
 	hero: {
 		title: "Sticker Kisscut",
 		description:
@@ -281,12 +277,7 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 			"Lớp Đế Giữ Nguyên",
 			"Chống Nước Bền Màu",
 		],
-		stats: [
-			{ value: "50.000", unit: "+", label: "Tấm Kisscut đã xuất xưởng" },
-			{ value: "300", unit: "+", label: "Artist & Brand tin dùng" },
-			{ value: "100", unit: "%", label: "Độ chính xác cắt" },
-			{ value: "2-3", unit: "ngày", label: "Sản xuất nhanh nhất" },
-		],
+		stats: [],
 	},
 	introduction: {
 		eyebrow: "Kỹ thuật Kisscut",
@@ -298,7 +289,7 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 			"Bóc từng hình lẻ dễ dàng mà không làm rách hay bong các hình xung quanh — đặc biệt tiện lợi cho bộ sưu tập nhiều mẫu.",
 			"In UV sắc nét kết hợp cán màng mờ hoặc bóng — màu chuẩn, chống nước, bền bỉ dù dán trong nhà hay ngoài trời.",
 			"Phù hợp cả thiết kế đơn giản lẫn artwork phức tạp nhiều chi tiết — kisscut xử lý được mọi đường viền.",
-			"Đặt từ 10 cái, hỗ trợ kiểm tra file kisscut miễn phí trước khi sản xuất.",
+			"Gửi file và mô tả cách sử dụng để INUT kiểm tra đường kisscut trước khi báo giá.",
 		],
 		highlights: [
 			{
@@ -363,13 +354,13 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Giao nhanh, đúng hẹn",
-					description: "Sản xuất tiêu chuẩn 2–3 ngày, ưu tiên rút ngắn khi gấp.",
+					title: "Xác nhận tiến độ theo đơn",
+					description: "Tiến độ được xác nhận sau khi kiểm tra file, chất liệu và số lượng.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
-					title: "Đặt ít vẫn được",
-					description: "Tối thiểu 10 cái — test mẫu trước khi tăng số lượng lớn.",
+					title: "Rà soát số lượng",
+					description: "Chọn phương án theo mục tiêu dùng thử hay sản xuất bộ.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -410,28 +401,6 @@ export const STICKER_KISSCUT_DATA: ProductPageData = {
 			description: "Kisscut sắc bén, màu chuẩn, bóc không rách — hoặc INUT làm lại.",
 			icon: <VerifiedIcon />,
 		},
-	},
-	testimonials: {
-		eyebrow: "Phản hồi Artist & Khách hàng",
-		title: "Bóc ra là <em>mê ngay</em>",
-		items: [
-			{
-				name: "Lê Na",
-				role: "Illustrator · Đà Nẵng",
-				text: "Đường kisscut chuẩn từng milimet, bóc nhẹ tay là ra ngay — không rách, không dính đế. In màu cũng rất trung thực với file gốc của mình.",
-				initials: "LN",
-				color: "#673ab7",
-			},
-			{
-				name: "Anh Minh",
-				role: "Chủ shop F&B · Đà Nẵng",
-				text: "Dán logo lên ly trà sữa tiện lắm, bóc từng cái ra dán vào vừa khớp, không bị lệch. Khách hàng hay hỏi in ở đâu đẹp vậy.",
-				initials: "AM",
-				color: "#2e7d32",
-			},
-		],
-		score: "5.0★",
-		countText: "Dựa trên 300+ Artist & Brand đối tác",
 	},
 	contact: {
 		eyebrow: "Báo giá trong 15 phút",
@@ -482,11 +451,6 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "30000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -686,7 +650,7 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 	seo: {
 		title: "In Sticker Sheet A5 & A6 theo yêu cầu tại Đà Nẵng - Kisscut Sắc Nét | INUT Design",
 		description:
-			"Sticker Sheet kisscut khổ A5 và A6 — nhiều hình dán trên một tờ, chống nước bền màu, đặt từ 10 tờ, giao trong 3–4 ngày. Giải pháp merchandise lý tưởng cho artist và thương hiệu tại INUT Design Đà Nẵng.",
+			"Sticker Sheet khổ A5 và A6 giúp sắp xếp nhiều hình trên một tờ. Xem cách chọn khổ, chuẩn bị layout và xác định phương án Kisscut phù hợp.",
 		url: "https://inutdesign.com/services/sticker/sticker-sheet",
 		thumbnailUrl: `/services/sticker/thumbnail/sticker-sheet.avif`,
 		breadcrumbs: [
@@ -708,13 +672,14 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "20000",
-				priceCurrency: "VND",
-			},
 		},
 	},
+	guides: [
+		{
+			label: "Sticker Sheet A5 hay A6: chọn khổ theo bộ hình?",
+			href: "/blog/chon-kho-sticker-sheet-a5-a6",
+		},
+	],
 	hero: {
 		title: "Sticker Sheet",
 		description:
@@ -724,12 +689,7 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 		ctaLabel: "Nhận báo giá nhanh",
 		secondaryCtaLabel: "Xem mẫu",
 		ticker: ["Khổ A5 & A6", "Kisscut Sắc Bén", "Nhiều Hình Một Tờ", "Giải Pháp Merchandise"],
-		stats: [
-			{ value: "30.000", unit: "+", label: "Tờ sticker đã xuất xưởng" },
-			{ value: "150", unit: "+", label: "Artist & Brand tin dùng" },
-			{ value: "100", unit: "%", label: "Chống nước" },
-			{ value: "3-4", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
-		],
+		stats: [],
 	},
 	introduction: {
 		eyebrow: "Bộ sưu tập Sticker",
@@ -741,7 +701,7 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 			"Kỹ thuật cắt kisscut chính xác: cắt đến lớp decal, giữ nguyên tờ nền — bóc từng hình lẻ dễ dàng mà không làm hỏng các hình còn lại.",
 			"In UV sắc nét kết hợp cán màng mờ hoặc bóng — màu rực rỡ, chống nước, chống trầy và bền lâu.",
 			"Hỗ trợ dàn trang (layout) sticker miễn phí — INUT sắp xếp khoa học để tối đa số lượng hình trên một tờ.",
-			"Đặt từ 10 tờ, không ép số lượng lớn — phù hợp cả artist bán lẻ lẫn thương hiệu cần merchandise số lượng nhiều.",
+			"Gửi số lượng hình, kích thước từng artwork và số tờ dự kiến để xác nhận bố cục trước khi in.",
 		],
 		highlights: [
 			{
@@ -806,13 +766,13 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Giao đúng hẹn",
-					description: "Sản xuất tiêu chuẩn 3–4 ngày, có thể rút ngắn khi gấp.",
+					title: "Xác nhận tiến độ theo đơn",
+					description: "Tiến độ được xác nhận sau khi chốt khổ, layout, chất liệu và số lượng.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
-					title: "Đặt ít vẫn được",
-					description: "Tối thiểu 10 tờ — thử nghiệm trước khi tăng đơn lớn.",
+					title: "Rà soát số lượng",
+					description: "Chốt số tờ và cách sử dụng trước khi dàn trang.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -926,11 +886,6 @@ export const STICKER_PACK_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "25000",
-				priceCurrency: "VND",
 			},
 		},
 	},

@@ -5,6 +5,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 const phase = process.argv[2] || "after";
 assert.match(phase, /^(before|after)$/);
 const endpoint = execFileSync("agent-browser", ["--session", "runtime-fonts", "get", "cdp-url"], { encoding: "utf8" }).trim();
+const origin = process.env.FONT_CHECK_ORIGIN || "http://localhost:3001";
 const socket = new WebSocket(endpoint);
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
 let sequence = 0;
@@ -29,7 +30,9 @@ function command(method, params = {}, sessionId) {
 const results = [];
 try {
 	const { targetInfos } = await command("Target.getTargets");
-	const page = targetInfos.find((target) => target.type === "page");
+	const page =
+		targetInfos.find((target) => target.type === "page" && target.url.startsWith(origin)) ||
+		targetInfos.find((target) => target.type === "page" && target.url.startsWith("http"));
 	assert.ok(page);
 	const { sessionId } = await command("Target.attachToTarget", { targetId: page.targetId, flatten: true });
 	const send = (method, params) => command(method, params, sessionId);
@@ -45,7 +48,7 @@ try {
 		for (const pathname of ["/", "/search"]) {
 			await send("Network.clearBrowserCache");
 			await send("Network.setCacheDisabled", { cacheDisabled: true });
-			await send("Page.navigate", { url: `http://localhost:3001${pathname}` });
+			await send("Page.navigate", { url: `${origin}${pathname}` });
 			await new Promise((resolve) => setTimeout(resolve, 2000));
 			const { result, exceptionDetails } = await send("Runtime.evaluate", {
 				expression: `(async () => {

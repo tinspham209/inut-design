@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { selectPublicPaths } from "../../lib/seo-policy.mjs";
 
 const root = process.cwd();
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://inutdesign.com").replace(/\/$/, "");
@@ -14,19 +15,11 @@ if (baseline.validation?.status !== "pass") {
 	throw new Error("Current slug inventory is not valid; generate SEO artifacts only after source validation passes.");
 }
 
-const excluded = [
-	"/search",
-	"/creativa/cart",
-	"/creativa/checkout",
-	"/creativa/order-tracking",
-];
 const paths = [
 	...routes.routes.filter((route) => !route.path.includes("[")).map((route) => route.path),
 	...baseline.paths,
-]
-	.filter((route) => !excluded.some((candidate) => route === candidate || route.startsWith(`${candidate}/`)))
-	.sort((left, right) => left.localeCompare(right));
-const uniquePaths = [...new Set(paths)];
+];
+const uniquePaths = selectPublicPaths(paths);
 const escapeXml = (value) =>
 	value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -38,9 +31,7 @@ const robots = `User-agent: *
 Allow: /
 Disallow: /*?updated-max=*
 Disallow: /signup
-Disallow: /*.avif$
 Disallow: /_next/image
-Disallow: /_next/static/
 Disallow: /apple-app-site-association
 Disallow: /.well-known/
 Host: ${siteUrl}
@@ -51,6 +42,9 @@ Allow: /search
 Disallow: *archive.html
 
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User

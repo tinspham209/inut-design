@@ -39,6 +39,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 			<Box sx={{ mb: 6, textAlign: "center" }}>
 				<Typography
 					variant="h3"
+					component="h2"
 					fontWeight={900}
 					gutterBottom
 					sx={{ fontSize: { xs: "2rem", md: "2.75rem" } }}
@@ -48,6 +49,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 				{description && (
 					<Typography
 						variant="h6"
+						component="p"
 						color="text.secondary"
 						sx={{ maxWidth: 700, mx: "auto", fontWeight: 400, opacity: 0.8 }}
 					>
@@ -86,7 +88,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 								/>
 							</Box>
 							<Box sx={{ p: 3 }}>
-								<Typography variant="h6" fontWeight={800} gutterBottom sx={{ fontSize: "1.15rem" }}>
+								<Typography variant="h6" component="h3" fontWeight={800} gutterBottom sx={{ fontSize: "1.15rem" }}>
 									{type.name}
 								</Typography>
 								<Typography
@@ -118,7 +120,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 												borderColor: "grey.200",
 											}}
 										>
-											<Typography variant="h6" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
+											<Typography variant="h6" component="h3" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
 												Tùy chọn bổ sung
 											</Typography>
 											<Stack spacing={2.5}>
@@ -140,7 +142,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 
 									{comparisonItems && (
 										<Box sx={{ p: { xs: 2, md: 3 } }}>
-											<Typography variant="h6" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
+											<Typography variant="h6" component="h3" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
 												Hướng dẫn chọn lựa
 											</Typography>
 											<Stack spacing={3}>
@@ -178,7 +180,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 						{comparisonRows && (
 							<Grid item xs={12} lg={7}>
 								<Box>
-									<Typography variant="h5" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
+									<Typography variant="h5" component="h3" fontWeight={800} gutterBottom sx={{ mb: 3 }}>
 										Bảng so sánh chi tiết
 									</Typography>
 									<TableContainer

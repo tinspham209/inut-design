@@ -31,6 +31,7 @@ export default defineConfig({
 				"/*",
 				"!/_next/static/*",
 				"!/assets/*.avif",
+				"!/assets/card-images/*.avif",
 				"!/branding/*.avif",
 				"!/branding/*.jpg",
 				"!/branding/*.webp",
@@ -45,10 +46,11 @@ export default defineConfig({
 				"!/static/*.ico",
 				"!/cover-web.webp",
 				"!/favicon.ico",
-				"!/llms.txt",
 				"!/prism.js",
 				"!/search-index.json",
-				...(deploymentChannel === "production" ? ["!/robots.txt", "!/sitemap.xml"] : []),
+				...(deploymentChannel === "production"
+					? ["!/robots.txt", "!/sitemap.xml", "!/llms.txt"]
+					: []),
 			],
 		},
 		env: {

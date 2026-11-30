@@ -60,11 +60,6 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "150000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -255,11 +250,6 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "60000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -435,11 +425,6 @@ export const SKIN_DIEN_THOAI_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "100000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -607,11 +592,6 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "15000",
-				priceCurrency: "VND",
 			},
 		},
 	},

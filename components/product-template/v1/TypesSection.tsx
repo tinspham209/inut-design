@@ -41,6 +41,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 		<Box>
 			<Typography
 				variant="h5"
+				component="h2"
 				fontWeight={800}
 				gutterBottom
 				sx={{ fontSize: "1.5rem", color: COLOR_CODE.WHITE }}
@@ -78,6 +79,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 							<CardContent sx={{ p: 1.5 }}>
 								<Typography
 									variant="subtitle2"
+									component="h3"
 									fontWeight={700}
 									gutterBottom
 									noWrap
@@ -108,6 +110,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 				<Box sx={{ mt: 4, p: 3, border: `1px solid ${COLOR_CODE.INK_4}`, borderRadius: 1 }}>
 					<Typography
 						variant="subtitle1"
+						component="h3"
 						fontWeight={800}
 						gutterBottom
 						sx={{ color: COLOR_CODE.WHITE }}
@@ -131,6 +134,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 				<Box sx={{ mt: 4 }}>
 					<Typography
 						variant="subtitle1"
+						component="h3"
 						fontWeight={800}
 						gutterBottom
 						sx={{ color: COLOR_CODE.WHITE }}
@@ -159,7 +163,7 @@ export const TypesSection: React.FC<TypesSectionProps> = ({
 
 			{comparisonRows && (
 				<Box sx={{ mt: 4 }}>
-					<Typography variant="subtitle1" fontWeight={800} gutterBottom sx={{ mb: 2 }}>
+					<Typography variant="subtitle1" component="h3" fontWeight={800} gutterBottom sx={{ mb: 2 }}>
 						Bảng so sánh chất liệu
 					</Typography>
 					<TableContainer sx={{ border: `1px solid ${COLOR_CODE.INK_4}`, borderRadius: 1 }}>

@@ -1,9 +1,9 @@
 import { Seo } from "@/components/common";
-import { FAQSchema } from "@/components/scripts";
 import { ProductPageData } from "@/models/product-page";
 import { trackViewProduct } from "@/utils/analytics";
-import { Box, Fade } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { Box, Container, Link as MuiLink, Stack, Typography } from "@mui/material";
+import Link from "next/link";
+import React, { useEffect } from "react";
 import { ProductPageTemplateV1 } from "./v1/ProductPageTemplateV1";
 import { ProductPageTemplateV2 } from "./v2/ProductPageTemplateV2";
 import { ProductPageTemplateV3 } from "./v3/ProductPageTemplateV3";
@@ -26,15 +26,12 @@ export const ProductPageTemplate: React.FC<ProductPageTemplateProps> = ({
 	data,
 	version = "v1",
 }) => {
-	const [isVisible, setIsVisible] = useState(false);
-
 	useEffect(() => {
 		trackViewProduct({
 			id: data.id,
 			name: data.name,
 			category: data.category,
 		});
-		setIsVisible(true);
 	}, [data, version]);
 
 	const renderSeo = () => (
@@ -67,10 +64,28 @@ export const ProductPageTemplate: React.FC<ProductPageTemplateProps> = ({
 	return (
 		<>
 			{renderSeo()}
-			{data.faq && <FAQSchema items={data.faq} />}
-			<Fade in={isVisible} timeout={500}>
-				<Box>{renderLayout()}</Box>
-			</Fade>
+			{renderLayout()}
+			{data.guides && data.guides.length > 0 && (
+				<Box component="aside" sx={{ bgcolor: "background.paper", py: 5, px: 2 }}>
+					<Container maxWidth="md">
+						<Typography variant="h2" fontWeight={800} mb={2}>
+							Hướng dẫn chọn đúng quy cách
+						</Typography>
+						<Stack spacing={1.5}>
+							{data.guides.map((guide) => (
+								<MuiLink
+									key={guide.href}
+									component={Link}
+									href={guide.href}
+									underline="hover"
+								>
+									{guide.label}
+								</MuiLink>
+							))}
+						</Stack>
+					</Container>
+				</Box>
+			)}
 		</>
 	);
 };

@@ -45,11 +45,6 @@ export const HASHTAG_CAM_TAY_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "50000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -268,11 +263,6 @@ export const POSTER_DECAL_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "30000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -490,11 +480,6 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "150000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -710,11 +695,6 @@ export const HUY_CHUONG_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "25000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -937,11 +917,6 @@ export const SU_KIEN_TRON_GOI_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},

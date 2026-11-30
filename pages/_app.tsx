@@ -1,6 +1,6 @@
 import axiosClient from "@/api/axios-client";
 import { EmptyLayout } from "@/components/layout";
-import { FacebookChatPlugin, GoogleTagSchema } from "@/components/scripts";
+import { GoogleTagSchema } from "@/components/scripts";
 import { SpeculationRulesScript } from "@/components/scripts/speculation-rules";
 import useEngagementTracking from "@/hooks/useEngagementTracking";
 import { AppPropsWithLayout } from "@/models";
@@ -120,7 +120,6 @@ function MyApp({
 					</SWRConfig>
 				</ThemeProvider>
 			</CacheProvider>
-			{!isCreativaPath(router.pathname) && <FacebookChatPlugin />}
 			<GoogleTagSchema />
 			{umami.configured && (
 				<Script

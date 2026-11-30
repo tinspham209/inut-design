@@ -41,6 +41,7 @@ const LightersPageHeader: React.FC<LightersPageHeaderProps> = ({ itemCount }) =>
 			<Box id="title">
 				<Typography
 					variant="h2"
+					component="h1"
 					fontWeight="800"
 					letterSpacing="-0.04em"
 					sx={{ color: COLOR_CODE.WHITE }}

@@ -29,15 +29,20 @@ const ServicesIndexPage: NextPageWithLayout<Props> = ({ currentPath, currentRout
 						currentRoute.meta?.description ||
 						"Khám phá các dịch vụ in ấn, quà tặng doanh nghiệp and cá nhân hóa độc bản tại INUT Design Đà Nẵng.",
 					url: `https://inutdesign.com${currentPath}`,
-					thumbnailUrl: currentRoute.meta?.image || "/branding/ogImage.jpg",
+					thumbnailUrl: currentRoute.meta?.image || "/branding/ogImage.avif",
 				}}
 			/>
 
 			<Container maxWidth="lg">
 				<Breadcrumbs sx={{ mb: 4 }}>
-					<MuiLink sx={{ color: COLOR_CODE.TEXT_MUTED }} underline="hover" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+					<MuiLink
+						sx={{ color: COLOR_CODE.TEXT_MUTED }}
+						underline="hover"
+						component={Link}
+						href="/"
+					>
+						Trang chủ
+					</MuiLink>
 					<Typography sx={{ color: COLOR_CODE.WHITE }}>Dịch vụ</Typography>
 				</Breadcrumbs>
 

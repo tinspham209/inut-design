@@ -59,6 +59,10 @@ export interface ProductPageData {
 		canonical?: string;
 		noindex?: boolean;
 	};
+	guides?: Array<{
+		label: string;
+		href: string;
+	}>;
 	hero: {
 		title: string;
 		description: string;

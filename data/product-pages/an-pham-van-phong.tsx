@@ -15,8 +15,6 @@ import TimerIcon from "@mui/icons-material/Timer";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 
-const HERO_IMAGE = "/cover-web.webp";
-
 export const GIAY_KHEN_DATA: ProductPageData = {
 	id: "giay-khen-giay-chung-nhan",
 	name: "Giấy Khen & Giấy Chứng Nhận",
@@ -48,11 +46,6 @@ export const GIAY_KHEN_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "20000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -259,11 +252,6 @@ export const IN_BI_THU_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "5000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -477,11 +465,6 @@ export const SO_TAY_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "50000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -690,11 +673,6 @@ export const BANG_CUNG_IN_THONG_TIN_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "30000",
-				priceCurrency: "VND",
 			},
 		},
 	},

@@ -33,6 +33,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 			<Box sx={{ mb: 6, textAlign: "center" }}>
 				<Typography
 					variant="h3"
+					component="h2"
 					fontWeight={900}
 					gutterBottom
 					sx={{ fontSize: { xs: "2rem", md: "2.75rem" } }}
@@ -42,6 +43,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 				{description && (
 					<Typography
 						variant="h6"
+						component="p"
 						sx={{ maxWidth: 700, mx: "auto", fontWeight: 400, opacity: 0.8, color: "inherit" }}
 					>
 						{description}
@@ -62,7 +64,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 								backdropFilter: "blur(12px)",
 							}}
 						>
-							<Typography variant="h6" fontWeight={800} sx={{ mb: 4, color: "primary.light" }}>
+							<Typography variant="h6" component="h3" fontWeight={800} sx={{ mb: 4, color: "primary.light" }}>
 								{productionProcess.title}
 							</Typography>
 							<Stack spacing={4}>
@@ -105,7 +107,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 							boxShadow: "0 25px 50px rgba(0,0,0,0.25)",
 						}}
 					>
-						<Typography variant="h5" fontWeight={800} gutterBottom>
+						<Typography variant="h5" component="h3" fontWeight={800} gutterBottom>
 							{applications.title}
 						</Typography>
 						<Typography variant="body1" color="text.secondary" sx={{ mb: 6, lineHeight: 1.7 }}>
@@ -127,7 +129,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 											{React.cloneElement(app.icon as React.ReactElement<{ sx?: object }>, { sx: { fontSize: 32 } })}
 										</Box>
 										<Box>
-											<Typography variant="h6" fontWeight={700} gutterBottom sx={{ fontSize: "1.1rem" }}>
+											<Typography variant="h6" component="h3" fontWeight={700} gutterBottom sx={{ fontSize: "1.1rem" }}>
 												{app.title}
 											</Typography>
 											<Typography
@@ -174,10 +176,10 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 								})}
 							</Box>
 							<Box>
-								<Typography variant="h5" fontWeight={800} gutterBottom>
+								<Typography variant="h5" component="h3" fontWeight={800} gutterBottom>
 									{commitment.title}
 								</Typography>
-								<Typography variant="h6" sx={{ fontWeight: 400, opacity: 0.8, lineHeight: 1.7 }}>
+								<Typography variant="h6" component="p" sx={{ fontWeight: 400, opacity: 0.8, lineHeight: 1.7 }}>
 									{commitment.description}
 								</Typography>
 							</Box>

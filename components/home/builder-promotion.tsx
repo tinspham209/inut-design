@@ -4,6 +4,7 @@ import { COLOR_CODE, trackBuilderPromotionEvent } from "@/utils";
 import { Box, Chip, Container, Grid, Stack, Typography } from "@mui/material";
 import Link from "next/link";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { responsiveCardImage } from "@/utils/responsive-card-image";
 
 export type BuilderPromotionPlacement = "home_feature" | "builder_index";
 
@@ -79,9 +80,13 @@ const BuilderCard: React.FC<BuilderCardProps> = ({ builder, placement, registerE
 					{!imageFailed ? (
 						<Box
 							component="img"
-							src={builder.imageUrl}
+							src={responsiveCardImage(builder.imageUrl).src}
+							srcSet={responsiveCardImage(builder.imageUrl).srcSet}
+							sizes="(min-width: 900px) 50vw, 100vw"
 							alt=""
 							loading="lazy"
+							fetchPriority="low"
+							decoding="async"
 							onError={() => setImageFailed(true)}
 							sx={{
 								position: "absolute",

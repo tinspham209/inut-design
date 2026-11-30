@@ -10,7 +10,17 @@ import {
 	PhoneOutlined,
 	ReceiptLongOutlined,
 } from "@mui/icons-material";
-import { Box, Breadcrumbs, Container, Grid, Icon, Link as MuiLink, Paper, Stack, Typography } from "@mui/material";
+import {
+	Box,
+	Breadcrumbs,
+	Container,
+	Grid,
+	Icon,
+	Link as MuiLink,
+	Paper,
+	Stack,
+	Typography,
+} from "@mui/material";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
@@ -33,8 +43,7 @@ const businessInfo = [
 		title: "Mã số thuế & Đăng ký kinh doanh",
 		value: (
 			<>
-				0402325801{" "}
-				{"("}
+				0402325801 {"("}
 				<MuiLink
 					href={TAX_LINK}
 					target="_blank"
@@ -46,8 +55,12 @@ const businessInfo = [
 				</MuiLink>
 				{")"}
 				<br />
-				<Box component="span" sx={{ fontSize: "0.9em", color: "text.secondary", mt: 0.5, display: "inline-block" }}>
-					Cấp ngày 09/03/2026 bởi Sở Tài Chính Thành phố Đà Nẵng, Phòng Doanh Nghiệp và Đăng Ký Kinh Doanh
+				<Box
+					component="span"
+					sx={{ fontSize: "0.9em", color: "text.secondary", mt: 0.5, display: "inline-block" }}
+				>
+					Cấp ngày 09/03/2026 bởi Sở Tài Chính Thành phố Đà Nẵng, Phòng Doanh Nghiệp và Đăng Ký Kinh
+					Doanh
 				</Box>
 			</>
 		),
@@ -95,13 +108,17 @@ const CompanyInfoPage: NextPageWithLayout = () => {
 					title: `${PAGE_TITLE} - INUT Design`,
 					description: "Thông tin pháp lý và liên hệ của Công ty TNHH INUT DESIGN.",
 					url: `https://inutdesign.com${PAGE_PATH}`,
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="md">
 				<Breadcrumbs sx={{ mb: 4 }}>
-					<MuiLink color="inherit" underline="hover" component={Link} href="/">Trang chủ</MuiLink>
-					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">Chính sách và Điều khoản</MuiLink>
+					<MuiLink color="inherit" underline="hover" component={Link} href="/">
+						Trang chủ
+					</MuiLink>
+					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">
+						Chính sách và Điều khoản
+					</MuiLink>
 					<Typography color="text.primary">{PAGE_TITLE}</Typography>
 				</Breadcrumbs>
 
@@ -151,7 +168,13 @@ const CompanyInfoPage: NextPageWithLayout = () => {
 										<Typography
 											variant="caption"
 											color="text.secondary"
-											sx={{ mb: 0.75, textTransform: "uppercase", letterSpacing: 0.5, fontWeight: 700, display: "block" }}
+											sx={{
+												mb: 0.75,
+												textTransform: "uppercase",
+												letterSpacing: 0.5,
+												fontWeight: 700,
+												display: "block",
+											}}
 										>
 											{info.title}
 										</Typography>

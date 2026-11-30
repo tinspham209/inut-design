@@ -74,7 +74,7 @@ const Home: NextPageWithLayout = ({ products, macnuts, lighters, blogs, banner }
 					description:
 						"Xưởng in ấn cá nhân hóa tại Đà Nẵng: Sticker, Bật lửa, skin laptop, skin nút phím. Báo giá 15 phút, giao toàn quốc. Zalo: 0327 124 321.",
 					url: "https://inutdesign.com",
-					thumbnailUrl: sanityImageUrl(banner?.image, "seo") || "/branding/ogImage.jpg",
+					thumbnailUrl: sanityImageUrl(banner?.image, "seo") || "/branding/ogImage.avif",
 				}}
 			/>
 			{/* <Box pt={2} bgcolor={COLOR_CODE.BACKGROUND}>
@@ -106,7 +106,6 @@ const Home: NextPageWithLayout = ({ products, macnuts, lighters, blogs, banner }
 				viewAllHref="/san-pham/lighters"
 				itemHref={(slug) => `/san-pham/lighters/${slug}`}
 				analyticsCategory="Bật lửa"
-				priorityCount={2}
 			/>
 
 			{/* Skin Nút Phím — 8 special items, light bg */}

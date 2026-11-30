@@ -50,6 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 							)}
 							<Typography
 								variant="h3"
+								component="h1"
 								fontWeight={800}
 								lineHeight={1.2}
 								sx={{ fontSize: { xs: "1.75rem", md: "2.5rem" } }}

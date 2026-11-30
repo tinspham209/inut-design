@@ -13,6 +13,7 @@ import {
 	Typography,
 } from "@mui/material";
 import Link from "next/link";
+import { responsiveCardImage } from "@/utils/responsive-card-image";
 
 const SERVICE_CATEGORIES = [
 	{ path: "/services/ca-nhan-hoa", maxItems: 3 },
@@ -57,8 +58,13 @@ function ServiceItemCard({ item }: { item: RouteItem }) {
 						{item.meta?.image_url ? (
 							<Box
 								component="img"
-								src={item.meta.image_url}
+								src={responsiveCardImage(item.meta.image_url).src}
+								srcSet={responsiveCardImage(item.meta.image_url).srcSet}
+								sizes="(min-width: 900px) 25vw, (min-width: 600px) 33vw, 50vw"
 								alt={item.label}
+								loading="lazy"
+								fetchPriority="low"
+								decoding="async"
 								sx={{
 									position: "absolute",
 									top: 0,

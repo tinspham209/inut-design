@@ -114,6 +114,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ data }) => {
 								<Box sx={{ position: "relative", zIndex: 1, alignSelf: "center" }}>
 									<Typography
 										variant="h6"
+										component="h3"
 										sx={{
 											fontFamily: typography.syne,
 											fontSize: "0.95rem",
@@ -182,6 +183,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ data }) => {
 								<Box>
 									<Typography
 										variant="h6"
+										component="h3"
 										sx={{
 											fontFamily: typography.syne,
 											fontSize: "1rem",

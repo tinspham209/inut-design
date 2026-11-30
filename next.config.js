@@ -1,5 +1,6 @@
 import BundleAnalyzer from "@next/bundle-analyzer";
 import path from "path";
+import { privateHeaderSources } from "./lib/seo-policy.mjs";
 
 const withBundleAnalyzer = BundleAnalyzer({
 	enabled: process.env.ANALYZE === "true",
@@ -71,14 +72,7 @@ const nextConfig = {
 					},
 				],
 			},
-			...[
-				"/cart/:path*",
-				"/checkout/:path*",
-				"/order-tracking/:path*",
-				"/builder/:path*",
-				"/search/:path*",
-				"/creativa/:section(cart|checkout|order-tracking)/:path*",
-			].map((source) => ({
+			...privateHeaderSources.map((source) => ({
 				source,
 				headers: [
 					{ key: "Referrer-Policy", value: "no-referrer" },

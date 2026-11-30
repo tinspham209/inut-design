@@ -146,7 +146,7 @@ export function HeaderMobile({ routes = ROUTE_LIST }: HeaderMobileProps) {
 							<MenuIcon />
 						</IconButton>
 						<Box sx={{ display: "flex", cursor: "pointer" }} component={Link} href={"/"}>
-								<Image src={"/branding/logo.avif"} alt="logo" width={103} height={32} priority />
+								<Image src={"/branding/logo.avif"} alt="logo" width={103} height={30} priority />
 							</Box>
 					</Stack>
 
@@ -185,7 +185,7 @@ export function HeaderMobile({ routes = ROUTE_LIST }: HeaderMobileProps) {
 					<Box
 						sx={{ p: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}
 					>
-						<Image src={"/branding/logo.avif"} alt="logo" width={103} height={32} />
+						<Image src={"/branding/logo.avif"} alt="logo" width={103} height={30} />
 						<IconButton onClick={toggleDrawer(false)} sx={{ color: COLOR_CODE.WHITE }}>
 							<CloseIcon />
 						</IconButton>

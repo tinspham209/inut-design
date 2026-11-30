@@ -53,11 +53,6 @@ export const THANK_CARD_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "10000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -277,11 +272,6 @@ export const IN_POSTCARD_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "5000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -494,11 +484,6 @@ export const MOC_KHOA_MICA_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "15000",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -704,11 +689,6 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "10000",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -923,11 +903,6 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "20000",
-				priceCurrency: "VND",
 			},
 		},
 	},

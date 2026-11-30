@@ -57,6 +57,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 		<Box id="order" sx={{ scrollMarginTop: "100px" }}>
 			<Typography
 				variant="h5"
+				component="h2"
 				fontWeight={800}
 				gutterBottom
 				sx={{ fontSize: "1.5rem", color: COLOR_CODE.WHITE }}

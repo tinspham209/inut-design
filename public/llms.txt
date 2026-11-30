@@ -1,64 +1,43 @@
 # INUT Design
 
-> INUT Design is a custom printing and personalization workshop in Da Nang, Vietnam, founded in 2018. It prints laptop skins, MacBook key skins (MACNUT), custom stickers, custom heat-transfer lighters, and other printed merchandise for the Vietnamese market.
+> INUT Design is a printing and personalization workshop in Da Nang, Vietnam. Public pages cover custom stickers, laptop and keyboard skins, custom lighters, and printed merchandise.
 
-Important notes:
+## Business information
 
-- Prices quoted within 15 minutes via Zalo (+84 327 124 321)
-- Free design service for custom orders
-- Nationwide delivery in Vietnam; same-day delivery in Da Nang
-- Address: K574/5 Ong Ich Khiem, To 22, Hai Chau Ward, Da Nang 550000, Vietnam
-- Operating hours: Monday – Saturday, 08:00 – 18:00 (ICT, UTC+7)
+- Website: https://inutdesign.com
+- Address: K574/5 Ong Ich Khiem, Hai Chau Ward, Da Nang 550000, Vietnam
+- Phone and Zalo: +84 327 124 321
+- Contact page: https://inutdesign.com/contact
+- Terms and operating policies: https://inutdesign.com/policies-terms
 
-## Core Pages
+## Core public pages
 
-- [Home](https://inutdesign.com): INUT Design storefront and overview of all products and services
-- [All Products](https://inutdesign.com/san-pham): Full catalog of custom printing products
-- [All Services](https://inutdesign.com/services): Complete list of printing and personalization services
-- [Blog](https://inutdesign.com/blog): Articles and guides about printing, skins, and design
-- [About Us](https://inutdesign.com/about-us): Company background and history since 2018
-- [Contact](https://inutdesign.com/contact): Contact form, address, and Zalo details
-- [Cart](https://inutdesign.com/cart/lighters): Shopping cart for placing orders
-- [Order Tracking](https://inutdesign.com/order-tracking): Track the status of an existing order
+- [Home](https://inutdesign.com): Overview of INUT Design products and services
+- [All Products](https://inutdesign.com/san-pham): Product catalog and available product families
+- [All Services](https://inutdesign.com/services): Printing and personalization service categories
+- [Blog](https://inutdesign.com/blog): Practical guides about printing, materials, and file preparation
+- [About Us](https://inutdesign.com/about-us): Company background and workshop information
 
-## Laptop Skin
+## Sticker selection guides
 
-- [Laptop Skin](https://inutdesign.com/san-pham/skin-laptop): Vinyl laptop decals for MacBook, Dell, HP, Asus, Acer, Lenovo; matte, glossy, and custom-printed options from 150,000 VND
-- [Custom Laptop Skin](https://inutdesign.com/services/ca-nhan-hoa/skin-laptop-customize): Order laptop skins printed with your own design
+- [Sticker Sheet](https://inutdesign.com/services/sticker/sticker-sheet): Sticker sheets with multiple artwork pieces on one sheet
+- [Sticker Diecut](https://inutdesign.com/services/sticker/sticker-diecut): Stickers cut around each artwork outline
+- [Sticker Kisscut](https://inutdesign.com/services/sticker/sticker-kisscut): Stickers cut through the decal layer while retaining the backing sheet
+- [Choose A5 or A6 Sticker Sheet](https://inutdesign.com/blog/chon-kho-sticker-sheet-a5-a6): Select sheet size by artwork count, layout, and use
+- [Diecut versus Kisscut](https://inutdesign.com/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut): Compare cutting methods before preparing artwork
 
-## MacBook Key Skin (MACNUT)
+## Menu selection guides
 
-- [MacBook Key Skin](https://inutdesign.com/san-pham/skin-nut-phim): Thin 0.1mm vinyl overlays for MacBook keyboard keys, compatible with MacBook Air M1/M2 and MacBook Pro 13/14/16 inch
-- [Custom Key Skin](https://inutdesign.com/services/ca-nhan-hoa/skin-nut-phim-customize): Order key skins printed with your own design
+- [Menu design and printing](https://inutdesign.com/services/an-pham-fb/thiet-ke-in-menu): Menu formats and materials for restaurants and cafes
+- [Choose menu material](https://inutdesign.com/blog/chon-chat-lieu-menu-theo-cach-phuc-vu): Select material and binding by how the menu is used and updated
 
-## Custom Lighters
+## Other public service families
 
-- [Custom Lighters](https://inutdesign.com/san-pham/lighters): Heat-transfer printing on metal lighters; any image, any quantity from 1 piece, delivered in 2–3 business days
-- [Custom Lighter](https://inutdesign.com/services/ca-nhan-hoa/skin-bat-lua-customize): Order lighters printed with your own design
-
-## Sticker Printing
-
-- [Sticker Printing](https://inutdesign.com/services/sticker): Overview of all sticker services
-- [Sticker Sheet](https://inutdesign.com/services/sticker/sticker-sheet): Sticker sheets printed to order
-- [Die-Cut Sticker](https://inutdesign.com/services/sticker/sticker-diecut): Custom-shaped die-cut stickers
-- [Kiss-Cut Sticker](https://inutdesign.com/services/sticker/sticker-kisscut): Kiss-cut sticker sheets
-- [Sticker Pack](https://inutdesign.com/services/sticker/sticker-pack): Multi-piece sticker packs
-- [Magnet Sticker](https://inutdesign.com/services/sticker/sticker-magnet): Magnet-backed stickers
-
-## Print Services
-
-- [Acrylic Magnet](https://inutdesign.com/services/an-pham-luu-niem/acrylic-magnet): Custom acrylic magnets
-- [Mica Keychain](https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica): Mica keychains
-- [Mica Lapel Pin](https://inutdesign.com/services/an-pham-luu-niem/pin-cai-ao-mica): Mica lapel pins
-- [Namecard](https://inutdesign.com/services/an-pham-tiep-thi/in-card-visit): Business card printing
-- [Banner & Standee](https://inutdesign.com/services/an-pham-su-kien/banner-standee): Banners and standees for events
-- [Catalogue & Brochure](https://inutdesign.com/services/an-pham-tiep-thi/catalogue-brochure): Catalogues and brochures
-- [Postcard & Photo Print](https://inutdesign.com/services/an-pham-luu-niem/in-anh-da-nang): Postcards and photo printing in Da Nang
-- [Complete Event Print Package](https://inutdesign.com/services/an-pham-su-kien/su-kien-tron-goi-da-nang): Full printed materials for events in Da Nang
+- [Laptop Skin](https://inutdesign.com/san-pham/skin-laptop): Laptop and MacBook skin catalog
+- [MacBook Key Skin](https://inutdesign.com/san-pham/skin-nut-phim): MACNUT keyboard skin catalog
+- [Custom Lighters](https://inutdesign.com/san-pham/lighters): Custom lighter catalog
+- [Sticker services](https://inutdesign.com/services/sticker): Overview of sticker formats and related services
 
 ## Optional
 
 - [Facebook](https://www.facebook.com/inutdesign): INUT Design official Facebook page
-- [Policies & Terms](https://inutdesign.com/policies-terms): Shipping, returns, and payment policies
-- [Search](https://inutdesign.com/search): Search the site
-- [Phone Skin](https://inutdesign.com/services/ca-nhan-hoa/skin-dien-thoai-customize): Custom phone skins

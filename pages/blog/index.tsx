@@ -13,7 +13,9 @@ import { Box, Breadcrumbs, Container, Divider, Link as MuiLink, Typography } fro
 import Link from "next/link";
 import { GetStaticProps } from "next";
 import dynamic from "next/dynamic";
-const CountUp = dynamic(() => import("react-countup").then((module) => module.default), { ssr: false });
+const CountUp = dynamic(() => import("react-countup").then((module) => module.default), {
+	ssr: false,
+});
 
 const BlogContainer: NextPageWithLayout = ({ posts, banner }: Props) => {
 	const handlePostClick = (post: Post) => {
@@ -32,7 +34,7 @@ const BlogContainer: NextPageWithLayout = ({ posts, banner }: Props) => {
 					description:
 						"Thiết kế & In ấn - Skin Laptop - Sticker - Decal - Thiệp - Card - Tem Nhãn, skin laptop da nang, skin laptop đà nẵng",
 					url: "https://inutdesign.com/blog",
-					thumbnailUrl: sanityImageUrl(banner.image, "seo") || "/branding/ogImage.jpg",
+					thumbnailUrl: sanityImageUrl(banner.image, "seo") || "/branding/ogImage.avif",
 				}}
 			/>
 
@@ -40,7 +42,9 @@ const BlogContainer: NextPageWithLayout = ({ posts, banner }: Props) => {
 			<Container>
 				<Box>
 					<Breadcrumbs>
-						<MuiLink component={Link} href={"/"}>Trang chủ</MuiLink>
+						<MuiLink component={Link} href={"/"}>
+							Trang chủ
+						</MuiLink>
 
 						<Typography color="text.primary">Blog</Typography>
 					</Breadcrumbs>
@@ -52,9 +56,13 @@ const BlogContainer: NextPageWithLayout = ({ posts, banner }: Props) => {
 					<Box component="ul" sx={{ listStyleType: "none", p: 0, mt: 3 }}>
 						{posts.map((post) => (
 							<li key={post.id}>
-								<MuiLink onClick={() => handlePostClick(post)} component={Link} href={`/blog/${post.slug}`}>
-										<PostItem post={post} />
-									</MuiLink>
+								<MuiLink
+									onClick={() => handlePostClick(post)}
+									component={Link}
+									href={`/blog/${post.slug}`}
+								>
+									<PostItem post={post} />
+								</MuiLink>
 
 								<Divider sx={{ my: 3 }} />
 							</li>

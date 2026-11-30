@@ -12,7 +12,7 @@ const AboutUsPage: NextPageWithLayout = () => {
 					description:
 						"Tìm hiểu về INUT Design và hành trình sáng tạo của INUT. Chúng tôi cung cấp giải pháp in ấn sticker và sản phẩm cá nhân hóa chất lượng cao tại Đà Nẵng.",
 					url: "https://inutdesign.com/about-us",
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 

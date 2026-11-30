@@ -33,6 +33,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 		<Box>
 			<Typography
 				variant="h5"
+				component="h2"
 				fontWeight={800}
 				gutterBottom
 				sx={{ fontSize: "1.5rem", color: COLOR_CODE.WHITE }}
@@ -60,6 +61,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 							<CardContent sx={{ p: 2.5 }}>
 								<Typography
 									variant="subtitle1"
+									component="h3"
 									fontWeight={800}
 									sx={{ color: COLOR_CODE.PRIMARY }}
 									gutterBottom
@@ -103,6 +105,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 						<CardContent sx={{ p: 2.5 }}>
 							<Typography
 								variant="subtitle1"
+								component="h3"
 								fontWeight={800}
 								gutterBottom
 								sx={{ color: COLOR_CODE.WHITE }}
@@ -163,7 +166,7 @@ export const WhyInutSection: React.FC<WhyInutSectionProps> = ({
 							<CardContent sx={{ p: 2, display: "flex", alignItems: "center", gap: 2 }}>
 								<Box sx={{ color: COLOR_CODE.PRIMARY }}>{commitment.icon}</Box>
 								<Box>
-									<Typography variant="subtitle2" fontWeight={800} sx={{ color: COLOR_CODE.WHITE }}>
+									<Typography variant="subtitle2" component="h3" fontWeight={800} sx={{ color: COLOR_CODE.WHITE }}>
 										{commitment.title}
 									</Typography>
 									<Typography variant="caption" sx={{ color: COLOR_CODE.TEXT_MUTED }}>

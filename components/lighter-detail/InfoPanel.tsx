@@ -12,7 +12,7 @@ interface InfoPanelProps {
 const InfoPanel: React.FC<InfoPanelProps> = ({ lighter, lighterType, priceRange }) => {
 	return (
 		<Box>
-			<Typography variant="h5" fontWeight={700} sx={{ color: COLOR_CODE.WHITE }}>
+			<Typography variant="h5" component="h1" fontWeight={700} sx={{ color: COLOR_CODE.WHITE }}>
 				{lighter.name}
 			</Typography>
 			{lighterType && (

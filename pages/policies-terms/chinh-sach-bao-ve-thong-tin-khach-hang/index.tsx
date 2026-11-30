@@ -157,17 +157,17 @@ const PrivacyPolicyPage: NextPageWithLayout = () => {
 					title: `${PAGE_TITLE} - INUT Design`,
 					description: "Chính sách bảo vệ thông tin cá nhân khách hàng của INUT DESIGN.",
 					url: `https://inutdesign.com${PAGE_PATH}`,
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="lg">
 				<Breadcrumbs sx={{ mb: 4 }}>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						Trang chủ
+					</MuiLink>
 					<MuiLink color="inherit" underline="hover" component={Link} href="/policies-terms">
-							Chính sách và Điều khoản
-						</MuiLink>
+						Chính sách và Điều khoản
+					</MuiLink>
 					<Typography color="text.primary">{PAGE_TITLE}</Typography>
 				</Breadcrumbs>
 

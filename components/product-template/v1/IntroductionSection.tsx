@@ -21,6 +21,7 @@ export const IntroductionSection: React.FC<IntroductionSectionProps> = ({
 			{title && (
 				<Typography
 					variant="h4"
+					component="h2"
 					fontWeight={800}
 					gutterBottom
 					color={colors.white}
@@ -73,6 +74,7 @@ export const IntroductionSection: React.FC<IntroductionSectionProps> = ({
 									<Box>
 										<Typography
 											variant="subtitle1"
+											component="h3"
 											fontWeight={700}
 											sx={{ fontSize: "1rem", color: COLOR_CODE.WHITE }}
 										>

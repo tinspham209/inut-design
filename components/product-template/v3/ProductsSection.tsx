@@ -104,6 +104,7 @@ const ProductCard: React.FC<{ item: ProductType }> = ({ item }) => {
 				</Typography>
 				<Typography
 					variant="h3"
+					component="h2"
 					sx={{
 						fontFamily: typography.syne,
 						fontSize: "1rem",

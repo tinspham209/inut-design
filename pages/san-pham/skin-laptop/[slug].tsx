@@ -2,10 +2,8 @@ import { productsApi } from "@/api-client/products";
 import { sanityImageUrl } from "@/api-client/sanity-image";
 import { Seo } from "@/components/common";
 import { MainLayout } from "@/components/layout";
-import { FAQSchema } from "@/components/scripts";
 import { Product, Products } from "@/models/products";
 import { trackViewProduct, trackOrderButtonClick } from "@/utils/analytics";
-import { MERCHANT_LISTING_CONFIG, SKIN_LAPTOP_FAQ } from "@/utils/seo-constants";
 import { COLOR_CODE } from "@/utils";
 import {
 	Box,
@@ -73,12 +71,6 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 				priceCurrency: "VND",
 				availability: "https://schema.org/InStock",
 				url: `https://inutdesign.com/san-pham/skin-laptop/${product.slug.current}`,
-				...MERCHANT_LISTING_CONFIG,
-			},
-			aggregateRating: {
-				"@type": "AggregateRating",
-				ratingValue: "4.9",
-				reviewCount: "124",
 			},
 		});
 	}, [product]);
@@ -108,7 +100,6 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 					],
 				}}
 			/>
-			<FAQSchema items={SKIN_LAPTOP_FAQ} />
 			{isOpenLightBox && (
 				<Portal>
 					<Lightbox
@@ -215,6 +206,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 						<Grid item xs={12} md={6}>
 							<Typography
 								variant="h3"
+								component="h1"
 								fontWeight="bold"
 								mt={{
 									xs: 2,

@@ -22,7 +22,7 @@ const LighterCartPage: NextPageWithLayout = () => {
 					description:
 						"Giỏ hàng của bạn tại INUT Design. Kiểm tra các sản phẩm bật lửa đã chọn và tiến hành thanh toán.",
 					url: "https://inutdesign.com/cart/lighters",
-					thumbnailUrl: "/branding/ogImage.jpg",
+					thumbnailUrl: "/branding/ogImage.avif",
 				}}
 			/>
 			<Container maxWidth="lg">
@@ -32,11 +32,11 @@ const LighterCartPage: NextPageWithLayout = () => {
 					sx={{ mb: 4 }}
 				>
 					<MuiLink underline="hover" color="inherit" component={Link} href="/">
-							Trang chủ
-						</MuiLink>
+						Trang chủ
+					</MuiLink>
 					<MuiLink underline="hover" color="inherit" component={Link} href="/san-pham/lighters">
-							Bật lửa
-						</MuiLink>
+						Bật lửa
+					</MuiLink>
 					<Typography color="text.primary">Giỏ hàng</Typography>
 				</Breadcrumbs>
 

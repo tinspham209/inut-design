@@ -335,7 +335,7 @@ export function HeaderDesktop({ routes = ROUTE_LIST }: HeaderDesktopProps) {
 					sx={{ height: 72 }}
 				>
 					<MuiLink sx={{ display: "flex", flexShrink: 0 }} component={Link} href={"/"}>
-							<Image src={"/branding/logo.avif"} alt="logo" width={103} height={32} priority />
+							<Image src={"/branding/logo.avif"} alt="logo" width={103} height={30} priority />
 						</MuiLink>
 
 					<Stack

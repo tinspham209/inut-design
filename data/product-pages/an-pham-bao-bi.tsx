@@ -21,8 +21,6 @@ import SpaIcon from "@mui/icons-material/Spa";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import WaterDropIcon from "@mui/icons-material/WaterDrop";
 
-const HERO_IMAGE = "/cover-web.webp";
-
 export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 	id: "decal-nhan-mac",
 	name: "Decal Nhãn Mác",
@@ -51,11 +49,6 @@ export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},
@@ -289,11 +282,6 @@ export const HOP_SAN_PHAM_DATA: ProductPageData = {
 				"@type": "Country",
 				name: "VN",
 			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
-			},
 		},
 	},
 	hero: {
@@ -525,11 +513,6 @@ export const TEM_BAO_HANH_DATA: ProductPageData = {
 			areaServed: {
 				"@type": "Country",
 				name: "VN",
-			},
-			offer: {
-				"@type": "Offer",
-				price: "0",
-				priceCurrency: "VND",
 			},
 		},
 	},

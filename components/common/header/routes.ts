@@ -35,7 +35,7 @@ export const ROUTE_LIST: RouteItem[] = [
 		meta: {
 			description:
 				"Khám phá bộ sưu tập sản phẩm độc bản, từ skin laptop, skin nút phím đến các dòng bật lửa Cricket cá nhân hóa.",
-			image: "/branding/ogImage.jpg",
+			image: "/branding/ogImage.avif",
 		},
 		children: [
 			{

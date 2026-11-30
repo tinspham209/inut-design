@@ -10,13 +10,11 @@ import DescriptionAccordion from "@/components/lighter-detail/DescriptionAccordi
 import InfoPanel from "@/components/lighter-detail/InfoPanel";
 import PriceAccordion from "@/components/lighter-detail/PriceAccordion";
 import RelatedProducts from "@/components/lighter-detail/RelatedProducts";
-import { FAQSchema } from "@/components/scripts";
 import { StaticContentEachPage } from "@/models";
 import { LighterProduct, LighterProductWithType, LighterType } from "@/models/cart";
 import { NextPageWithLayout } from "@/models/common";
 import { trackViewProduct } from "@/utils/analytics";
 import { formatPrice, getPriceTierOptions } from "@/utils/priceCalculator";
-import { LIGHTERS_FAQ, MERCHANT_LISTING_CONFIG } from "@/utils/seo-constants";
 import { COLOR_CODE } from "@/utils";
 import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/material";
 import { GetStaticPaths, GetStaticProps } from "next";
@@ -91,18 +89,14 @@ const LighterDetail: NextPageWithLayout = ({
 			brand: { "@type": "Brand", name: "INUT Design" },
 			offers: {
 				"@type": "AggregateOffer",
-				lowPrice: priceTiers.length > 0 ? priceTiers[0].price : undefined,
-				highPrice: priceTiers.length > 0 ? priceTiers[priceTiers.length - 1].price : undefined,
+				lowPrice:
+					priceTiers.length > 0 ? Math.min(...priceTiers.map((tier) => tier.price)) : undefined,
+				highPrice:
+					priceTiers.length > 0 ? Math.max(...priceTiers.map((tier) => tier.price)) : undefined,
 				priceCurrency: "VND",
 				offerCount: priceTiers.length,
 				availability: "https://schema.org/InStock",
 				url: `https://inutdesign.com/san-pham/lighters/${lighter.slug.current}`,
-				...MERCHANT_LISTING_CONFIG,
-			},
-			aggregateRating: {
-				"@type": "AggregateRating",
-				ratingValue: "4.8",
-				reviewCount: "89",
 			},
 		});
 	// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -144,7 +138,6 @@ const LighterDetail: NextPageWithLayout = ({
 					],
 				}}
 			/>
-			<FAQSchema items={LIGHTERS_FAQ} />
 			<Box component="section" sx={{ pt: 2, bgcolor: COLOR_CODE.INK }}>
 				<Container maxWidth="lg">
 					<BreadcrumbsNav lighterName={lighter.name} lighterSlug={lighter.slug.current} />

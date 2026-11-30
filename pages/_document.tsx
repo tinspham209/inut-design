@@ -37,7 +37,28 @@ export default class MyDocument extends Document {
 						href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,800;0,900;1,300;1,400;1,500;1,700&family=Roboto+Serif:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap"
 						rel="stylesheet"
 					/>
-					<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+					<style
+						data-fonts="critical-roboto"
+						dangerouslySetInnerHTML={{
+							__html: `
+								@font-face{font-family:Roboto;font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+								@font-face{font-family:Roboto;font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+								@font-face{font-family:Roboto;font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkBnka.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+								@font-face{font-family:Roboto;font-style:italic;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkCXkaWzU.woff2) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+							`,
+						}}
+					/>
+					<link
+						id="material-icons-stylesheet"
+						href="https://fonts.googleapis.com/icon?family=Material+Icons"
+						rel="stylesheet"
+						media="print"
+					/>
+					<script
+						dangerouslySetInnerHTML={{
+							__html: `window.addEventListener("load",function(){document.getElementById("material-icons-stylesheet")?.setAttribute("media","all");});`,
+						}}
+					/>
 					<noscript>
 						<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
 					</noscript>
