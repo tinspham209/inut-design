@@ -9,6 +9,79 @@ import {
 
 export type SpxOrderPatcher = (order: EligibleSpxOrder, decision: SpxPatchDecision, timeoutMs: number) => Promise<unknown>;
 
+export type SpxCheckpointPhase =
+	| "checkpoint_read"
+	| "checkpoint_create"
+	| "checkpoint_save"
+	| "checkpoint_validate";
+
+type SpxCheckpointErrorClass = "http" | "redirect" | "timeout" | "network" | "invalid_checkpoint" | "unexpected";
+type SpxNetworkReason = "dns" | "connection_refused" | "connection_reset" | "connection_timeout" | "tls" | "unknown";
+
+function getSpxNetworkReason(error: unknown): SpxNetworkReason | undefined {
+	const cause = (error as { cause?: { code?: unknown; name?: unknown } } | null)?.cause;
+	if (!cause) return undefined;
+	switch (cause.code) {
+		case "ENOTFOUND":
+		case "EAI_AGAIN": return "dns";
+		case "ECONNREFUSED": return "connection_refused";
+		case "ECONNRESET": return "connection_reset";
+		case "ETIMEDOUT":
+		case "UND_ERR_CONNECT_TIMEOUT": return "connection_timeout";
+		case "CERT_HAS_EXPIRED":
+		case "ERR_TLS_CERT_ALTNAME_INVALID": return "tls";
+		default: return "unknown";
+	}
+}
+
+export class SpxCheckpointError extends Error {
+	readonly phase: SpxCheckpointPhase;
+	readonly statusCode?: number;
+	readonly errorClass: SpxCheckpointErrorClass;
+	readonly networkReason?: SpxNetworkReason;
+
+	constructor(phase: SpxCheckpointPhase, error: unknown) {
+		const candidate = error as {
+			name?: string;
+			errorClass?: string;
+			statusCode?: number;
+			response?: { status?: number; statusCode?: number };
+		} | null;
+		const statusCode = candidate?.statusCode ?? candidate?.response?.statusCode ?? candidate?.response?.status;
+		const validStatusCode = Number.isInteger(statusCode) && statusCode >= 100 && statusCode <= 599
+			? statusCode
+			: undefined;
+		const errorClass: SpxCheckpointErrorClass = candidate?.errorClass === "redirect"
+			? "redirect"
+			: validStatusCode
+			? "http"
+			: candidate?.name === "AbortError" || candidate?.name === "TimeoutError"
+				? "timeout"
+				: candidate?.name === "TypeError"
+					? "network"
+					: phase === "checkpoint_validate"
+						? "invalid_checkpoint"
+						: "unexpected";
+		super("SPX_CHECKPOINT_OPERATION_FAILED");
+		this.name = "SpxCheckpointError";
+		this.phase = phase;
+		this.statusCode = validStatusCode;
+		this.errorClass = errorClass;
+		this.networkReason = errorClass === "network" ? getSpxNetworkReason(error) : undefined;
+	}
+}
+
+async function checkpointOperation<T>(
+	phase: SpxCheckpointPhase,
+	operation: () => Promise<T> | T,
+): Promise<T> {
+	try {
+		return await operation();
+	} catch (error) {
+		throw new SpxCheckpointError(phase, error);
+	}
+}
+
 export function createSpxRepository(fetchImpl: typeof fetch) {
 	// A cron-only transport: no SDK retry loop or shared client policy changes.
 	async function request<T>(endpoint: string, timeoutMs: number, body?: unknown): Promise<T> {
@@ -18,8 +91,16 @@ export function createSpxRepository(fetchImpl: typeof fetch) {
 			method: body === undefined ? "GET" : "POST",
 			headers: { Authorization: `Bearer ${requireServerEnv("SANITY_TOKEN")}`, "Content-Type": "application/json" },
 			body: body === undefined ? undefined : JSON.stringify(body),
+			redirect: "manual",
 			signal: AbortSignal.timeout(Math.max(1, Math.min(timeoutMs, 10000))),
 		});
+		if (response.status >= 300 && response.status < 400) {
+			await response.body?.cancel();
+			throw Object.assign(new Error("SPX_SANITY_REDIRECT_REJECTED"), {
+				statusCode: response.status,
+				errorClass: "redirect",
+			});
+		}
 		if (!response.ok) {
 			await response.body?.cancel();
 			throw Object.assign(new Error("SPX_SANITY_REQUEST_FAILED"), { statusCode: response.status });
@@ -37,21 +118,25 @@ export function createSpxRepository(fetchImpl: typeof fetch) {
 
 	return {
 		async readCheckpoint(timeoutMs: number): Promise<SpxCheckpoint> {
-			let checkpoint = await query("*[_id == $id][0]", { id: SPX_CHECKPOINT_ID }, timeoutMs);
+			let checkpoint = await checkpointOperation("checkpoint_read", () =>
+				query("*[_id == $id][0]", { id: SPX_CHECKPOINT_ID }, timeoutMs));
 			if (checkpoint === null) {
-				const created = await mutate([{ create: {
-					_id: SPX_CHECKPOINT_ID, _type: "spxSyncCheckpoint", version: 1, drafts: null, orders: null,
-				} }], timeoutMs, true);
+				const created = await checkpointOperation("checkpoint_create", () =>
+					mutate([{ create: {
+						_id: SPX_CHECKPOINT_ID, _type: "spxSyncCheckpoint", version: 1, drafts: null, orders: null,
+					} }], timeoutMs, true));
 				checkpoint = created.results?.[0]?.document;
 			}
-			validateSpxCheckpoint(checkpoint);
-			return checkpoint;
+			return checkpointOperation("checkpoint_validate", () => {
+				validateSpxCheckpoint(checkpoint);
+				return checkpoint as SpxCheckpoint;
+			});
 		},
 		async saveCheckpoint(checkpoint: SpxCheckpoint, timeoutMs: number) {
-			return mutate([{ patch: {
+			return checkpointOperation("checkpoint_save", () => mutate([{ patch: {
 				id: SPX_CHECKPOINT_ID, ifRevisionID: checkpoint._rev,
 				set: { version: 1, drafts: checkpoint.drafts, orders: checkpoint.orders },
-			} }], timeoutMs);
+			} }], timeoutMs));
 		},
 		getDraftOrders: (timeoutMs: number, cursor: SpxCursor): Promise<DraftOrderDocument[]> =>
 			query(SANITY_DRAFT_ORDERS_QUERY, cursor, timeoutMs),

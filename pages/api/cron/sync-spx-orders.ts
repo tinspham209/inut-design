@@ -97,6 +97,53 @@ type ProcessedOrder = {
 
 type AlertResult = { status: TelegramAlertStatus; errorCode?: string };
 
+function logSpxDiagnostic(phase: string, error: unknown) {
+	const candidate = error as {
+		statusCode?: number;
+		errorClass?: string;
+		networkReason?: string;
+		phase?: string;
+		name?: string;
+	} | null;
+	const rawStatusCode = candidate?.statusCode;
+	const statusCode = typeof rawStatusCode === "number" &&
+		Number.isInteger(rawStatusCode) && rawStatusCode >= 100 && rawStatusCode <= 599
+		? rawStatusCode
+		: undefined;
+	const allowedClasses = ["http", "redirect", "timeout", "network", "invalid_checkpoint", "unexpected"];
+	const allowedNetworkReasons = ["dns", "connection_refused", "connection_reset", "connection_timeout", "tls", "unknown"];
+	const errorClass = candidate?.errorClass && allowedClasses.includes(candidate.errorClass)
+		? candidate.errorClass
+		: statusCode
+			? "http"
+			: candidate?.name === "AbortError" || candidate?.name === "TimeoutError"
+				? "timeout"
+				: candidate?.name === "TypeError"
+					? "network"
+					: "unexpected";
+	const allowedPhases = [
+		"checkpoint_read",
+		"checkpoint_create",
+		"checkpoint_save",
+		"checkpoint_validate",
+		"process_order",
+		"orchestration",
+		"telegram_alert",
+	];
+	const reportedPhase = candidate?.phase && allowedPhases.includes(candidate.phase)
+		? candidate.phase
+		: phase;
+	console.error(JSON.stringify({
+		route: "/api/cron/sync-spx-orders",
+		phase: reportedPhase,
+		...(statusCode ? { statusCode } : {}),
+		...(candidate?.networkReason && allowedNetworkReasons.includes(candidate.networkReason)
+			? { networkReason: candidate.networkReason }
+			: {}),
+		errorClass,
+	}));
+}
+
 type AuthorizedRunResult = {
 	httpStatus: number;
 	error?: string;
@@ -430,7 +477,8 @@ async function processOrder(
 			return processSuccessfulLookup(order, providerResult, workDeadlineAt, patchOrder);
 		}
 		return processProviderError(order, providerResult, workDeadlineAt, patchOrder);
-	} catch {
+	} catch (cause) {
+		logSpxDiagnostic("process_order", cause);
 		const processed = createBaseProcessedOrder(order._id);
 		processed.result = {
 			orderId: order._id,
@@ -537,6 +585,16 @@ async function sendFailureAlert(
 	});
 
 	if (result.success) return { status: "sent" };
+	console.error(JSON.stringify({
+		route: "/api/cron/sync-spx-orders",
+		phase: "telegram_alert",
+		...(result.diagnostic?.statusCode ? { statusCode: result.diagnostic.statusCode } : {}),
+		...(result.diagnostic?.errorCode ? { errorCode: result.diagnostic.errorCode } : {}),
+		...(result.diagnostic?.networkReason ? { networkReason: result.diagnostic.networkReason } : {}),
+		errorClass: result.error === "TELEGRAM_BUDGET_EXHAUSTED"
+			? "budget_exhausted"
+			: result.diagnostic?.errorClass || "unexpected",
+	}));
 	return {
 		status: "failed",
 		errorCode:
@@ -603,7 +661,8 @@ export async function runAuthorizedSpxSync(input: {
 		if (checkpoint) {
 			try {
 				await dependencies.saveCheckpoint(checkpoint, getRemainingTimeout(input.workDeadlineAt, CHECKPOINT_RESERVE_MS));
-			} catch {
+			} catch (cause) {
+				logSpxDiagnostic("checkpoint_save", cause);
 				sanityFailure = true;
 				error = "checkpoint_failed";
 				summary.failed += 1;
@@ -611,9 +670,15 @@ export async function runAuthorizedSpxSync(input: {
 				failures.push({ phase: "orchestration", errorCode: SPX_SYNC_ERROR_CODES.CHECKPOINT_ERROR });
 			}
 		}
-		const alert = await dependencies.sendAlert(
-			failures, summary, publishing, input.startedAt, input.responseDeadlineAt
-		);
+		let alert: AlertResult;
+		try {
+			alert = await dependencies.sendAlert(
+				failures, summary, publishing, input.startedAt, input.responseDeadlineAt
+			);
+		} catch (cause) {
+			logSpxDiagnostic("telegram_alert", cause);
+			alert = { status: "failed", errorCode: "TELEGRAM_SEND_FAILED" };
+		}
 		return {
 			httpStatus: getSpxSyncHttpStatus({ sanityFailure, transientProviderFailure }),
 			error, summary, publishing, results, alert, hasMore,
@@ -622,7 +687,8 @@ export async function runAuthorizedSpxSync(input: {
 
 	try {
 		checkpoint = await dependencies.readCheckpoint(getRemainingTimeout(publishDeadlineAt, MAX_SANITY_TIMEOUT_MS));
-	} catch {
+	} catch (cause) {
+		logSpxDiagnostic("checkpoint_read", cause);
 		sanityFailure = true;
 		error = "checkpoint_failed";
 		summary.failed = 1;
@@ -715,7 +781,8 @@ export async function runAuthorizedSpxSync(input: {
 			: transientProviderFailure ? "spx_provider_failed" : undefined;
 		hasMore ||= orders.length > prefix;
 		checkpoint = { ...checkpoint, orders: advanceSpxCursor(orderCursor, orders, prefix) };
-	} catch {
+	} catch (cause) {
+		logSpxDiagnostic("orchestration", cause);
 		sanityFailure = true;
 		error = "orchestration_failed";
 		summary.failed += 1;

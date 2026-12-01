@@ -10,14 +10,18 @@ import {
 	semanticLighterOrderInput,
 	type LighterPricingRecords,
 } from "@/utils/lighterOrder";
+import { requireServerEnv } from "@/utils/server-env";
 
-const serverClient = createClient({
-	projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
-	dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
-	token: process.env.SANITY_TOKEN,
-	apiVersion: "2022-09-19",
-	useCdn: false,
-});
+export function getSanityServerClient() {
+	if (typeof window !== "undefined") throw new Error("Server-only Sanity adapter");
+	return createClient({
+		projectId: requireServerEnv("NEXT_PUBLIC_SANITY_PROJECT_ID"),
+		dataset: requireServerEnv("NEXT_PUBLIC_SANITY_DATASET"),
+		token: requireServerEnv("SANITY_TOKEN"),
+		apiVersion: "2022-09-19",
+		useCdn: false,
+	});
+}
 
 type LighterOrderClient = {
 	getDocument: (id: string) => Promise<unknown>;
@@ -135,7 +139,7 @@ export async function createLighterOrder(
 	idempotencyKey: string,
 ): Promise<CreateLighterOrderResponse> {
 	return createLighterOrderWithClient(
-		serverClient as unknown as LighterOrderClient,
+		getSanityServerClient() as unknown as LighterOrderClient,
 		value,
 		idempotencyKey,
 	);
@@ -145,7 +149,7 @@ export async function getLighterOrderById(id: string): Promise<OrderLighter> {
 	if (!/^lighter-order-[A-Za-z0-9_-]{16,100}$/.test(id)) {
 		throw new LighterOrderError("INVALID_ORDER_ID", "Mã nội bộ đơn hàng không hợp lệ.", 400);
 	}
-	const order = (await serverClient.getDocument(id)) as OrderLighter | undefined;
+	const order = (await getSanityServerClient().getDocument(id)) as OrderLighter | undefined;
 	if (!order || order._type !== "ordersLighter") {
 		throw new LighterOrderError("ORDER_NOT_FOUND", "Không tìm thấy đơn hàng.", 404);
 	}
@@ -156,14 +160,14 @@ export async function updateOrderStatus(
 	orderId: string,
 	status: OrderLighter["status"]
 ): Promise<unknown> {
-	return serverClient.patch(orderId).set({ status }).commit();
+	return getSanityServerClient().patch(orderId).set({ status }).commit();
 }
 
 export async function uploadImageAssetToSanity(
 	file: Blob,
 	options: { filename?: string; contentType?: string } = {}
 ): Promise<{ _type: string; asset: { _ref: string; _type: string } }> {
-	const asset = await serverClient.assets.upload("image", file, {
+	const asset = await getSanityServerClient().assets.upload("image", file, {
 		filename: options.filename,
 		contentType: options.contentType,
 	});
@@ -176,5 +180,14 @@ export async function uploadImageAssetToSanity(
 		},
 	};
 }
+
+// Preserve the default client surface while deferring configuration until a request uses it.
+const serverClient = new Proxy({} as ReturnType<typeof createClient>, {
+	get(_target, property) {
+		const client = getSanityServerClient();
+		const value = Reflect.get(client, property);
+		return typeof value === "function" ? value.bind(client) : value;
+	},
+});
 
 export default serverClient;

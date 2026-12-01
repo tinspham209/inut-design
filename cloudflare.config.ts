@@ -21,6 +21,9 @@ export default defineConfig({
 			traces: {
 				enabled: false,
 			},
+			issues: {
+				enabled: false,
+			},
 		},
 		workersDev: true,
 		previewUrls: true,

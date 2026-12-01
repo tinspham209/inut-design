@@ -52,8 +52,9 @@ export function createSpxBudget(fetchImpl: typeof fetch = fetch) {
 	const budgetedFetch: typeof fetch = (input, init) => {
 		if (used >= SPX_SUBREQUEST_LIMIT) throw new Error("SPX_SUBREQUEST_BUDGET_EXHAUSTED");
 		used += 1;
-		// Reject redirects: one dispatch must never hide extra network requests.
-		return fetchImpl(input, { ...init, redirect: "error" });
+		// Workerd rejects redirect: "error". Manual prevents hidden follow-up
+		// requests; callers inspect and reject 3xx responses explicitly.
+		return fetchImpl(input, { ...init, redirect: "manual" });
 	};
 	return { fetch: budgetedFetch, get used() { return used; } };
 }

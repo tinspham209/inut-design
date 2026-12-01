@@ -1,21 +1,59 @@
 /* eslint-disable camelcase */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import axios, { type AxiosError } from "axios";
 import type { SendOrderNotificationRequest } from "./telegram.types";
 import { SITE_URL } from "@/utils/siteUrl";
 
 const VIETNAM_TIMEZONE = "Asia/Ho_Chi_Minh";
 
+export type TelegramFailureDiagnostic = {
+	statusCode?: number;
+	errorCode?: number;
+	errorClass: "http" | "redirect" | "telegram_api" | "timeout" | "network" | "invalid_response" | "unexpected";
+	networkReason?: "dns" | "connection_refused" | "connection_reset" | "connection_timeout" | "tls" | "unknown";
+};
+
+type TelegramApiResponse = {
+	ok?: boolean;
+	result?: { message_id?: number };
+	error_code?: number;
+};
+
+function safeTelegramErrorCode(value: unknown): number | undefined {
+	return Number.isInteger(value) && typeof value === "number" && value >= 0 && value <= 999
+		? value
+		: undefined;
+}
+
+function classifyTelegramFetchError(error: unknown): TelegramFailureDiagnostic {
+	const candidate = error as { name?: string; cause?: { code?: unknown } } | null;
+	const name = candidate?.name;
+	if (name === "AbortError" || name === "TimeoutError") return { errorClass: "timeout" };
+	if (name === "TypeError") {
+		let networkReason: TelegramFailureDiagnostic["networkReason"];
+		switch (candidate?.cause?.code) {
+			case "ENOTFOUND":
+			case "EAI_AGAIN": networkReason = "dns"; break;
+			case "ECONNREFUSED": networkReason = "connection_refused"; break;
+			case "ECONNRESET": networkReason = "connection_reset"; break;
+			case "ETIMEDOUT":
+			case "UND_ERR_CONNECT_TIMEOUT": networkReason = "connection_timeout"; break;
+			case "CERT_HAS_EXPIRED":
+			case "ERR_TLS_CERT_ALTNAME_INVALID": networkReason = "tls"; break;
+			default: if (candidate?.cause) networkReason = "unknown";
+		}
+		return { errorClass: "network", ...(networkReason ? { networkReason } : {}) };
+	}
+	return { errorClass: "unexpected" };
+}
+
 /**
  * Telegram Bot API client
  */
 export class TelegramClient {
-	private botToken: string;
 	private baseUrl: string;
-	private fetchImpl?: typeof fetch;
+	private fetchImpl: typeof fetch;
 
-	constructor(botToken: string, fetchImpl?: typeof fetch) {
-		this.botToken = botToken;
+	constructor(botToken: string, fetchImpl: typeof fetch = fetch) {
 		this.baseUrl = `https://api.telegram.org/bot${botToken}`;
 		this.fetchImpl = fetchImpl;
 	}
@@ -40,75 +78,74 @@ export class TelegramClient {
 		success: boolean;
 		messageId?: number;
 		error?: string;
+		diagnostic?: TelegramFailureDiagnostic;
 	}> {
 		try {
-			if (this.fetchImpl) {
-				const response = await this.fetchImpl(`${this.baseUrl}/sendMessage`, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({
-						chat_id: chatId, text, parse_mode: options?.parseMode || "HTML",
-						disable_web_page_preview: options?.disableWebPagePreview ?? false,
-						disable_notification: options?.disableNotification ?? false,
-						reply_markup: options?.replyMarkup,
-					}),
-					signal: AbortSignal.timeout(options?.requestTimeoutMs || 1200),
-				});
-				if (!response.ok) {
-					await response.body?.cancel();
-					return { success: false, error: "TELEGRAM_SEND_FAILED" };
-				}
-				const data = await response.json() as { ok?: boolean; result?: { message_id?: number } };
-				return data.ok && typeof data.result?.message_id === "number"
-					? { success: true, messageId: data.result.message_id }
-					: { success: false, error: "TELEGRAM_SEND_FAILED" };
-			}
-			const response = await axios.post(
-				`${this.baseUrl}/sendMessage`,
-				{
-					chat_id: chatId,
-					text,
-					parse_mode: options?.parseMode || "HTML",
-					disable_web_page_preview: options?.disableWebPagePreview ?? false,
-					disable_notification: options?.disableNotification ?? false,
-					reply_markup: options?.replyMarkup,
-				},
-				{
-					timeout: options?.requestTimeoutMs,
-				}
-			);
-
-			if (response.data.ok) {
-				return {
-					success: true,
-					messageId: response.data.result.message_id,
-				};
-			}
-
+		const response = await this.fetchImpl(`${this.baseUrl}/sendMessage`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				chat_id: chatId, text, parse_mode: options?.parseMode || "HTML",
+				disable_web_page_preview: options?.disableWebPagePreview ?? false,
+				disable_notification: options?.disableNotification ?? false,
+				reply_markup: options?.replyMarkup,
+			}),
+			redirect: "manual",
+			signal: AbortSignal.timeout(Math.max(1, options?.requestTimeoutMs || 1200)),
+		});
+		if (response.status >= 300 && response.status < 400) {
+			await response.body?.cancel();
 			return {
 				success: false,
-				error: response.data.description || "Unknown error",
+				error: "TELEGRAM_SEND_FAILED",
+				diagnostic: { statusCode: response.status, errorClass: "redirect" },
 			};
-		} catch (error) {
-			const axiosError = error as AxiosError;
-			const responseData = axiosError.response?.data as any;
-			const errorMessage =
-				responseData?.description || axiosError.message || "Failed to send Telegram message";
-
-			// Log detailed error for debugging migration issues
-			if (responseData?.parameters?.migrate_to_chat_id && !options?.suppressErrorLogs) {
-				console.error(
-					`[Telegram] Chat migration detected! New Chat ID: ${responseData.parameters.migrate_to_chat_id}. Please update your environment variables.`
-				);
-			}
-
-			if (!options?.suppressErrorLogs) {
-				console.error("[Telegram] Send message error:", errorMessage, responseData || "");
-			}
-
+		}
+		let data: TelegramApiResponse;
+		try {
+			data = await response.json() as TelegramApiResponse;
+		} catch {
 			return {
 				success: false,
-				error: errorMessage,
+				error: "TELEGRAM_SEND_FAILED",
+				diagnostic: {
+					statusCode: response.status,
+					errorClass: response.ok ? "invalid_response" : "http",
+				},
+			};
+		}
+		if (!response.ok) {
+			return {
+				success: false,
+				error: "TELEGRAM_SEND_FAILED",
+				diagnostic: {
+					statusCode: response.status,
+					errorCode: safeTelegramErrorCode(data.error_code),
+					errorClass: "http",
+				},
+			};
+		}
+		if (data.ok && typeof data.result?.message_id === "number") {
+			return { success: true, messageId: data.result.message_id };
+		}
+		return {
+			success: false,
+			error: "TELEGRAM_SEND_FAILED",
+			diagnostic: {
+				statusCode: response.status,
+				errorCode: safeTelegramErrorCode(data.error_code),
+				errorClass: "telegram_api",
+			},
+		};
+		} catch (error) {
+		const diagnostic = classifyTelegramFetchError(error);
+		if (!options?.suppressErrorLogs) {
+			console.error(JSON.stringify({ route: "telegram", phase: "send_message", ...diagnostic }));
+		}
+			return {
+				success: false,
+			error: "TELEGRAM_SEND_FAILED",
+			diagnostic,
 			};
 		}
 	}
@@ -117,13 +154,13 @@ export class TelegramClient {
 	 * Get bot information (for testing)
 	 */
 	async getMe(): Promise<any> {
-		try {
-			const response = await axios.get(`${this.baseUrl}/getMe`);
-			return response.data;
-		} catch (error) {
-			console.error("[Telegram] Get bot info error:", error);
-			throw error;
+		const response = await this.fetchImpl(`${this.baseUrl}/getMe`, { redirect: "manual" });
+		if (response.status >= 300 && response.status < 400) {
+			await response.body?.cancel();
+			throw new Error("TELEGRAM_GET_ME_REDIRECT_REJECTED");
 		}
+		if (!response.ok) throw new Error("TELEGRAM_GET_ME_FAILED");
+		return response.json();
 	}
 }
 
@@ -146,7 +183,7 @@ export async function sendWithRetry(
 		deadlineAt?: number;
 		suppressErrorLogs?: boolean;
 	}
-): Promise<{ success: boolean; messageId?: number; error?: string; attempts: number }> {
+): Promise<{ success: boolean; messageId?: number; error?: string; diagnostic?: TelegramFailureDiagnostic; attempts: number }> {
 	const {
 		parseMode = "HTML",
 		disableWebPagePreview = true,
@@ -161,6 +198,7 @@ export async function sendWithRetry(
 
 	let attempt = 0;
 	let lastError: string | undefined;
+	let lastDiagnostic: TelegramFailureDiagnostic | undefined;
 
 	while (attempt < maxRetries) {
 		if (deadlineAt && Date.now() >= deadlineAt) {
@@ -188,12 +226,14 @@ export async function sendWithRetry(
 			return { success: true, messageId: result.messageId, attempts: attempt };
 		}
 		lastError = result.error;
+		lastDiagnostic = result.diagnostic;
 		if (!suppressErrorLogs) {
-			console.warn(
-				`[Telegram] Attempt ${attempt} failed: ${lastError}.${
-					attempt < maxRetries ? " Retrying..." : ""
-				}`
-			);
+			console.warn(JSON.stringify({
+				route: "telegram",
+				phase: "send_message",
+				attempt,
+				...lastDiagnostic,
+			}));
 		}
 		if (attempt < maxRetries) {
 			const delay = baseDelayMs * Math.pow(2, attempt - 1);
@@ -208,7 +248,7 @@ export async function sendWithRetry(
 		}
 	}
 
-	return { success: false, error: lastError || "Unknown error", attempts: attempt };
+	return { success: false, error: lastError || "TELEGRAM_SEND_FAILED", diagnostic: lastDiagnostic, attempts: attempt };
 }
 
 /**

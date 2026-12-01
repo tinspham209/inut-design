@@ -39,8 +39,9 @@ import {
 	SPX_CHECKPOINT_ID, SPX_DRAFT_BATCH_SIZE, SPX_ORDER_BATCH_SIZE,
 	createSpxBudget,
 } from "../utils/spx/checkpoint.ts";
+import { createSpxRepository } from "../api-client/spx-sync.ts";
 import { formatSpxSyncErrorMessage } from "../utils/telegram/formatSpxSyncErrorMessage.ts";
-import { sendWithRetry } from "../utils/telegram/index.ts";
+import { sendWithRetry, TelegramClient } from "../utils/telegram/index.ts";
 import { validateTelegramCredentials } from "../utils/telegram/validateTelegramEnv.ts";
 import {
 	conflictingStatusFixture,
@@ -130,7 +131,7 @@ function authorizedRunInput(dependencies) {
 		workDeadlineAt: now + 25000,
 		dependencies: {
 			readCheckpoint: async () => ({ _id: SPX_CHECKPOINT_ID, _rev: "checkpoint-rev", version: 1, drafts: null, orders: null }),
-			saveCheckpoint: async () => {},
+			saveCheckpoint: async () => undefined,
 			...dependencies,
 		},
 	};
@@ -1256,6 +1257,247 @@ await test("validates dedicated server-only Telegram credentials", () => {
 	assert.equal(validateTelegramCredentials("bad", "chat").isValid, false);
 });
 
+await test("creates a cold-start checkpoint through mocked Sanity and classifies failures safely", async () => {
+	const keys = ["NEXT_PUBLIC_SANITY_PROJECT_ID", "NEXT_PUBLIC_SANITY_DATASET", "SANITY_TOKEN"];
+	const original = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+	Object.assign(process.env, {
+		NEXT_PUBLIC_SANITY_PROJECT_ID: "fixture",
+		NEXT_PUBLIC_SANITY_DATASET: "test",
+		SANITY_TOKEN: "synthetic-token",
+	});
+	try {
+		const requests = [];
+		const repository = createSpxRepository(async (input, init) => {
+			requests.push({ input: String(input), init });
+			if (init.method === "GET") return Response.json({ result: null });
+			const { mutations } = JSON.parse(init.body);
+			return Response.json({
+				results: [{
+					document: { ...mutations[0].create, _rev: "synthetic-revision" },
+				}],
+			});
+		});
+		const checkpoint = await repository.readCheckpoint(1000);
+		assert.equal(checkpoint._id, SPX_CHECKPOINT_ID);
+		assert.equal(checkpoint.version, 1);
+		assert.equal(requests.length, 2);
+		assert.equal(requests[0].init.method, "GET");
+		assert.equal(requests[1].init.method, "POST");
+		assert.equal(JSON.parse(requests[1].init.body).mutations[0].create._id, SPX_CHECKPOINT_ID);
+
+		for (const [phase, responseFor] of [
+			["checkpoint_read", async () => new Response("sensitive response text", { status: 403 })],
+			["checkpoint_create", async () => Response.json({ result: null })],
+		]) {
+			const failingRepository = createSpxRepository(async (_input, init) => {
+				if (phase === "checkpoint_create" && init.method === "GET") {
+					return Response.json({ result: null });
+				}
+				return phase === "checkpoint_create"
+					? new Response("sensitive response text", { status: 401 })
+					: responseFor();
+			});
+			await assert.rejects(
+				failingRepository.readCheckpoint(1000),
+				(error) => error.phase === phase &&
+					error.statusCode === (phase === "checkpoint_read" ? 403 : 401) &&
+					error.message === "SPX_CHECKPOINT_OPERATION_FAILED" &&
+					!error.message.includes("sensitive"),
+			);
+		}
+
+		const runtimeRepository = createSpxRepository(async () => {
+			throw new TypeError("sensitive network detail", { cause: { code: "ENOTFOUND" } });
+		});
+		await assert.rejects(
+			runtimeRepository.readCheckpoint(1000),
+			(error) => error.phase === "checkpoint_read" &&
+					error.errorClass === "network" &&
+					error.networkReason === "dns" &&
+					error.message === "SPX_CHECKPOINT_OPERATION_FAILED",
+		);
+		const redirectRepository = createSpxRepository(async (_input, init) => {
+			assert.equal(init.redirect, "manual");
+			return new Response(null, { status: 302, headers: { location: "https://redirect.invalid" } });
+		});
+		await assert.rejects(
+			redirectRepository.readCheckpoint(1000),
+			(error) => error.phase === "checkpoint_read" &&
+				error.statusCode === 302 && error.errorClass === "redirect",
+		);
+
+		const invalidRepository = createSpxRepository(async (_input, init) =>
+			init.method === "GET"
+				? Response.json({ result: null })
+				: Response.json({ results: [{ document: { _id: "unexpected" } }] }));
+		await assert.rejects(
+			invalidRepository.readCheckpoint(1000),
+			(error) => error.phase === "checkpoint_validate" && error.errorClass === "invalid_checkpoint",
+		);
+
+		const saveRepository = createSpxRepository(async () =>
+			new Response("sensitive response text", { status: 500 }));
+		await assert.rejects(
+			saveRepository.saveCheckpoint({
+				_id: SPX_CHECKPOINT_ID, _rev: "revision", version: 1, drafts: null, orders: null,
+			}, 1000),
+			(error) => error.phase === "checkpoint_save" && error.statusCode === 500,
+		);
+	} finally {
+		for (const key of keys) {
+			if (original[key] === undefined) delete process.env[key];
+			else process.env[key] = original[key];
+		}
+	}
+});
+
+await test("logs the create phase when cold-start checkpoint mutation fails", async () => {
+	const keys = [
+		"NEXT_PUBLIC_SANITY_PROJECT_ID",
+		"NEXT_PUBLIC_SANITY_DATASET",
+		"SANITY_TOKEN",
+		"SPX_SYNC_TELEGRAM_BOT_TOKEN",
+		"SPX_SYNC_TELEGRAM_CHAT_ID",
+	];
+	const originalEnv = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+	const originalConsoleError = console.error;
+	const diagnosticLogs = [];
+	Object.assign(process.env, {
+		NEXT_PUBLIC_SANITY_PROJECT_ID: "fixture",
+		NEXT_PUBLIC_SANITY_DATASET: "test",
+		SANITY_TOKEN: "synthetic-token",
+		SPX_SYNC_TELEGRAM_BOT_TOKEN: "",
+		SPX_SYNC_TELEGRAM_CHAT_ID: "",
+	});
+	console.error = (...args) => diagnosticLogs.push(args.join(" "));
+	try {
+		const now = Date.now();
+		const result = await runAuthorizedSpxSync({
+			startedAt: new Date(now),
+			workDeadlineAt: now + 25000,
+			responseDeadlineAt: now + 29000,
+			fetchImpl: async (input, init) => {
+				assert.equal(init.redirect, "manual");
+				return init.method === "GET"
+					? Response.json({ result: null })
+					: new Response("sensitive mutation response", { status: 403 });
+			},
+		});
+		assert.equal(result.httpStatus, 500);
+		assert.equal(result.error, "checkpoint_failed");
+		assert.equal(result.alert.status, "not_configured");
+		assert.deepEqual(diagnosticLogs.map((entry) => JSON.parse(entry)), [{
+			route: "/api/cron/sync-spx-orders",
+			phase: "checkpoint_create",
+			statusCode: 403,
+			errorClass: "http",
+		}]);
+		assert.equal(diagnosticLogs.join("\n").includes("sensitive"), false);
+		assert.equal(diagnosticLogs.join("\n").includes("synthetic-token"), false);
+	} finally {
+		console.error = originalConsoleError;
+		for (const key of keys) {
+			if (originalEnv[key] === undefined) delete process.env[key];
+			else process.env[key] = originalEnv[key];
+		}
+	}
+});
+
+await test("Telegram fetch reports redacted HTTP, timeout, and network diagnostics", async () => {
+	const token = `123456:${"A".repeat(35)}`;
+	let capturedRequest;
+	const httpClient = new TelegramClient(token, async (input, init) => {
+		capturedRequest = { input: String(input), init };
+		return Response.json(
+			{ ok: false, error_code: 401, description: "sensitive response detail" },
+			{ status: 401 },
+		);
+	});
+	const httpResult = await sendWithRetry(httpClient, "-100123", "test", {
+		maxRetries: 1,
+		requestTimeoutMs: 1200,
+		suppressErrorLogs: true,
+	});
+	assert.equal(capturedRequest.init.redirect, "manual");
+	assert.equal(capturedRequest.input.includes(token), true);
+	assert.equal(httpResult.error, "TELEGRAM_SEND_FAILED");
+	assert.deepEqual(httpResult.diagnostic, {
+		statusCode: 401,
+		errorCode: 401,
+		errorClass: "http",
+	});
+	assert.equal(JSON.stringify(httpResult).includes(token), false);
+	assert.equal(JSON.stringify(httpResult).includes("sensitive response detail"), false);
+	const redirectClient = new TelegramClient(token, async (_input, init) => {
+		assert.equal(init.redirect, "manual");
+		return new Response(null, { status: 302, headers: { location: "https://redirect.invalid" } });
+	});
+	const redirectResult = await redirectClient.sendMessage("chat", "test");
+	assert.equal(redirectResult.error, "TELEGRAM_SEND_FAILED");
+	assert.deepEqual(redirectResult.diagnostic, { statusCode: 302, errorClass: "redirect" });
+
+	const originalFetch = globalThis.fetch;
+	let defaultFetchCalls = 0;
+	try {
+		globalThis.fetch = async (_input, init) => {
+			defaultFetchCalls++;
+			assert.equal(init.redirect, "manual");
+			return Response.json({ ok: true, result: { message_id: 7 } });
+		};
+		const defaultClient = new TelegramClient(token);
+		assert.equal((await defaultClient.sendMessage("chat", "test")).success, true);
+		assert.equal(defaultFetchCalls, 1);
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
+
+	for (const [error, errorClass] of [
+		[new DOMException("sensitive timeout", "TimeoutError"), "timeout"],
+		[new TypeError(`redirect rejected for ${token}`), "network"],
+		[new TypeError("sensitive network detail", { cause: { code: "ECONNRESET" } }), "network"],
+	]) {
+		const client = new TelegramClient(token, async () => { throw error; });
+		const result = await sendWithRetry(client, "chat", "test", {
+			maxRetries: 1,
+			suppressErrorLogs: true,
+		});
+		assert.equal(result.error, "TELEGRAM_SEND_FAILED");
+		assert.equal(result.diagnostic.errorClass, errorClass);
+		if (error.cause?.code === "ECONNRESET") assert.equal(result.diagnostic.networkReason, "connection_reset");
+		assert.equal(JSON.stringify(result).includes(token), false);
+		assert.equal(JSON.stringify(result).includes("sensitive"), false);
+	}
+});
+
+await test("Sanity server adapters resolve each request's environment lazily", async () => {
+	const keys = ["NEXT_PUBLIC_SANITY_PROJECT_ID", "NEXT_PUBLIC_SANITY_DATASET", "SANITY_TOKEN"];
+	const originalEnv = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+	try {
+		const sanity = await import("../api-client/sanity-server.ts");
+		const keychain = await import("../api-client/keychain-server.ts");
+		for (const [suffix, token] of [["first", "synthetic-token-first"], ["second", "synthetic-token-second"]]) {
+			process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = `fixture-${suffix}`;
+			process.env.NEXT_PUBLIC_SANITY_DATASET = `dataset-${suffix}`;
+			process.env.SANITY_TOKEN = token;
+			for (const client of [
+				sanity.getSanityServerClient(),
+				sanity.default,
+				keychain.getKeychainServerClient(),
+			]) {
+				const config = client.config();
+				assert.equal(config.projectId, `fixture-${suffix}`);
+				assert.equal(config.dataset, `dataset-${suffix}`);
+				assert.equal(config.token, token);
+			}
+		}
+	} finally {
+		for (const key of keys) {
+			if (originalEnv[key] === undefined) delete process.env[key];
+			else process.env[key] = originalEnv[key];
+		}
+	}
+});
+
 await test("bounds Telegram retries, request timeout, and insufficient budget", async () => {
 	let attempts = 0;
 	let observedTimeout = 0;
@@ -1318,6 +1560,9 @@ await test("keeps route auth before external calls and Sanity mutations guarded/
 
 await test("counts all cron transport attempts including init, failed lookups, writes and alerts", async () => {
 	const savedEnv = { ...process.env };
+	const originalConsoleError = console.error;
+	const diagnosticLogs = [];
+	console.error = (...args) => diagnosticLogs.push(args.join(" "));
 	Object.assign(process.env, {
 		NEXT_PUBLIC_SANITY_PROJECT_ID: "fixture", NEXT_PUBLIC_SANITY_DATASET: "test",
 		SANITY_TOKEN: "synthetic-token",
@@ -1330,7 +1575,7 @@ await test("counts all cron transport attempts including init, failed lookups, w
 	let checkpoint = null;
 	const fetchImpl = async (input, init) => {
 		calls++;
-		assert.equal(init.redirect, "error", "redirect hops must not escape accounting");
+		assert.equal(init.redirect, "manual", "redirect hops must not escape accounting");
 		const url = new URL(input);
 		if (url.hostname === "spx.vn") return new Response("temporary", { status: 503 });
 		if (url.hostname === "api.telegram.org") {
@@ -1374,11 +1619,24 @@ await test("counts all cron transport attempts including init, failed lookups, w
 		assert.equal(checkpointSaved, true);
 		assert.equal(checkpoint.orders.id, "order-09");
 		assert.equal(checkpoint.drafts.id, "drafts.draft-7");
+		assert.equal(result.alert.status, "failed");
+		assert.equal(result.alert.errorCode, "TELEGRAM_SEND_FAILED");
+		const telegramDiagnostic = diagnosticLogs.map((entry) => JSON.parse(entry))
+			.find((entry) => entry.phase === "telegram_alert");
+		assert.deepEqual(telegramDiagnostic, {
+			route: "/api/cron/sync-spx-orders",
+			phase: "telegram_alert",
+			statusCode: 503,
+			errorClass: "http",
+		});
+		assert.equal(diagnosticLogs.join("\n").includes("synthetic-token"), false);
+		assert.equal(diagnosticLogs.join("\n").includes("0900000000"), false);
 		const budget = createSpxBudget(async () => new Response());
 		for (let i = 0; i < 45; i++) await budget.fetch("https://fixture.test");
 		assert.throws(() => budget.fetch("https://fixture.test"), /BUDGET_EXHAUSTED/);
 		assert.equal(budget.used, 45);
 	} finally {
+		console.error = originalConsoleError;
 		for (const key of Object.keys(process.env)) if (!(key in savedEnv)) delete process.env[key];
 		Object.assign(process.env, savedEnv);
 	}
@@ -1446,21 +1704,58 @@ await test("deadline deferral does not advance over untouched rows or create pro
 });
 
 await test("checkpoint read and stale writes fail closed without claiming saved progress", async () => {
-	for (const phase of ["readCheckpoint", "saveCheckpoint"]) {
-		let saved = false;
+	const originalConsoleError = console.error;
+	const diagnosticLogs = [];
+	console.error = (...args) => diagnosticLogs.push(args.join(" "));
+	try {
+		for (const phase of ["readCheckpoint", "saveCheckpoint"]) {
+			let saved = false;
+			const result = await runAuthorizedSpxSync(authorizedRunInput({
+				getDraftOrders: async () => [],
+				getEligibleOrders: async () => [],
+				saveCheckpoint: async () => { saved = true; },
+				[phase]: async () => {
+					throw Object.assign(new Error("cursor=private customer=0900000000"), { statusCode: 409 });
+				},
+				sendAlert: async (failures) => {
+					assert.equal(failures[0].errorCode, SPX_SYNC_ERROR_CODES.CHECKPOINT_ERROR);
+					return { status: "failed", errorCode: "TELEGRAM_SEND_FAILED" };
+				},
+			}));
+			assert.equal(result.httpStatus, 500);
+			assert.equal(result.error, "checkpoint_failed");
+			assert.equal(result.alert.errorCode, "TELEGRAM_SEND_FAILED");
+			assert.equal(saved, false);
+		}
+		const diagnostics = diagnosticLogs.map((entry) => JSON.parse(entry));
+		assert.deepEqual(diagnostics.map((entry) => entry.phase), ["checkpoint_read", "checkpoint_save"]);
+		assert.deepEqual(diagnostics.map((entry) => entry.statusCode), [409, 409]);
+		assert.equal(diagnosticLogs.join("\n").includes("private"), false);
+		assert.equal(diagnosticLogs.join("\n").includes("0900000000"), false);
+	} finally {
+		console.error = originalConsoleError;
+	}
+});
+
+await test("logs unexpected order orchestration failures without order data", async () => {
+	const originalConsoleError = console.error;
+	const diagnosticLogs = [];
+	console.error = (...args) => diagnosticLogs.push(args.join(" "));
+	try {
 		const result = await runAuthorizedSpxSync(authorizedRunInput({
 			getDraftOrders: async () => [],
-			getEligibleOrders: async () => [],
-			saveCheckpoint: async () => { saved = true; },
-			[phase]: async () => { throw Object.assign(new Error("checkpoint conflict"), { statusCode: 409 }); },
-			sendAlert: async (failures) => {
-				assert.equal(failures[0].errorCode, SPX_SYNC_ERROR_CODES.CHECKPOINT_ERROR);
-				return { status: "sent" };
-			},
+			getEligibleOrders: async () => [eligibleOrder({ _id: "private-order-id", orderNumber: "PRIVATE-ORDER" })],
+			processEligibleOrder: async () => { throw new Error("customer=0900000000 cursor=private"); },
+			sendAlert: async () => ({ status: "sent" }),
 		}));
 		assert.equal(result.httpStatus, 500);
-		assert.equal(result.error, "checkpoint_failed");
-		assert.equal(saved, false);
+		assert.equal(result.error, "orchestration_failed");
+		assert.deepEqual(diagnosticLogs.map((entry) => JSON.parse(entry).phase), ["orchestration"]);
+		assert.equal(diagnosticLogs.join("\n").includes("private"), false);
+		assert.equal(diagnosticLogs.join("\n").includes("0900000000"), false);
+		assert.equal(diagnosticLogs.join("\n").includes("PRIVATE-ORDER"), false);
+	} finally {
+		console.error = originalConsoleError;
 	}
 });
 
@@ -1472,7 +1767,12 @@ await test("cron handler rejects GET and invalid credentials before any transpor
 	process.env.SPX_SYNC_SECRET = "synthetic-secret";
 	try {
 		for (const [method, headers, status] of [["GET", {}, 405], ["POST", {}, 401], ["POST", { "x-cron-secret": "wrong" }, 401]]) {
-			const response = { setHeader() {}, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } };
+			const response = {
+				headers: {},
+				setHeader(name, value) { this.headers[name] = value; },
+				status(code) { this.code = code; return this; },
+				json(body) { this.body = body; return this; },
+			};
 			await cronHandler({ method, headers }, response);
 			assert.equal(response.code, status);
 			assert.equal(response.body.telegramAlert, "not_required");
