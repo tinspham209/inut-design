@@ -25,7 +25,6 @@ import React from "react";
 import "yet-another-react-lightbox/styles.css";
 import { Portal } from "@/components/common/Portal";
 // import CountUp from "react-countup";
-// import { AiFillStar, AiOutlineStar } from "react-icons/ai";
 import dynamic from "next/dynamic";
 import ResponsiveCarousel from "@/components/common/ResponsiveCarousel";
 import styles from "./productItem.module.css";

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "summary": {
     "nextImage": {
-      "files": 35,
-      "occurrences": 44,
+      "files": 31,
+      "occurrences": 40,
       "risk": "Next 15 legacy prop, dimensions, layout and priority behavior"
     },
     "nextImageLegacyProps": {
@@ -12,8 +12,8 @@
       "risk": "Legacy next/image layout prop migration"
     },
     "nextLink": {
-      "files": 10,
-      "occurrences": 19,
+      "files": 9,
+      "occurrences": 17,
       "risk": "Nested anchor, href, focus, prefetch and click-tracking semantics"
     },
     "nextLinkLegacyProps": {
@@ -32,23 +32,23 @@
       "risk": "Fiber/Drei/Three peers, SSR boundary, WebGL fallback"
     },
     "buffer": {
-      "files": 16,
-      "occurrences": 112,
+      "files": 18,
+      "occurrences": 118,
       "risk": "Worker-safe byte handling"
     },
     "nodeCrypto": {
-      "files": 17,
-      "occurrences": 30,
+      "files": 21,
+      "occurrences": 36,
       "risk": "Worker-safe Web Crypto or server-only boundary"
     },
     "nodeFilesystem": {
-      "files": 53,
-      "occurrences": 59,
+      "files": 65,
+      "occurrences": 71,
       "risk": "Request-time filesystem dependency"
     },
     "nodePath": {
-      "files": 53,
-      "occurrences": 53,
+      "files": 61,
+      "occurrences": 61,
       "risk": "Request-time path module dependency"
     },
     "rawBody": {
@@ -133,7 +133,7 @@
         "file": "components/home/product-card.tsx",
         "matches": 1,
         "lines": [
-          21
+          18
         ]
       },
       {
@@ -197,56 +197,28 @@
         "file": "components/product-template/v1/ContactSection.tsx",
         "matches": 1,
         "lines": [
-          107
+          108
         ]
       },
       {
         "file": "components/product-template/v1/HeroSection.tsx",
         "matches": 1,
         "lines": [
-          121
+          122
         ]
       },
       {
         "file": "components/product-template/v1/ProductGallery.tsx",
         "matches": 1,
         "lines": [
-          97
+          98
         ]
       },
       {
         "file": "components/product-template/v1/TypesSection.tsx",
         "matches": 1,
         "lines": [
-          70
-        ]
-      },
-      {
-        "file": "components/product-template/v2/ContactSection.tsx",
-        "matches": 1,
-        "lines": [
-          118
-        ]
-      },
-      {
-        "file": "components/product-template/v2/HeroSection.tsx",
-        "matches": 1,
-        "lines": [
-          156
-        ]
-      },
-      {
-        "file": "components/product-template/v2/ProductGallery.tsx",
-        "matches": 1,
-        "lines": [
-          76
-        ]
-      },
-      {
-        "file": "components/product-template/v2/TypesSection.tsx",
-        "matches": 1,
-        "lines": [
-          80
+          71
         ]
       },
       {
@@ -274,8 +246,8 @@
         "file": "pages/checkout/lighters.tsx",
         "matches": 2,
         "lines": [
-          685,
-          706
+          638,
+          659
         ]
       },
       {
@@ -304,18 +276,18 @@
         "file": "pages/san-pham/skin-laptop/[slug].tsx",
         "matches": 3,
         "lines": [
-          170,
-          203,
-          339
+          160,
+          193,
+          330
         ]
       },
       {
         "file": "pages/san-pham/skin-nut-phim/[slug].tsx",
         "matches": 3,
         "lines": [
-          174,
-          207,
-          344
+          165,
+          198,
+          336
         ]
       }
     ],
@@ -355,16 +327,8 @@
         "file": "components/product-template/v1/ContactSection.tsx",
         "matches": 2,
         "lines": [
-          71,
-          96
-        ]
-      },
-      {
-        "file": "components/product-template/v2/ContactSection.tsx",
-        "matches": 2,
-        "lines": [
-          65,
-          101
+          72,
+          97
         ]
       },
       {
@@ -422,13 +386,34 @@
         "file": "scripts/migration/inventory-dependencies.mjs",
         "matches": 1,
         "lines": [
-          76
+          75
         ]
       }
     ],
     "reactThree": [
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/Blg1G05j.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/BPP5HKbA.js",
+        "matches": 2,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/D4QbnO0H.js",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DaE0YSZq.js",
+        "matches": 6,
+        "lines": [
+          55
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DHjmVXaz.js",
         "matches": 68,
         "lines": [
           1,
@@ -440,7 +425,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/dtkjKBzH.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DZ4J-Xc4.js",
         "matches": 34,
         "lines": [
           1,
@@ -449,28 +434,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DyKHxPRY.js",
-        "matches": 6,
-        "lines": [
-          55
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/hILpDTfb.js",
-        "matches": 1,
-        "lines": [
-          1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/XybiwWnz.js",
-        "matches": 2,
-        "lines": [
-          1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-nPz2_4EE.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DgEaisfE.js",
         "matches": 2,
         "lines": [
           1,
@@ -478,7 +442,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-DS3PtVeZ.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-C-F30JtL.js",
         "matches": 34,
         "lines": [
           1,
@@ -487,7 +451,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-Br_bC_v8.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-CL_p2_7q.js",
         "matches": 68,
         "lines": [
           1,
@@ -499,18 +463,18 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/Preview3D-D1ZqNkBI.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/Preview3D-DClo7V4Q.js",
         "matches": 2,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-il7J1sg3.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
         "matches": 2,
         "lines": [
-          89,
-          329
+          91,
+          277
         ]
       },
       {
@@ -609,15 +573,15 @@
         "file": "data/product-pages/an-pham-su-kien.tsx",
         "matches": 1,
         "lines": [
-          315
+          305
         ]
       },
       {
         "file": "scripts/migration/inventory-dependencies.mjs",
         "matches": 2,
         "lines": [
-          66,
-          67
+          65,
+          66
         ]
       },
       {
@@ -631,42 +595,35 @@
     ],
     "buffer": [
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/aBFUzj4N.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/92FNNQhl.js",
         "matches": 1,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/B0U6Yz2X.js",
-        "matches": 2,
-        "lines": [
-          30
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/B3BNXkCi.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/9Kd3K4bU.js",
         "matches": 2,
         "lines": [
           6
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/Blg1G05j.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DBvSP5O4.js",
+        "matches": 2,
+        "lines": [
+          30
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DHjmVXaz.js",
         "matches": 1,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CVPmZ6RD.js",
-        "matches": 2,
-        "lines": [
-          1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/dtkjKBzH.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DZ4J-Xc4.js",
         "matches": 1,
         "lines": [
           66
@@ -689,14 +646,14 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-DS3PtVeZ.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-C-F30JtL.js",
         "matches": 1,
         "lines": [
           66
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-Br_bC_v8.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-CL_p2_7q.js",
         "matches": 1,
         "lines": [
           1
@@ -710,15 +667,15 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-il7J1sg3.js",
-        "matches": 58,
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
+        "matches": 56,
         "lines": [
           1,
-          73,
-          196,
-          201,
-          202,
-          515
+          75,
+          198,
+          203,
+          204,
+          510
         ]
       },
       {
@@ -751,6 +708,14 @@
         ]
       },
       {
+        "file": "scripts/migration/measure-worker-uploads.mjs",
+        "matches": 2,
+        "lines": [
+          12,
+          17
+        ]
+      },
+      {
         "file": "scripts/migration/run-raw-body-regression.mjs",
         "matches": 1,
         "lines": [
@@ -759,65 +724,85 @@
       },
       {
         "file": "scripts/tests/keychain-image-validation.test.mjs",
-        "matches": 4,
+        "matches": 6,
         "lines": [
           30,
           44,
           45,
-          46
+          46,
+          54,
+          60
+        ]
+      },
+      {
+        "file": "scripts/tests/worker-api.test.mjs",
+        "matches": 3,
+        "lines": [
+          28,
+          45,
+          54
+        ]
+      },
+      {
+        "file": "utils/keychain/imageValidation.ts",
+        "matches": 3,
+        "lines": [
+          1,
+          181
         ]
       }
     ],
     "nodeCrypto": [
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/B0U6Yz2X.js",
-        "matches": 2,
-        "lines": [
-          46
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/B3BNXkCi.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/9Kd3K4bU.js",
         "matches": 1,
         "lines": [
           8
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CVPmZ6RD.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CBK-Zf0k.js",
         "matches": 1,
         "lines": [
-          20
+          1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DyKHxPRY.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DaE0YSZq.js",
         "matches": 3,
         "lines": [
           55
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/app-rsc-cache-busting-DJOHtaTv.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DBvSP5O4.js",
+        "matches": 2,
+        "lines": [
+          46
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/app-rsc-cache-busting-BZJHlrbp.js",
         "matches": 1,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-nPz2_4EE.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DgEaisfE.js",
         "matches": 3,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-il7J1sg3.js",
-        "matches": 5,
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
+        "matches": 6,
         "lines": [
-          73,
-          121,
-          387
+          2,
+          75,
+          123,
+          335
         ]
       },
       {
@@ -839,11 +824,18 @@
         "file": "pages/checkout/lighters.tsx",
         "matches": 1,
         "lines": [
-          264
+          221
         ]
       },
       {
         "file": "scripts/migration/capture-baseline.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/generate-responsive-card-images.mjs",
         "matches": 1,
         "lines": [
           1
@@ -857,6 +849,14 @@
         ]
       },
       {
+        "file": "scripts/migration/measure-worker-uploads.mjs",
+        "matches": 2,
+        "lines": [
+          2,
+          25
+        ]
+      },
+      {
         "file": "scripts/migration/release-gate.mjs",
         "matches": 1,
         "lines": [
@@ -865,6 +865,20 @@
       },
       {
         "file": "scripts/migration/release-manifest.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
+        "file": "scripts/migration/runtime-api-harness.mjs",
+        "matches": 1,
+        "lines": [
+          67
+        ]
+      },
+      {
+        "file": "scripts/tests/worker-api.test.mjs",
         "matches": 1,
         "lines": [
           2
@@ -890,7 +904,7 @@
         "file": "vite.config.ts",
         "matches": 1,
         "lines": [
-          4
+          5
         ]
       }
     ],
@@ -974,6 +988,20 @@
         ]
       },
       {
+        "file": "scripts/migration/check-asset-routing.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/check-document-fonts.mjs",
+        "matches": 1,
+        "lines": [
+          3
+        ]
+      },
+      {
         "file": "scripts/migration/check-manifests.mjs",
         "matches": 1,
         "lines": [
@@ -982,6 +1010,20 @@
       },
       {
         "file": "scripts/migration/check-performance.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/check-prerender-output.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/check-prerender-routes.mjs",
         "matches": 1,
         "lines": [
           1
@@ -1068,6 +1110,13 @@
         ]
       },
       {
+        "file": "scripts/migration/generate-responsive-card-images.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
         "file": "scripts/migration/generate-search-index.mjs",
         "matches": 2,
         "lines": [
@@ -1118,6 +1167,13 @@
         ]
       },
       {
+        "file": "scripts/migration/measure-worker-uploads.mjs",
+        "matches": 1,
+        "lines": [
+          3
+        ]
+      },
+      {
         "file": "scripts/migration/release-gate.mjs",
         "matches": 1,
         "lines": [
@@ -1160,6 +1216,13 @@
         ]
       },
       {
+        "file": "scripts/migration/runtime-api-harness.mjs",
+        "matches": 1,
+        "lines": [
+          4
+        ]
+      },
+      {
         "file": "scripts/migration/schema.ts",
         "matches": 1,
         "lines": [
@@ -1172,6 +1235,27 @@
         "lines": [
           2,
           3
+        ]
+      },
+      {
+        "file": "scripts/migration/test-current-slugs.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/test-prerender-output.mjs",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": "scripts/migration/test-prerender-routes.mjs",
+        "matches": 1,
+        "lines": [
+          1
         ]
       },
       {
@@ -1238,6 +1322,13 @@
         ]
       },
       {
+        "file": "scripts/tests/commerce-transport.test.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
         "file": "scripts/tests/keychain-geometry.test.mjs",
         "matches": 1,
         "lines": [
@@ -1270,6 +1361,13 @@
         "matches": 1,
         "lines": [
           3
+        ]
+      },
+      {
+        "file": "vite.config.ts",
+        "matches": 1,
+        "lines": [
+          6
         ]
       }
     ],
@@ -1359,6 +1457,13 @@
         ]
       },
       {
+        "file": "scripts/migration/check-asset-routing.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
         "file": "scripts/migration/check-manifests.mjs",
         "matches": 1,
         "lines": [
@@ -1370,6 +1475,20 @@
         "matches": 1,
         "lines": [
           2
+        ]
+      },
+      {
+        "file": "scripts/migration/check-prerender-output.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
+        "file": "scripts/migration/check-prerender-routes.mjs",
+        "matches": 1,
+        "lines": [
+          3
         ]
       },
       {
@@ -1444,6 +1563,13 @@
       },
       {
         "file": "scripts/migration/generate-blog-data.mjs",
+        "matches": 1,
+        "lines": [
+          3
+        ]
+      },
+      {
+        "file": "scripts/migration/generate-responsive-card-images.mjs",
         "matches": 1,
         "lines": [
           3
@@ -1541,6 +1667,13 @@
         ]
       },
       {
+        "file": "scripts/migration/runtime-api-harness.mjs",
+        "matches": 1,
+        "lines": [
+          2
+        ]
+      },
+      {
         "file": "scripts/migration/schema.ts",
         "matches": 1,
         "lines": [
@@ -1552,6 +1685,27 @@
         "matches": 1,
         "lines": [
           4
+        ]
+      },
+      {
+        "file": "scripts/migration/test-current-slugs.mjs",
+        "matches": 1,
+        "lines": [
+          3
+        ]
+      },
+      {
+        "file": "scripts/migration/test-prerender-output.mjs",
+        "matches": 1,
+        "lines": [
+          3
+        ]
+      },
+      {
+        "file": "scripts/migration/test-prerender-routes.mjs",
+        "matches": 1,
+        "lines": [
+          3
         ]
       },
       {
@@ -1642,7 +1796,7 @@
         "file": "vite.config.ts",
         "matches": 1,
         "lines": [
-          6
+          9
         ]
       }
     ],

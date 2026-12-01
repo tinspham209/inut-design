@@ -62,7 +62,6 @@ function migrationAction(packageName) {
 			"@mui/icons-material",
 			"@mui/material",
 			"@next/bundle-analyzer",
-			"@next/third-parties",
 			"@react-three/drei",
 			"@react-three/fiber",
 			"@types/node",

@@ -1,10 +1,7 @@
+import FilterNone from "@mui/icons-material/FilterNone";
 import { Icon, Link as MuiLink, Tooltip } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
-import { HiDuplicate } from "react-icons/hi";
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const DuplicateIcon = HiDuplicate as any;
 import styles from "../product/product-item.module.css";
 
 type Props = {
@@ -35,7 +32,7 @@ export function ProductCard({ imageUrl, href, alt, onSelect, priority = false }:
 							right: "8px",
 						}}
 					>
-						<DuplicateIcon color="#fff" />
+						<FilterNone sx={{ color: "#fff" }} />
 					</Icon>
 				</Tooltip>
 			</MuiLink>

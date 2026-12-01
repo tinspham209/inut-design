@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 77,
+  "count": 73,
   "dependencies": [
     {
       "package": "@cloudflare/vite-plugin",
@@ -97,25 +97,6 @@
       "ownerDecision": null
     },
     {
-      "package": "@hookform/error-message",
-      "declaredVersion": "^2.0.1",
-      "resolvedVersion": "2.0.1",
-      "installed": true,
-      "section": "production",
-      "license": "MIT",
-      "peerConstraints": {
-        "react": ">=16.8.0",
-        "react-dom": ">=16.8.0",
-        "react-hook-form": "^7.0.0"
-      },
-      "consumers": [],
-      "scope": [
-        "direct-unused"
-      ],
-      "migrationAction": "keep",
-      "ownerDecision": null
-    },
-    {
       "package": "@hookform/resolvers",
       "declaredVersion": "3.10.0",
       "resolvedVersion": "3.10.0",
@@ -186,6 +167,7 @@
         "components/creativa/BankInstructions.tsx",
         "components/creativa/Homepage.tsx",
         "components/creativa/Shell.tsx",
+        "components/home/product-card.tsx",
         "components/keychain-builder/preview/PreviewToolbar.tsx",
         "components/lighter-builder/LighterCanvas.tsx",
         "components/lighter-detail/DescriptionAccordion.tsx",
@@ -203,8 +185,6 @@
         "components/orderTracking/lighters/SuccessHeader.tsx",
         "components/product-template/v1/IntroductionSection.tsx",
         "components/product-template/v1/TypesSection.tsx",
-        "components/product-template/v2/IntroductionSection.tsx",
-        "components/product-template/v2/TypesSection.tsx",
         "components/product-template/v3/ProductsSection.tsx",
         "components/product/macnut-customize-card.tsx",
         "components/product/skin-laptop-customize-card.tsx",
@@ -298,6 +278,7 @@
         "components/home/product-card.tsx",
         "components/home/service-children-grid.tsx",
         "components/home/services.tsx",
+        "components/icons/TikTokIcon.tsx",
         "components/keychain-builder/ExportDialog.tsx",
         "components/keychain-builder/KeychainBuilder.tsx",
         "components/keychain-builder/controls/AppearanceControls.tsx",
@@ -309,7 +290,6 @@
         "components/keychain-builder/controls/ShapeControls.tsx",
         "components/keychain-builder/preview/Preview2D.tsx",
         "components/keychain-builder/preview/Preview3D.tsx",
-        "components/keychain-builder/preview/Preview3DFallback.tsx",
         "components/keychain-builder/preview/Preview3DLoading.tsx",
         "components/keychain-builder/preview/PreviewToolbar.tsx",
         "components/layout/builder.tsx",
@@ -357,13 +337,6 @@
         "components/product-template/v1/ProductPageTemplateV1.tsx",
         "components/product-template/v1/TypesSection.tsx",
         "components/product-template/v1/WhyInutSection.tsx",
-        "components/product-template/v2/ContactSection.tsx",
-        "components/product-template/v2/HeroSection.tsx",
-        "components/product-template/v2/IntroductionSection.tsx",
-        "components/product-template/v2/ProductGallery.tsx",
-        "components/product-template/v2/ProductPageTemplateV2.tsx",
-        "components/product-template/v2/TypesSection.tsx",
-        "components/product-template/v2/WhyInutSection.tsx",
         "components/product-template/v3/ContactSection.tsx",
         "components/product-template/v3/FeaturesSection.tsx",
         "components/product-template/v3/HeroSection.tsx",
@@ -439,24 +412,6 @@
       "scope": [
         "build",
         "dev-test"
-      ],
-      "migrationAction": "upgrade-unit",
-      "ownerDecision": null
-    },
-    {
-      "package": "@next/third-parties",
-      "declaredVersion": "^15.5.29",
-      "resolvedVersion": "15.5.29",
-      "installed": true,
-      "section": "production",
-      "license": "MIT",
-      "peerConstraints": {
-        "next": "^13.0.0 || ^14.0.0 || ^15.0.0",
-        "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0"
-      },
-      "consumers": [],
-      "scope": [
-        "direct-unused"
       ],
       "migrationAction": "upgrade-unit",
       "ownerDecision": null
@@ -695,9 +650,11 @@
         "cf": "*",
         "vinext": "^1.4.6"
       },
-      "consumers": [],
+      "consumers": [
+        "vite.config.ts"
+      ],
       "scope": [
-        "direct-unused"
+        "build"
       ],
       "migrationAction": "keep",
       "ownerDecision": null
@@ -731,8 +688,7 @@
       "license": "MIT",
       "peerConstraints": {},
       "consumers": [
-        "api-client/axios-client.ts",
-        "utils/telegram/index.ts"
+        "api-client/axios-client.ts"
       ],
       "scope": [
         "direct-unused"
@@ -775,21 +731,6 @@
         "browser"
       ],
       "migrationAction": "keep",
-      "ownerDecision": null
-    },
-    {
-      "package": "cross-env",
-      "declaredVersion": "^10.1.0",
-      "resolvedVersion": "10.1.0",
-      "installed": true,
-      "section": "development",
-      "license": "MIT",
-      "peerConstraints": {},
-      "consumers": [],
-      "scope": [
-        "dev-test"
-      ],
-      "migrationAction": "keep-dev",
       "ownerDecision": null
     },
     {
@@ -996,7 +937,6 @@
       "peerConstraints": {},
       "consumers": [
         "components/lighters/LightersPageContainer.tsx",
-        "pages/checkout/lighters.tsx",
         "pages/san-pham/skin-laptop/index.tsx",
         "store/dialog/slice.ts"
       ],
@@ -1087,14 +1027,11 @@
         "components/orderTracking/lighters/ContactInfo.tsx",
         "components/orderTracking/lighters/ErrorState.tsx",
         "components/orderTracking/lighters/OrderItemsList.tsx",
+        "components/product-template/ProductPageTemplate.tsx",
         "components/product-template/v1/ContactSection.tsx",
         "components/product-template/v1/HeroSection.tsx",
         "components/product-template/v1/ProductGallery.tsx",
         "components/product-template/v1/TypesSection.tsx",
-        "components/product-template/v2/ContactSection.tsx",
-        "components/product-template/v2/HeroSection.tsx",
-        "components/product-template/v2/ProductGallery.tsx",
-        "components/product-template/v2/TypesSection.tsx",
         "components/product/macnut-customize-card.tsx",
         "components/product/product-item.tsx",
         "components/product/skin-laptop-customize-card.tsx",
@@ -1159,6 +1096,7 @@
         "pages/search/index.tsx",
         "pages/services/[...slug].tsx",
         "pages/services/index.tsx",
+        "scripts/tests/worker-api.test.mjs",
         "utils/creativa/api.server.ts",
         "utils/rateLimit.ts",
         "utils/server/request-guard.ts"
@@ -1166,6 +1104,7 @@
       "scope": [
         "browser",
         "build",
+        "test",
         "worker"
       ],
       "migrationAction": "upgrade-unit",
@@ -1293,11 +1232,9 @@
         "components/keychain-builder/hooks/useBackgroundRemoval.ts",
         "components/keychain-builder/hooks/useDieCutGeometry.ts",
         "components/keychain-builder/hooks/useExportDesign.ts",
-        "components/keychain-builder/hooks/useImageTransform.ts",
         "components/keychain-builder/hooks/useImageUpload.ts",
         "components/keychain-builder/hooks/useKeychainState.ts",
         "components/keychain-builder/hooks/useLoadDesign.ts",
-        "components/keychain-builder/hooks/useOperationStatus.ts",
         "components/keychain-builder/preview/KeychainMesh.tsx",
         "components/keychain-builder/preview/Preview2D.tsx",
         "components/keychain-builder/preview/Preview3D.tsx",
@@ -1345,13 +1282,6 @@
         "components/product-template/v1/ProductPageTemplateV1.tsx",
         "components/product-template/v1/TypesSection.tsx",
         "components/product-template/v1/WhyInutSection.tsx",
-        "components/product-template/v2/ContactSection.tsx",
-        "components/product-template/v2/HeroSection.tsx",
-        "components/product-template/v2/IntroductionSection.tsx",
-        "components/product-template/v2/ProductGallery.tsx",
-        "components/product-template/v2/ProductPageTemplateV2.tsx",
-        "components/product-template/v2/TypesSection.tsx",
-        "components/product-template/v2/WhyInutSection.tsx",
         "components/product-template/v3/ContactSection.tsx",
         "components/product-template/v3/FeaturesSection.tsx",
         "components/product-template/v3/HeroSection.tsx",
@@ -1532,27 +1462,6 @@
         "pages/checkout/lighters.tsx",
         "pages/creativa/order-tracking/[slug].tsx",
         "pages/creativa/skin-laptop/[slug].tsx"
-      ],
-      "scope": [
-        "browser"
-      ],
-      "migrationAction": "keep",
-      "ownerDecision": null
-    },
-    {
-      "package": "react-icons",
-      "declaredVersion": "^5.7.0",
-      "resolvedVersion": "5.7.0",
-      "installed": true,
-      "section": "production",
-      "license": "MIT",
-      "peerConstraints": {
-        "react": "*"
-      },
-      "consumers": [
-        "components/home/product-card.tsx",
-        "data/contacts/list-contacts.tsx",
-        "pages/san-pham/skin-laptop/[slug].tsx"
       ],
       "scope": [
         "browser"
@@ -1746,8 +1655,11 @@
       "peerConstraints": {},
       "consumers": [
         "scripts/migration/api-fixtures/uploads/upload-fixtures.mjs",
+        "scripts/migration/generate-responsive-card-images.mjs",
+        "scripts/migration/measure-worker-uploads.mjs",
         "scripts/tests/keychain-geometry.test.mjs",
-        "scripts/tests/keychain-image-validation.test.mjs"
+        "scripts/tests/keychain-image-validation.test.mjs",
+        "scripts/tests/worker-api.test.mjs"
       ],
       "scope": [
         "build",
@@ -1775,7 +1687,6 @@
         "hooks/useShippingFees.ts",
         "hooks/useSubmitQuoteRequest.ts",
         "hooks/useTelegramAbandonedCheckoutNotification.ts",
-        "hooks/useTelegramNotification.ts",
         "hooks/useTelegramQuoteNotification.ts",
         "pages/_app.tsx"
       ],
@@ -1876,7 +1787,8 @@
         "vite": "^8.0.0"
       },
       "consumers": [
-        "vite.config.ts"
+        "vite.config.ts",
+        "worker/index.ts"
       ],
       "scope": [
         "build"
@@ -1953,7 +1865,6 @@
       "consumers": [
         "components/lighter-detail/Gallery.tsx",
         "components/product-template/v1/ProductGallery.tsx",
-        "components/product-template/v2/ProductGallery.tsx",
         "pages/creativa/skin-laptop/[slug].tsx",
         "pages/san-pham/skin-laptop/[slug].tsx",
         "pages/san-pham/skin-nut-phim/[slug].tsx"

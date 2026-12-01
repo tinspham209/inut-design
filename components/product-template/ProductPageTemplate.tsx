@@ -5,13 +5,12 @@ import { Box, Container, Link as MuiLink, Stack, Typography } from "@mui/materia
 import Link from "next/link";
 import React, { useEffect } from "react";
 import { ProductPageTemplateV1 } from "./v1/ProductPageTemplateV1";
-import { ProductPageTemplateV2 } from "./v2/ProductPageTemplateV2";
 import { ProductPageTemplateV3 } from "./v3/ProductPageTemplateV3";
 
 /**
  * ProductLayoutVersion defines the available UI variants for product pages.
  */
-export type ProductLayoutVersion = "v1" | "v2" | "v3";
+export type ProductLayoutVersion = "v1" | "v3";
 
 interface ProductPageTemplateProps {
 	data: ProductPageData;
@@ -53,8 +52,6 @@ export const ProductPageTemplate: React.FC<ProductPageTemplateProps> = ({
 		switch (version) {
 			case "v3":
 				return <ProductPageTemplateV3 data={data} />;
-			case "v2":
-				return <ProductPageTemplateV2 data={data} />;
 			case "v1":
 			default:
 				return <ProductPageTemplateV1 data={data} />;

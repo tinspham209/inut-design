@@ -1,14 +1,11 @@
 import { MessengerIcon } from "@/components/icons/MessengerIcon";
+import { TikTokIcon } from "@/components/icons/TikTokIcon";
 import { ZaloIcon } from "@/components/icons/ZaloIcon";
-import { COLOR_CODE } from "@/utils";
 import ChromeReaderMode from "@mui/icons-material/ChromeReaderMode";
 import Facebook from "@mui/icons-material/Facebook";
 import Instagram from "@mui/icons-material/Instagram";
 import MapsHomeWork from "@mui/icons-material/MapsHomeWork";
 import Phone from "@mui/icons-material/Phone";
-import { AiFillTikTok } from "react-icons/ai";
-
-const TikTokIcon = AiFillTikTok as any;
 
 type ContactItem = {
 	link: string;
@@ -137,7 +134,7 @@ export const LIST_CONTACTS: ContactItem[] = [
 	].map((item) => ({
 		link: `https://www.tiktok.com/${item.value}/`,
 		trackingType: "social" as const,
-		icon: <TikTokIcon size={40} />,
+		icon: <TikTokIcon sx={{ fontSize: 40 }} />,
 		title: `TikTok ${item.label}`,
 		isShowInHomepage: item.isShowInHomepage,
 	})),
