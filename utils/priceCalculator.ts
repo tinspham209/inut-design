@@ -19,7 +19,7 @@ export function calculateUnitPrice(priceTiers: PriceTier[], quantity: number): n
 		return 0;
 	}
 
-	if (quantity <= 0) {
+	if (!Number.isFinite(quantity) || quantity <= 0) {
 		console.error("Invalid quantity:", quantity);
 		return 0;
 	}
@@ -47,7 +47,7 @@ export function calculateUnitPrice(priceTiers: PriceTier[], quantity: number): n
  * @returns Total price (unitPrice × quantity)
  */
 export function calculateItemTotal(unitPrice: number, quantity: number): number {
-	if (unitPrice < 0 || quantity < 0) {
+	if (!Number.isFinite(unitPrice) || !Number.isFinite(quantity) || unitPrice < 0 || quantity < 0) {
 		console.error("Invalid price or quantity:", { unitPrice, quantity });
 		return 0;
 	}
@@ -123,7 +123,7 @@ export function getPriceTierOptions(priceTiers: PriceTier[]): {
 	price: number;
 	label: string;
 }[] {
-	return priceTiers
+	return [...priceTiers]
 		.sort((a, b) => a.quantity - b.quantity)
 		.map((tier) => ({
 			quantity: tier.quantity,

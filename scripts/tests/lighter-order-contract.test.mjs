@@ -217,3 +217,173 @@ test("idempotent persistence creates once and rejects a changed replay", async (
 	);
 	assert.equal(mutations, 1);
 });
+
+test("lighter input rejects invalid phone, email, short address, shipping, payment, quantity bounds, and non-finite designPreview", () => {
+	expectError(() => parseLighterOrderInput({ ...baseRequest, customerPhone: "03572777" }), "INVALID_PHONE");
+	expectError(() => parseLighterOrderInput({ ...baseRequest, customerEmail: "not-an-email" }), "INVALID_EMAIL");
+	expectError(() => parseLighterOrderInput({ ...baseRequest, deliveryAddress: "ab" }), "INVALID_ADDRESS");
+	expectError(() => parseLighterOrderInput({ ...baseRequest, shippingCode: "express" }), "INVALID_SHIPPING");
+	expectError(() => parseLighterOrderInput({ ...baseRequest, paymentMethod: "cash" }), "INVALID_PAYMENT");
+	expectError(
+		() =>
+			parseLighterOrderInput({
+				...baseRequest,
+				orderItems: [{ ...baseRequest.orderItems[0], quantity: 10000 }],
+			}),
+		"INVALID_INPUT",
+	);
+	expectError(
+		() =>
+			parseLighterOrderInput({
+				...baseRequest,
+				orderItems: [{ ...baseRequest.orderItems[0], quantity: 1.5 }],
+			}),
+		"INVALID_INPUT",
+	);
+	expectError(
+		() =>
+			parseLighterOrderInput({
+				...baseRequest,
+				orderItems: [
+					{
+						...baseRequest.orderItems[0],
+						designPreview: {
+							previewUrl: "https://example.test/preview.png",
+							rot: Number.NaN,
+							scale: 1,
+							x: 0,
+							y: 0,
+						},
+					},
+				],
+			}),
+		"INVALID_INPUT",
+	);
+	expectError(
+		() =>
+			parseLighterOrderInput({
+				...baseRequest,
+				orderItems: [
+					{
+						...baseRequest.orderItems[0],
+						designPreview: {
+							previewUrl: "https://example.test/preview.png",
+							rot: 0,
+							scale: Number.POSITIVE_INFINITY,
+							x: 0,
+							y: 0,
+						},
+					},
+				],
+			}),
+		"INVALID_INPUT",
+	);
+});
+
+test("server pricing handles multi-item tier crossings, Da Nang free shipping with bank transfer, mismatched type, and invalid tier config", () => {
+	const multiRecords = {
+		...records,
+		products: [
+			...records.products,
+			{ _id: "product-2", name: "Bật lửa In nhám - mẫu hai", lighterTypeId: "type-2" },
+		],
+		types: [
+			...records.types,
+			{
+				_id: "type-2",
+				name: "Cricket Nhám",
+				priceTiers: [
+					{ quantity: 1, price: 40000 },
+					{ quantity: 5, price: 36000 },
+				],
+			},
+		],
+	};
+
+	const multiParsed = parseLighterOrderInput({
+		...baseRequest,
+		deliveryAddress: "123 Bạch Đằng, Hải Châu, Đà Nẵng",
+		shippingCode: "da-nang",
+		paymentMethod: "bank_transfer",
+		orderItems: [
+			{
+				_key: "product-1-type-1",
+				product: { _ref: "product-1", _type: "reference" },
+				lighterType: { _ref: "type-1", _type: "reference" },
+				quantity: 10,
+			},
+			{
+				_key: "product-2-type-2",
+				product: { _ref: "product-2", _type: "reference" },
+				lighterType: { _ref: "type-2", _type: "reference" },
+				quantity: 5,
+			},
+		],
+	});
+	const multiOrder = authoritativeLighterOrder(multiParsed, multiRecords);
+	assert.equal(multiOrder.orderItems[0].unitPrice, 35000);
+	assert.equal(multiOrder.orderItems[0].subtotal, 350000);
+	assert.equal(multiOrder.orderItems[1].unitPrice, 36000);
+	assert.equal(multiOrder.orderItems[1].subtotal, 180000);
+	assert.equal(multiOrder.totalAmount, 530000);
+	assert.equal(multiOrder.shippingFee, 0);
+	assert.equal(multiOrder.finalAmount, 530000);
+	assert.equal(multiOrder.paymentMethod, "bank_transfer");
+
+	const parsed = parseLighterOrderInput(baseRequest);
+	expectError(
+		() =>
+			authoritativeLighterOrder(parsed, {
+				...multiRecords,
+				products: [{ ...records.products[0], lighterTypeId: "type-2" }],
+			}),
+		"ITEM_UNAVAILABLE",
+	);
+	expectError(
+		() =>
+			authoritativeLighterOrder(parsed, {
+				...records,
+				types: [
+					{
+						...records.types[0],
+						priceTiers: [
+							{ quantity: 1, price: 37000 },
+							{ quantity: 1, price: 35000 },
+						],
+					},
+				],
+			}),
+		"CONFIGURATION_ERROR",
+	);
+	expectError(
+		() =>
+			authoritativeLighterOrder(parsed, {
+				...records,
+				types: [
+					{
+						...records.types[0],
+						priceTiers: [{ quantity: 1, price: 37000.5 }],
+					},
+				],
+			}),
+		"CONFIGURATION_ERROR",
+	);
+});
+
+test("semantic input is invariant to reversed orderItems ordering", () => {
+	const itemA = {
+		_key: "product-1-type-1",
+		product: { _ref: "product-1", _type: "reference" },
+		lighterType: { _ref: "type-1", _type: "reference" },
+		quantity: 2,
+	};
+	const itemB = {
+		_key: "product-2-type-2",
+		product: { _ref: "product-2", _type: "reference" },
+		lighterType: { _ref: "type-2", _type: "reference" },
+		quantity: 5,
+	};
+	const forward = parseLighterOrderInput({ ...baseRequest, orderItems: [itemA, itemB] });
+	const reversed = parseLighterOrderInput({ ...baseRequest, orderItems: [itemB, itemA] });
+	assert.equal(semanticLighterOrderInput(forward), semanticLighterOrderInput(reversed));
+});
