@@ -21,11 +21,11 @@ owner-directed TODO and must not happen automatically.
 
 ## Preconditions
 
-- Feature 004 `pnpm release:local` passes without unresolved mandatory blocker.
-- Preview has passed route, API, commerce, upload, search, analytics, accessibility,
-  security, Worker-size, memory, CPU, log and cost gates.
+- Feature 004 `pnpm release:local` passes without unresolved mandatory blocker
+  (covering route, API, commerce, upload, search, analytics, accessibility,
+  security, Worker-size, memory, CPU, log, SEO-host, and cost gates).
 - `artifacts/migration/release/release-manifest.json` identifies the source commit,
-  lockfile hash and immutable Cloudflare candidate.
+  worktree dirty state, lockfile hash, and immutable prebuilt Cloudflare candidate.
 - `artifacts/migration/templates/production-approval.json` is completed by the owner
   without secret values.
 - Required Worker secrets are injected by the Cloudflare secret mechanism and are
@@ -38,20 +38,17 @@ owner-directed TODO and must not happen automatically.
 Once the static page cache change is deployed, eligible pages use the content
 snapshot created at build time. Sanity edits do not update that snapshot through
 timed revalidation. To publish them, the owner runs `pnpm release:local`, then
-`pnpm deploy:vinext` after the release and preview prerequisites pass. Verify
+`pnpm deploy:vinext` after the local release gates pass. Verify
 the changed page and its client navigation data after deployment. A rollback
 restores the previous deployment's content snapshot as well as its code.
 
 ## Dry Run and Deploy
 
-1. In GitHub Actions, dispatch `.github/workflows/deploy-web.yml`.
-2. Choose `preview` and leave `deploy=false` to run all local gates and deploy dry run.
-3. Choose `preview` and `deploy=true` only after owner approval.
-4. Run the complete preview matrix and retain `artifacts/migration/preview/`.
-5. For production, select `production`; the production GitHub environment must
-   require the configured reviewer approval.
-6. Compare preview and production artifact hashes. Only channel-specific preview
-   `noindex` behavior may differ; every other delta requires a review record.
+Production web releases run exclusively from the local machine (`DEPLOYMENT_CHANNEL=production`; no GitHub Actions web workflow or `preview` channel exists).
+
+1. Run `pnpm release:local` to run lint, type-check, single-pass `build:vinext`, safe regressions, secret/Worker-graph/manifest/SEO-host gates, capture `artifacts/migration/release/release-manifest.json`, and execute `pnpm deploy:vinext --dry-run` (`cf deploy --prebuilt --dry-run`).
+2. Only after `pnpm release:local` exits `0` and owner approval is confirmed, run `pnpm deploy:vinext` to publish the verified prebuilt `.cloudflare/` bundle to production (`inutdesign-web`).
+3. Confirm `artifacts/migration/release/release-manifest.json` matches current `HEAD` and run read-only smoke checks across apex, `www`, `/search`, `/san-pham/lighters`, and `/creativa`.
 
 ## Immediate Hard Cutover
 
@@ -100,14 +97,6 @@ Keep web and Worker layers unchanged:
 
 1. Restore approved MX, SPF, DKIM, DMARC, TXT and provider targets.
 2. Recheck sender authentication and mail flow independently from HTTP.
-
-## Preview Index Recovery
-
-1. Restore `X-Robots-Tag: noindex, nofollow` for the preview host.
-2. Verify production canonical, sitemap and robots still reference
-   `https://inutdesign.com`.
-3. Remove preview URLs from public indexing surfaces.
-4. Do not modify healthy production DNS or Worker versions.
 
 ## Failure Boundary Evidence
 

@@ -23,11 +23,14 @@ configuration.
    - [release runbook](../../../docs/operations/cloudflare-release.md)
    - [Free-plan policy](../../../docs/operations/cloudflare-free-plan.md)
    - `package.json` scripts
-2. Confirm the task is for production. If the user asks for preview instead, do
-   not improvise a channel switch; inspect the GitHub preview workflow and keep
-   the local production workflow out of that request.
-3. Record the current commit and `git status --short`. Preserve unrelated worktree
-   changes and never commit them as part of a deploy.
+2. Confirm the task is for production. If the user asks for a preview deploy or
+   `DEPLOYMENT_CHANNEL=preview` instead, refuse the request explicitly: the
+   `preview` deployment channel and `previewUrls` are retired, and web releases
+   operate exclusively through this local production workflow. Do not improvise
+   a channel switch or run `pnpm deploy:vinext`.
+3. Record `git rev-parse HEAD` and `git status --short`. Preserve unrelated
+   worktree changes and never commit them as part of a deploy (`release-manifest.json`
+   records `dirty: true` without blocking).
 4. Verify exact tooling and Cloudflare access:
 
    ```bash
@@ -50,22 +53,32 @@ configuration.
 
 ## Deploy
 
-1. Run the guarded release chain from the repository root:
+1. Run the guarded single-pass release and prebuilt deploy chain from the repository root:
 
    ```bash
    pnpm release:local && pnpm deploy:vinext
    ```
 
-   Do not run `pnpm deploy:vinext` if `release:local` fails. Its release gate
-   already covers frozen install, lint, type-check, Next and Vinext builds, safe
-   regressions, secret scan, Worker graph, manifests, preview SEO, and deploy
-   dry-run.
+   Do not run `pnpm deploy:vinext` if `pnpm release:local` fails. `release:local`
+   exports `DEPLOYMENT_CHANNEL=production` and already runs frozen install,
+   lint, type-check, single-pass `build:vinext` (including `migration:prepare-data`
+   once without `next build`), safe regressions, secret scan, Worker graph,
+   manifests, SEO host guard (`migration:check-seo-host`), writes
+   `artifacts/migration/release/release-manifest.json`, and runs
+   `pnpm deploy:vinext --dry-run`.
+
+   By default, `pnpm deploy:vinext` deploys the verified prebuilt
+   `.cloudflare/` bundle via `cf deploy --prebuilt` after checking that
+   `.cloudflare/output/v1/workers/default` and `artifacts/migration/release/release-manifest.json`
+   match current `HEAD` (skipping redundant post-build re-runs unless `--verify`
+   is passed; `--rebuild` is only for intentionally invoking `vinext-cloudflare deploy`).
 2. Treat the deploy as an external effect. If the terminal times out or the
    command result is uncertain, inspect the Cloudflare deployment/version state
    before retrying; do not blindly run the deploy a second time.
-3. Capture only sanitized release evidence:
-   - source commit;
-   - Cloudflare `Current Version ID`;
+3. Verify `artifacts/migration/release/release-manifest.json` (`commitSha`,
+   `dirty`, `channel`) and capture only sanitized release evidence:
+   - source commit and worktree `dirty` flag from `release-manifest.json`;
+   - Cloudflare `Current Version ID` printed by `cf`;
    - gate/build pass status;
    - final deploy URL;
    - verification timestamps.

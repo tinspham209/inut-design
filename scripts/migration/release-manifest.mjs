@@ -26,11 +26,16 @@ const hashFile = async (relativePath) => {
 		throw error;
 	}
 };
-const channel = process.env.DEPLOYMENT_CHANNEL || "local";
+const channel = process.env.DEPLOYMENT_CHANNEL?.trim() || "production";
+const commitSha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+const dirty = Boolean(
+	execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim(),
+);
 const output = {
 	schemaVersion: 1,
 	channel,
-	commitSha: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
+	commitSha,
+	dirty,
 	lockfileHash: createHash("sha256").update(lockfile).digest("hex"),
 	versions: {
 		node: process.version,
@@ -62,7 +67,6 @@ const output = {
 			).catch(() => [])).length,
 		},
 	},
-	previewVersion: process.env.CLOUDFLARE_PREVIEW_VERSION || null,
 	productionVersion: process.env.CLOUDFLARE_PRODUCTION_VERSION || null,
 	generatedAt: new Date().toISOString(),
 };

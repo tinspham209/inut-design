@@ -2,19 +2,18 @@
 
 ## Initial Environment Setup
 
-1. Dispatch a preview gate; do not deploy on the first setup run.
+1. Run `pnpm release:local` (which runs all gates and a prebuilt `--dry-run`); do not deploy on the first setup run.
 2. Configure build-only public variables by name.
 3. Configure Worker secrets by reference, never in repository files:
    `SANITY_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`,
    `CREATIVA_TELEGRAM_BOT_TOKEN`, `SPX_SYNC_SECRET`,
    `SPX_SYNC_TELEGRAM_BOT_TOKEN`, `SPX_SYNC_TELEGRAM_CHAT_ID`.
-4. Set `PREVIEW_SITE_URL` only in the preview environment.
-5. Run `pnpm migration:check-secrets --require-build` and retain name-only diagnostics.
+4. Run `pnpm migration:check-secrets --require-build` and retain name-only diagnostics.
 
 ## Deploy Verification
 
-- Dry-run the deployment.
-- Verify preview `X-Robots-Tag: noindex, nofollow`.
+- Dry-run the prebuilt deployment (`pnpm deploy:vinext --dry-run`).
+- Verify `previewUrls: false` in `cloudflare.config.ts` and private-route `X-Robots-Tag: noindex, nofollow` headers in `next.config.js`.
 - Verify production canonical, sitemap and robots remain `https://inutdesign.com`.
 - Run route, API, browser, upload, analytics, secret and Worker graph matrices.
 - Record immutable Cloudflare version, commit and lockfile hash.
@@ -120,8 +119,7 @@ and Worker graph checks, including `sourcesContent` inspection, remain intact.
 
 The local lint, TypeScript, Next/Vinext builds, safe regressions, secret/graph,
 manifest and SEO gates passed, including 699 prerender HTML/data entries and
-the protected-path asset checks. Production-channel Build Output passed
-`DEPLOYMENT_CHANNEL=production INUT_LOCAL_PREBUILT=1 pnpm deploy:vinext --dry-run`.
+the protected-path asset checks. Production-channel Build Output passed the prebuilt `pnpm deploy:vinext --dry-run` gate (originally invoked with the legacy prebuilt env flag, now retired in favor of prebuilt-by-default `pnpm deploy:vinext`).
 This did not deploy or verify live CPU, memory, provider behavior, or scheduler
 configuration. Those require a separately approved rollout and observation.
 Detailed local JSON, logs and screenshots are under

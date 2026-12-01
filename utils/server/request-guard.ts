@@ -8,12 +8,8 @@ type GuardResult = { status: number; error: string } | null;
 function configuredOrigins(): Set<string> {
 	const origins = new Set<string>();
 	const channel = getDeploymentChannel();
-	if (channel === "preview" && !process.env.PREVIEW_SITE_URL) {
-		throw new Error("Preview origin is required");
-	}
 	for (const value of [
 		SITE_URL,
-		process.env.PREVIEW_SITE_URL,
 		...(process.env.NEXT_PUBLIC_ALLOWED_ORIGINS?.split(",") ?? []),
 	]) {
 		const trimmed = value?.trim();

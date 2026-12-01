@@ -143,7 +143,6 @@ export interface MigrationManifest {
 	envNames: string[];
 	workerModules: string[];
 	assetSummary: Record<string, number>;
-	previewVersion: string | null;
 	productionVersion: string | null;
 	generatedAt: string;
 }

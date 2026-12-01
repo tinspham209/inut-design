@@ -1,8 +1,5 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 
-const deploymentChannel = process.env.DEPLOYMENT_CHANNEL === "preview" ? "preview" : "production";
-const previewSiteUrl = process.env.PREVIEW_SITE_URL || "";
-
 export default defineConfig({
 	accountId: "2b0715e3577db65f2693d4dc58fd3b61",
 	worker: defineWorker({
@@ -26,7 +23,7 @@ export default defineConfig({
 			},
 		},
 		workersDev: true,
-		previewUrls: true,
+		previewUrls: false,
 		assets: {
 			htmlHandling: "none",
 			notFoundHandling: "none",
@@ -51,15 +48,14 @@ export default defineConfig({
 				"!/favicon.ico",
 				"!/prism.js",
 				"!/search-index.json",
-				...(deploymentChannel === "production"
-					? ["!/robots.txt", "!/sitemap.xml", "!/llms.txt"]
-					: []),
+				"!/robots.txt",
+				"!/sitemap.xml",
+				"!/llms.txt",
 			],
 		},
 		env: {
 			ASSETS: bindings.assets(),
-			DEPLOYMENT_CHANNEL: bindings.text(deploymentChannel),
-			PREVIEW_SITE_URL: bindings.text(previewSiteUrl),
+			DEPLOYMENT_CHANNEL: bindings.text("production"),
 			NEXT_PUBLIC_SITE_URL: bindings.text(
 				process.env.NEXT_PUBLIC_SITE_URL || "https://inutdesign.com"
 			),

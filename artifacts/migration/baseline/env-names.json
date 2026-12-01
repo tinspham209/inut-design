@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 89,
+  "count": 88,
   "records": [
     {
       "name": "ACRYLIC_MAGNET",
@@ -94,16 +94,6 @@
       ]
     },
     {
-      "name": "CLOUDFLARE_PREVIEW_VERSION",
-      "scope": "local-test",
-      "visibility": "internal",
-      "stage": "build-or-local",
-      "rotationRequired": false,
-      "callers": [
-        "scripts/migration/release-manifest.mjs"
-      ]
-    },
-    {
       "name": "CLOUDFLARE_PRODUCTION_VERSION",
       "scope": "local-test",
       "visibility": "internal",
@@ -152,9 +142,9 @@
       "rotationRequired": false,
       "callers": [
         ".env.example",
-        "cloudflare.config.ts",
-        "next.config.js",
-        "scripts/migration/release-manifest.mjs"
+        "scripts/migration/deploy-vinext.mjs",
+        "scripts/migration/release-manifest.mjs",
+        "scripts/migration/runtime-api-harness.mjs"
       ]
     },
     {
@@ -185,6 +175,16 @@
       "rotationRequired": false,
       "callers": [
         "store/dialog/type.ts"
+      ]
+    },
+    {
+      "name": "FONT_CHECK_ORIGIN",
+      "scope": "local-test",
+      "visibility": "internal",
+      "stage": "build-or-local",
+      "rotationRequired": false,
+      "callers": [
+        "scripts/migration/check-document-fonts.mjs"
       ]
     },
     {
@@ -426,6 +426,7 @@
       "callers": [
         ".env.example",
         "cloudflare.config.ts",
+        "scripts/migration/runtime-api-harness.mjs",
         "utils/server/request-guard.ts"
       ]
     },
@@ -532,13 +533,13 @@
         ".env.example",
         "api-client/creativa-catalog.ts",
         "api-client/creativa-server.ts",
-        "api-client/keychain-server.ts",
         "api-client/sanity-browser.ts",
-        "api-client/sanity-server.ts",
         "cloudflare.config.ts",
         "components/common/block-content/index.tsx",
         "scripts/test-spx-sync.mjs",
-        "scripts/tests/keychain-api.test.mjs"
+        "scripts/tests/creativa-order-integrity.test.mjs",
+        "scripts/tests/keychain-api.test.mjs",
+        "scripts/tests/lighter-order-contract.test.mjs"
       ]
     },
     {
@@ -551,13 +552,13 @@
         ".env.example",
         "api-client/creativa-catalog.ts",
         "api-client/creativa-server.ts",
-        "api-client/keychain-server.ts",
         "api-client/sanity-browser.ts",
-        "api-client/sanity-server.ts",
         "cloudflare.config.ts",
         "components/common/block-content/index.tsx",
         "scripts/test-spx-sync.mjs",
-        "scripts/tests/keychain-api.test.mjs"
+        "scripts/tests/creativa-order-integrity.test.mjs",
+        "scripts/tests/keychain-api.test.mjs",
+        "scripts/tests/lighter-order-contract.test.mjs"
       ]
     },
     {
@@ -689,18 +690,6 @@
       ]
     },
     {
-      "name": "PREVIEW_SITE_URL",
-      "scope": "build",
-      "visibility": "internal",
-      "stage": "build-or-local",
-      "rotationRequired": false,
-      "callers": [
-        ".env.example",
-        "cloudflare.config.ts",
-        "utils/server/request-guard.ts"
-      ]
-    },
-    {
       "name": "PRODUCTION_URL",
       "scope": "local-test",
       "visibility": "internal",
@@ -729,8 +718,7 @@
       "callers": [
         ".env.example",
         "api-client/creativa-server.ts",
-        "api-client/keychain-server.ts",
-        "api-client/sanity-server.ts"
+        "scripts/test-spx-sync.mjs"
       ]
     },
     {
@@ -773,7 +761,8 @@
       "rotationRequired": false,
       "callers": [
         ".env.example",
-        "pages/api/cron/sync-spx-orders.ts"
+        "pages/api/cron/sync-spx-orders.ts",
+        "scripts/test-spx-sync.mjs"
       ]
     },
     {
@@ -898,8 +887,8 @@
         ".env.example",
         "cloudflare.config.ts",
         "pages/api/telegram/send-abandoned-checkout-notification.ts",
-        "pages/api/telegram/send-order-notification.ts",
-        "pages/api/telegram/send-quote-notification.ts"
+        "pages/api/telegram/send-quote-notification.ts",
+        "utils/telegram/lighter-order.server.ts"
       ]
     },
     {
@@ -912,8 +901,8 @@
         ".env.example",
         "cloudflare.config.ts",
         "pages/api/telegram/send-abandoned-checkout-notification.ts",
-        "pages/api/telegram/send-order-notification.ts",
-        "pages/api/telegram/send-quote-notification.ts"
+        "pages/api/telegram/send-quote-notification.ts",
+        "utils/telegram/lighter-order.server.ts"
       ]
     },
     {

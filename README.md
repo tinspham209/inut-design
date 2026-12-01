@@ -49,7 +49,7 @@
 ### Prerequisites
 - Node.js `>=22 <26`
 - pnpm `11.5.3`
-- Cloudflare authentication only for local/CI deploys
+- Cloudflare authentication only for local deploys
 
 ### Environment Variables
 
@@ -99,8 +99,7 @@ pnpm release:local
 pnpm deploy:vinext
 ```
 
-GitHub Actions also exposes the owner-triggered
-`preview | production` deployment workflow.
+Production web deploys run exclusively from the local machine (`pnpm release:local` runs the single-pass Vinext gate and prebuilt `--dry-run`, and `pnpm deploy:vinext` deploys the verified `.cloudflare/` bundle without rebuilding).
 
 ### Sanity Studio
 
@@ -169,8 +168,8 @@ pnpm build:vinext                # Vinext/Cloudflare production build
 pnpm lint                        # Lint
 pnpm exec tsc --noEmit           # Type-check
 pnpm regression:safe             # Safe 22-route/flow regression
-pnpm release:local               # Full local release gate and deploy dry-run
-pnpm deploy:vinext               # Deploy current build to Cloudflare
+pnpm release:local               # Full local release gate and prebuilt deploy dry-run
+pnpm deploy:vinext               # Deploy prebuilt .cloudflare/ production bundle to Cloudflare
 pnpm sanity                      # Start Sanity Studio
 ```
 

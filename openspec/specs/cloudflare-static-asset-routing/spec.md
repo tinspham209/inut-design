@@ -7,10 +7,10 @@ Public files are served efficiently from Cloudflare Static Assets with predictab
 ## Requirements
 
 ### Requirement: Public static files bypass Worker execution
-Cloudflare SHALL serve eligible public files directly from Static Assets without invoking the application Worker.
+Cloudflare SHALL serve eligible public files, including discovery files (`/robots.txt`, `/sitemap.xml`, and `/llms.txt`), directly from Static Assets without invoking the application Worker.
 
 #### Scenario: Client requests a public image or data file
-- **WHEN** a client requests a deployed static file such as an image, font, model, script, sitemap, or search index
+- **WHEN** a client requests a deployed static file such as an image, font, model, script, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, or `/search-index.json`
 - **THEN** Cloudflare serves the file from Static Assets without invoking the application Worker
 
 #### Scenario: Static file shares a URL prefix with an application page
@@ -27,18 +27,6 @@ Eligible static files SHALL receive explicit browser cache headers through the S
 #### Scenario: Static cache rules overlap
 - **WHEN** multiple header rules match an asset
 - **THEN** its response has one coherent Cache-Control policy, with immutable reserved for versioned assets
-
-### Requirement: Preview SEO controls cover static SEO files
-Preview deployments SHALL prevent indexing of both HTML pages and static SEO files.
-
-#### Scenario: Crawler requests preview robots or sitemap file
-- **WHEN** a crawler requests `/robots.txt` or `/sitemap.xml` on a preview deployment
-- **THEN** the response carries `X-Robots-Tag: noindex, nofollow` or is handled by the Worker that adds that header
-
-#### Scenario: Crawler requests the AI discovery file
-- **WHEN** a crawler requests `/llms.txt` on a preview deployment
-- **THEN** the response carries `X-Robots-Tag: noindex, nofollow`
-- **AND** production continues to serve the public file from Static Assets without that preview-only header
 
 ### Requirement: Non-deployable files are excluded from public assets
 Repository metadata and documentation that are not site content SHALL NOT be included in the deployed public asset bundle, while files required by browser tests SHALL remain available.

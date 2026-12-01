@@ -42,13 +42,13 @@
       "risk": "Worker-safe Web Crypto or server-only boundary"
     },
     "nodeFilesystem": {
-      "files": 65,
-      "occurrences": 71,
+      "files": 66,
+      "occurrences": 73,
       "risk": "Request-time filesystem dependency"
     },
     "nodePath": {
-      "files": 61,
-      "occurrences": 61,
+      "files": 62,
+      "occurrences": 62,
       "risk": "Request-time path module dependency"
     },
     "rawBody": {
@@ -392,28 +392,23 @@
     ],
     "reactThree": [
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/BPP5HKbA.js",
-        "matches": 2,
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/BveJ0XV1.js",
+        "matches": 34,
         "lines": [
-          1
+          1,
+          66,
+          67
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/D4QbnO0H.js",
-        "matches": 1,
-        "lines": [
-          1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DaE0YSZq.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CFrfLizg.js",
         "matches": 6,
         "lines": [
           55
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DHjmVXaz.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/EpWU5P6-.js",
         "matches": 68,
         "lines": [
           1,
@@ -425,16 +420,21 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DZ4J-Xc4.js",
-        "matches": 34,
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/H-UnjaTr.js",
+        "matches": 1,
         "lines": [
-          1,
-          66,
-          67
+          1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DgEaisfE.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/kUyWigql.js",
+        "matches": 2,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DWbO8bU2.js",
         "matches": 2,
         "lines": [
           1,
@@ -442,7 +442,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-C-F30JtL.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-D28F8Spl.js",
         "matches": 34,
         "lines": [
           1,
@@ -451,7 +451,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-CL_p2_7q.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-Djfbp9iD.js",
         "matches": 68,
         "lines": [
           1,
@@ -463,14 +463,14 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/Preview3D-DClo7V4Q.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/Preview3D-BD8OFQVj.js",
         "matches": 2,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-BZrMLZiS.js",
         "matches": 2,
         "lines": [
           91,
@@ -609,24 +609,24 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DBvSP5O4.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/BveJ0XV1.js",
+        "matches": 1,
+        "lines": [
+          66
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/D0J-wjmT.js",
         "matches": 2,
         "lines": [
           30
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DHjmVXaz.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/EpWU5P6-.js",
         "matches": 1,
         "lines": [
           1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DZ4J-Xc4.js",
-        "matches": 1,
-        "lines": [
-          66
         ]
       },
       {
@@ -646,14 +646,14 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-C-F30JtL.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/LighterBuilder-D28F8Spl.js",
         "matches": 1,
         "lines": [
           66
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-CL_p2_7q.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/OrbitControls-Djfbp9iD.js",
         "matches": 1,
         "lines": [
           1
@@ -667,7 +667,7 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-BZrMLZiS.js",
         "matches": 56,
         "lines": [
           1,
@@ -761,42 +761,42 @@
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CBK-Zf0k.js",
-        "matches": 1,
-        "lines": [
-          1
-        ]
-      },
-      {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DaE0YSZq.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/CFrfLizg.js",
         "matches": 3,
         "lines": [
           55
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/DBvSP5O4.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/D0J-wjmT.js",
         "matches": 2,
         "lines": [
           46
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/app-rsc-cache-busting-BZJHlrbp.js",
+        "file": ".cloudflare/output/v1/workers/default/assets/_next/static/chunks/SjExHDB_.js",
         "matches": 1,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DgEaisfE.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/app-rsc-cache-busting-C3FOzDGX.js",
+        "matches": 1,
+        "lines": [
+          1
+        ]
+      },
+      {
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/KeychainBuilder-DWbO8bU2.js",
         "matches": 3,
         "lines": [
           1
         ]
       },
       {
-        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-DkAoxZQe.js",
+        "file": ".cloudflare/output/v1/workers/default/bundle/_next/static/worker-entry-BZrMLZiS.js",
         "matches": 6,
         "lines": [
           2,
@@ -1030,13 +1030,6 @@
         ]
       },
       {
-        "file": "scripts/migration/check-preview-seo.mjs",
-        "matches": 1,
-        "lines": [
-          1
-        ]
-      },
-      {
         "file": "scripts/migration/check-release-redaction.mjs",
         "matches": 2,
         "lines": [
@@ -1050,6 +1043,13 @@
         "lines": [
           1,
           2
+        ]
+      },
+      {
+        "file": "scripts/migration/check-seo-host.mjs",
+        "matches": 1,
+        "lines": [
+          1
         ]
       },
       {
@@ -1086,6 +1086,13 @@
         "matches": 1,
         "lines": [
           1
+        ]
+      },
+      {
+        "file": "scripts/migration/deploy-vinext.mjs",
+        "matches": 1,
+        "lines": [
+          2
         ]
       },
       {
@@ -1133,9 +1140,10 @@
       },
       {
         "file": "scripts/migration/generate-static-manifest.mjs",
-        "matches": 1,
+        "matches": 2,
         "lines": [
-          1
+          1,
+          2
         ]
       },
       {
@@ -1492,13 +1500,6 @@
         ]
       },
       {
-        "file": "scripts/migration/check-preview-seo.mjs",
-        "matches": 1,
-        "lines": [
-          2
-        ]
-      },
-      {
         "file": "scripts/migration/check-release-redaction.mjs",
         "matches": 1,
         "lines": [
@@ -1510,6 +1511,13 @@
         "matches": 1,
         "lines": [
           3
+        ]
+      },
+      {
+        "file": "scripts/migration/check-seo-host.mjs",
+        "matches": 1,
+        "lines": [
+          2
         ]
       },
       {
@@ -1545,6 +1553,13 @@
         "matches": 1,
         "lines": [
           2
+        ]
+      },
+      {
+        "file": "scripts/migration/deploy-vinext.mjs",
+        "matches": 1,
+        "lines": [
+          3
         ]
       },
       {
@@ -1593,7 +1608,7 @@
         "file": "scripts/migration/generate-static-manifest.mjs",
         "matches": 1,
         "lines": [
-          2
+          3
         ]
       },
       {

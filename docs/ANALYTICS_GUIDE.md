@@ -77,11 +77,12 @@ not hosted GA4/GTM or Umami delivery.
    - Set your Umami Website ID (`NEXT_PUBLIC_UMAMI_WEBSITE_ID`)
    - Enable/Disable Umami (`NEXT_PUBLIC_ENABLE_UMAMI=true`)
 
-2. **Build & Deploy**
+2. **Build & Deploy (local-only production flow)**
    ```bash
    pnpm release:local
    pnpm deploy:vinext
    ```
+   `pnpm release:local` runs the single-pass Vinext production release gate and prebuilt `--dry-run`, and `pnpm deploy:vinext` deploys the verified prebuilt `.cloudflare/` bundle without a preview channel.
 
 3. **Verify Tracking**
    - **GA4/GTM**: Visit your site, open Chrome DevTools → Network tab → filter by `collect`.
