@@ -57,6 +57,7 @@ const pureChecks = [
 		name: "worker-runtime-apis",
 		command: ["node", "--import", "./scripts/register-typescript-loader.mjs", "--test",
 			"scripts/tests/keychain-image-validation.test.mjs",
+			"scripts/tests/keychain-api.test.mjs",
 			"scripts/tests/worker-api.test.mjs",
 			"scripts/tests/commerce-transport.test.mjs",
 			"scripts/tests/lighter-shipping.test.mjs",

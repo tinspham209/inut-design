@@ -13,7 +13,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 		if (result.status === 400) return res.status(400).json({ error: "ID thiết kế không hợp lệ." });
 		if (result.status === 404) return res.status(404).json({ error: "Không tìm thấy thiết kế." });
 		const config = hydrateSnapshotConfig(result.snapshot.config as Record<string, unknown>);
-		const configVersion = result.snapshot.configVersion || (config as { version?: number }).version;
+		const configVersion = (config as { version?: number }).version;
 		return res.status(200).json({ id, configVersion, config });
 	} catch {
 		return res.status(500).json({ error: "Không tải được thiết kế." });

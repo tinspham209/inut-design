@@ -13,7 +13,17 @@ export default () => {
 	return S.list()
 		.title("Content")
 		.items([
-			...items.filter((item) => !isCreativa(item)),
+			...items
+				.filter((item) => !isCreativa(item))
+				.map((item) =>
+					item.getId() === "keychainDesign"
+						? item.child(
+								S.documentTypeList("keychainDesign")
+									.title(item.getTitle() || "Keychain Design Snapshot")
+									.initialValueTemplates([])
+						  )
+						: item
+				),
 			...items
 				.filter(isCreativa)
 				.map((item) =>

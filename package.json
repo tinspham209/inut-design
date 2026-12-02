@@ -27,7 +27,7 @@
 		"regression:spx": "node --import ./scripts/register-typescript-loader.mjs ./scripts/test-spx-sync.mjs",
 		"regression:creativa-notification": "node --import ./scripts/register-typescript-loader.mjs ./scripts/test-creativa-notification-format.mjs",
 		"regression:quote-form": "./scripts/regression-test-quote-form.sh",
-		"test:unit": "node --import ./scripts/register-typescript-loader.mjs --test scripts/tests/price-calculator.test.mjs scripts/tests/lighter-shipping.test.mjs scripts/tests/lighter-order-contract.test.mjs",
+		"test:unit": "node --import ./scripts/register-typescript-loader.mjs --test scripts/tests/price-calculator.test.mjs scripts/tests/lighter-shipping.test.mjs scripts/tests/lighter-order-contract.test.mjs scripts/tests/keychain-api.test.mjs",
 		"migration:inventory": "node scripts/migration/inventory-dependencies.mjs && node scripts/migration/inventory-env.mjs && node scripts/migration/inventory-call-sites.mjs && node scripts/migration/slug-manifest.mjs",
 		"migration:current-slugs": "node scripts/migration/slug-manifest.mjs --current",
 		"migration:verify-routes": "node scripts/migration/verify-route-manifest.mjs",

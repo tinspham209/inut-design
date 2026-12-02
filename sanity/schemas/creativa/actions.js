@@ -10,6 +10,9 @@ const technical = new Set(["creativaCheckoutIntent", "creativaOrderLookup"]);
 
 export default function resolveCreativaActions(props) {
 	const actions = defaultResolve(props);
+	if (props.type === "keychainDesign") {
+		return actions.filter((action) => action.action === "delete");
+	}
 	if (technical.has(props.type)) return [];
 	if (protectedRecords.has(props.type)) {
 		return actions.filter(

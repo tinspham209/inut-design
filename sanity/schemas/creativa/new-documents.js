@@ -5,6 +5,7 @@ const blocked = new Set([
 	"creativaCheckoutIntent",
 	"creativaOrderLookup",
 	"creativaSalesSettings",
+	"keychainDesign",
 ]);
 export default S.defaultInitialValueTemplateItems().filter(
 	(item) => !blocked.has(item.serialize().templateId)

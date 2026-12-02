@@ -1,7 +1,14 @@
+import BuilderQuickOpenInput from "../components/BuilderQuickOpenInput";
+
 const RING_IDS = Array.from({ length: 10 }, (_, index) => {
 	const value = `ring-${String(index + 1).padStart(2, "0")}`;
 	return { title: `Móc ${String(index + 1).padStart(2, "0")}`, value };
 });
+
+const SIZE_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10].map((value) => ({
+	title: `${value} cm`,
+	value,
+}));
 
 const FRAME_OPTIONS = [
 	["bear", "Gấu"], ["cat", "Mèo"], ["circle", "Tròn"], ["cloud", "Mây"],
@@ -16,6 +23,26 @@ const ACRYLIC_OPTIONS = [
 	["green", "Xanh lá"], ["blue", "Xanh dương"], ["white", "Trắng"], ["black", "Đen"],
 ].map(([value, title]) => ({ title, value }));
 
+const THICKNESS_OPTIONS = [2, 3, 5].map((value) => ({ title: `${value} mm`, value }));
+
+const PRINT_SIDE_OPTIONS = [
+	{ title: "1 mặt", value: 1 },
+	{ title: "2 mặt", value: 2 },
+];
+
+const BACK_MODE_OPTIONS = [
+	{ title: "Nhìn xuyên mica", value: "through-acrylic" },
+	{ title: "Lót trắng", value: "white" },
+	{ title: "Lật ảnh mặt trước", value: "mirror-front" },
+	{ title: "Ảnh riêng", value: "custom" },
+	{ title: "Màu vật liệu", value: "material" },
+];
+
+const SHAPE_TYPE_OPTIONS = [
+	{ title: "Khung có sẵn", value: "frame" },
+	{ title: "Cắt theo ảnh", value: "die-cut" },
+];
+
 const TRANSFORM_FIELDS = [
 	{ name: "xMm", title: "Dịch ngang (mm)", type: "number" },
 	{ name: "yMm", title: "Dịch dọc (mm)", type: "number" },
@@ -25,102 +52,216 @@ const TRANSFORM_FIELDS = [
 ];
 
 const IMAGE_FACE_FIELDS = [
-	{ name: "image", title: "Ảnh gốc", type: "image", options: { hotspot: false } },
-	{ name: "processedImage", title: "Ảnh đã xử lý nền", type: "image", options: { hotspot: false } },
 	{
-		name: "useProcessed", title: "Đang dùng ảnh đã xử lý", type: "boolean",
+		name: "useProcessed",
+		title: "Đang dùng ảnh đã xử lý",
+		type: "boolean",
 		description: "Ảnh gốc được giữ lại để có thể chuyển về bản ban đầu.",
 	},
-	{ name: "transform", title: "Vị trí ảnh", type: "object", fields: TRANSFORM_FIELDS },
-	// Old snapshots stored derived CDN URLs. Keep them in the schema, hidden, so
-	// Studio can still read those documents while new snapshots use asset refs.
-	{ name: "url", type: "url", hidden: true },
-	{ name: "processedUrl", type: "url", hidden: true },
+	{ name: "image", title: "Ảnh gốc", type: "image", options: { hotspot: false } },
+	{
+		name: "processedImage",
+		title: "Ảnh đã xử lý nền",
+		type: "image",
+		options: { hotspot: false },
+		hidden: ({ parent }) => !parent?.processedImage,
+	},
+	{
+		name: "transform",
+		title: "Vị trí & Tọa độ ảnh",
+		type: "object",
+		options: { collapsible: true, collapsed: true, columns: 2 },
+		fields: TRANSFORM_FIELDS,
+	},
 ];
 
 export default {
 	name: "keychainDesign",
 	title: "Keychain Design Snapshot",
 	type: "document",
+	readOnly: true,
 	description: "Snapshot thiết kế móc khóa được tạo khi người dùng xuất ảnh.",
-	fieldsets: [
-		{ name: "design", title: "Cấu hình thiết kế", options: { collapsible: true, collapsed: false } },
-		{ name: "legacy", title: "Trường tương thích cũ", options: { collapsible: true, collapsed: true } },
-	],
 	fields: [
+		{
+			name: "builderQuickOpen",
+			title: "Link mở nhanh thiết kế",
+			type: "string",
+			readOnly: true,
+			inputComponent: BuilderQuickOpenInput,
+		},
 		{
 			name: "config",
 			title: "Cấu hình thiết kế",
 			type: "object",
-			fieldset: "design",
 			readOnly: true,
+			options: { collapsible: false },
+			fieldsets: [
+				{
+					name: "specs",
+					title: "Thông số Vật tư & Gia công",
+					options: { collapsible: false, columns: 2 },
+				},
+				{
+					name: "cutting",
+					title: "Hình dạng & Đường cắt Laser",
+					options: { collapsible: true, collapsed: false },
+				},
+			],
 			fields: [
 				{
-					name: "version", title: "Phiên bản cấu hình", type: "number",
-					validation: (Rule) => Rule.required().valid(1),
+					name: "sizeCm",
+					title: "Kích thước thành phẩm (cm)",
+					type: "number",
+					fieldset: "specs",
+					options: { list: SIZE_OPTIONS },
 				},
 				{
-					name: "ringId", title: "Kiểu móc", type: "string",
-					options: { list: RING_IDS }, validation: (Rule) => Rule.required().valid(...RING_IDS.map(({ value }) => value)),
+					name: "ringId",
+					title: "Kiểu móc",
+					type: "string",
+					fieldset: "specs",
+					options: { list: RING_IDS },
 				},
 				{
-					name: "shape", title: "Hình dạng", type: "object",
+					name: "acrylicId",
+					title: "Màu mica",
+					type: "string",
+					fieldset: "specs",
+					options: { list: ACRYLIC_OPTIONS },
+				},
+				{
+					name: "material",
+					title: "Độ dày vật liệu",
+					type: "object",
+					fieldset: "specs",
+					options: { collapsible: false },
 					fields: [
 						{
-							name: "type", title: "Kiểu tạo hình", type: "string",
-							options: { list: [{ title: "Khung có sẵn", value: "frame" }, { title: "Cắt theo ảnh", value: "die-cut" }], layout: "radio" },
-							validation: (Rule) => Rule.required().valid("frame", "die-cut"),
-						},
-						{
-							name: "frameId", title: "Khung", type: "string",
-							options: { list: FRAME_OPTIONS }, hidden: ({ parent }) => parent?.type !== "frame",
-							validation: (Rule) => Rule.custom((value, context) => context.parent?.type === "frame" && !value ? "Cần chọn khung." : true),
-						},
-						{
-							name: "paddingMm", title: "Khoảng viền cắt (mm)", type: "number",
-							hidden: ({ parent }) => parent?.type !== "die-cut",
-							validation: (Rule) => Rule.custom((value, context) => context.parent?.type === "die-cut" && (typeof value !== "number" || value < 1 || value > 20) ? "Giá trị phải từ 1 đến 20 mm." : true),
-						},
-						{
-							name: "smoothness", title: "Độ mượt đường cắt", type: "number",
-							hidden: ({ parent }) => parent?.type !== "die-cut",
-							validation: (Rule) => Rule.custom((value, context) => context.parent?.type === "die-cut" && (typeof value !== "number" || value < 0 || value > 10) ? "Giá trị phải từ 0 đến 10." : true),
+							name: "thicknessMm",
+							title: "Độ dày mica (mm)",
+							type: "number",
+							options: { list: THICKNESS_OPTIONS },
 						},
 					],
 				},
-				{ name: "sizeCm", title: "Kích thước thành phẩm (cm)", type: "number", validation: (Rule) => Rule.required().valid(3, 4, 5, 6, 7, 8, 9, 10) },
-				{ name: "cutBorderPx", title: "Viền cắt ảnh (px)", type: "number", validation: (Rule) => Rule.min(0).max(80) },
-				{ name: "acrylicId", title: "Màu mica", type: "string", options: { list: ACRYLIC_OPTIONS }, validation: (Rule) => Rule.required().valid(...ACRYLIC_OPTIONS.map(({ value }) => value)) },
-				{ name: "printSides", title: "Số mặt in", type: "number", options: { list: [{ title: "1 mặt", value: 1 }, { title: "2 mặt", value: 2 }] }, validation: (Rule) => Rule.required().valid(1, 2) },
-				{ name: "backMode", title: "Cách hiển thị mặt sau", type: "string", options: { list: [
-					{ title: "Nhìn xuyên mica", value: "through-acrylic" }, { title: "Lót trắng", value: "white" },
-					{ title: "Lật ảnh mặt trước", value: "mirror-front" }, { title: "Ảnh riêng", value: "custom" }, { title: "Màu vật liệu", value: "material" },
-				] }, validation: (Rule) => Rule.required().valid("through-acrylic", "white", "mirror-front", "custom", "material") },
-				{ name: "front", title: "Mặt trước", type: "object", fields: IMAGE_FACE_FIELDS },
-				{ name: "backCustom", title: "Ảnh mặt sau riêng", type: "object", hidden: ({ parent }) => parent?.backMode !== "custom", fields: IMAGE_FACE_FIELDS },
-				{ name: "material", title: "Vật liệu", type: "object", fields: [
-					{ name: "edge", title: "Cạnh", type: "string", options: { list: [{ title: "Đánh bóng", value: "polished" }, { title: "Tự nhiên", value: "natural" }] }, validation: (Rule) => Rule.required().valid("polished", "natural") },
-					{ name: "thicknessMm", title: "Độ dày (mm)", type: "number", options: { list: [2, 3, 5].map((value) => ({ title: `${value} mm`, value })) }, validation: (Rule) => Rule.required().valid(2, 3, 5) },
-					{ name: "sheen", title: "Độ bóng", type: "number", validation: (Rule) => Rule.required().min(0).max(1) },
-				] },
+				{
+					name: "printSides",
+					title: "Số mặt in",
+					type: "number",
+					fieldset: "specs",
+					options: { list: PRINT_SIDE_OPTIONS },
+				},
+				{
+					name: "backMode",
+					title: "Cách hiển thị mặt sau",
+					type: "string",
+					fieldset: "specs",
+					options: { list: BACK_MODE_OPTIONS },
+				},
+				{
+					name: "shape",
+					title: "Hình dạng",
+					type: "object",
+					fieldset: "cutting",
+					options: { collapsible: false },
+					fields: [
+						{
+							name: "type",
+							title: "Kiểu tạo hình",
+							type: "string",
+							options: { list: SHAPE_TYPE_OPTIONS, layout: "radio" },
+						},
+						{
+							name: "frameId",
+							title: "Khung",
+							type: "string",
+							options: { list: FRAME_OPTIONS },
+							hidden: ({ parent }) => parent?.type !== "frame",
+						},
+						{
+							name: "paddingMm",
+							title: "Khoảng viền cắt (mm)",
+							type: "number",
+							hidden: true,
+						},
+						{
+							name: "smoothness",
+							title: "Độ mượt đường cắt",
+							type: "number",
+							hidden: true,
+						},
+					],
+				},
+				{
+					name: "cutBorderPx",
+					title: "Viền cắt ảnh (px)",
+					type: "number",
+					fieldset: "cutting",
+				},
+				{
+					name: "front",
+					title: "File in Mặt trước",
+					type: "object",
+					options: { collapsible: true, collapsed: false },
+					fields: IMAGE_FACE_FIELDS,
+				},
+				{
+					name: "backCustom",
+					title: "File in Mặt sau riêng",
+					type: "object",
+					hidden: ({ parent }) => parent?.backMode !== "custom",
+					options: { collapsible: true, collapsed: false },
+					fields: IMAGE_FACE_FIELDS,
+				},
+				{
+					name: "version",
+					title: "Phiên bản cấu hình",
+					type: "number",
+					hidden: true,
+				},
 			],
 		},
-		// Deprecated fields remain hidden to support reading legacy documents and
-		// to prevent Studio from presenting the same values twice.
-		{ name: "configVersion", title: "Config Version (cũ)", type: "number", fieldset: "legacy", hidden: true, readOnly: true },
-		{ name: "frontImage", title: "Ảnh mặt trước (cũ)", type: "image", fieldset: "legacy", hidden: true, readOnly: true },
-		{ name: "backImage", title: "Ảnh mặt sau (cũ)", type: "image", fieldset: "legacy", hidden: true, readOnly: true },
-		{ name: "createdAt", title: "Ngày tạo (cũ)", type: "datetime", fieldset: "legacy", hidden: true, readOnly: true },
-		{ name: "requestId", title: "Request ID (cũ)", type: "string", fieldset: "legacy", hidden: true, readOnly: true },
-		{ name: "requestFingerprint", title: "Request fingerprint (cũ)", type: "string", fieldset: "legacy", hidden: true, readOnly: true },
 	],
 	preview: {
-		select: { shapeType: "config.shape.type", frameId: "config.shape.frameId", media: "config.front.image", createdAt: "_createdAt" },
-		prepare: ({ shapeType, frameId, media, createdAt }) => ({
-			title: shapeType === "die-cut" ? "Móc khóa · Cắt theo ảnh" : `Móc khóa · ${FRAME_OPTIONS.find((item) => item.value === frameId)?.title || "Thiết kế"}`,
-			subtitle: createdAt ? new Date(createdAt).toLocaleString("vi-VN") : "Snapshot thiết kế",
-			media,
-		}),
+		select: {
+			shapeType: "config.shape.type",
+			frameId: "config.shape.frameId",
+			sizeCm: "config.sizeCm",
+			acrylicId: "config.acrylicId",
+			thicknessMm: "config.material.thicknessMm",
+			printSides: "config.printSides",
+			frontImage: "config.front.image",
+			frontProcessedImage: "config.front.processedImage",
+			useProcessed: "config.front.useProcessed",
+			createdAt: "_createdAt",
+		},
+		prepare: ({
+			shapeType,
+			frameId,
+			sizeCm,
+			acrylicId,
+			thicknessMm,
+			printSides,
+			frontImage,
+			frontProcessedImage,
+			useProcessed,
+			createdAt,
+		}) => {
+			const frameTitle = FRAME_OPTIONS.find((item) => item.value === frameId)?.title || "Thiết kế";
+			const acrylicTitle = ACRYLIC_OPTIONS.find((item) => item.value === acrylicId)?.title || acrylicId;
+			const subtitleParts = [
+				sizeCm ? `${sizeCm}cm` : null,
+				acrylicTitle || null,
+				thicknessMm ? `${thicknessMm}mm` : null,
+				printSides ? `${printSides} mặt` : null,
+				createdAt ? new Date(createdAt).toLocaleString("vi-VN") : null,
+			].filter(Boolean);
+			return {
+				title: shapeType === "die-cut" ? "Móc khóa · Cắt theo ảnh" : `Móc khóa · ${frameTitle}`,
+				subtitle: subtitleParts.length ? subtitleParts.join(" · ") : "Snapshot thiết kế",
+				media: useProcessed && frontProcessedImage ? frontProcessedImage : frontImage,
+			};
+		},
 	},
 	orderings: [{ name: "createdAtDesc", title: "Mới nhất", by: [{ field: "_createdAt", direction: "desc" }] }],
 };
