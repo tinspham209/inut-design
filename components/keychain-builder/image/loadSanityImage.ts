@@ -1,4 +1,9 @@
 const imageCache = new Map<string, Promise<HTMLImageElement>>();
+
+export function evictCachedSanityImage(url?: string): void {
+	if (url) imageCache.delete(url);
+}
+
 export async function loadSanityImage(url: string): Promise<HTMLImageElement> {
 	if (typeof window === "undefined") throw new Error("Ảnh chỉ tải được trong trình duyệt");
 	const cached = imageCache.get(url);

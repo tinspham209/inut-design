@@ -5,8 +5,6 @@ import { FRAMES } from "@/data/keychain/catalog";
 import { Preview2D } from "@/components/keychain-builder/preview/Preview2D";
 import { Preview3DLoading } from "@/components/keychain-builder/preview/Preview3DLoading";
 import { useKeychainState } from "@/components/keychain-builder/hooks/useKeychainState";
-import { useImageUpload } from "@/components/keychain-builder/hooks/useImageUpload";
-import { useBackImage } from "@/components/keychain-builder/hooks/useBackImage";
 import { BackControls } from "@/components/keychain-builder/controls/BackControls";
 import { OpaqueAcrylicDialog } from "@/components/keychain-builder/controls/OpaqueAcrylicDialog";
 import { AppearanceControls } from "@/components/keychain-builder/controls/AppearanceControls";
@@ -30,9 +28,16 @@ import {
 	type BackgroundRemovalFace,
 } from "@/components/keychain-builder/hooks/useBackgroundRemoval";
 import { getFaceImageUrl } from "@/components/keychain-builder/image/imageFace";
-import { getExportImageIssue } from "@/components/keychain-builder/image/exportReadiness";
+import { getDraftExportImageIssue } from "@/components/keychain-builder/image/exportReadiness";
+import {
+	createLocalMediaStore,
+	readKeychainSourceBlob,
+	resolveConfigForExport,
+	validateAndRegisterLocalImage,
+	type LocalMediaStore,
+} from "@/components/keychain-builder/image/deferredUpload";
 import { removeSolidBackground } from "@/components/keychain-builder/image/removeSolidBackground";
-import { uploadKeychainImage } from "@/api-client/keychain";
+import type { KeychainAction } from "@/components/keychain-builder/types";
 import dynamic from "next/dynamic";
 
 const LazyPreview3D = dynamic(
@@ -53,9 +58,13 @@ export function KeychainBuilder() {
 	const [config, dispatch, session] = useKeychainState();
 	const configRef = useRef(config);
 	configRef.current = config;
-	const localImageUrls = useRef<{ front?: string; backCustom?: string; dieCutProcessed?: string }>(
-		{}
-	);
+	const mediaStoreRef = useRef<LocalMediaStore | null>(null);
+	if (!mediaStoreRef.current) mediaStoreRef.current = createLocalMediaStore();
+	const mediaStore = mediaStoreRef.current;
+	const faceSelectionRevisions = useRef<{ front: number; backCustom: number }>({
+		front: 0,
+		backCustom: 0,
+	});
 	const [dieCutSource, setDieCutSource] = useState<{
 		status: "ready" | "processing" | "error";
 		sourceUrl?: string;
@@ -78,7 +87,7 @@ export function KeychainBuilder() {
 	const dieCutReady =
 		config.shape.type === "frame" ||
 		(dieCut.status === "ready" && dieCut.revision === session.revisions.geometry);
-	const dieCutExportReady = dieCutReady && !localImageUrls.current.dieCutProcessed;
+	const dieCutExportReady = dieCutReady;
 	const frameOverride = useMemo(
 		() =>
 			config.shape.type === "die-cut" && dieCutReady && dieCut.geometry
@@ -109,40 +118,42 @@ export function KeychainBuilder() {
 		"clear"
 	> | null>(null);
 	const {
-		upload,
-		cancel: cancelUpload,
-		status: uploadStatus,
-		error: uploadError,
-	} = useImageUpload();
-	const {
-		upload: uploadBackImage,
-		cancel: cancelBackUpload,
-		status: backUploadStatus,
-		error: backUploadError,
-	} = useBackImage();
-	const {
 		states: backgroundRemovalStates,
 		remove: removeBackground,
 		cancel: cancelBackgroundRemoval,
-	} = useBackgroundRemoval();
+	} = useBackgroundRemoval(mediaStore);
 	const frontRemovalStatus = backgroundRemovalStates.front.status;
 	const frontRemovalError = backgroundRemovalStates.front.error;
 	const backRemovalStatus = backgroundRemovalStates.backCustom.status;
 	const backRemovalError = backgroundRemovalStates.backCustom.error;
 	const backgroundRemovalEnabled =
 		process.env.NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED === "true";
-	const uploadOrProcessingBusy = uploadStatus === "uploading" || backUploadStatus === "uploading" ||
-		[frontRemovalStatus, backRemovalStatus].some((status) => status === "processing" || status === "uploading") ||
+	const uploadOrProcessingBusy =
+		[frontRemovalStatus, backRemovalStatus].some((status) => status === "processing") ||
 		dieCutSourceStatus === "processing";
-	const exportImageIssue = getExportImageIssue(config);
+	const exportImageIssue = getDraftExportImageIssue(config, (url) => mediaStore.has(url));
 	const exportReady = dieCutExportReady && !uploadOrProcessingBusy && !exportImageIssue;
 	const [exportOpen, setExportOpen] = useState(false);
 	const {
 		exportDesign,
+		seedSnapshot,
 		status: exportStatus,
 		error: exportError,
 		link: exportLink,
-	} = useExportDesign();
+	} = useExportDesign(session.revisions.config);
+	const dispatchAction = useCallback(
+		(action: KeychainAction) => {
+			if (action.type === "reset") {
+				faceSelectionRevisions.current.front += 1;
+				faceSelectionRevisions.current.backCustom += 1;
+				cancelBackgroundRemoval("front");
+				cancelBackgroundRemoval("backCustom");
+				mediaStore.clear();
+			}
+			dispatch(action);
+		},
+		[cancelBackgroundRemoval, dispatch, mediaStore]
+	);
 	const imageUrl = getFaceImageUrl(config.front) || null;
 	const onRing = (ringId: string) => {
 		dispatch({ type: "select-ring", ringId });
@@ -157,8 +168,17 @@ export function KeychainBuilder() {
 		trackKeychainAction("keychain_acrylic_selected", { acrylic_id: acrylicId });
 	};
 	useEffect(() => {
-		if (router.isReady && typeof designId === "string") void load(designId, dispatch);
-	}, [designId, dispatch, load, router.isReady]);
+		if (router.isReady && typeof designId === "string") {
+			void load(designId, dispatch, (loadedId, loadedConfig) => {
+				faceSelectionRevisions.current.front += 1;
+				faceSelectionRevisions.current.backCustom += 1;
+				cancelBackgroundRemoval("front");
+				cancelBackgroundRemoval("backCustom");
+				mediaStore.clear();
+				seedSnapshot(loadedId, loadedConfig);
+			});
+		}
+	}, [cancelBackgroundRemoval, designId, dispatch, load, mediaStore, router.isReady, seedSnapshot]);
 	useEffect(() => {
 		if (config.shape.type !== "die-cut") {
 			setDieCutSource({ status: "ready" });
@@ -178,11 +198,7 @@ export function KeychainBuilder() {
 		setDieCutSource({ status: "processing", sourceUrl });
 		void (async () => {
 			try {
-				const response = await fetch(sourceUrl, { mode: "cors", credentials: "omit" });
-				if (!response.ok) throw new Error("Không tải được ảnh để tách nền. Hãy thử lại.");
-				const source = await response.blob();
-				if (!source.size || source.size > 10 * 1024 * 1024)
-					throw new Error("Ảnh không hợp lệ hoặc vượt quá 10 MB.");
+				const source = await readKeychainSourceBlob(sourceUrl, mediaStore);
 				const processed = await removeSolidBackground(source);
 				if (
 					!active ||
@@ -194,42 +210,25 @@ export function KeychainBuilder() {
 					setDieCutSource({ status: "ready", sourceUrl });
 					return;
 				}
-				const localUrl = URL.createObjectURL(processed);
-				if (localImageUrls.current.dieCutProcessed)
-					URL.revokeObjectURL(localImageUrls.current.dieCutProcessed);
-				localImageUrls.current.dieCutProcessed = localUrl;
+				const localUrl = mediaStore.register(
+					processed,
+					"keychain-front-background-removed.webp"
+				);
+				const previousProcessedUrl = configRef.current.front.processedUrl;
 				dispatch({
 					type: "set-face",
 					face: "front",
-					value: { ...configRef.current.front, processedUrl: localUrl, useProcessed: true },
+					value: {
+						...configRef.current.front,
+						processedImage: undefined,
+						processedUrl: localUrl,
+						useProcessed: true,
+					},
 				});
+				if (previousProcessedUrl && previousProcessedUrl !== localUrl) {
+					mediaStore.revoke(previousProcessedUrl);
+				}
 				setDieCutSource({ status: "ready", sourceUrl });
-				const processedFile = new File([processed], "keychain-front-background-removed.webp", {
-					type: "image/webp",
-				});
-				void uploadKeychainImage(processedFile)
-					.then((uploaded) => {
-						if (configRef.current.front.processedUrl !== localUrl) return;
-						dispatch({
-							type: "set-face",
-							face: "front",
-							value: {
-								...configRef.current.front,
-								processedImage: uploaded.image,
-								processedUrl: uploaded.url,
-								useProcessed: true,
-							},
-						});
-						if (localImageUrls.current.dieCutProcessed === localUrl)
-							localImageUrls.current.dieCutProcessed = undefined;
-						URL.revokeObjectURL(localUrl);
-					})
-					.catch(() =>
-						notify(
-							"Đường cắt đã sẵn sàng để xem trước, nhưng ảnh tách nền chưa lưu được. Hãy tải lại ảnh trước khi xuất.",
-							"warning"
-						)
-					);
 			} catch (reason) {
 				if (!active || configRef.current.front.url !== sourceUrl) return;
 				const message = reason instanceof Error ? reason.message : "Không thể tách nền ảnh.";
@@ -240,13 +239,7 @@ export function KeychainBuilder() {
 		return () => {
 			active = false;
 		};
-	}, [config.shape.type, config.front.url, dispatch, notify]);
-	useEffect(() => {
-		if (uploadError) notify(uploadError, "error");
-	}, [notify, uploadError]);
-	useEffect(() => {
-		if (backUploadError) notify(backUploadError, "error");
-	}, [backUploadError, notify]);
+	}, [config.shape.type, config.front.url, dispatch, mediaStore, notify]);
 	useEffect(() => {
 		if (exportError) notify(exportError, "error");
 	}, [exportError, notify]);
@@ -289,120 +282,108 @@ export function KeychainBuilder() {
 	}, [cancelBackgroundRemoval, config.backCustom?.url]);
 	useEffect(
 		() => () => {
+			faceSelectionRevisions.current.front += 1;
+			faceSelectionRevisions.current.backCustom += 1;
 			cancelBackgroundRemoval("front");
 			cancelBackgroundRemoval("backCustom");
-			cancelUpload();
-			cancelBackUpload();
-			Object.values(localImageUrls.current).forEach((url) => {
-				if (url) URL.revokeObjectURL(url);
-			});
+			mediaStore.clear();
 		},
-		[cancelBackUpload, cancelBackgroundRemoval, cancelUpload]
+		[cancelBackgroundRemoval, mediaStore]
 	);
-	const onImage = (file?: File) => {
+	const selectLocalFaceImage = async (face: "front" | "backCustom", file?: File) => {
 		if (!file) return;
-		cancelBackgroundRemoval("front");
-		if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
-			notify("Chọn ảnh PNG, JPEG hoặc WebP tối đa 10 MB.", "error");
-			return;
-		}
-		const url = URL.createObjectURL(file);
-		if (localImageUrls.current.front) URL.revokeObjectURL(localImageUrls.current.front);
-		localImageUrls.current.front = url;
-		dispatch({ type: "set-face", face: "front", value: { url, transform: defaultImageTransform } });
-		void upload(file).then((face) => {
-			if (localImageUrls.current.front !== url) return;
-			if (face) {
-				const currentFront = configRef.current.front;
-				dispatch({
-					type: "set-face",
-					face: "front",
-					value: {
-						...face,
-						processedImage: currentFront.processedImage,
-						processedUrl: currentFront.processedUrl,
-						useProcessed: currentFront.useProcessed,
-						transform: currentFront.transform,
-					},
-				});
-				localImageUrls.current.front = undefined;
-				URL.revokeObjectURL(url);
-				trackKeychainAction("keychain_image_upload", { result: "success" });
-			} else trackKeychainAction("keychain_image_upload", { result: "error" });
-		});
-	};
-	const onBackImage = (file?: File) => {
-		if (!file) return;
-		if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
-			notify("Chọn ảnh PNG, JPEG hoặc WebP tối đa 10 MB.", "error");
-			return;
-		}
-		cancelBackgroundRemoval("backCustom");
-		const url = URL.createObjectURL(file);
-		if (localImageUrls.current.backCustom) URL.revokeObjectURL(localImageUrls.current.backCustom);
-		localImageUrls.current.backCustom = url;
-		dispatch({
-			type: "set-face",
-			face: "backCustom",
-			value: { url, transform: defaultImageTransform },
-		});
-		void uploadBackImage(file).then((face) => {
-			if (localImageUrls.current.backCustom !== url || !face) return;
+		const revision = ++faceSelectionRevisions.current[face];
+		cancelBackgroundRemoval(face);
+		const analyticsName = face === "front" ? "keychain_image_upload" : "keychain_custom_back";
+		try {
+			const { url } = await validateAndRegisterLocalImage(file, mediaStore);
+			if (faceSelectionRevisions.current[face] !== revision) {
+				mediaStore.revoke(url);
+				return;
+			}
+			const previousFace = face === "front" ? configRef.current.front : configRef.current.backCustom;
 			dispatch({
 				type: "set-face",
-				face: "backCustom",
-				value: {
-					...face,
-					transform: configRef.current.backCustom?.transform || defaultImageTransform,
-				},
+				face,
+				value: { url, transform: defaultImageTransform },
 			});
-			localImageUrls.current.backCustom = undefined;
-			URL.revokeObjectURL(url);
-			trackKeychainAction("keychain_custom_back", { result: "success" });
-		});
+			if (previousFace?.url && previousFace.url !== url) {
+				mediaStore.revoke(previousFace.url);
+			}
+			if (previousFace?.processedUrl && previousFace.processedUrl !== url) {
+				mediaStore.revoke(previousFace.processedUrl);
+			}
+			trackKeychainAction(analyticsName, { result: "success" });
+		} catch (reason) {
+			if (faceSelectionRevisions.current[face] !== revision) return;
+			const message =
+				reason instanceof Error ? reason.message : "Chọn ảnh PNG, JPEG hoặc WebP tối đa 10 MB.";
+			notify(message, "error");
+			trackKeychainAction(analyticsName, { result: "error" });
+		}
+	};
+	const onImage = (file?: File) => {
+		void selectLocalFaceImage("front", file);
+	};
+	const onBackImage = (file?: File) => {
+		void selectLocalFaceImage("backCustom", file);
 	};
 	const removeBackImage = () => {
-		cancelBackUpload();
+		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("backCustom");
-		if (localImageUrls.current.backCustom) URL.revokeObjectURL(localImageUrls.current.backCustom);
-		localImageUrls.current.backCustom = undefined;
+		const previous = configRef.current.backCustom;
 		dispatch({ type: "set-face", face: "backCustom", value: { transform: defaultImageTransform } });
+		mediaStore.revoke(previous?.url);
+		mediaStore.revoke(previous?.processedUrl);
 	};
 	const removeFrontImage = () => {
-		cancelUpload();
+		faceSelectionRevisions.current.front += 1;
 		cancelBackgroundRemoval("front");
-		if (localImageUrls.current.front) URL.revokeObjectURL(localImageUrls.current.front);
-		if (localImageUrls.current.dieCutProcessed)
-			URL.revokeObjectURL(localImageUrls.current.dieCutProcessed);
-		localImageUrls.current.front = undefined;
-		localImageUrls.current.dieCutProcessed = undefined;
-		dispatch({ type: "set-face", face: "front", value: { transform: config.front.transform } });
+		const previous = configRef.current.front;
+		dispatch({
+			type: "set-face",
+			face: "front",
+			value: { transform: configRef.current.front.transform },
+		});
+		mediaStore.revoke(previous?.url);
+		mediaStore.revoke(previous?.processedUrl);
 	};
 	const removeFaceBackground = async (face: BackgroundRemovalFace) => {
 		const value = face === "front" ? config.front : config.backCustom;
 		const processed = await removeBackground(face, value?.url);
 		if (processed && value) {
+			const latest = face === "front" ? configRef.current.front : configRef.current.backCustom;
+			if (!latest || latest.url !== value.url) {
+				mediaStore.revoke(processed.url);
+				return;
+			}
+			const previousProcessedUrl = latest.processedUrl;
 			dispatch({
 				type: "set-face",
 				face,
 				value: {
-					...value,
-					processedImage: processed.image,
+					...latest,
+					processedImage: undefined,
 					processedUrl: processed.url,
 					useProcessed: true,
 				},
 			});
+			if (previousProcessedUrl && previousProcessedUrl !== processed.url) {
+				mediaStore.revoke(previousProcessedUrl);
+			}
 			trackKeychainAction("keychain_background_removal", { result: "success" });
-		} else if (processed === null && value?.url)
+		} else if (processed === null && value?.url) {
 			trackKeychainAction("keychain_background_removal", { result: "error" });
+		}
 	};
 	const selectFaceSource = (face: BackgroundRemovalFace, useProcessed: boolean) => {
 		const value = face === "front" ? config.front : config.backCustom;
-		if (value?.processedImage && value.processedUrl)
+		if (value?.processedUrl) {
 			dispatch({ type: "set-face", face, value: { ...value, useProcessed } });
+		}
 	};
 	const getExportInputs = useCallback(async () => {
-		if (!exportReady) throw new Error("Hoàn tất tải ảnh mặt trước và mặt sau trước khi xuất.");
+		if (!exportReady) throw new Error("Chọn ảnh hợp lệ cho mặt trước và mặt sau trước khi xuất.");
 		const selectedFrameId = config.shape.type === "frame" ? config.shape.frameId : undefined;
 		const frameRecord = selectedFrameId
 			? FRAMES.find((item) => item.id === selectedFrameId)
@@ -426,14 +407,23 @@ export function KeychainBuilder() {
 	);
 	const onExport = async (scope: PngScope, scale: PngScale) => {
 		if (!exportReady) {
-			notify(exportImageIssue === "local" ? "Ảnh vẫn còn dữ liệu tạm trên thiết bị. Hãy chờ tải ảnh lên hoàn tất." : "Hoàn tất tải ảnh mặt trước và mặt sau trước khi xuất.", "warning");
+			notify(
+				exportImageIssue === "missing"
+					? "Chọn ảnh mặt trước và mặt sau trước khi xuất."
+					: "Đợi xử lý ảnh và đường cắt hoàn tất trước khi xuất.",
+				"warning"
+			);
 			return;
 		}
 		try {
-			await exportDesign(config, async () => {
-				const { frame, image } = await getExportInputs();
-				return renderShowcasePng(frame, config, image, scale, scope, session.view);
-			});
+			await exportDesign(
+				config,
+				async () => {
+					const { frame, image } = await getExportInputs();
+					return renderShowcasePng(frame, config, image, scale, scope, session.view);
+				},
+				(draft) => resolveConfigForExport(draft, mediaStore)
+			);
 			trackKeychainAction("keychain_export", { variant: scope, scale, result: "success" });
 		} catch {
 			trackKeychainAction("keychain_export", { variant: scope, scale, result: "error" });
@@ -521,7 +511,7 @@ export function KeychainBuilder() {
 										trackKeychainAction("keychain_view_change", { mode: "3d" });
 									}}
 									dispatch={(action) => {
-										dispatch(action);
+										dispatchAction(action);
 										if (action.type === "set-view")
 											trackKeychainAction("keychain_view_change", { mode: "2d" });
 									}}
@@ -530,7 +520,7 @@ export function KeychainBuilder() {
 								<LazyPreview3D
 									config={config}
 									view={session.view}
-									dispatch={dispatch}
+									dispatch={dispatchAction}
 									onNotify={notifyPreviewError}
 									frameOverride={frameOverride}
 									geometryStatus={dieCut.status}
@@ -598,12 +588,11 @@ export function KeychainBuilder() {
 									imageUrl={imageUrl}
 									onSelect={onImage}
 									onRemove={removeFrontImage}
-									onValidationError={(message) => notify(message, "error")}
 								/>
 								<RemoveBackground
 									label="mặt trước"
-									hasImage={Boolean(config.front.image)}
-									hasProcessed={Boolean(config.front.processedUrl && config.front.processedImage)}
+									hasImage={Boolean(config.front.url)}
+									hasProcessed={Boolean(config.front.processedUrl)}
 									useProcessed={config.front.useProcessed}
 									enabled={backgroundRemovalEnabled}
 									state={backgroundRemovalStates.front}
@@ -616,11 +605,9 @@ export function KeychainBuilder() {
 								<BackControls
 									acrylicId={config.acrylicId}
 									backMode={config.backMode}
-					face={config.backCustom}
+									face={config.backCustom}
 									hasCustomImage={Boolean(config.backCustom?.url)}
-					frameAspect={backFrameAspect}
-					uploadStatus={backUploadStatus}
-					uploadError={backUploadError}
+									frameAspect={backFrameAspect}
 									onModeChange={(backMode) => {
 										dispatch({ type: "set-back-mode", backMode });
 										trackKeychainAction("keychain_back_mode", {
@@ -629,15 +616,13 @@ export function KeychainBuilder() {
 										});
 									}}
 									onUpload={onBackImage}
-					onDiscard={removeBackImage}
+									onDiscard={removeBackImage}
 								/>
 								{config.backCustom?.url && (
 									<RemoveBackground
 										label="mặt sau"
-										hasImage={Boolean(config.backCustom.image)}
-										hasProcessed={Boolean(
-											config.backCustom.processedUrl && config.backCustom.processedImage
-										)}
+										hasImage={Boolean(config.backCustom.url)}
+										hasProcessed={Boolean(config.backCustom.processedUrl)}
 										useProcessed={config.backCustom.useProcessed}
 										enabled={backgroundRemovalEnabled}
 										state={backgroundRemovalStates.backCustom}
@@ -702,7 +687,13 @@ export function KeychainBuilder() {
 				<ExportDialog
 					open={exportOpen}
 					busy={exportStatus === "pending" || uploadOrProcessingBusy}
-					error={!exportReady ? (exportImageIssue ? "Cần có ảnh Sanity đã tải xong cho mặt đang dùng trước khi xuất." : "Đợi tải ảnh và xử lý đường cắt hoàn tất trước khi xuất.") : exportError}
+					error={
+						!exportReady
+							? exportImageIssue
+								? "Cần chọn ảnh hợp lệ cho mặt đang dùng trước khi xuất."
+								: "Đợi xử lý ảnh và đường cắt hoàn tất trước khi xuất."
+							: exportError
+					}
 					link={exportLink}
 					onClose={() => setExportOpen(false)}
 					onExport={(scope, scale) => void onExport(scope, scale)}

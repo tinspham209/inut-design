@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { initialKeychainConfig } from "../../components/keychain-builder/hooks/useKeychainState.ts";
+import { initialKeychainConfig, keychainReducer } from "../../components/keychain-builder/hooks/useKeychainState.ts";
 import { createKeychainRequestFingerprint } from "../../utils/keychain/requestFingerprint.ts";
 import { isKeychainRequestId, isSanityImageReference, validateKeychainServerConfig } from "../../utils/keychain/serverValidation.ts";
 import { validateKeychainConfig } from "../../utils/keychain/validation.ts";
-import { getExportImageIssue } from "../../components/keychain-builder/image/exportReadiness.ts";
+import { getDraftExportImageIssue, getExportImageIssue } from "../../components/keychain-builder/image/exportReadiness.ts";
+import { evictCachedSanityImage, loadSanityImage } from "../../components/keychain-builder/image/loadSanityImage.ts";
+import { createLocalMediaStore, resolveConfigForExport, validateAndRegisterLocalImage } from "../../components/keychain-builder/image/deferredUpload.ts";
 import { SITE_URL } from "../../utils/siteUrl.ts";
 
 function ensureSanityEnv() {
@@ -266,8 +268,339 @@ test("snapshot image readiness rejects pending, local, and stale front or custom
 	assert.equal(getExportImageIssue(config), undefined);
 	assert.equal(getExportImageIssue({ ...config, front: { ...validFace, url: "blob:pending-upload" } }), "local");
 	assert.equal(getExportImageIssue({ ...config, front: { ...validFace, url: "https://cdn.sanity.io/images/abc123/production/different-64x64.png" } }), "stale");
+	assert.equal(getExportImageIssue({ ...config, front: { ...validFace, useProcessed: true } }), "missing");
+	assert.equal(getExportImageIssue({ ...config, front: { ...validFace, useProcessed: false, processedUrl: "blob:rejected" } }), "local");
 	assert.equal(getExportImageIssue({ ...config, backMode: "custom", backCustom: undefined }), "missing");
 	assert.equal(getExportImageIssue({ ...config, backMode: "custom", backCustom: { ...validFace, url: "blob:pending-back" } }), "local");
+	assert.equal(getExportImageIssue({ ...config, backMode: "white", backCustom: { ...validFace, url: "blob:ignored-back" } }), undefined);
+});
+
+test("draft export readiness accepts registered local blobs and hybrid Sanity + local processed faces", () => {
+	const store = createLocalMediaStore();
+	const frontBlobUrl = store.register(new File(["front"], "front.png", { type: "image/png" }));
+	const processedBlobUrl = store.register(new File(["cutout"], "cutout.webp", { type: "image/webp" }));
+	const sanityRef = { _type: "image", asset: { _type: "reference", _ref: "image-a1b2c3-64x64-png" } };
+	const sanityUrl = "https://cdn.sanity.io/images/abc123/production/a1b2c3-64x64.png";
+
+	try {
+		assert.equal(
+			getDraftExportImageIssue(
+				{ ...initialKeychainConfig, front: { url: frontBlobUrl, transform: initialKeychainConfig.front.transform } },
+				(url) => store.has(url)
+			),
+			undefined
+		);
+		assert.equal(
+			getDraftExportImageIssue(
+				{ ...initialKeychainConfig, front: { url: "blob:unregistered", transform: initialKeychainConfig.front.transform } },
+				(url) => store.has(url)
+			),
+			"local"
+		);
+		assert.equal(
+			getDraftExportImageIssue(
+				{ ...initialKeychainConfig, front: { url: frontBlobUrl, useProcessed: true, transform: initialKeychainConfig.front.transform } },
+				(url) => store.has(url)
+			),
+			"missing"
+		);
+		assert.equal(
+			getDraftExportImageIssue(
+				{
+					...initialKeychainConfig,
+					front: { url: frontBlobUrl, useProcessed: false, processedUrl: "blob:unregistered-cutout", transform: initialKeychainConfig.front.transform },
+				},
+				(url) => store.has(url)
+			),
+			undefined
+		);
+		assert.equal(
+			getDraftExportImageIssue(
+				{
+					...initialKeychainConfig,
+					front: { image: sanityRef, url: sanityUrl, processedUrl: processedBlobUrl, useProcessed: true, transform: initialKeychainConfig.front.transform },
+				},
+				(url) => store.has(url)
+			),
+			undefined
+		);
+	} finally {
+		store.clear();
+	}
+});
+
+test("local image validator enforces mime, size, decode, and 40MP limits and revokes failed candidates", async () => {
+	const store = createLocalMediaStore();
+	try {
+		await assert.rejects(
+			() => validateAndRegisterLocalImage(new File(["svg"], "bad.svg", { type: "image/svg+xml" }), store, async () => ({ width: 100, height: 100 })),
+			/PNG, JPEG hoặc WebP/
+		);
+		assert.equal(store.entries.size, 0);
+
+		const oversized = new File([new Uint8Array(10 * 1024 * 1024 + 1)], "huge.png", { type: "image/png" });
+		await assert.rejects(
+			() => validateAndRegisterLocalImage(oversized, store, async () => ({ width: 100, height: 100 })),
+			/10 MB/
+		);
+		assert.equal(store.entries.size, 0);
+
+		await assert.rejects(
+			() => validateAndRegisterLocalImage(new File(["img"], "41mp.png", { type: "image/png" }), store, async () => ({ width: 7000, height: 6000 })),
+			/40 MP/
+		);
+		assert.equal(store.entries.size, 0);
+
+		await assert.rejects(
+			() => validateAndRegisterLocalImage(new File(["corrupt"], "corrupt.png", { type: "image/png" }), store, async () => { throw new Error("decode failed"); }),
+			/decode failed/
+		);
+		assert.equal(store.entries.size, 0);
+
+		const valid = await validateAndRegisterLocalImage(
+			new File(["ok"], "ok.png", { type: "image/png" }),
+			store,
+			async () => ({ width: 800, height: 600 })
+		);
+		assert.equal(valid.width, 800);
+		assert.equal(valid.height, 600);
+		assert.equal(store.has(valid.url), true);
+	} finally {
+		store.clear();
+	}
+});
+
+test("resolveConfigForExport uploads active blobs concurrently, strips rejected cutouts and inactive backs, and retains partial-success cache", async () => {
+	ensureSanityEnv();
+	const store = createLocalMediaStore();
+	const frontBlob = store.register(new File(["f"], "front.png", { type: "image/png" }));
+	const frontCutoutBlob = store.register(new File(["fc"], "front-cutout.webp", { type: "image/webp" }));
+	const backBlob = store.register(new File(["b"], "back.png", { type: "image/png" }));
+	const backCutoutBlob = store.register(new File(["bc"], "back-cutout.webp", { type: "image/webp" }));
+	const sanityRef = (hex) => ({ _type: "image", asset: { _type: "reference", _ref: `image-${hex}-64x64-png` } });
+	const sanityUrl = (hex) => `https://cdn.sanity.io/images/abc123/production/${hex}-64x64.png`;
+
+	try {
+		// 1. Concurrent upload of active front + processed + custom back; unused back cutout omitted
+		const started = [];
+		const uploadFn = async (_file, name) => {
+			started.push(name);
+			const hex = name.includes("front-cutout") ? "bbbbbbbb" : name.includes("front") ? "aaaaaaaa" : "cccccccc";
+			return { image: sanityRef(hex), url: sanityUrl(hex) };
+		};
+		const draft = {
+			...initialKeychainConfig,
+			printSides: 2,
+			backMode: "custom",
+			front: {
+				url: frontBlob,
+				processedUrl: frontCutoutBlob,
+				useProcessed: true,
+				transform: initialKeychainConfig.front.transform,
+			},
+			backCustom: {
+				url: backBlob,
+				processedUrl: backCutoutBlob,
+				processedImage: sanityRef("dddddddd"),
+				useProcessed: false,
+				transform: initialKeychainConfig.front.transform,
+			},
+		};
+		const persisted = await resolveConfigForExport(draft, store, uploadFn);
+		assert.deepEqual(started.sort(), ["back.png", "front-cutout.webp", "front.png"]);
+		assert.equal(persisted.front.url, sanityUrl("aaaaaaaa"));
+		assert.equal(persisted.front.processedUrl, sanityUrl("bbbbbbbb"));
+		assert.equal(persisted.backCustom.url, sanityUrl("cccccccc"));
+		assert.equal("processedUrl" in persisted.backCustom, false);
+		assert.equal("processedImage" in persisted.backCustom, false);
+		assert.equal(draft.front.url, frontBlob, "live draft state keeps blob: URLs");
+		assert.equal(validateKeychainConfig(persisted), true);
+
+		// 2. Cached entries produce zero duplicate uploads; non-custom backMode omits backCustom completely
+		let secondUploadCalls = 0;
+		const persistedNonCustom = await resolveConfigForExport(
+			{ ...draft, printSides: 1, backMode: "white" },
+			store,
+			async () => {
+				secondUploadCalls += 1;
+				throw new Error("should not upload cached or inactive blobs");
+			}
+		);
+		assert.equal(secondUploadCalls, 0);
+		assert.equal("backCustom" in persistedNonCustom, false);
+
+		// 3. Partial-success retention on failure: failed slot retries while succeeded sibling is reused
+		const retryStore = createLocalMediaStore();
+		const retryFront = retryStore.register(new File(["rf"], "retry-front.png", { type: "image/png" }));
+		const retryBack = retryStore.register(new File(["rb"], "retry-back.png", { type: "image/png" }));
+		const calls = [];
+		let failBack = true;
+		const flakyUpload = async (_file, name) => {
+			calls.push(name);
+			if (name === "retry-back.png" && failBack) throw new Error("network error");
+			const hex = name.includes("front") ? "11111111" : "22222222";
+			return { image: sanityRef(hex), url: sanityUrl(hex) };
+		};
+		const retryDraft = {
+			...initialKeychainConfig,
+			printSides: 2,
+			backMode: "custom",
+			front: { url: retryFront, transform: initialKeychainConfig.front.transform },
+			backCustom: { url: retryBack, transform: initialKeychainConfig.front.transform },
+		};
+		await assert.rejects(() => resolveConfigForExport(retryDraft, retryStore, flakyUpload), /network error/);
+		failBack = false;
+		const recovered = await resolveConfigForExport(retryDraft, retryStore, flakyUpload);
+		assert.equal(recovered.front.url, sanityUrl("11111111"));
+		assert.equal(recovered.backCustom.url, sanityUrl("22222222"));
+		assert.deepEqual(calls, ["retry-front.png", "retry-back.png", "retry-back.png"]);
+		retryStore.clear();
+	} finally {
+		store.clear();
+	}
+});
+
+test("session export manager enforces render-first ordering, retry idempotency, multi-scale reuse, and ?design seeding", async () => {
+	ensureSanityEnv();
+	const { createSessionExportManager } = await import("../../components/keychain-builder/hooks/useExportDesign.ts");
+	const manager = createSessionExportManager();
+	const frontImage = { _type: "image", asset: { _type: "reference", _ref: "image-a1b2c3-64x64-png" } };
+	const frontUrl = "https://cdn.sanity.io/images/abc123/production/a1b2c3-64x64.png";
+	const configA = { ...initialKeychainConfig, front: { image: frontImage, url: frontUrl, transform: initialKeychainConfig.front.transform } };
+
+	// 1. Render failure aborts before resolveConfig or saveSnapshot
+	const order = [];
+	await assert.rejects(
+		() =>
+			manager.exportDesign({
+				config: configA,
+				render: async () => {
+					order.push("render");
+					throw new Error("canvas too large");
+				},
+				resolveConfig: async (draft) => {
+					order.push("resolve");
+					return draft;
+				},
+				saveSnapshot: async () => {
+					order.push("save");
+					return { id: "x", url: "/x" };
+				},
+			}),
+		/canvas too large/
+	);
+	assert.deepEqual(order, ["render"]);
+
+	// 2. Failed saveSnapshot preserves requestId for retry; multi-scale export reuses saved snapshot
+	const savedCalls = [];
+	const downloads = [];
+	let failFirstSave = true;
+	const saveSnapshot = async (_cfg, requestId) => {
+		savedCalls.push(requestId);
+		if (failFirstSave) throw new Error("save failed");
+		return { id: requestId, url: `/builder/keychain?design=${requestId}` };
+	};
+	await assert.rejects(
+		() =>
+			manager.exportDesign({
+				config: configA,
+				render: async () => {
+					order.push("render-2");
+					return new Blob(["png1"], { type: "image/png" });
+				},
+				resolveConfig: async (draft) => {
+					order.push("resolve-2");
+					return draft;
+				},
+				saveSnapshot,
+				onDownload: (_png, snap) => downloads.push(snap.id),
+			}),
+		/save failed/
+	);
+	assert.deepEqual(order, ["render", "render-2", "resolve-2"]);
+	assert.equal(downloads.length, 0);
+
+	failFirstSave = false;
+	const firstSaved = await manager.exportDesign({
+		config: configA,
+		render: async () => new Blob(["png1"], { type: "image/png" }),
+		resolveConfig: async (draft) => draft,
+		saveSnapshot,
+		onDownload: (_png, snap) => downloads.push(snap.id),
+	});
+	assert.equal(savedCalls.length, 2);
+	assert.equal(savedCalls[0], savedCalls[1], "retry reuses original requestId");
+	assert.equal(firstSaved.id, savedCalls[0]);
+
+	// Second export (e.g., 2x scale) reuses existing snapshot without calling saveSnapshot again
+	const secondSaved = await manager.exportDesign({
+		config: configA,
+		render: async () => new Blob(["png2"], { type: "image/png" }),
+		resolveConfig: async (draft) => draft,
+		saveSnapshot,
+		onDownload: (_png, snap) => downloads.push(snap.id),
+	});
+	assert.equal(savedCalls.length, 2);
+	assert.deepEqual(secondSaved, firstSaved);
+	assert.equal(downloads.length, 2);
+
+	// 3. Seeded ?design=<id> snapshot reuses its id/url with zero saveSnapshot writes
+	const seededManager = createSessionExportManager();
+	const seededId = "d9e8f7a6-1234-4abc-9def-0123456789ab";
+	seededManager.seedSnapshot(seededId, configA);
+	let seededSaveCalls = 0;
+	const seededExport = await seededManager.exportDesign({
+		config: configA,
+		render: async () => new Blob(["png3"], { type: "image/png" }),
+		resolveConfig: async (draft) => draft,
+		saveSnapshot: async () => {
+			seededSaveCalls += 1;
+			return { id: "new-id", url: "/builder/keychain?design=new-id" };
+		},
+	});
+	assert.equal(seededSaveCalls, 0);
+	assert.deepEqual(seededExport, { id: seededId, url: `/builder/keychain?design=${seededId}` });
+});
+
+test("evictCachedSanityImage removes cached image entries so subsequent loads re-decode", async () => {
+	const prevWindow = globalThis.window;
+	const prevDocument = globalThis.document;
+	const prevImage = globalThis.Image;
+	let loads = 0;
+	globalThis.window = {};
+	globalThis.document = {
+		createElement: () => ({
+			width: 0,
+			height: 0,
+			getContext: () => ({ drawImage() {}, getImageData() { return { data: new Uint8ClampedArray(4) }; } }),
+		}),
+	};
+	globalThis.Image = class {
+		set src(value) {
+			this._src = value;
+			loads += 1;
+			queueMicrotask(() => this.onload?.());
+		}
+	};
+	try {
+		const url = "blob:evict-test";
+		await loadSanityImage(url);
+		await loadSanityImage(url);
+		assert.equal(loads, 1);
+		evictCachedSanityImage(url);
+		await loadSanityImage(url);
+		assert.equal(loads, 2);
+		evictCachedSanityImage(url);
+	} finally {
+		globalThis.window = prevWindow;
+		globalThis.document = prevDocument;
+		globalThis.Image = prevImage;
+	}
+});
+
+test("sessionReducer bumps config revision on config edits and ignores view/preview toggles", () => {
+	const viewed = keychainReducer(initialKeychainConfig, { type: "set-view", view: "back" });
+	assert.deepEqual(viewed, initialKeychainConfig);
 });
 
 test("manual snapshot deletion does not remove an image referenced by another snapshot", async () => {

@@ -24,7 +24,7 @@ export async function readKeychainSnapshot(id: string): Promise<{ id: string; co
 	return payload as { id: string; configVersion: number; config: unknown };
 }
 
-export async function uploadKeychainImage(file: File): Promise<KeychainUploadResponse> {
+export async function uploadKeychainImage(file: File | Blob, filename?: string): Promise<KeychainUploadResponse> {
 	if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error("Chỉ hỗ trợ ảnh PNG, JPEG và WebP.");
 	if (file.size > 10 * 1024 * 1024) throw new Error("Ảnh không được vượt quá 10 MB.");
 	const prepared = await prepareSanityImageUpload(file);
@@ -32,9 +32,10 @@ export async function uploadKeychainImage(file: File): Promise<KeychainUploadRes
 	const data = new Uint8Array(await prepared.arrayBuffer());
 	let binary = "";
 	for (let offset = 0; offset < data.length; offset += 0x8000) binary += String.fromCharCode(...data.subarray(offset, offset + 0x8000));
+	const resolvedFilename = filename || (file instanceof File ? file.name : undefined);
 	const response = await fetch("/api/keychain/uploads", {
 		method: "POST", headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ data: btoa(binary), contentType: prepared.type || file.type, filename: file.name }),
+		body: JSON.stringify({ data: btoa(binary), contentType: prepared.type || file.type, filename: resolvedFilename }),
 	});
 	const payload: unknown = await response.json();
 	const imagePayload = payload as Partial<KeychainUploadResponse> & { error?: unknown };

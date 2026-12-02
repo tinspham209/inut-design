@@ -163,22 +163,27 @@ test("both previews share the same 3D-baseline toolbar and mobile preview height
 	assert.match(preview3d, /height: 32, minHeight: 32/);
 });
 
-test("custom back uses the shared 2D toolbar and keeps upload guidance beside its upload", async () => {
+test("custom back uses the shared 2D toolbar and exposes deferred-upload status & removal controls", async () => {
 	const preview = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
 	assert.match(preview, /view === "back" && config\.backMode === "custom" \? "backCustom" : "front"/);
 	assert.match(preview, /const face = view === "back" && config\.backMode === "custom" \? "backCustom" : "front"/);
 	assert.match(preview, /dispatch\(\{ type: "set-face", face, value: \{ \.\.\.value, transform: update\(value\.transform\) \} \}\)/);
 	const status = await readFile(path.join(root, "components/keychain-builder/controls/BackImageEditor.tsx"), "utf8");
-	assert.match(status, /Đang tải ảnh sau lên/);
 	assert.match(status, /ước tính crop/);
-	assert.match(status, /Ảnh tạm chưa lưu trên Sanity/);
-	assert.match(status, /status === "uploading"/);
-	assert.match(status, /error &&/);
-	assert.match(status, /localOnly && <Button color="warning" onClick=\{onDiscard\}/);
+	assert.match(status, /Chưa có ảnh mặt sau\./);
+	assert.match(status, /hasImage &&[\s\S]*Xóa ảnh mặt sau/);
+	assert.doesNotMatch(status, /Đang tải ảnh sau lên|Ảnh tạm chưa lưu trên Sanity|status === "uploading"/);
 	assert.doesNotMatch(status, /Chỉnh riêng ảnh mặt sau|Xoay ảnh mặt sau|Phóng to ảnh mặt sau/);
 	const controls = await readFile(path.join(root, "components/keychain-builder/controls/BackControls.tsx"), "utf8");
 	assert.match(controls, /BackImageStatus/);
-	assert.doesNotMatch(controls, /onTransform|onReset/);
+	assert.doesNotMatch(controls, /uploadStatus|uploadError|onTransform|onReset/);
+	const removeBg = await readFile(path.join(root, "components/keychain-builder/controls/RemoveBackground.tsx"), "utf8");
+	assert.match(removeBg, /hasProcessed &&[\s\S]*Dùng ảnh gốc[\s\S]*Dùng ảnh đã tách/);
+	assert.doesNotMatch(removeBg, /status === "uploading"|Đang lưu bản đã tách nền/);
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	assert.match(builder, /hasImage=\{Boolean\(config\.front\.url\)\}/);
+	assert.match(builder, /hasProcessed=\{Boolean\(config\.front\.processedUrl\)\}/);
+	assert.doesNotMatch(builder, /ảnh Sanity đã tải xong/);
 	const before = { ...initialKeychainConfig, front: { url: "front", transform: { ...initialKeychainConfig.front.transform } }, backCustom: { url: "back", transform: { ...initialKeychainConfig.front.transform } } };
 	const updatedBack = keychainReducer(before, { type: "set-face", face: "backCustom", value: { ...before.backCustom, transform: { ...before.backCustom.transform, rotation: 90, flipX: true } } });
 	assert.deepEqual(updatedBack.front, before.front, "back toolbar edits leave the front image state unchanged");
