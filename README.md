@@ -1,4 +1,4 @@
-# Inut Design
+# Inut Design Web
 
 **Production commerce and product-design platform for custom printing in Da Nang, Vietnam.**
 
