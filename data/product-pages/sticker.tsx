@@ -430,7 +430,7 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 		title:
 			"In Sticker Magnet Nam Châm Dẻo theo yêu cầu tại Đà Nẵng - Hít Chắc, Không Keo | INUT Design",
 		description:
-			"Sticker Magnet nam châm dẻo in theo yêu cầu tại Đà Nẵng — hít lên mọi bề mặt kim loại, không keo không vết bẩn, cắt theo hình dáng bất kỳ. Báo giá nhanh tại INUT Design.",
+			"In Sticker Magnet nam châm dẻo theo yêu cầu tại Đà Nẵng. Gắn không cần keo trên bề mặt phẳng giữ được nam châm. Thử đúng vị trí trước khi đặt.",
 		url: "https://inutdesign.com/services/sticker/sticker-magnet",
 		thumbnailUrl: HERO_IMAGE,
 		breadcrumbs: [
@@ -457,7 +457,7 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 	hero: {
 		title: "Sticker Magnet",
 		description:
-			"Dán không cần keo — gỡ không để lại vết. Sticker Magnet nam châm dẻo hít chắc lên mọi bề mặt kim loại, in sắc nét, thay đổi vị trí bao nhiêu lần tùy thích.",
+			"Sticker Magnet nam châm dẻo in theo thiết kế, gắn không cần keo trên bề mặt phẳng có khả năng giữ nam châm. Nên thử ngay tại vị trí muốn gắn trước khi đặt in.",
 		image: `/services/sticker/sticker-magnet/1.avif`,
 		chips: ["Hít không cần keo", "Tháo lắp tự do", "Cắt theo yêu cầu"],
 		ctaLabel: "Nhận báo giá nhanh",
@@ -479,9 +479,9 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 		eyebrow: "Nam châm dẻo in theo yêu cầu",
 		title: "Dán — Gỡ — Dán lại. Không vấn đề gì",
 		description:
-			"Sticker Magnet là lớp decal in sắc nét gắn liền với tấm nam châm dẻo mỏng — hít chắc lên kim loại, không keo, không vết, đổi chỗ bất cứ lúc nào.",
+			"Sticker Magnet là lớp decal in sắc nét gắn liền với tấm nam châm dẻo mỏng. Khi sử dụng, sản phẩm bám nhờ lực hút nam châm, không cần keo dán lên bề mặt.",
 		bullets: [
-			"Lớp nam châm dẻo mỏng linh hoạt hít lên mọi bề mặt kim loại — tủ lạnh, cửa sắt, bảng từ, thân máy móc.",
+			"Không phải bề mặt kim loại nào cũng giữ được nam châm. Xem hướng dẫn của hãng nếu gắn lên thiết bị, rồi kiểm tra đúng vị trí và xác nhận độ bám bằng mẫu Sticker Magnet thật trước khi đặt số lượng lớn.",
 			"Không dùng keo dán: gỡ ra sạch bong, không để lại vết bẩn hay làm trầy sơn bề mặt.",
 			"In UV kết hợp cán màng bảo vệ — màu sắc rực rỡ, chống nước, bền bỉ kể cả trong môi trường bếp hay xưởng sản xuất.",
 			"Cắt laser theo bất kỳ hình dáng nào: tròn, vuông, logo doanh nghiệp hay nhân vật minh họa phức tạp.",
@@ -491,7 +491,7 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 			{
 				title: "Hít không cần keo",
 				description:
-					"Lực từ tính giữ chặt lên kim loại — không cần keo hai mặt, không lo bong tróc hay vết dính.",
+					"Nam châm giữ sản phẩm trên bề mặt phẳng phù hợp mà không cần băng keo hai mặt.",
 				icon: <BoltIcon fontSize="small" />,
 			},
 			{
@@ -567,12 +567,12 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 			],
 		},
 		applications: {
-			title: "Dán ở đâu cũng hợp",
-			description: "Từ bếp nhà bạn đến xưởng sản xuất — magnet dẻo INUT ở đâu cũng làm việc tốt.",
+			title: "Ứng dụng trên bề mặt phù hợp",
+			description: "Chọn vị trí phẳng, giữ được nam châm và không vướng khi sử dụng.",
 			items: [
 				{
 					title: "Không gian sống",
-					description: "Tủ lạnh, bảng từ, cửa sắt — trang trí linh hoạt không lo hỏng đồ.",
+					description: "Trang trí bảng từ hoặc vị trí phù hợp trên tủ lạnh và cửa sắt.",
 					icon: <DesignServicesIcon fontSize="small" />,
 				},
 				{

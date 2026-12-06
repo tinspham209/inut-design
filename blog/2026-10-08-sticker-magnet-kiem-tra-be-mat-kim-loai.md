@@ -17,7 +17,21 @@ Sticker Magnet dùng vật liệu nam châm dẻo, vì vậy nơi đặt sản p
 
 Chọn đúng chiếc tủ, bảng hoặc thiết bị mà bạn muốn sử dụng, thay vì kiểm tra một bề mặt kim loại khác rồi suy ra mọi nơi đều giống nhau. Bề mặt có lớp phủ, cấu tạo nhiều lớp hoặc chất liệu không có từ tính có thể khiến nam châm không bám như mong muốn.
 
-Nếu có thể, thử bằng một nam châm thông dụng tại đúng vị trí đó. Đây chỉ là bước sàng lọc ban đầu; hãy kiểm tra thêm diện tích trống, độ phẳng và khoảng cách với tay nắm, khe cửa hoặc vật dụng thường xuyên di chuyển.
+Nếu hướng dẫn của hãng cho phép, thử bằng một nam châm thông dụng tại đúng vị trí đó. Đây chỉ là bước sàng lọc ban đầu; hãy kiểm tra thêm diện tích trống, độ phẳng và khoảng cách với tay nắm, khe cửa hoặc vật dụng thường xuyên di chuyển.
+
+## Cửa inox, mặt kính hay hông tủ: kiểm tra chỗ nào?
+
+Tra hướng dẫn theo mã tủ trước khi thử. Nếu hãng không khuyên dùng nam châm trên lớp hoàn thiện đó, bỏ qua vị trí này dù nam châm có thể hút.
+
+| Vị trí | Kiểm gì | Quyết định sau khi kiểm |
+| --- | --- | --- |
+| Cửa inox | Thử ngay điểm định gắn. Màu cửa hay tên “inox” không cho biết cửa có giữ được nam châm không. | Không hút, hút yếu hoặc dễ tuột: không đặt cho chỗ đó. Nếu giữ được, thử mẫu Sticker Magnet thật trước khi đặt số lượng lớn. |
+| Mặt kính | Đừng đoán theo vẻ ngoài; xem hướng dẫn của hãng và kiểm tra đúng điểm cần gắn. | Nếu không giữ được nam châm, đổi vị trí hoặc hỏi về vật liệu dán phù hợp. |
+| Hông tủ | Thử riêng phần hông; kết quả ở cửa không đại diện cho hông và ngược lại. | Nếu mẫu thật giữ ổn và không vướng khi sử dụng tủ, ghi rõ vị trí này trong yêu cầu đặt in. |
+
+Nam châm thông dụng chỉ giúp loại trừ vị trí không phù hợp, không thay cho mẫu Sticker Magnet thật. Độ giữ còn tùy mẫu, kích thước, độ phẳng và lớp hoàn thiện tại chỗ gắn. Nếu mẫu thật chỉ hút nhẹ hoặc dễ tuột, hãy đổi vị trí. Khi thử, nhấc nam châm thẳng khỏi bề mặt thay vì kéo trượt trên lớp hoàn thiện nhạy cảm.
+
+Nếu bề mặt giữ được mẫu và bạn còn phân vân về hình thức quà tặng, xem bài [so sánh Sticker Magnet và Acrylic Magnet](/blog/sticker-magnet-hay-acrylic-magnet). Đổi sang loại mặt mica không giải quyết được việc bề mặt không giữ nam châm.
 
 ## Cân nhắc kích thước và hình dáng
 
@@ -31,9 +45,9 @@ Decal dùng lớp keo để bám lên bề mặt phù hợp, còn Sticker Magnet
 
 ## Gửi thông tin nào để được tư vấn?
 
-Khi liên hệ, hãy gửi ảnh vị trí sử dụng, kích thước vùng trống, nội dung dự kiến và số lượng cần làm. Những thông tin này giúp cuộc trao đổi tập trung vào bề mặt, hình dáng và khả năng đọc của thiết kế.
+Khi liên hệ, hãy gửi ảnh và ghi rõ vị trí muốn gắn, kích thước vùng trống, nội dung dự kiến và số lượng cần làm. Ghi thêm kết quả thử tại vị trí đó (giữ ổn, hút yếu, không hút hoặc chưa thử) và cho biết bạn đã dùng nam châm thông dụng hay mẫu Sticker Magnet thật.
 
-Tham khảo [dịch vụ Sticker Magnet nam châm dẻo tại INUT Design](/services/sticker/sticker-magnet) để gửi ảnh bề mặt và yêu cầu của bạn.
+Để INUT tư vấn, hãy [gửi thông tin qua trang dịch vụ Sticker Magnet](/services/sticker/sticker-magnet).
 
 - [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
 
