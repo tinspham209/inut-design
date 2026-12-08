@@ -25,27 +25,27 @@ https://res.cloudinary.com/dmspucdtf/image/upload/v1663760245/inut/Screenshot_3-
 ## 2. Kiểm tra trong Windows
 Trong trường hợp bạn không tìm thấy mã máy do bị rách, quá cũ không thể nhìn thấy thì bạn dùng lệnh sau.
 
-- Bước 1: Các bạn tiến hành mở Command Prompt trên máy tính bằng cách nhấn tổ hợp Windows + R hoặc nhập CMD vào trong ô tìm kiếm của Windows và nhấn Run as administrator.
-- 
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663760289/inut/Screenshot_4-1536x1239-2-1024x826_xtecdw.png
+Mở PowerShell từ menu Start, sau đó nhập lệnh `Get-CimInstance -ClassName Win32_ComputerSystem | Select-Object Manufacturer, Model` và nhấn Enter. Kết quả trả về hai cột **Manufacturer** và **Model**; giá trị ở cột **Model** là tên máy tính mà Windows đang nhận diện.
 
-- Bước 2: Các bạn tiến hành nhập lệnh sau vào CMD và nhấn Enter để kiểm tra tên của Laptop, máy tính của mình.
-```js[class="line-numbers"]
-wmic csproduct get name
-```
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663760310/inut/Screenshot_5-1536x866-2-1024x577_ccvzvq.png
-
-- Như vậy tên máy đã hiện lên và bạn đã biết chính xác tên Model laptop của mình rồi.
+Theo [tài liệu PowerShell của Microsoft](https://learn.microsoft.com/en-us/powershell/scripting/samples/collecting-information-about-computers), lệnh trên đọc thông tin từ lớp `Win32_ComputerSystem`. Bạn không cần cài lại WMIC để thực hiện cách này. Nếu cột Model chỉ hiện một tên chung chung, hãy đối chiếu lại tem hoặc mã máy do nhà sản xuất cung cấp thay vì đoán theo tên dòng.
 
 ## 3. Ngoài ra ở mặt bàn phím của một số dòng máy cũng có ghi tên Laptop
 
 https://res.cloudinary.com/dmspucdtf/image/upload/v1663760327/inut/0205_Cachxemdoimaylaptop-11_avoaun.jpg
 
+## 4. Cách xem đúng model MacBook trước khi đặt skin
+
+Trên MacBook, mở menu Apple  ở góc trên bên trái, chọn [**Giới thiệu về máy Mac này** (About This Mac)](https://support.apple.com/en-us/102767), rồi ghi lại tên kiểu máy. Nếu cửa sổ hiện cả kích thước, chip và năm, hãy ghi đủ các thông tin đó. Chỉ nhắn “MacBook Air” hoặc “máy M3” thì chưa đủ để chọn miếng dán, vì cùng dòng hoặc cùng chip có thể có nhiều kích thước.
+
+Ví dụ, nếu máy là **MacBook Air (13 inch, M3, 2024)**, khi mở mẫu [Daisy Quilt](https://inutdesign.com/creativa/skin-laptop/daisy-quilt-macbook-skin), tìm ô **Mẫu MacBook** rồi đối chiếu với lựa chọn **MacBook Air 13" (M2/M3/M4/M5)**. Tên trong danh sách có thể gộp vài đời máy. Trong ví dụ này, cả dòng Air, cỡ 13 inch và chip M3 đều khớp; nếu máy là Air 15 inch, đừng chọn dòng 13 inch chỉ vì thấy cùng chip.
+
+Nếu tên trên máy không khớp với các lựa chọn, hãy gửi tên kiểu máy và phần muốn dán, chẳng hạn mặt lưng, để INUT kiểm tra trước khi đặt. Không cần gửi số sê-ri. Nếu gửi ảnh chụp cửa sổ thông tin, hãy che số sê-ri trước. Sau khi hai bên xác nhận được kiểu máy, bạn mới cần chọn họa tiết và phần dán.
+
 Chúc các bạn tìm được đúng tên Model laptop của mình và sắm cho mình một bộ skin mới cho Laptop cá nhân tại INUT nhé.
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [https://inutdesign.com/products](/products)
-- Skin macbook: [https://inutdesign.com/macnut](/macnut)
+- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
