@@ -30,30 +30,12 @@ Hãy liên hệ với chúng tôi ngay hôm nay để khám phá thêm về bộ
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [https://inutdesign.com/products](/products)
-- Skin macbook: [https://inutdesign.com/macnut](/macnut)
+- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
 - Facebook : [facebook.com/inutdesign](https://www.facebook.com/inutdesign)
 - Địa chỉ : [K574/5 Ông Ích Khiêm, Đà Nẵng, Việt Nam](https://maps.app.goo.gl/dAdKSbnBEvarx6LK8)
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419067/342581389_1647845205636266_8606046141282158410_n_osxmbb.jpg
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419127/c0e739cdf286f87e92534487ae7be67ff82b4565-2560x1920_lx8my7.webp
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419160/bb6688c7cf67a02ac2a19883e713a4ff21f76cd7-1440x1086_pnnump.webp
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419186/fba97a307efd2d3f7c46a2887802646947162464-1280x720_fd89tc.webp
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419211/b8431bddb7cc4e502f01dcab5472cb3613eb5e5a-1440x1080_b4t0u0.webp
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419231/341048092_175357805390180_9034299862071504269_n_cx1qkd.jpg
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419302/341908948_723810306201955_5067491350164308468_n_e8suc2.jpg
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419323/342755618_535040418835422_5047588438537654322_n_x3vlqb.jpg
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1682419358/340562562_130793563191443_5224439481905599739_n_ugfx9x.jpg
 
 http://media3.scdn.vn/img4/2020/09_28/Td5Qr74z53uhfrxmb2kv_simg_d0daf0_800x1200_max.jpg
 
@@ -65,7 +47,7 @@ http://media3.scdn.vn/img4/2020/09_28/jX82LfJ8uIJKWSwMMstO_simg_d0daf0_800x1200_
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [https://inutdesign.com/products](/products)
-- Skin macbook: [https://inutdesign.com/macnut](/macnut)
+- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
