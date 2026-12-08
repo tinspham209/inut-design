@@ -29,6 +29,16 @@ Mỗi pack có thể có nhiều sticker Diecut riêng lẻ. Ghi tên artwork v�
 
 Đây là bảng kiểm soát nội bộ, không phải quy cách cố định. Trang sản phẩm giới thiệu các pack có nhiều mẫu; số artwork và cách phối cần được xác định theo thiết kế cụ thể.
 
+## Cách tính số miếng cần in khi hai pack dùng chung một hình
+
+Khi một artwork dùng cho nhiều pack với số bộ khác nhau, hãy tính **số lượng từng mẫu Sticker Pack** theo từng mã in, không tính theo tổng số mẫu trong mỗi bộ. Lấy số pack của từng phiên bản nhân với số miếng mỗi bộ của mã đó, rồi cộng phần dùng chung.
+
+Ví dụ minh họa (không phải báo giá): đặt 30 pack A và 20 pack B; cả hai có các mẫu khác nhau nhưng cùng dùng hình H03 với 1 miếng mỗi pack A và 2 miếng mỗi pack B. Hình H03 cần **30 × 1 + 20 × 2 = 70 miếng** để đóng đủ bộ (A: 30, B: 40). Nếu cần thêm 5 miếng rời, ghi **75 miếng tổng** (A: 30, B: 40, giao rời: 5) để không đọc nhầm 75 là số pack.
+
+Chỉ gộp số lượng khi các pack dùng **cùng mã in**: cùng artwork đã duyệt, kích thước, vật liệu, hoàn thiện và đường cắt. Nếu H03 của pack B lớn hơn hoặc đổi màng, phải đặt mã riêng và báo số lượng riêng. Chưa rõ có gộp được không thì ghi chú để xưởng xác nhận, không mặc định giá hay MOQ gộp.
+
+Mẫu tóm tắt một dòng (minh họa, gửi kèm file cuối và thông số đang dùng, không cần kẻ bảng rộng thứ hai): `H03 | bản v2 | A: 30 bộ × 1 | B: 20 bộ × 2 | rời: 5 | tổng: 75 miếng`.
+
 ## Tách rõ file thiết kế và bản đã duyệt
 
 Lưu riêng file đang làm và bản cuối được xác nhận. Nếu có thay đổi, ghi ngắn nội dung sửa cùng ngày cập nhật để cả nhóm biết phiên bản nào đang được dùng. Với bộ nhiều mẫu, kiểm tra từng sticker theo mã thay vì chỉ xem ảnh tổng thể của pack.
@@ -38,12 +48,13 @@ Lưu riêng file đang làm và bản cuối được xác nhận. Nếu có tha
 - Mã pack trong email hoặc nội dung trao đổi có khớp với thư mục file không?
 - Artwork trong bảng có đủ và đúng tên không?
 - Số lượng từng mẫu đã được ghi rõ chưa?
+- Tổng số miếng theo từng mã in và phần chia cho từng pack hoặc giao rời đã khớp chưa?
 - Đường cắt và nội dung từng sticker đã được kiểm tra chưa?
 - Bản duyệt cuối có được phân biệt với bản nháp không?
 
-Nếu pack có card kẹp đầu hoặc cách trình bày riêng, ghi rõ phiên bản bao gói tương ứng. Điều đó giúp người nhận yêu cầu hiểu mỗi bộ gồm những gì và tránh nhầm giữa các mẫu có hình ảnh gần giống nhau.
+Nếu pack có card kẹp đầu hoặc cách trình bày riêng, ghi rõ phiên bản bao gói tương ứng. Điều đó giúp người nhận yêu cầu hiểu mỗi bộ gồm những gì và tránh nhầm giữa các mẫu có hình ảnh gần giống nhau. Trước khi chốt file, bạn cũng có thể đối chiếu lại tổng thể bộ sưu tập theo [checklist duyệt Sticker Pack trước khi mở bán](/blog/checklist-duyet-sticker-pack-truoc-mo-ban).
 
-Khi đã có bảng thành phần, gửi cùng file qua [dịch vụ Sticker Pack theo yêu cầu tại INUT Design](/services/sticker/sticker-pack) để trao đổi cơ cấu và báo giá.
+Khi đã có bảng thành phần, hãy gửi kèm file đã duyệt cùng thông tin **số bộ mỗi phiên bản, số miếng mỗi mã và phần giao rời (nếu có)** qua [dịch vụ Sticker Pack theo yêu cầu tại INUT Design](/services/sticker/sticker-pack) để trao đổi cơ cấu và nhận tư vấn.
 
 - [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
 
