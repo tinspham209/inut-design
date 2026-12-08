@@ -27,6 +27,14 @@ Nên để một khoảng an toàn giữa đường cắt và các chi tiết qu
 
 Phóng artwork về kích thước thành phẩm để rà soát chính tả, độ tương phản, logo và các nét mảnh. Chữ dài thường không cần thiết trên phụ kiện nhỏ; tên, ký hiệu hoặc một cụm ngắn thường dễ đọc hơn.
 
+### In thử đúng tỷ lệ để chọn cỡ pin
+
+Trên màn hình, bạn có thể phóng to để sửa nét, nhưng hãy dùng bản in giấy để quyết định chữ có vừa với chiếc pin hay không. Đặt artwork theo chiều rộng thành phẩm trong PDF và thêm một đoạn thước chuẩn dài 30 mm bên ngoài hình. Khi in bằng Acrobat, chọn [Kích thước thực (Actual size)](https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/page-size.html), không chọn Vừa trang (Fit). Đo đoạn thước trên giấy trước; nếu không đúng 30 mm, chưa dùng tờ đó để so sánh.
+
+Ví dụ, một artist đang chọn giữa pin rộng 30 mm và 40 mm cho hình một ly cà phê có dòng tên quán nhỏ. Đặt hai phiên bản cạnh nhau trên cùng một trang, in rồi cắt giấy theo viền. Đặt cả hai lên chiếc túi dự kiến cài và nhờ một người chưa nhìn file đọc tên quán. Nếu mẫu 30 mm khó đọc nhưng biểu tượng vẫn rõ, thử bỏ dòng chữ phụ; nếu tên quán là phần phải giữ, đem phương án 40 mm đi hỏi xưởng trước khi chốt.
+
+Ghi kích thước đã chọn và chi tiết phải giữ cùng file gốc. Bản giấy chỉ giúp kiểm tỷ lệ và độ đọc; màu in UV, vùng mica trong, đường cắt và vị trí kim cài vẫn cần xưởng xác nhận trên bản duyệt.
+
 ## 4. Trao đổi về white ink và vùng trong suốt
 
 Thông tin dịch vụ nêu INUT hỗ trợ kiểm tra white ink layer và cutline. Nếu thiết kế có nền trong, vùng cần phủ trắng hoặc màu sắc phụ thuộc vào nền mica, hãy ghi chú ngay khi gửi file. Đừng giả định mọi vùng trong suốt sẽ được xử lý theo cùng một cách nếu chưa xác nhận kỹ thuật.
