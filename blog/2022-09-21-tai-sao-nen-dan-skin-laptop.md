@@ -19,12 +19,8 @@ Từ trước đến nay có không ít người có sở thích và thói quen 
 ### Bảo vệ vỏ máy
 Khi mới mua laptop về, có ai là không lo sợ máy bị trầy xước, in dấu vân tay, bị bạc màu, mất mỹ quan. Đặc biệt là những người sở hữu laptop đắt đỏ như MacBook, laptop gaming thì càng “cưng” laptop của mình hơn. Dán decal lên máy tính là phương pháp phổ biến và hiệu quả hàng đầu trong việc bảo vệ vỏ máy laptop. Sau một thời gian sử dụng, bóc lớp decal ra máy vẫn sẽ đẹp và bóng loáng như mới.
 
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663742829/inut/dan-decal-laptop-phong-vu-4_pqbbg0.jpg
-
 ### Thể hiện bản sắc cá nhân
 Một lý do quan trọng mọi người thích dán decal lên laptop là để đẹp. Hiện công nghệ dán decal đã có thể tạo hình, thiết kế mọi kiểu dán mà bạn thích. Nhiều người còn tự mình thiết kế mẫu để dán lên máy tính. Khi đó, chiếc laptop có cảm giác của riêng bạn hơn, cá tính hơn, ngầu hơn, trở thành độc nhất vô nhị.
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663742912/inut/dan-decal-laptop-phong-vu-3_fy8fcx.jpg
 
 ## 2. Những rủi ro có thể xảy ra khi dán decal laptop
 ### Nguy cơ bị xước máy trong quá trình dán
@@ -54,7 +50,7 @@ Dù thế nào thì dán decal laptop cũng có cả mặt lợi lẫn hại. Nh
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [https://inutdesign.com/products](/products)
-- Skin macbook: [https://inutdesign.com/macnut](/macnut)
+- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
