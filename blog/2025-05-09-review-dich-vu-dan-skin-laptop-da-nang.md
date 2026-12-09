@@ -43,8 +43,6 @@ INUT Design có dịch vụ skin laptop thiết kế theo yêu cầu. Hãy gửi
 
 Bạn có thể xem [danh mục skin laptop](/products) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
 
-- [https://inutdesign.com/creativa/skin-laptop](/creativa/skin-laptop)
-
 ### Thông Tin Liên Hệ
 
 Liên hệ shop để được tư vấn chi tiết hơn:
