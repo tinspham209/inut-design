@@ -41,7 +41,7 @@ Khi chọn dịch vụ dán skin laptop tại Đà Nẵng, bạn có thể xem m
 
 INUT Design có dịch vụ skin laptop thiết kế theo yêu cầu. Hãy gửi model, vị trí muốn dán và ý tưởng thiết kế để được tư vấn; hỏi trực tiếp về chi phí, thời gian và điều kiện hỗ trợ trước khi đặt dịch vụ.
 
-Bạn có thể xem [danh mục skin laptop](/products) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
+Bạn có thể xem [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
 
 ### Thông Tin Liên Hệ
 

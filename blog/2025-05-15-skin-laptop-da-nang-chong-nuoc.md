@@ -34,9 +34,7 @@ Nếu chất lỏng đã lọt vào máy, hãy liên hệ trung tâm hỗ trợ 
 
 ## Chọn skin phù hợp với laptop
 
-INUT Design có dịch vụ [skin laptop thiết kế theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize). Bạn có thể gửi model và vị trí muốn dán để được tư vấn về lựa chọn phù hợp. Xem thêm [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
-
-- [https://inutdesign.com/services/ca-nhan-hoa/skin-laptop-customize](/services/ca-nhan-hoa/skin-laptop-customize)
+INUT Design có dịch vụ [skin laptop thiết kế theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [mẫu skin laptop có sẵn](/san-pham/skin-laptop). Bạn có thể gửi model và vị trí muốn dán để được tư vấn về lựa chọn phù hợp. Xem thêm [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
 
 ### Thông Tin Liên Hệ
 
