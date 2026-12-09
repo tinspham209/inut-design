@@ -1,128 +1,74 @@
 ---
 slug: quy-trinh-in-voucher-the-thanh-vien-da-nang
-title: Quy Trình In Voucher, Thẻ Quà Tặng, Thẻ Thành Viên Chuyên Nghiệp Tại Đà Nẵng
+title: Quy Trình In Voucher, Thẻ Quà Tặng, Thẻ Tích Điểm Chuyên Nghiệp Tại Đà Nẵng
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
 author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
-tags: [in voucher da nang, in the giam gia, in the qua tang, in the thanh vien]
+tags: [in voucher da nang, in the giam gia, in the qua tang, in the tich diem]
 date: '2025-05-22T10:00:00.000Z'
 ---
 
-Để có được những chiếc voucher, thẻ quà tặng, thẻ giảm giá hay thẻ thành viên chất lượng cao, quy trình in ấn đóng vai trò vô cùng quan trọng. Bài viết này sẽ đi sâu vào quy trình in chuyên nghiệp các loại thẻ này tại Đà Nẵng, từ khâu chuẩn bị file in đến gia công hoàn thiện, giúp bạn hiểu rõ hơn để lựa chọn dịch vụ phù hợp.
+Để sở hữu những tấm voucher, gift card hay thẻ tích điểm sắc nét và đồng đều khi phát hành, việc chuẩn hóa file in, chọn chất liệu giấy phù hợp và duyệt mẫu trước khi sản xuất đóng vai trò rất quan trọng. Bài viết này tổng hợp quy trình in ấn các loại voucher và thẻ ưu đãi tại Đà Nẵng để bạn chuẩn bị đơn hàng thuận lợi.
 
 <!-- truncate-->****
 
 <!-- ## Table of contents -->
 
-## Quy Trình In Voucher, Thẻ Quà Tặng, Thẻ Thành Viên Chuyên Nghiệp Tại Đà Nẵng
+## Quy Trình In Voucher, Gift Card & Thẻ Tích Điểm Tại Đà Nẵng
 
 ### 1. Chuẩn Bị File Thiết Kế
 
-#### Yêu cầu về file:
-- File thiết kế định dạng vector (AI, CorelDRAW, PDF).
-- Hệ màu CMYK cho in ấn.
-- Độ phân giải hình ảnh tối thiểu 300dpi.
-- Thiết lập vùng bleed (tràn lề) và vùng an toàn phù hợp.
-- Font chữ được convert sang outline hoặc nhúng vào file.
+#### Yêu cầu kỹ thuật file in:
+- File thiết kế vector (`AI`, `PDF`) hoặc file xuất độ phân giải cao.
+- Hệ màu chuẩn `CMYK` dùng cho in ấn.
+- Độ phân giải hình ảnh tối thiểu `300 DPI`.
+- Thiết lập vùng tràn lề (`bleed 3mm`) và giữ chữ/logo quan trọng trong vùng an toàn để không bị xén mất khi cắt thành phẩm.
 
-#### Kiểm tra file trước khi in:
-- Đảm bảo thông tin trên thẻ chính xác.
-- Kiểm tra lỗi chính tả và ngữ pháp.
-- Xác nhận kích thước và hình dạng cuối cùng.
-- Kiểm tra màu sắc trên màn hình (lưu ý sự khác biệt giữa màn hình và in ấn).
+#### Kiểm tra file và duyệt in:
+- Kiểm tra đầy đủ thông tin: giá trị ưu đãi, điều kiện áp dụng, hạn sử dụng, SĐT/địa chỉ, link mã QR (gợi ý xem tại [voucher cần thông tin gì để dễ sử dụng](/blog/voucher-can-thong-tin-gi-de-de-su-dung)).
+- Xác nhận duyệt nội dung, kích thước, chất liệu và số lượng theo [chính sách duyệt in và sản xuất](/policies-terms/chinh-sach-duyet-in-va-san-xuat) trước khi xưởng tiến hành sản xuất (lưu ý độ tương đồng màu sắc thực tế khoảng `90–95%` so với màn hình hiển thị).
 
-### 2. Lựa Chọn Chất Liệu In Ấn
+### 2. Lựa Chọn Chất Liệu Giấy In
 
-#### Các loại giấy phổ biến:
-- **Giấy Couche**: Bề mặt láng mịn, phổ biến cho voucher, thẻ giảm giá.
-- **Giấy Bristol**: Dày, cứng cáp, thường dùng cho thẻ thành viên, thẻ quà tặng.
-- **Giấy Mỹ Thuật**: Đa dạng về vân và màu sắc, tạo sự độc đáo.
-- **Giấy Kraft**: Thân thiện môi trường, phù hợp với phong cách vintage.
+Các loại giấy phổ biến cho voucher, vé mời sự kiện, thẻ tích điểm và gift card tại **INUT Design**:
+- **Giấy Couche**: Bề mặt láng mịn, lên màu tươi rõ, phù hợp voucher, phiếu ưu đãi và tờ rơi số lượng nhiều.
+- **Giấy Bristol**: Độ cứng tốt, bề mặt mịn và dễ viết tay hoặc đóng dấu lên thẻ tích điểm.
+- **Giấy Ivory**: Một mặt láng mịn in họa tiết đẹp, mặt còn lại bám mực bút/con dấu tốt, phù hợp vé mời và thẻ quà tặng.
+- **Giấy Mỹ Thuật**: Có vân giấy và sắc độ tự nhiên, tạo cảm giác chỉn chu cho gift card hoặc vé mời sự kiện cao cấp.
 
-#### Chất liệu đặc biệt:
-- **Nhựa PVC**: Bền, chống nước, thường dùng cho thẻ thành viên cao cấp.
-- **Giấy nhựa (Synthetic Paper)**: Bền như nhựa nhưng cảm giác giống giấy.
-- **Kim loại mỏng**: Tạo ấn tượng sang trọng, độc đáo.
+### 3. In Ấn Theo Số Lượng Và Quy Cách Đơn Hàng
 
-#### Độ dày giấy:
-- Thường từ 250gsm đến 350gsm cho giấy.
-- Thẻ nhựa PVC thường có độ dày 0.5mm hoặc 0.76mm.
+- Tùy số lượng đặt in thực tế và tiến độ chương trình, **INUT Design** sẽ tư vấn phương án in phù hợp (bao gồm in các dữ liệu riêng như `mã QR`, `mã seri` hoặc `số nhảy` trên từng phiếu nếu cần quản lý lượt đổi ưu đãi).
+- Đối với dòng thẻ kẹp đơn hàng online hoặc thiệp tặng kèm hộp quà, bạn có thể tham khảo thêm danh mục [Thank card & Gift card](/services/an-pham-luu-niem/thank-card-gift-card).
 
-### 3. Kỹ Thuật In Ấn
+### 4. Gia Công Hoàn Thiện Sau In
 
-#### In Offset:
-- Phù hợp với số lượng lớn (từ vài trăm đến hàng nghìn thẻ).
-- Chất lượng màu sắc ổn định và sắc nét.
-- Chi phí đơn vị thấp khi in số lượng lớn.
-- Thời gian in ấn lâu hơn in kỹ thuật số.
+Tùy ngân sách và mục đích sử dụng, voucher và thẻ tích điểm có thể kết hợp các công đoạn gia công:
+- **Cán màng bóng / cán màng mờ**: Bảo vệ lớp mực in khỏi trầy xước và ẩm nhẹ khi trao tay (lưu ý: nếu thẻ tích điểm cần đóng dấu trực tiếp lên bề mặt in, nên trao đổi trước để giữ vùng không cán màng hoặc chọn loại mực dấu phù hợp).
+- **Bo góc**: Cắt tròn 4 góc tạo cảm giác mềm mại, hạn chế quăn góc khi khách bỏ vào ví.
+- **Bế form**: Cắt tạo dáng hoặc đường rãnh xé cuống vé mời theo quy cách riêng.
+- **Ép kim / Dập nổi**: Tạo điểm nhấn ánh kim hoặc chiều sâu nổi cho logo và tiêu đề trên thẻ quà tặng, vé VIP.
 
-#### In Kỹ Thuật Số:
-- Phù hợp với số lượng ít hoặc in lấy ngay.
-- Thời gian in nhanh chóng.
-- Có thể in dữ liệu biến đổi (tên, mã số khác nhau trên mỗi thẻ).
-- Chi phí đơn vị cao hơn in offset khi in số lượng lớn.
+### 5. Kiểm Tra Chất Lượng & Hỗ Trợ Sau Giao Hàng
 
-#### In UV:
-- In trực tiếp lên các chất liệu đặc biệt (nhựa, kim loại, giấy mỹ thuật).
-- Mực in khô nhanh bằng đèn UV, bền màu và chống trầy.
-- Tạo hiệu ứng bề mặt đặc biệt (UV định hình).
+- Kiểm tra màu sắc, độ sắc nét, đường cắt bế và đủ số lượng ngay khi nhận hàng.
+- Trường hợp phát sinh sai lệch so với lệnh in đã duyệt, vui lòng phản hồi kèm ảnh/video trong vòng `03 ngày` kể từ khi nhận hàng theo chính sách duyệt in và sản xuất.
+- Hỗ trợ đổi mới trong vòng `07 ngày` kể từ ngày giao hàng nếu sản phẩm gặp lỗi kỹ thuật in ấn/gia công hoặc sai quy cách đơn hàng theo [chính sách bảo hành đổi trả](/policies-terms/chinh-sach-bao-hanh-doi-tra).
 
-### 4. Gia Công Hoàn Thiện
+### 6. Yếu Tố Ảnh Hưởng Đến Báo Giá In Voucher & Thẻ Tích Điểm
 
-#### Cán màng:
-- **Cán màng bóng**: Tăng độ bóng và màu sắc tươi sáng.
-- **Cán màng mờ**: Tạo cảm giác sang trọng, chống chói.
-- **Cán màng soft-touch**: Bề mặt mịn như nhung.
+Chi phí đơn hàng được báo cụ thể dựa trên:
+- **Số lượng đặt in** thực tế
+- **Chất liệu giấy** (`Couche`, `Bristol`, `Ivory` hay `giấy mỹ thuật`)
+- **Kích thước và quy cách in** (1 mặt hay 2 mặt, có in mã QR / số nhảy riêng hay không)
+- **Kỹ thuật gia công** (`cán mờ/bóng`, `bo góc`, `bế form`, `ép kim`, `dập nổi`)
 
-#### Ép kim:
-- Tạo hiệu ứng ánh kim (vàng, bạc, hologram) cho logo, chữ.
-- Tăng tính nổi bật và giá trị của thẻ.
-
-#### Dập nổi/Dập chìm:
-- Tạo hiệu ứng 3D cho logo hoặc họa tiết.
-- Thường áp dụng trên giấy dày hoặc thẻ nhựa.
-
-#### Bo góc:
-- Cắt tròn các góc của thẻ để tạo sự mềm mại và an toàn.
-
-#### Đục lỗ:
-- Tạo lỗ để xỏ dây hoặc gắn vào móc khóa.
-
-#### Cắt laser/Die-cut:
-- Cắt thẻ theo hình dạng đặc biệt, không theo khuôn chữ nhật truyền thống.
-
-#### In dữ liệu biến đổi:
-- In mã vạch, mã QR, số seri, tên khách hàng khác nhau trên mỗi thẻ.
-
-### 5. Kiểm Tra Chất Lượng và Đóng Gói
-
-#### Kiểm tra chất lượng:
-- Kiểm tra màu sắc, độ sắc nét so với file thiết kế.
-- Kiểm tra chất lượng gia công (cán màng, ép kim, dập nổi...).
-- Đảm bảo kích thước và số lượng chính xác.
-
-#### Đóng gói:
-- Đóng gói theo số lượng yêu cầu (thường 100 cái/hộp).
-- Sử dụng hộp hoặc bao bì chuyên dụng để bảo quản thẻ.
-
-### 6. Chi Phí In Voucher, Thẻ Thành Viên Tại Đà Nẵng
-
-#### Yếu tố ảnh hưởng đến giá:
-- Số lượng in (in càng nhiều giá càng rẻ).
-- Kích thước và hình dạng thẻ.
-- Chất liệu giấy hoặc nhựa.
-- Kỹ thuật in ấn (offset, kỹ thuật số, UV).
-- Các yêu cầu gia công đặc biệt (ép kim, dập nổi, bo góc, in dữ liệu biến đổi).
-
-#### Lời khuyên:
-- Xác định rõ nhu cầu và ngân sách trước khi đặt in.
-- Tham khảo báo giá từ nhiều đơn vị in ấn uy tín.
-- Yêu cầu xem mẫu chất liệu và kỹ thuật gia công.
+Bạn có thể xem chi tiết các dòng sản phẩm tại trang [dịch vụ in Voucher, Vé mời sự kiện, Thẻ tích điểm, Tờ rơi](/services/an-pham-tiep-thi/voucher-ve-moi-su-kien-the-tich-diem-to-roi) hoặc gửi yêu cầu qua [form liên hệ](/contact/form) để nhận tư vấn chất liệu và báo giá cụ thể.
 
 ## Kết Luận
 
-Quy trình in voucher, thẻ quà tặng, thẻ giảm giá, và thẻ thành viên chuyên nghiệp tại Đà Nẵng bao gồm nhiều công đoạn từ chuẩn bị file đến gia công hoàn thiện. Hiểu rõ quy trình này giúp bạn làm việc hiệu quả hơn với đơn vị in ấn và đảm bảo nhận được sản phẩm chất lượng cao, đáp ứng đúng mục tiêu marketing của doanh nghiệp.
+Chuẩn bị đúng file `CMYK 300 DPI`, chừa `bleed 3mm`, chọn đúng chất liệu giấy và duyệt kỹ nội dung trước khi sản xuất giúp bộ voucher, gift card và thẻ tích điểm đạt chất lượng đồng đều và đúng tiến độ chiến dịch.
 
 ### Thông Tin Liên Hệ
 
