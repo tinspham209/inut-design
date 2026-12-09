@@ -4,7 +4,7 @@ title: 'In Sticker Pack Theo Yêu Cầu Tại Đà Nẵng: Cách Lên Concept V�
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [in sticker pack da nang, sticker pack theo yeu cau, thiet ke sticker pack]
 date: '2026-10-08T15:00:00.000Z'
 ---

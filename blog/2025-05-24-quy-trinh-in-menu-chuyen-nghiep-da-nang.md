@@ -4,7 +4,7 @@ title: Quy Trình In Menu Chuyên Nghiệp Tại Đà Nẵng - Từ Thiết Kế
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [in menu da nang, quy trinh in menu, in an menu]
 date: '2025-05-24T10:00:00.000Z'
 ---

@@ -203,6 +203,10 @@ const files = (await readdir(blogDir)).filter((file) => file.endsWith(".md")).so
 const slugs = new Set();
 const posts = [];
 
+const DEFAULT_AUTHOR_AVATAR_URL = "https://inutdesign.com/branding/pwa-icon-192.avif";
+const DEPRECATED_CLOUDINARY_AVATAR_FRAGMENT =
+	"res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg";
+
 for (const file of files) {
 	const source = await readFile(path.join(blogDir, file), "utf8");
 	const { data, excerpt, content } = grayMatter(source, {
@@ -213,6 +217,11 @@ for (const file of files) {
 	}
 	slugs.add(data.slug);
 	const htmlContent = String(await blogCompiler.process(content || "")).trim();
+	const rawAvatarUrl = typeof data.author_image_url === "string" ? data.author_image_url.trim() : "";
+	const avatarUrl =
+		!rawAvatarUrl || rawAvatarUrl.includes(DEPRECATED_CLOUDINARY_AVATAR_FRAGMENT)
+			? DEFAULT_AUTHOR_AVATAR_URL
+			: rawAvatarUrl;
 	posts.push({
 		id: file,
 		slug: data.slug,
@@ -221,7 +230,7 @@ for (const file of files) {
 			name: data.author,
 			title: data.author_title,
 			profileUrl: data.author_url,
-			avatarUrl: data.author_image_url,
+			avatarUrl,
 		},
 		tagList: data.tags,
 		publishedDate: data.date,

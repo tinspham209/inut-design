@@ -4,7 +4,7 @@ title: "Sticker Sheet A5 Hay A6? Chọn Khổ Theo Bộ Hình Và Cách Sử D�
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [sticker sheet a5, sticker sheet a6, chon kho sticker]
 date: '2026-10-08T10:00:00.000Z'
 ---

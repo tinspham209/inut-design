@@ -4,7 +4,7 @@ title: Từ Đơn Điệu Đến Cá Tính - Cách Laptop Skin Biến Hóa Thi�
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, laptop skin, bien hoa laptop, inut design]
 date: '2025-06-03T10:00:00.000Z'
 summary: "Khám phá cách skin laptop biến chiếc máy tính của bạn từ đơn điệu thành cá tính chỉ trong vài phút."

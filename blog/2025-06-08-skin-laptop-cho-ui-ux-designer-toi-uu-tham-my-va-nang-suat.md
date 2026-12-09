@@ -4,7 +4,7 @@ title: Skin Laptop Cho UI/UX Designer - Tối Ưu Thẩm Mỹ & Năng Suất Là
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, ui ux designer, thiet ke giao dien, workspace setup, inut design]
 date: '2025-06-08T10:00:00.000Z'
 summary: "Skin laptop không chỉ làm đẹp mà còn hỗ trợ UI/UX designer tối ưu tư duy thẩm mỹ, quy trình sáng tạo và xây dựng hình ảnh chuyên nghiệp trong mọi buổi làm việc."

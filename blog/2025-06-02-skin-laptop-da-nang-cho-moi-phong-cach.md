@@ -4,7 +4,7 @@ title: "Skin Laptop Đà Nẵng – Chọn Phong Cách Riêng & Bảo Vệ Vỏ 
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, skin laptop phong cach, inut design]
 date: '2025-06-02T10:00:00.000Z'
 summary: "Khám phá các phong cách skin laptop nổi bật tại Đà Nẵng, bí quyết chọn lựa và bảo vệ laptop của bạn luôn như mới."

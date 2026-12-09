@@ -57,7 +57,10 @@ const MarkdownWrapper: FC<Props> = ({ children }) => {
 						backgroundColor: "#f9f9f9",
 					},
 				},
-				"& p a": {},
+				"& a": {
+					overflowWrap: "anywhere",
+					wordBreak: "break-word",
+				},
 			}}
 		>
 			{children}

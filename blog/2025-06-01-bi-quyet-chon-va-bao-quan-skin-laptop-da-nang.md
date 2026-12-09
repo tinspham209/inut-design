@@ -4,7 +4,7 @@ title: Bí Quyết Chọn & Bảo Quản Skin Laptop Đà Nẵng Đẹp Bền Nh
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, bao quan skin laptop, inut design]
 date: '2025-06-01T10:00:00.000Z'
 summary: "Tổng hợp bí quyết chọn và bảo quản skin laptop tại Đà Nẵng: Đẹp, bền, cá tính và luôn như mới."

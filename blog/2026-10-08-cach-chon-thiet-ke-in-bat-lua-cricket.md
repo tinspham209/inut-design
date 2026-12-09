@@ -4,7 +4,7 @@ title: Cách Chọn Thiết Kế Và Bề Mặt Khi In Bật Lửa Cricket
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [in bat lua cricket, thiet ke bat lua custom, cricket mini]
 date: '2026-10-08T13:30:00.000Z'
 ---

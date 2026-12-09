@@ -4,7 +4,7 @@ title: "Cách Dán Sticker Diecut Thẳng Và Gọn: Chuẩn Bị Bề Mặt, C�
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [cach dan sticker diecut, dan sticker khong lech, sticker theo hinh]
 date: '2026-10-08T17:04:00.000Z'
 ---

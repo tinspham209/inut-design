@@ -4,7 +4,7 @@ title: "7 Phong Cách Laptop Skin Giúp Góc Làm Việc Nổi Bật Hơn"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [xu huong skin laptop, laptop skin, inut design]
 date: '2025-06-04T10:00:00.000Z'
 summary: "Khám phá 7 phong cách skin laptop nổi bật giúp góc làm việc của bạn trở nên gọn gàng, cá tính và giàu cảm hứng hơn."

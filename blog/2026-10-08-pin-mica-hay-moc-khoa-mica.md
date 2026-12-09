@@ -4,7 +4,7 @@ title: "Pin Cài Áo Mica Hay Móc Khóa Mica? Chọn Vật Phẩm Theo Cách Ma
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [pin cai ao mica, moc khoa mica, so sanh merchandise]
 date: '2026-10-08T16:00:00.000Z'
 ---

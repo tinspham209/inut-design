@@ -4,7 +4,7 @@ title: "Chuẩn Bị Artwork Acrylic Magnet In UV Mặt Sau: Những Điểm C�
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [file acrylic magnet, in uv mat sau, artwork nam cham mica]
 date: '2026-10-08T14:30:00.000Z'
 ---

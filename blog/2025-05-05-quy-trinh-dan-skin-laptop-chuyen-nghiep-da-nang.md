@@ -4,7 +4,7 @@ title: Quy Trình Dán Skin Laptop Chuyên Nghiệp Tại Đà Nẵng - 5 Bướ
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, quy trinh dan skin laptop, dan skin laptop chuyen nghiep, dich vu dan skin laptop da nang]
 date: '2025-05-05T10:00:00.000Z'
 ---

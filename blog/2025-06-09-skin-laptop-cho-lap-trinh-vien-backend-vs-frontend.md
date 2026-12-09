@@ -4,7 +4,7 @@ title: Skin Laptop Cho Lập Trình Viên Backend vs Frontend – Khác Biệt N
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
-author_image_url: https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg
+author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [skin laptop da nang, lap trinh vien, backend developer, frontend developer, workspace coding, inut design]
 date: '2025-06-09T10:00:00.000Z'
 summary: "Backend cần tập trung logic & hiệu suất, frontend cần sáng tạo giao diện & màu sắc. Chọn đúng skin laptop giúp cả hai tối ưu flow làm việc và hình ảnh chuyên nghiệp."
