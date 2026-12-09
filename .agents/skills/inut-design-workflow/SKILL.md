@@ -20,8 +20,10 @@ description: "Use for Inut Design engineering changes: Next.js pages/components/
 1. Inspect existing behavior, nearby patterns, call sites and shared contracts.
 2. Plan a small verifiable change, surfacing risks early; preserve user edits.
 3. Implement incrementally using wrappers/helpers and compatible public shapes.
-4. Validate code with `rtk pnpm lint`, then `rtk pnpm build` when runtime/routing
-   changes. Run focused regressions and touched-flow QA using the
+4. Validate code with `pnpm lint` and `pnpm exec tsc --noEmit`, then
+   `pnpm build:vinext` (or `pnpm release:local` before production deploys) when
+   runtime/routing changes. Run focused regressions (`pnpm regression:safe`,
+   `pnpm test:unit`) and touched-flow QA using the
    [browser skill](../agent-browser-automation/SKILL.md) for visual proof.
 5. Customization/prose-only changes use architecture/metadata/Markdown checks,
    not app lint/build. Do not claim parsing proves browser rendering.

@@ -19,7 +19,7 @@ try {
 	fs.cpSync(path.join(root, ".agents/skills"), path.join(sandbox, ".agents/skills"), {
 		recursive: true,
 	});
-	for (const rel of ["AGENTS.md", "README.md", "docs/ai", ".deveveloper-docs"]) {
+	for (const rel of ["AGENTS.md", "README.md", "docs/ai", "docs/operations", ".deveveloper-docs"]) {
 		if (fs.existsSync(path.join(root, rel)))
 			fs.cpSync(path.join(root, rel), path.join(sandbox, rel), { recursive: true });
 	}
@@ -111,7 +111,7 @@ try {
 		)
 	);
 	assert(read("product-page-generator/SKILL.md").includes("content.md"));
-	assert.equal(expectedSkills.length, 7);
+	assert.equal(expectedSkills.length, 8);
 	console.log("PASS: checkout/dual-tracking contracts and draft-vs-existing-content routing");
 	console.log(
 		"Sandbox assertions are deterministic checks, not independent agent/discovery or browser evaluations."

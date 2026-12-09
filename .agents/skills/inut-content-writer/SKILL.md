@@ -25,21 +25,31 @@ Existing content-to-code: [generator](../product-page-generator/SKILL.md).
 
 ## Workflow
 
-1. Read authoritative `data/product-pages/`, route source under `pages/`, supplied
-   facts and existing articles. Resolve canonical routes using source/redirects.
+1. Read authoritative `data/product-pages/`, `utils/seo-constants.ts`,
+   `pages/policies-terms/*/index.tsx`, route source under `pages/` and
+   `components/common/header/routes.ts`, supplied facts and existing articles.
+   Resolve canonical routes using source/redirects.
 2. Validate each group/product/route. Correct an unambiguous old route with a
    reported mapping; flag ambiguity rather than silently guessing.
-3. Plan distinct search intents/titles, checking existing slugs and articles.
-   Vary naturally; don't claim measured SEO research without evidence.
+3. Plan distinct search intents/titles, checking existing slugs and articles
+   (130+ live posts) to avoid cannibalization. Vary naturally; don't claim
+   measured SEO research without evidence.
 4. Write new posts only unless specific existing files were authorized for update.
-   Preserve user edits. Never invent price, MOQ, SLA, specifications or production
-   steps. Omit unknown specifics or invite consultation in customer prose; report
-   source gaps separately, not as internal data-uncertainty meta statements.
-5. Validate selected outputs with the bundled scoped validator; manually review
-   factual accuracy, intent diversity and contextual CTA.
+   Preserve user edits. Never invent price, MOQ, SLA, specifications, fake
+   testimonials or production steps. Ground policy statements strictly in
+   `/policies-terms/chinh-sach-duyet-in-va-san-xuat` (approval before print,
+   `90–95%` color similarity, `03 ngày` photo/video inspection cutoff) and
+   `/policies-terms/chinh-sach-bao-hanh-doi-tra` (`07 ngày` one-time exchange
+   for print/cut/spec defects, no cash refunds). Omit unknown specifics or invite
+   consultation in customer prose; report source gaps separately, not as internal
+   data-uncertainty meta statements.
+5. Validate selected outputs with the bundled scoped validator (`validate-blog.mjs`),
+   then regenerate `data/blog-posts.json` and `public/search-index.json` via
+   `pnpm migration:blog-data && pnpm migration:search-index`. Manually review
+   factual accuracy, intent diversity, contextual CTA and mobile rendering.
 6. Report created files, per-group counts, canonical routes, sources,
    assumptions/gaps and checks. Parsing is not browser rendering proof.
 
-Run `rtk proxy node .agents/skills/inut-content-writer/scripts/validate-blog.mjs
---spec /absolute/path/to/batch.json` using the blog-contract spec format.
+Run `node .agents/skills/inut-content-writer/scripts/validate-blog.mjs --spec
+/absolute/path/to/batch.json` using the blog-contract spec format.
 Never generate/edit production posts merely for evaluation.

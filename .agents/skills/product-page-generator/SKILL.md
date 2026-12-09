@@ -57,9 +57,11 @@ This skill automates the creation of new product pages using the standard `Produ
 2. Generate a `ProductPageData` JSON draft.
 3. Propose changes to `data/product-pages/[category].tsx`.
 4. Create the new route directory and `index.tsx`.
-5. Run `rtk pnpm lint`, `rtk pnpm build` for route/runtime changes, and browser
-   verification for hero/showcase, responsive grid, contact and CTA. Use grounded
-   content; never invent testimonials, statistics, MOQ, price or SLA to fill fields.
+5. Run `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build:vinext` for route/runtime
+   changes, and browser verification (`320x700`, `390x844`, desktop) for hero/showcase,
+   responsive grid, canonical/breadcrumbs, contact and CTA. Use grounded content
+   aligned with `utils/seo-constants.ts` FAQs and public policies; never invent
+   testimonials, statistics, MOQ, price or SLA to fill fields.
 
 ## Rendering Constraints (strict)
 

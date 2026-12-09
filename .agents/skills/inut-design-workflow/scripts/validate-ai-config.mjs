@@ -11,9 +11,21 @@ export const expectedSkills = [
 	"agent-browser-automation",
 	"autoresearch",
 	"skill-creator",
-	"migrate-to-vinext",
 	"inut-cloudflare-local-deploy",
 ];
+export const ecosystemSkills = [
+	"openspec-apply-change",
+	"openspec-archive-change",
+	"openspec-continue-change",
+	"openspec-explore",
+	"openspec-propose",
+	"openspec-sync-specs",
+	"openspec-update-change",
+	"openspec-verify-change",
+	"workers-best-practices",
+	"workers-development",
+];
+const retainedSkills = [...expectedSkills, ...ecosystemSkills];
 export const obsoletePaths = [
 	...["instructions", "prompts", "workflows", "agents"].map((p) => `.agents/${p}`),
 	...["agents", "prompts", "skills", "instructions", "copilot-instructions.md"].map(
@@ -70,11 +82,11 @@ export function validateArchitecture(root) {
 	}
 	if (directory(skills)) {
 		check(
-			JSON.stringify(fs.readdirSync(skills).sort()) === JSON.stringify([...expectedSkills].sort()),
-			"Expected exactly the retained project"
+			JSON.stringify(fs.readdirSync(skills).sort()) === JSON.stringify([...retainedSkills].sort()),
+			`Expected exactly the retained skills (${retainedSkills.length})`
 		);
 	}
-	for (const name of expectedSkills) {
+	for (const name of retainedSkills) {
 		const dir = path.join(skills, name),
 			p = path.join(dir, "SKILL.md");
 		check(directory(dir), `Missing physical skill directory: ${name}`);
@@ -163,6 +175,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
 		process.exitCode = 1;
 	} else
 		console.log(
-			"PASS: seven skills, YAML metadata, bundled references, active docs, migration manifest and obsolete-path absence"
+			`PASS: ${expectedSkills.length} project skills + ${ecosystemSkills.length} ecosystem skills, YAML metadata, bundled references, active docs, migration manifest and obsolete-path absence`
 		);
 }

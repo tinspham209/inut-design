@@ -21,7 +21,7 @@ Omit unsupported sections or specifics; report missing facts outside customer
 copy. The retired defaults “10 items” and “3–4 working days” are not evidence.
 
 Product families for orientation, not an authoritative spec catalogue: Sticker
-(Sheet/Die Cut/Kiss Cut/Magnet); souvenirs (acrylic keychains, pins, Acrylic
+(Diecut / Sheet A5–A6 / Pack / Magnet); souvenirs (acrylic keychains, pins, Acrylic
 Magnet, postcard, thank/gift card, Cricket custom lighters); digital photo prints;
 office (boards, envelopes, certificates, notebooks, yearbooks); marketing
 (voucher, loyalty cards, flyers, catalogue, brochure, business cards); events

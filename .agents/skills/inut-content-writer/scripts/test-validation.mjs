@@ -79,6 +79,26 @@ try {
 		fs.writeFileSync(path.join(existing, "existing.md"), original);
 		assert(validateBatch({ ...spec, existingDir: existing }).some((e) => /duplicate slug/.test(e)));
 	});
+	test("active dynamic service category route is accepted; retired routes rejected", () => {
+		assert.equal(canonicalRoute(root, "/services/sticker"), "/services/sticker");
+		assert.throws(() => canonicalRoute(root, "/products"), /Retired or redirected/);
+		assert.throws(
+			() => canonicalRoute(root, "/services/sticker/sticker-kisscut"),
+			/Retired or redirected/
+		);
+	});
+	test("retired Cloudinary author_image_url and forbidden internal links are rejected", () => {
+		const deadCloudinary =
+			"https://res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg";
+		fs.writeFileSync(
+			files[0],
+			original.replace("https://inutdesign.com/branding/pwa-icon-192.avif", deadCloudinary)
+		);
+		assert(validateBatch(spec).some((e) => /retired 404 Cloudinary/.test(e)));
+		fs.writeFileSync(files[0], original.replace("Write source-grounded", "[All](/products) Write"));
+		assert(validateBatch(spec).some((e) => /retired or wrong-category internal link/.test(e)));
+		fs.writeFileSync(files[0], original);
+	});
 	test("invalid date and malformed YAML", () => {
 		assert(
 			validateBatch({ ...spec, groups: [{ ...spec.groups[0], date: "2026-02-30" }] }).some((e) =>
@@ -98,6 +118,9 @@ try {
 	});
 	fs.mkdirSync(path.join(architecture, "docs"));
 	fs.cpSync(path.join(root, "docs/ai"), path.join(architecture, "docs/ai"), { recursive: true });
+	fs.cpSync(path.join(root, "docs/operations"), path.join(architecture, "docs/operations"), {
+		recursive: true,
+	});
 	for (const p of ["AGENTS.md", "README.md"])
 		fs.copyFileSync(path.join(root, p), path.join(architecture, p));
 	test("skills-only architecture validates repeatedly without mutation", () => {

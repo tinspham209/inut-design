@@ -6,6 +6,20 @@ import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
 
+const RETIRED_ROUTES = new Set(["/products", "/services/sticker/sticker-kisscut"]);
+const DEPRECATED_CLOUDINARY_AVATAR =
+	"res.cloudinary.com/dmspucdtf/image/upload/v1663647671/inut/292635797_197003529328579_4330060878795101093_n_bjzhby.jpg";
+const ACTIVE_DYNAMIC_SERVICE_CATEGORIES = new Set([
+	"/services/sticker",
+	"/services/ca-nhan-hoa",
+	"/services/an-pham-luu-niem",
+	"/services/an-pham-su-kien",
+	"/services/an-pham-tiep-thi",
+	"/services/an-pham-van-phong",
+	"/services/an-pham-fb",
+	"/services/an-pham-bao-bi",
+]);
+
 export function canonicalRoute(root, input) {
 	let route = input;
 	if (typeof route !== "string") throw new Error("Route must be a string");
@@ -22,16 +36,19 @@ export function canonicalRoute(root, input) {
 	}
 	route = route.replace(/\/$/, "") || "/";
 	if (!/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(route)) throw new Error(`Invalid route: ${route}`);
+	if (RETIRED_ROUTES.has(route)) throw new Error(`Retired or redirected route not allowed: ${route}`);
 	const base = path.join(root, "pages", route.slice(1));
-	if (
-		![
-			`${base}.tsx`,
-			`${base}.ts`,
-			`${base}.jsx`,
-			`${base}.js`,
-			...["tsx", "ts", "jsx", "js"].map((ext) => path.join(base, `index.${ext}`)),
-		].some((p) => fs.existsSync(p))
-	) {
+	const hasPhysicalPage = [
+		`${base}.tsx`,
+		`${base}.ts`,
+		`${base}.jsx`,
+		`${base}.js`,
+		...["tsx", "ts", "jsx", "js"].map((ext) => path.join(base, `index.${ext}`)),
+	].some((p) => fs.existsSync(p));
+	const hasDynamicServiceCategory =
+		ACTIVE_DYNAMIC_SERVICE_CATEGORIES.has(route) &&
+		fs.existsSync(path.join(root, "pages/services/[...slug].tsx"));
+	if (!hasPhysicalPage && !hasDynamicServiceCategory) {
 		throw new Error(
 			`No canonical page for ${route}; inspect redirects and product mapping before correction`
 		);
@@ -138,6 +155,16 @@ export function validateBatch(spec) {
 						errors.push(`${label}: invalid ${key}`);
 					}
 				}
+				check(
+					!(data.author_image_url || "").includes(DEPRECATED_CLOUDINARY_AVATAR),
+					`${label}: retired 404 Cloudinary author_image_url (use https://inutdesign.com/branding/pwa-icon-192.avif)`
+				);
+				check(
+					!/\]\((?:https?:\/\/(?:www\.)?inutdesign\.com)?(?:\/products(?:[#?)]|$)|\/services\/sticker\/sticker-kisscut|\/services\/an-pham-su-kien\/in-voucher-ve-moi-su-kien-the-tich-diem)/.test(
+						content
+					),
+					`${label}: contains retired or wrong-category internal link`
+				);
 				check(!slugs.has(data.slug), `${label}: duplicate slug ${data.slug}`);
 				slugs.set(data.slug, file);
 				if (typeof data.title === "string") {
