@@ -66,8 +66,6 @@ Bạn có thể chuẩn bị artwork, số lượng mẫu dự kiến, kích th�
 
 Tham khảo dịch vụ [in Sticker Pack theo yêu cầu tại INUT Design](/services/sticker/sticker-pack) để xem thêm quy cách và gửi yêu cầu báo giá.
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Sticker Pack là cách biến nhiều hình Diecut thành một bộ merchandise có chủ đề và được đóng gói sẵn. Dù bạn là artist muốn ra mắt bộ sưu tập hay thương hiệu đang tìm món quà nhỏ gọn, hãy bắt đầu từ concept chung, chọn số lượng mẫu phù hợp và thống nhất kiểu đóng gói trước khi in.

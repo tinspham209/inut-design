@@ -39,8 +39,6 @@ Tạo mô phỏng trên ảnh chụp hoặc nền có màu gần với nơi sử
 
 Xem [các lựa chọn Sticker Diecut tại INUT Design](/services/sticker/sticker-diecut) và chia sẻ bề mặt sử dụng để được tư vấn vật liệu.
 
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
-
 ## Kết luận
 
 Decal nhựa trong và nhựa sữa đem lại cách thể hiện khác nhau; lựa chọn hợp lý phụ thuộc nền sử dụng và vai trò của artwork. Hãy xem bản mô phỏng trên màu nền thực tế, rồi mới chốt chất liệu và đường cắt.

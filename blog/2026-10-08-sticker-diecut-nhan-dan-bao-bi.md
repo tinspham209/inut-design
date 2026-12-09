@@ -45,8 +45,6 @@ Trang sản phẩm Sticker Diecut giới thiệu các lựa chọn decal nhựa 
 
 Tham khảo [dịch vụ Sticker Diecut tại INUT Design](/services/sticker/sticker-diecut) để xem lựa chọn vật liệu và gửi thông tin bao bì cần dán.
 
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
-
 ## Kết luận
 
 Sticker Diecut có thể tăng điểm nhấn cho bao bì khi hình dáng và vị trí được tính toán từ đầu. Xác định vai trò của sticker, kiểm tra bề mặt và xác nhận tính phù hợp của decal trước khi duyệt giúp tránh nhầm giữa sticker trang trí và nhãn cần đáp ứng yêu cầu sử dụng cụ thể.
