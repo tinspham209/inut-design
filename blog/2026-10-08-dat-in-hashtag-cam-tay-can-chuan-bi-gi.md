@@ -1,6 +1,6 @@
 ---
 slug: dat-in-hashtag-cam-tay-can-chuan-bi-gi
-title: Đặt In Hashtag Cầm Tay Cần Chuẩn Bị Gì Cho Sự Kiện
+title: "Đặt In Hashtag Cầm Tay Cần Chuẩn Bị Gì Cho Sự Kiện"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -15,7 +15,7 @@ date: '2026-10-08T14:30:00.000Z'
 
 ## Bước 1: Xác định số lượng và cách sử dụng
 
-Hãy ước lượng số hashtag cần dùng, số người sẽ cầm cùng lúc và vị trí chụp ảnh. Bạn có thể chọn nhiều câu khác nhau để đa dạng ảnh hoặc làm một nhóm thiết kế thống nhất. Dữ liệu sản phẩm không ghi nhận số lượng tối thiểu cố định; hãy nêu số lượng mong muốn để được báo giá.
+Hãy ước lượng số hashtag cần dùng, số người sẽ cầm cùng lúc và vị trí chụp ảnh. Bạn có thể chọn nhiều câu khác nhau để đa dạng ảnh hoặc làm một nhóm thiết kế thống nhất. Hãy nêu số lượng mong muốn để được tư vấn và báo giá.
 
 ## Bước 2: Chọn nội dung và kiểu dáng
 

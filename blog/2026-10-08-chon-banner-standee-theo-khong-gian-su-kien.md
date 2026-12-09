@@ -1,6 +1,6 @@
 ---
 slug: chon-banner-standee-theo-khong-gian-su-kien
-title: Cách Chọn Banner Hoặc Standee Theo Không Gian Sự Kiện
+title: "Cách Chọn Banner Hoặc Standee Theo Không Gian Sự Kiện"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -37,7 +37,7 @@ Nếu chọn standee, các kiểu khung được giới thiệu gồm Roll-up, X
 
 Gửi kích thước mong muốn hoặc ảnh khu vực lắp đặt, nội dung thiết kế, loại ấn phẩm, vật liệu dự kiến, số lượng và ngày cần bàn giao. Nếu cần hỗ trợ lắp dựng tại địa điểm, hãy nêu rõ địa chỉ và phạm vi hỗ trợ để xác nhận.
 
-Dữ liệu sản phẩm không xác nhận số lượng tối thiểu hoặc thời gian tiêu chuẩn áp dụng chung. Tiến độ cần được trao đổi theo kích thước, vật liệu, cấu hình và khối lượng công việc của từng đơn.
+Hãy trao đổi số lượng và tiến độ theo kích thước, vật liệu, cấu hình và khối lượng công việc của từng đơn.
 
 Tham khảo [dịch vụ Banner & Standee của INUT Design](/services/an-pham-su-kien/banner-standee) để trao đổi phương án phù hợp cho không gian của bạn.
 
