@@ -45,14 +45,6 @@ Liên hệ shop để được tư vấn chi tiết hơn :
 - Facebook : [facebook.com/inutdesign](https://www.facebook.com/inutdesign)
 - Địa chỉ : [K574/5 Ông Ích Khiêm, Đà Nẵng, Việt Nam](https://maps.app.goo.gl/dAdKSbnBEvarx6LK8)
 
-http://media3.scdn.vn/img4/2020/09_28/Td5Qr74z53uhfrxmb2kv_simg_d0daf0_800x1200_max.jpg
-
-http://media3.scdn.vn/img4/2020/09_28/IRvpTSxgFSlWCaf5Zxcu_simg_d0daf0_800x1200_max.jpg
-
-http://media3.scdn.vn/img4/2020/09_28/LkVYpbrpfoc9WIqupUdZ_simg_d0daf0_800x1200_max.jpg
-
-http://media3.scdn.vn/img4/2020/09_28/jX82LfJ8uIJKWSwMMstO_simg_d0daf0_800x1200_max.jpg
-
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [https://inutdesign.com/products](/products)
 - Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
