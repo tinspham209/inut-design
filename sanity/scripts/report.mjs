@@ -12,6 +12,17 @@ const REPORTS_DIR = path.join(SANITY_DIR, "reports");
 const VIETNAM_TIMEZONE = "Asia/Ho_Chi_Minh";
 const VIETNAM_OFFSET_HOURS = 7;
 
+const ORDERS_LIGHTER_CONFIG = {
+	type: "ordersLighter",
+	title: "Orders - Lighters 🔥",
+	dateField: "orderDate",
+	titleField: "orderNumber",
+	notesField: "status",
+	notesFallback: null,
+	amountField: "totalAmount",
+	completedStatus: "completed",
+};
+
 const FORM_CONFIG = {
 	quote: {
 		key: "quote",
@@ -24,21 +35,11 @@ const FORM_CONFIG = {
 	},
 	ordersLighter: {
 		key: "ordersLighter",
-		type: "ordersLighter",
-		title: "Orders - Lighters 🔥",
-		dateField: "orderDate",
-		titleField: "orderNumber",
-		notesField: "status",
-		notesFallback: null,
+		...ORDERS_LIGHTER_CONFIG,
 	},
 	lighter: {
 		key: "lighter",
-		type: "ordersLighter",
-		title: "Orders - Lighters 🔥",
-		dateField: "orderDate",
-		titleField: "orderNumber",
-		notesField: "status",
-		notesFallback: null,
+		...ORDERS_LIGHTER_CONFIG,
 	},
 };
 
@@ -206,10 +207,61 @@ function getTitle(record, config) {
 	return escapeMarkdownCell(record[config.titleField]);
 }
 
-function generateSectionMarkdown(config, records) {
+function formatVND(amount) {
+	return `${new Intl.NumberFormat("vi-VN").format(amount)} ₫`;
+}
+
+function summarizeCompletedSales(config, records) {
+	if (!config.amountField || !config.completedStatus) {
+		return null;
+	}
+
+	let completedCount = 0;
+	let completedSales = 0;
+
+	for (const record of records) {
+		if (record[config.notesField] !== config.completedStatus) {
+			continue;
+		}
+		completedCount += 1;
+		const rawAmount = record[config.amountField];
+		if (rawAmount === null || rawAmount === undefined || rawAmount === "") {
+			continue;
+		}
+		const amount = Number(rawAmount);
+		if (Number.isFinite(amount)) {
+			completedSales += amount;
+		}
+	}
+
+	return {
+		completedCount,
+		completedSales,
+	};
+}
+
+function formatSummaryLines(summary, { prefix = "", markdown = true } = {}) {
+	if (!summary) return [];
+	const ordersLabel = prefix ? `${prefix} completed orders` : "Completed orders";
+	const salesLabel = prefix ? `${prefix} completed sales` : "Completed sales";
+	const salesValue = formatVND(summary.completedSales);
+	if (markdown) {
+		return [
+			`**${ordersLabel}**: ${summary.completedCount}`,
+			`**${salesLabel}**: ${salesValue}`,
+		];
+	}
+	return [`${ordersLabel}: ${summary.completedCount}`, `${salesLabel}: ${salesValue}`];
+}
+
+function generateSectionMarkdown(config, records, summary = summarizeCompletedSales(config, records)) {
 	const lines = [];
 	lines.push(`## ${config.title} (${records.length} records)`);
 	lines.push("");
+	if (summary) {
+		lines.push(...formatSummaryLines(summary));
+		lines.push("");
+	}
 	lines.push("| date | title | notes |");
 	lines.push("| --- | --- | --- |");
 
@@ -223,15 +275,16 @@ function generateSectionMarkdown(config, records) {
 	return lines.join("\n");
 }
 
-function generateSingleMarkdown(config, range, records) {
+function generateSingleMarkdown(config, range, records, summary) {
 	const lines = [];
 	lines.push(`# ${config.title} Report`);
 	lines.push(`**Form**: ${config.title}`);
 	lines.push(`**Start**: ${range.startDate}`);
 	lines.push(`**End**: ${range.endDate}`);
 	lines.push(`**Total records**: ${records.length}`);
+	lines.push(...formatSummaryLines(summary));
 	lines.push("");
-	lines.push(generateSectionMarkdown(config, records));
+	lines.push(generateSectionMarkdown(config, records, summary));
 	return lines.join("\n");
 }
 
@@ -243,10 +296,13 @@ function generateCombinedMarkdown(config, range, sections) {
 	lines.push(`**Start**: ${range.startDate}`);
 	lines.push(`**End**: ${range.endDate}`);
 	lines.push(`**Total records**: ${totalRecords}`);
+	for (const section of sections) {
+		lines.push(...formatSummaryLines(section.summary, { prefix: section.config.title }));
+	}
 	lines.push("");
 
 	for (const section of sections) {
-		lines.push(generateSectionMarkdown(section.config, section.records));
+		lines.push(generateSectionMarkdown(section.config, section.records, section.summary));
 		lines.push("");
 	}
 
@@ -254,12 +310,17 @@ function generateCombinedMarkdown(config, range, sections) {
 }
 
 function buildQuery(config) {
-	const fallbackProjection = config.notesFallback ? `,${config.notesFallback}` : "";
-	return `*[_type == $type && ${config.dateField} >= $start && ${config.dateField} <= $end] | order(${config.dateField} desc) {
-		_id,
-		${config.dateField},
-		${config.titleField},
-		${config.notesField}${fallbackProjection}
+	const fields = [
+		"_id",
+		config.dateField,
+		config.titleField,
+		config.notesField,
+		config.notesFallback,
+		config.amountField,
+	].filter(Boolean);
+	const projection = [...new Set(fields)].join(",\n\t\t");
+	return `*[_type == $type && !(_id in path("drafts.**")) && ${config.dateField} >= $start && ${config.dateField} <= $end] | order(${config.dateField} desc) {
+		${projection}
 	}`;
 }
 
@@ -311,25 +372,22 @@ async function main() {
 		useCdn: false,
 	});
 
-	let markdown;
-	let totalRecords;
-	let formTitle;
-
-	if (isAll) {
-		const sections = [];
-		for (const formConfig of config.forms) {
-			const records = await fetchRecords(client, formConfig, range);
-			sections.push({ config: formConfig, records });
-		}
-		markdown = generateCombinedMarkdown(config, range, sections);
-		totalRecords = sections.reduce((sum, section) => sum + section.records.length, 0);
-		formTitle = config.title;
-	} else {
-		const records = await fetchRecords(client, config, range);
-		markdown = generateSingleMarkdown(config, range, records);
-		totalRecords = records.length;
-		formTitle = config.title;
+	const sections = [];
+	const formsToFetch = isAll ? config.forms : [config];
+	for (const formConfig of formsToFetch) {
+		const records = await fetchRecords(client, formConfig, range);
+		sections.push({
+			config: formConfig,
+			records,
+			summary: summarizeCompletedSales(formConfig, records),
+		});
 	}
+
+	const markdown = isAll
+		? generateCombinedMarkdown(config, range, sections)
+		: generateSingleMarkdown(config, range, sections[0].records, sections[0].summary);
+	const totalRecords = sections.reduce((sum, section) => sum + section.records.length, 0);
+	const formTitle = config.title;
 
 	const startSlug = range.startDate.split(" ")[0];
 	const endSlug = range.endDate.split(" ")[0];
@@ -345,6 +403,12 @@ async function main() {
 	console.log(`Form: ${formTitle}`);
 	console.log(`Range: ${range.startDate} → ${range.endDate}`);
 	console.log(`Total records: ${totalRecords}`);
+	for (const section of sections) {
+		const prefix = isAll ? section.config.title : "";
+		for (const line of formatSummaryLines(section.summary, { prefix, markdown: false })) {
+			console.log(line);
+		}
+	}
 	console.log(`Output: ${outputPath}`);
 }
 
