@@ -349,7 +349,7 @@ INUT Design tự hào cung cấp dịch vụ dán skin laptop chuyên nghiệp t
 Tham khảo những mẫu có sẵn tại đây nha:
 
 - Skin laptop: [https://inutdesign.com/products](/products)
-- Skin macbook: [https://inutdesign.com/macnut](/macnut)
+- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn:
 
