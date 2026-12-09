@@ -52,7 +52,7 @@ export const LIGHTERS_FAQ: FAQItem[] = [
 	},
 	{
 		question: "Thời gian làm bật lửa theo yêu cầu là bao lâu?",
-		answer: "Thông thường 2–3 ngày làm việc sau khi xác nhận thiết kế. Có thể làm nhanh trong ngày nếu có thiết kế sẵn và đặt trước 10 giờ sáng.",
+		answer: "Thông thường 2–3 ngày làm việc sau khi xác nhận thiết kế. Với đơn cần gấp, vui lòng liên hệ sớm qua Zalo 0327 124 321 để xưởng kiểm tra lịch sản xuất thực tế.",
 	},
 	{
 		question: "Chất liệu bật lửa được làm bằng gì?",
@@ -64,7 +64,7 @@ export const LIGHTERS_FAQ: FAQItem[] = [
 	},
 	{
 		question: "Bật lửa custom tại INUT Design giao hàng được không?",
-		answer: "Có. Giao toàn quốc qua bưu điện hoặc đơn vị vận chuyển. Riêng tại Đà Nẵng có thể giao tận nơi miễn phí trong cùng ngày.",
+		answer: "Có. Giao toàn quốc qua đơn vị vận chuyển; tại Đà Nẵng hỗ trợ nhận trực tiếp tại xưởng hoặc giao nội thành theo lịch hẹn.",
 	},
 ];
 
@@ -83,11 +83,11 @@ export const SKIN_LAPTOP_FAQ: FAQItem[] = [
 	},
 	{
 		question: "Tôi có thể đặt skin laptop theo hình tự chọn không?",
-		answer: "Có. Gửi hình hoặc ý tưởng qua Zalo (0327 124 321), INUT Design thiết kế miễn phí và gửi bản xem trước trong vòng 30 phút trong giờ làm việc.",
+		answer: "Có. Gửi hình hoặc ý tưởng cùng mã model máy qua Zalo (0327 124 321), INUT Design hỗ trợ lên bản xem trước để bạn duyệt trước khi in.",
 	},
 	{
-		question: "Giá skin laptop tại INUT Design là bao nhiêu?",
-		answer: "Giá skin mặt nắp từ 150.000đ, full bộ (nắp + palm rest + đáy) từ 250.000đ. Giá có thể thay đổi theo kích thước và loại chất liệu. Liên hệ Zalo để được báo giá chính xác.",
+		question: "Giá skin laptop tại INUT Design được tính như thế nào?",
+		answer: "Chi phí phụ thuộc vào dòng máy, phạm vi dán (mặt nắp hoặc full bộ) và loại bề mặt decal bạn chọn. Nhắn mã model máy và nhu cầu qua Zalo 0327 124 321 để nhận báo giá theo đơn.",
 	},
 ];
 
@@ -121,49 +121,49 @@ export const MACNUT_FAQ: FAQItem[] = [
 export const STICKER_FAQ: FAQItem[] = [
 	{
 		question: "INUT Design in sticker tối thiểu bao nhiêu cái?",
-		answer: "Không có số lượng tối thiểu. Bạn có thể đặt từ 1 cái. Đặt số lượng nhiều hơn sẽ được giá tốt hơn. Liên hệ Zalo 0327 124 321 để được báo giá chính xác.",
+		answer: "INUT Design nhận in linh hoạt từ số lượng ít; mức tối thiểu cụ thể tùy dòng sản phẩm (ví dụ Sticker Pack từ 10 pack, còn Diecut/Sheet/Magnet được tư vấn theo kích thước và file). Liên hệ Zalo 0327 124 321 để nhận báo giá theo đơn.",
 	},
 	{
 		question: "In sticker mất bao lâu để hoàn thành?",
-		answer: "Thông thường 1–2 ngày làm việc cho đơn có sẵn file. Đơn cần thiết kế thêm 30–60 phút. Giao tận nơi trong ngày tại Đà Nẵng.",
+		answer: "Tiến độ sản xuất phụ thuộc dòng sticker, chất liệu, số lượng và tình trạng file (các dòng như Sticker Pack và Sticker Magnet tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file). Liên hệ Zalo 0327 124 321 để xác nhận lịch giao tại Đà Nẵng hoặc gửi tỉnh.",
 	},
 	{
 		question: "Sticker tại INUT Design có bền và chống nước không?",
-		answer: "Có. Sticker được in UV và cán màng chống nước, chống trầy xước. Thích hợp dán chai nước, máy tính, xe và các bề mặt ngoài trời.",
+		answer: "Sticker decal nhựa tại INUT được in UV kết hợp cán màng bảo vệ, hạn chế thấm nước và trầy xước trong điều kiện sử dụng thông thường trên laptop, bình nước hoặc bao bì; với bề mặt đặc thù, đội ngũ sẽ tư vấn chất liệu phù hợp trước khi in.",
 	},
 	{
 		question: "Tôi cần chuẩn bị file thiết kế gì để đặt in sticker?",
-		answer: "File vector (AI, EPS, PDF) hoặc PNG nền trong độ phân giải ≥300dpi là tốt nhất. Nếu chưa có file, INUT Design hỗ trợ thiết kế và vẽ cutline miễn phí.",
+		answer: "File vector (AI, EPS, PDF) hoặc PNG nền trong độ phân giải ≥300dpi là tốt nhất. Nếu chưa có file, INUT Design hỗ trợ tư vấn thiết kế và chuẩn hóa cutline trước khi in.",
 	},
 	{
 		question: "INUT Design có in sticker theo mẫu tự thiết kế không?",
-		answer: "Có. Gửi file hoặc ý tưởng qua Zalo (0327 124 321). Đội ngũ sẽ tư vấn chất liệu, form cắt và xem trước mẫu trước khi in.",
+		answer: "Có. Gửi file hoặc ý tưởng qua Zalo (0327 124 321). Đội ngũ sẽ tư vấn chất liệu, form cắt và gửi bản xem trước để bạn duyệt trước khi in.",
 	},
 ];
 
 export const CA_NHAN_HOA_FAQ: FAQItem[] = [
 	{
 		question: "INUT Design cá nhân hóa những sản phẩm nào?",
-		answer: "Hiện INUT Design cá nhân hóa: skin laptop, skin điện thoại, skin bàn phím MacBook (MACNUT), và bật lửa Zippo. Tất cả đều in theo hình tự chọn.",
+		answer: "Hiện INUT Design cá nhân hóa: skin laptop, skin điện thoại, skin bàn phím MacBook (MACNUT), và bật lửa custom. Tất cả đều in theo hình tự chọn.",
 	},
 	{
 		question: "Thời gian thực hiện sản phẩm cá nhân hóa là bao lâu?",
-		answer: "Phần lớn hoàn thành trong ngày đối với khu vực Đà Nẵng. Đơn giao tỉnh khác 2–5 ngày làm việc tùy hãng vận chuyển.",
+		answer: "Tiến độ phụ thuộc dòng sản phẩm, mẫu máy và lịch xưởng sau khi duyệt file. Hỗ trợ nhận tại xưởng Đà Nẵng hoặc gửi hàng toàn quốc qua đơn vị vận chuyển.",
 	},
 	{
 		question: "Tôi có thể tự thiết kế hay cần file có sẵn?",
-		answer: "Cả hai đều được. Bạn có thể gửi hình ảnh yêu thích và INUT Design sẽ thiết kế, xem trước miễn phí trước khi in. Không cần kinh nghiệm thiết kế.",
+		answer: "Cả hai đều được. Bạn có thể gửi hình ảnh yêu thích và INUT Design sẽ hỗ trợ lên bản xem trước để bạn duyệt trước khi in.",
 	},
 	{
 		question: "Sản phẩm cá nhân hóa có bảo hành không?",
-		answer: "Có. Nếu sản phẩm bị lỗi do in ấn hoặc chất liệu (bong, phai màu sớm bất thường), INUT Design hỗ trợ làm lại miễn phí. Liên hệ ngay qua Zalo 0327 124 321.",
+		answer: "Có. Nếu sản phẩm gặp lỗi kỹ thuật in/cắt hoặc không đúng quy cách đã duyệt, INUT Design hỗ trợ đổi mới theo chính sách bảo hành – đổi trả trong vòng 07 ngày kể từ khi nhận hàng. Liên hệ qua Zalo 0327 124 321.",
 	},
 ];
 
 export const LUU_NIEM_FAQ: FAQItem[] = [
 	{
 		question: "INUT Design có in quà lưu niệm theo số lượng ít không?",
-		answer: "Có. Hầu hết sản phẩm lưu niệm có thể đặt từ 1 cái (postcard, móc khóa, pin cài áo...). Số lượng lớn được giá sỉ — liên hệ Zalo 0327 124 321 để được tư vấn.",
+		answer: "Có. INUT nhận đơn từ số lượng ít theo từng sản phẩm: in ảnh kỹ thuật số từ 1 tấm; postcard, thank card, móc khóa mica, pin cài áo mica và acrylic magnet tối thiểu từ 10 cái. Liên hệ Zalo 0327 124 321 để nhận báo giá theo đơn.",
 	},
 	{
 		question: "Sản phẩm lưu niệm tại INUT Design phù hợp dịp nào?",
@@ -179,7 +179,7 @@ export const LUU_NIEM_FAQ: FAQItem[] = [
 	},
 	{
 		question: "Giao hàng quà lưu niệm mất bao lâu?",
-		answer: "Tại Đà Nẵng giao trong ngày. Toàn quốc 2–5 ngày qua J&T, GHN hoặc bưu điện. Đơn số lượng lớn có thể cần thêm 1–2 ngày sản xuất.",
+		answer: "Thời gian sản xuất tiêu chuẩn từ 3–5 ngày làm việc đối với sản phẩm mica/acrylic và 3–4 ngày làm việc đối với postcard/thank card sau khi duyệt file (in ảnh kỹ thuật số có thể xử lý nhanh hơn theo lịch xưởng). Hỗ trợ nhận tại Đà Nẵng hoặc gửi toàn quốc qua đơn vị vận chuyển.",
 	},
 ];
 
@@ -209,15 +209,15 @@ export const TIEP_THI_FAQ: FAQItem[] = [
 	},
 	{
 		question: "Card visit in xong sau bao lâu có hàng?",
-		answer: "Thông thường 1–2 ngày làm việc sau khi duyệt file. Đơn gấp có thể xử lý trong ngày tùy số lượng — vui lòng liên hệ trước để kiểm tra.",
+		answer: "Sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file in. Với đơn gấp, vui lòng gửi file sớm qua Zalo 0327 124 321 để xưởng kiểm tra lịch sản xuất thực tế.",
 	},
 	{
 		question: "Chất liệu card visit và catalogue có những loại nào?",
-		answer: "Card visit: giấy couché, matte, PP bóng/mờ, kraft. Catalogue: giấy couché 80-170gsm, bìa cứng. Mỗi loại phù hợp với mục đích và ngân sách khác nhau.",
+		answer: "Card visit: giấy Couche, Bristol, Ivory, Kraft, giấy mỹ thuật và nhựa PVC. Catalogue: giấy Couche, Bristol hoặc giấy mỹ thuật tùy số trang và quy cách gia công.",
 	},
 	{
 		question: "In số lượng nhỏ ấn phẩm tiếp thị được không?",
-		answer: "Được. Card visit từ 50 tờ, catalogue từ 10 cuốn, voucher từ 20 tờ. Số lượng càng nhiều giá đơn vị càng rẻ — báo giá chính xác qua Zalo 0327 124 321.",
+		answer: "Được. Card visit hỗ trợ in số lượng ít từ 10 cái; catalogue, brochure và voucher được tư vấn mức số lượng tối ưu theo quy cách thực tế. Nhắn Zalo 0327 124 321 để nhận báo giá theo đơn.",
 	},
 ];
 
@@ -283,14 +283,14 @@ export const BAO_BI_FAQ: FAQItem[] = [
 export const SERVICES_FAQ: FAQItem[] = [
 	{
 		question: "Quy trình đặt hàng tại INUT Design như thế nào?",
-		answer: "Nhắn Zalo (0327 124 321) mô tả nhu cầu → INUT báo giá trong 15 phút → Xác nhận và thanh toán → Nhận hàng. Đơn giản, nhanh chóng, minh bạch.",
+		answer: "Nhắn Zalo (0327 124 321) mô tả nhu cầu và gửi file → INUT tư vấn quy cách và báo giá theo đơn → Duyệt bản mẫu trước khi in → Sản xuất và bàn giao minh bạch.",
 	},
 	{
 		question: "INUT Design chấp nhận phương thức thanh toán nào?",
-		answer: "Chuyển khoản ngân hàng, QR Code (VietQR), và tiền mặt khi nhận hàng tại Đà Nẵng. Thanh toán 50% trước, 50% khi nhận hàng cho đơn lớn.",
+		answer: "Chuyển khoản ngân hàng, QR Code (VietQR), và tiền mặt khi nhận hàng tại Đà Nẵng. Chính sách đặt cọc/thanh toán được xác nhận rõ trên từng đơn hàng.",
 	},
 	{
 		question: "INUT Design có giao hàng toàn quốc không?",
-		answer: "Có. Giao qua bưu điện và các đơn vị vận chuyển (J&T, GHN, Viettel Post). Riêng khu vực Đà Nẵng giao tận nơi miễn phí trong cùng ngày.",
+		answer: "Có. INUT hỗ trợ nhận trực tiếp tại xưởng Đà Nẵng, giao nội thành theo lịch hẹn và gửi hàng toàn quốc qua các đơn vị vận chuyển.",
 	},
 ];

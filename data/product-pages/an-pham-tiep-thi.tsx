@@ -59,7 +59,7 @@ export const IN_CARD_VISIT_DATA: ProductPageData = {
 		ctaLabel: "Nhận báo giá nhanh",
 		secondaryCtaLabel: "Xem portfolio",
 		ticker: [
-			"In Card Visit Lấy Ngay",
+			"In Card Visit Sắc Nét",
 			"Đa Dạng Chất Liệu",
 			"Thiết Kế Chuyên Nghiệp",
 			"Giao Hàng Toàn Quốc",
@@ -68,7 +68,7 @@ export const IN_CARD_VISIT_DATA: ProductPageData = {
 			{ value: "10.000", unit: "+", label: "Hộp card đã in" },
 			{ value: "500", unit: "+", label: "Khách hàng tin dùng" },
 			{ value: "5.0", unit: "★", label: "Đánh giá hài lòng" },
-			{ value: "2-3", unit: "ngày", label: "Thời gian sản xuất" },
+			{ value: "3–4", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
 		],
 	},
 	introduction: {
@@ -101,8 +101,9 @@ export const IN_CARD_VISIT_DATA: ProductPageData = {
 				icon: <DoneAllIcon fontSize="small" />,
 			},
 			{
-				title: "Sản Xuất Nhanh",
-				description: "Hỗ trợ in số lượng từ 10 cái, thời gian hoàn thiện chỉ từ 3-4 ngày làm việc.",
+				title: "Sản Xuất Linh Hoạt",
+				description:
+					"Hỗ trợ in số lượng ít từ 10 cái, thời gian sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file.",
 				icon: <SpeedIcon fontSize="small" />,
 			},
 		],
@@ -141,13 +142,13 @@ export const IN_CARD_VISIT_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Thời gian linh hoạt",
-					description: "Sản xuất từ 1-3 ngày.",
+					title: "Tiến độ rõ ràng",
+					description: "Sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
 					title: "Đa dạng số lượng",
-					description: "Đặt in từ 1 hộp.",
+					description: "Nhận in số lượng ít từ 10 cái đến đơn số lượng lớn.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -441,21 +442,21 @@ export const CATALOGUE_BROCHURE_DATA: ProductPageData = {
 export const IN_VOUCHER_VE_MOI_SU_KIEN_THE_TICH_DIEM_DATA: ProductPageData = {
 	id: "in-voucher-ve-moi-su-kien-the-tich-diem",
 	name: "In Voucher, Vé Mời, Thẻ Tích Điểm, Tờ Rơi",
-	category: "Ấn phẩm sự kiện",
+	category: "Ấn phẩm tiếp thị",
 	seo: {
 		title:
 			"In Voucher, Vé Mời Sự Kiện, Thẻ Tích Điểm tại Đà Nẵng – Thiết Kế Đẹp, In Sắc Nét | INUT Design",
 		description:
 			"Dịch vụ in voucher, vé mời sự kiện, thẻ tích điểm, tờ rơi tại Đà Nẵng. Thiết kế đẹp, in sắc nét, gia công chỉn chu, giá hợp lý. Phù hợp cửa hàng, café, spa, salon, doanh nghiệp.",
-		url: "https://inutdesign.com/services/an-pham-su-kien/in-voucher-ve-moi-su-kien-the-tich-diem-to-roi",
-		thumbnailUrl: `/services/an-pham-su-kien/thumbnail/voucher-ve-moi-su-kien-the-tich-diem-to-roi.avif`,
+		url: "https://inutdesign.com/services/an-pham-tiep-thi/voucher-ve-moi-su-kien-the-tich-diem-to-roi",
+		thumbnailUrl: `/services/an-pham-tiep-thi/thumbnail/voucher-ve-moi-su-kien-the-tich-diem-to-roi.avif`,
 		breadcrumbs: [
 			{ name: "Trang chủ", item: "/" },
 			{ name: "Dịch vụ", item: "/services" },
-			{ name: "Ấn phẩm sự kiện", item: "/services/an-pham-su-kien" },
+			{ name: "Ấn phẩm tiếp thị", item: "/services/an-pham-tiep-thi" },
 			{
 				name: "In Voucher, Vé Mời, Thẻ Tích Điểm, Tờ Rơi",
-				item: "/services/an-pham-su-kien/in-voucher-ve-moi-su-kien-the-tich-diem",
+				item: "/services/an-pham-tiep-thi/voucher-ve-moi-su-kien-the-tich-diem-to-roi",
 			},
 		],
 		productStructuredData: {
@@ -478,7 +479,7 @@ export const IN_VOUCHER_VE_MOI_SU_KIEN_THE_TICH_DIEM_DATA: ProductPageData = {
 		description:
 			"Nhỏ gọn nhưng không nhỏ vai trò. Voucher, vé mời, thẻ tích điểm và tờ rơi được thiết kế đẹp, in sắc nét và gia công chỉn chu — giúp thương hiệu của bạn ghi điểm ngay từ điểm chạm đầu tiên.",
 		image: `/services/an-pham-tiep-thi/thumbnail/voucher-ve-moi-su-kien-the-tich-diem-to-roi.avif`,
-		chips: ["Thiết kế theo yêu cầu", "In lấy nhanh", "Gia công chỉn chu"],
+		chips: ["Thiết kế theo yêu cầu", "In sắc nét", "Gia công chỉn chu"],
 		secondaryCtaLabel: "Xem portfolio",
 		ticker: ["In Voucher Sắc Nét", "Vé Mời Chuyên Nghiệp", "Thẻ Tích Điểm Đẹp", "Tờ Rơi Ấn Tượng"],
 		stats: [

@@ -73,7 +73,7 @@ export const THANK_CARD_DATA: ProductPageData = {
 			{ value: "50.000", unit: "+", label: "Thẻ đã in" },
 			{ value: "500", unit: "+", label: "Shop tin dùng" },
 			{ value: "100", unit: "%", label: "Sự hài lòng" },
-			{ value: "2-3", unit: "ngày", label: "Sản xuất nhanh" },
+			{ value: "3–4", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
 		],
 	},
 	introduction: {
@@ -85,7 +85,7 @@ export const THANK_CARD_DATA: ProductPageData = {
 			"Thank card và gift card giúp tăng trải nghiệm khách hàng, tạo cảm giác chuyên nghiệp and chỉn chu cho thương hiệu.",
 			"Gia tăng nhận diện thương hiệu qua logo, màu sắc, chất liệu and thông điệp trên mỗi tấm thẻ.",
 			"Dễ kết hợp với đơn hàng, bộ quà tặng, set sản phẩm hoặc campaign theo mùa.",
-			"Sản xuất tại xưởng INUT Design Đà Nẵng, tối thiểu từ 10 cái, thời gian hoàn thiện 3–4 ngày làm việc.",
+			"Sản xuất tại xưởng INUT Design Đà Nẵng, tối thiểu từ 10 cái, thời gian sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file.",
 		],
 		highlights: [
 			{
@@ -149,8 +149,8 @@ export const THANK_CARD_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Thời gian linh hoạt",
-					description: "Sản xuất từ 2-4 ngày.",
+					title: "Tiến độ rõ ràng",
+					description: "Sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
@@ -292,7 +292,7 @@ export const IN_POSTCARD_DATA: ProductPageData = {
 			{ value: "5.000", unit: "+", label: "Postcard đã in" },
 			{ value: "100", unit: "+", label: "Artist hợp tác" },
 			{ value: "5.0", unit: "★", label: "Chất lượng màu in" },
-			{ value: "3-4", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
+			{ value: "3–4", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
 		],
 	},
 	introduction: {
@@ -364,8 +364,8 @@ export const IN_POSTCARD_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Thời gian linh hoạt",
-					description: "Sản xuất từ 2-4 ngày.",
+					title: "Tiến độ rõ ràng",
+					description: "Sản xuất tiêu chuẩn 3–4 ngày làm việc sau khi duyệt file.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
@@ -668,7 +668,7 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 	seo: {
 		title: "In Pin Cài Áo Mica Theo Yêu Cầu Tại Đà Nẵng | INUT Design",
 		description:
-			"In pin cài áo mica (acrylic badge) UV sắc nét, cắt laser chuẩn từng đường — giao 3–4 ngày. Phụ kiện fan merch, sự kiện, local brand. Đặt từ 10 cái, báo giá trong 15 phút.",
+			"In pin cài áo mica (acrylic badge) UV sắc nét, cắt laser chuẩn từng đường — sản xuất tiêu chuẩn 3–5 ngày làm việc. Phụ kiện fan merch, sự kiện, local brand. Đặt từ 10 cái, tư vấn báo giá theo đơn.",
 		url: "https://inutdesign.com/services/an-pham-luu-niem/pin-cai-ao-mica",
 		thumbnailUrl: `/services/an-pham-luu-niem/pin-cai-ao-mica/1.avif`,
 		breadcrumbs: [
@@ -698,14 +698,14 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 			"Nhỏ gọn. Bắt mắt. Nói lên cá tính — không cần một câu chú thích nào. Pin cài áo mica in UV theo yêu cầu, cắt laser sắc cạnh, gắn kim cài chắc tay.",
 		image: `/services/an-pham-luu-niem/pin-cai-ao-mica/1.avif`,
 		chips: ["In UV bền màu", "Cắt laser chuẩn xác"],
-		ctaLabel: "Báo giá trong 15 phút",
+		ctaLabel: "Nhận báo giá nhanh",
 		secondaryCtaLabel: "Xem portfolio",
 		ticker: ["Acrylic Badge", "Fan Merch Chuẩn Chỉnh", "In UV Rực Rỡ", "Đặt Từ 10 Cái"],
 		stats: [
 			{ value: "8.000", unit: "+", label: "Pin đã sản xuất" },
 			{ value: "50", unit: "+", label: "Local brand hợp tác" },
 			{ value: "100", unit: "%", label: "QC từng sản phẩm" },
-			{ value: "3–4", unit: "ngày", label: "Giao nhanh tại Đà Nẵng" },
+			{ value: "3–5", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
 		],
 	},
 	introduction: {
@@ -783,8 +783,8 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 			title: "Sản xuất nhanh — không cần chờ lâu",
 			items: [
 				{
-					title: "Giao trong 3–5 ngày",
-					description: "Tính từ lúc duyệt file in.",
+					title: "Sản xuất 3–5 ngày",
+					description: "Tính từ lúc duyệt file in (ngày làm việc).",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
@@ -856,7 +856,7 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 	contact: {
 		eyebrow: "Đặt hàng ngay",
 		description:
-			"Inbox mô tả ý tưởng — INUT báo giá trong 15 phút, không cần đặt cọc để nhận tư vấn.",
+			"Inbox mô tả ý tưởng — INUT kiểm tra file và báo giá theo quy cách, không cần đặt cọc để nhận tư vấn.",
 		type: "pin-cai-ao-mica",
 		address: "K574/5 Ông Ích Khiêm, Phường Hải Châu, Thành phố Đà Nẵng",
 		persons: [
@@ -919,7 +919,7 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			{ value: "3.000", unit: "+", label: "Magnet đã làm" },
 			{ value: "80", unit: "+", label: "Nghệ sĩ hợp tác" },
 			{ value: "5.0", unit: "★", label: "Độ bóng bề mặt" },
-			{ value: "3-5", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
+			{ value: "3–5", unit: "ngày", label: "Sản xuất tiêu chuẩn" },
 		],
 	},
 	introduction: {
@@ -931,7 +931,7 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			"Acrylic Magnet là dòng nam châm mica cao cấp, nổi bật nhờ bề mặt bóng đẹp and độ bền vượt trội.",
 			"Phù hợp cho fanart, merchandise, quà tặng doanh nghiệp and các chiến dịch marketing cần điểm chạm thương hiệu.",
 			"Gia công theo hình tự do (die cut), cá nhân hóa không giới hạn theo logo, nhân vật hoặc artwork riêng.",
-			"Sản xuất tại xưởng INUT Design Đà Nẵng, tối thiểu từ 10 cái, thời gian hoàn thiện 3–4 ngày làm việc.",
+			"Sản xuất tại xưởng INUT Design Đà Nẵng, tối thiểu từ 10 cái, thời gian sản xuất tiêu chuẩn 3–5 ngày làm việc sau khi duyệt file.",
 		],
 		highlights: [
 			{
@@ -995,8 +995,8 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			title: "Quy trình chuyên nghiệp",
 			items: [
 				{
-					title: "Thời gian linh hoạt",
-					description: "Sản xuất từ 3-5 ngày.",
+					title: "Tiến độ rõ ràng",
+					description: "Sản xuất tiêu chuẩn 3–5 ngày làm việc sau khi duyệt file.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
