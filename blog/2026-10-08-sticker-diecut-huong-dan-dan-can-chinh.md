@@ -38,8 +38,6 @@ Không nên suy ra mọi decal đều phù hợp với mọi chất liệu hoặ
 
 Nếu bạn đang cân nhắc loại decal và đường cắt cho artwork riêng, xem [dịch vụ Sticker Diecut tại INUT Design](/services/sticker/sticker-diecut) để trao đổi về bề mặt dự kiến.
 
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
-
 ## Kết luận
 
 Dán Sticker Diecut gọn bắt đầu từ việc chọn vị trí, căn thử và thao tác miết từ từ. Trước khi đặt in, xác nhận vật liệu phù hợp với bề mặt để hình dán thể hiện đúng mục đích sử dụng.

@@ -40,8 +40,6 @@ Kiểm tra tên chương trình, logo, ngày tháng, chính tả, kích thước
 
 Để trao đổi về bộ sticker rời dành cho chương trình của bạn, xem [dịch vụ Sticker Diecut theo yêu cầu tại INUT Design](/services/sticker/sticker-diecut).
 
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
-
 ## Kết luận
 
 Một bộ sticker sự kiện hiệu quả bắt đầu từ mục tiêu rõ, artwork dễ nhận diện và kế hoạch phân phối thực tế. Hãy duyệt nội dung ở đúng kích thước và xác nhận chất liệu, số lượng, thời gian cần hàng trước khi sản xuất.

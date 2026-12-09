@@ -57,11 +57,9 @@ Nếu bạn đang làm một bộ nhiều hình và muốn các hình nằm chun
 
 ## Đặt in Sticker Diecut theo yêu cầu
 
-INUT Design nhận in Sticker Diecut tại Đà Nẵng với số lượng từ **10 cái**, hỗ trợ tư vấn cutline và nhiều lựa chọn decal như nhựa sữa, nhựa trong, Chrome và Hologram. Thời gian sản xuất thông thường được giới thiệu khoảng **2–4 ngày**; tiến độ có thể thay đổi theo số lượng, chất liệu và yêu cầu cụ thể, vì vậy đơn gấp nên được xác nhận trước.
+INUT Design nhận in Sticker Diecut tại Đà Nẵng, hỗ trợ tư vấn cutline và nhiều lựa chọn decal như nhựa sữa, nhựa trong, Chrome và Hologram. Phương án số lượng cho đơn thử hoặc đơn lớn cùng tiến độ sản xuất sẽ được xác nhận khi báo giá theo file, chất liệu và yêu cầu cụ thể; nếu cần gấp, hãy báo trước ngày nhận để kiểm tra lịch xưởng.
 
 Tham khảo dịch vụ [in Sticker Diecut theo yêu cầu tại INUT Design](/services/sticker/sticker-diecut) để xem thêm thông tin và gửi file cần tư vấn.
-
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
 
 ## Kết luận
 

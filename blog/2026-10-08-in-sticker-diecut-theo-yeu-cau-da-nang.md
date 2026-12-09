@@ -60,14 +60,13 @@ Trang dịch vụ giới thiệu sticker có in UV kết hợp cán màng bảo 
 
 ## Số lượng và thời gian đặt in
 
-INUT Design giới thiệu số lượng đặt tối thiểu từ **10 cái**. Thời gian sản xuất tiêu chuẩn được nêu khoảng **2–4 ngày**, trong khi khả năng xử lý đơn gấp phụ thuộc vào lịch xưởng, số lượng và quy cách. Hãy gửi ngày cần nhận để được xác nhận tiến độ cụ thể trước khi đặt.
+Phương án cho đơn thử hoặc số lượng lớn cùng tiến độ sản xuất được xác nhận khi báo giá theo file thiết kế, chất liệu và số lượng cụ thể. Hãy gửi ngày cần nhận để được xác nhận lịch phù hợp trước khi đặt.
 
 Để nhận tư vấn và báo giá, bạn nên chuẩn bị sẵn file thiết kế (nếu có), kích thước mong muốn, số lượng, loại decal dự kiến và mục đích sử dụng.
 
 ## Đặt in Sticker Diecut tại INUT Design
 
 Bạn đã có artwork hoặc cần hỗ trợ tạo cutline? Xem chi tiết dịch vụ [in Sticker Diecut theo yêu cầu tại Đà Nẵng](/services/sticker/sticker-diecut) và gửi thông tin đơn hàng để được tư vấn chất liệu, kiểm tra file và báo giá.
-- [https://inutdesign.com/services/sticker/sticker-diecut](/services/sticker/sticker-diecut)
 
 ## Kết luận
 
