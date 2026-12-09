@@ -37,13 +37,13 @@ Sản phẩm được giới thiệu nhận đơn từ **10 cái**. Thời gian 
 
 ## Những kiểu móc khóa có thể cân nhắc
 
-Trang sản phẩm nêu các hướng như móc khóa in hai mặt, móc khóa cắt theo hình và móc khóa quà tặng thương hiệu. Hình dáng có thể đi theo artwork, còn nội dung và kích thước nên được thống nhất trước khi sản xuất. Dữ liệu hiện không nêu đầy đủ mọi lựa chọn khoen hoặc phụ kiện, vì vậy hãy hỏi trực tiếp nếu bạn cần một kiểu móc cụ thể.
+Trang sản phẩm nêu các hướng như móc khóa in hai mặt, móc khóa cắt theo hình và móc khóa quà tặng thương hiệu. Hình dáng có thể đi theo artwork, còn nội dung và kích thước nên được thống nhất trước khi sản xuất. Trang dịch vụ giới thiệu khoen khóa inox cùng các tùy chọn móc, xích hoặc dây da; hãy hỏi trực tiếp để xác nhận mẫu phụ kiện đang có phù hợp với thiết kế của bạn.
 
 ## Từ file đến thành phẩm
 
 Quy trình đặt hàng thường bắt đầu bằng việc gửi file và yêu cầu, trao đổi kích thước/cutline, duyệt nội dung cuối cùng rồi mới triển khai sản xuất. Ở bước duyệt, kiểm tra lại số lượng, chính tả, màu sắc, hướng hiển thị hai mặt và đường viền cắt để tránh bỏ sót chi tiết.
 
-INUT giới thiệu mica trong, in UV hai mặt và cắt laser theo thiết kế. Không nên tự thêm yêu cầu về lớp phủ hoặc cấu tạo bảo vệ nếu chưa xác nhận với đơn vị sản xuất.
+INUT giới thiệu mica trong, in UV hai mặt và cắt laser theo thiết kế; với mẫu in hai mặt, hình ảnh được đặt giữa hai lớp mica trong suốt. Nếu bạn có yêu cầu riêng về cấu tạo hoặc phụ kiện, hãy trao đổi trước với đơn vị sản xuất.
 
 ## Gửi yêu cầu làm móc khóa mica
 

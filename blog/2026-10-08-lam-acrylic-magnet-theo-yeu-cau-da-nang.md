@@ -61,13 +61,12 @@ INUT Design hỗ trợ in UV mặt sau trên acrylic và gia công theo hình d�
 4. **Xác nhận thiết kế và báo giá:** Kiểm tra lại nội dung, số lượng và phương án sản xuất trước khi duyệt.
 5. **Sản xuất và hoàn thiện:** Sau khi duyệt file, sản phẩm được in và gia công theo quy cách của đơn hàng.
 
-INUT Design hiện nhận đơn từ **10 cái**; thời gian tham khảo khoảng **3–5 ngày** tùy số lượng và quy cách. Hãy xác nhận tiến độ cụ thể khi gửi yêu cầu, nhất là với đơn hàng cần dùng cho một ngày sự kiện cố định.
+INUT Design hiện nhận đơn từ **10 cái**; tiến độ hoàn thiện tùy theo số lượng và quy cách, vì vậy hãy xác nhận thời gian cụ thể khi gửi yêu cầu, nhất là với đơn hàng cần dùng cho một ngày sự kiện cố định.
 
 ## Đặt làm acrylic magnet theo yêu cầu tại INUT Design
 
 Bạn đã có artwork hoặc đang cần tư vấn từ ý tưởng ban đầu? Xem thông tin dịch vụ [làm Acrylic Magnet theo yêu cầu tại Đà Nẵng](/services/an-pham-luu-niem/acrylic-magnet), sau đó gửi mẫu thiết kế, số lượng và thời gian mong muốn để được hỗ trợ về quy cách và báo giá.
 
-- [https://inutdesign.com/services/an-pham-luu-niem/acrylic-magnet](/services/an-pham-luu-niem/acrylic-magnet)
 - [https://inutdesign.com/services/an-pham-luu-niem/acrylic-magnet](/services/an-pham-luu-niem/acrylic-magnet)
 
 ## Kết luận

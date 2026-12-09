@@ -53,7 +53,7 @@ Nếu chưa có file hoàn chỉnh, hãy gửi ý tưởng, hình tham khảo ho
 
 ## Đặt làm acrylic magnet theo yêu cầu
 
-INUT Design nhận sản xuất acrylic magnet tại Đà Nẵng với số lượng từ **10 cái**; thời gian tham khảo khoảng **3–5 ngày** tùy quy cách và khối lượng đơn hàng. Bạn có thể gửi mẫu thiết kế để được tư vấn trước về file, kích thước, đường cắt và báo giá.
+INUT Design nhận sản xuất acrylic magnet tại Đà Nẵng với số lượng từ **10 cái**; tiến độ hoàn thiện phụ thuộc vào quy cách và khối lượng đơn hàng, vì vậy hãy xác nhận thời gian cụ thể khi gửi yêu cầu. Bạn có thể gửi mẫu thiết kế để được tư vấn trước về file, kích thước, đường cắt và báo giá.
 
 Tham khảo dịch vụ [làm Acrylic Magnet theo yêu cầu tại INUT Design](/services/an-pham-luu-niem/acrylic-magnet) để xem thêm thông tin sản phẩm và gửi yêu cầu tư vấn.
 - [https://inutdesign.com/services/an-pham-luu-niem/acrylic-magnet](/services/an-pham-luu-niem/acrylic-magnet)
