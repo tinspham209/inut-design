@@ -44,8 +44,6 @@ Khi gửi yêu cầu, nói rõ sản phẩm sẽ đặt ở đâu, mục đích 
 
 Nếu bạn cần dạng nam châm dẻo để đặt linh hoạt trên kim loại, xem [dịch vụ Sticker Magnet in theo yêu cầu của INUT Design](/services/sticker/sticker-magnet) để được tư vấn quy cách.
 
-- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
-
 ## Kết luận
 
 Sticker Magnet thiên về sự linh hoạt của vật liệu nam châm dẻo; Acrylic Magnet tạo điểm nhấn bằng mặt mica bóng. Hãy chọn theo bề mặt sử dụng và hình thức mong muốn, không chỉ dựa trên tên gọi “magnet”.

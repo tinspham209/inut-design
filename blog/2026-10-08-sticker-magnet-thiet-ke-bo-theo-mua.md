@@ -39,8 +39,6 @@ Gom file vào một thư mục, đặt tên theo chủ đề và đánh số phi
 
 Xem [Sticker Magnet in theo yêu cầu tại INUT Design](/services/sticker/sticker-magnet) để gửi concept bộ sưu tập và vị trí dự kiến sử dụng.
 
-- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
-
 ## Kết luận
 
 Một bộ Sticker Magnet theo mùa hiệu quả khi nhận diện chung được giữ ổn định, còn từng mẫu có nội dung riêng. Hãy lên danh sách phiên bản, kiểm tra từng bề mặt sử dụng và đặt tên file rõ ràng trước khi gửi sản xuất.

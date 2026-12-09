@@ -43,11 +43,9 @@ INUT giới thiệu Sticker Magnet với vật liệu nam châm dẻo, in UV và
 
 ## Cách đặt Sticker Magnet theo yêu cầu
 
-Khi liên hệ, bạn có thể gửi artwork hoặc mô tả ý tưởng, kích thước dự kiến, số lượng và mục đích sử dụng. Đội ngũ có thể trao đổi về hình dạng cắt và bố cục theo yêu cầu thực tế. Dữ liệu sản phẩm hiện không xác nhận một số lượng tối thiểu cố định, nên hãy hỏi báo giá theo số lượng bạn cần.
+Khi liên hệ, bạn có thể gửi artwork hoặc mô tả ý tưởng, kích thước dự kiến, số lượng và mục đích sử dụng. Đội ngũ có thể trao đổi về hình dạng cắt và bố cục theo yêu cầu thực tế. Số lượng đặt làm linh hoạt theo nhu cầu thực tế; hãy trao đổi số lượng dự kiến để được báo giá phù hợp.
 
 Xem [Sticker Magnet in theo yêu cầu tại INUT Design](/services/sticker/sticker-magnet) để tham khảo sản phẩm và gửi thông tin dự án.
-
-- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
 
 ## Kết luận
 

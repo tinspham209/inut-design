@@ -49,8 +49,6 @@ Khi liên hệ, hãy gửi ảnh và ghi rõ vị trí muốn gắn, kích thư�
 
 Để INUT tư vấn, hãy [gửi thông tin qua trang dịch vụ Sticker Magnet](/services/sticker/sticker-magnet).
 
-- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
-
 ## Kết luận
 
 Hãy xác nhận bề mặt trước, rồi mới chốt hình dáng và artwork cho Sticker Magnet. Kiểm tra tại đúng vị trí sử dụng sẽ giúp bạn tránh chọn nhầm sản phẩm cho kính, tường hoặc vật liệu không có từ tính.

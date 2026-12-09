@@ -39,8 +39,6 @@ Sticker Magnet bám trên bề mặt kim loại có từ tính, còn decal thôn
 
 Để làm magnet nhận diện cho bảng hoặc thiết bị, hãy gửi ảnh vị trí, nội dung dự kiến và kích thước mong muốn qua [dịch vụ Sticker Magnet tại INUT Design](/services/sticker/sticker-magnet).
 
-- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
-
 ## Kết luận
 
 Sticker Magnet có thể hỗ trợ hiển thị thông tin trên bề mặt kim loại tương thích khi bạn cần khả năng tháo lắp. Kiểm tra từ tính, điều kiện sử dụng và khả năng đọc trước khi chốt thiết kế sẽ giúp tránh chọn sai phương án.
