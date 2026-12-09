@@ -34,35 +34,35 @@ Bạn tin vào phong thủy và muốn mang đến năng lượng tích cực ch
 
 ### 2. Hướng Dẫn Chọn Skin Laptop Theo Mệnh
 
-#### Mệnh Kim (sinh năm 1984, 1985, 1992, 1993, 2000, 2001...):
+#### Mệnh Kim:
 - Màu tương sinh: Trắng, bạc, vàng ánh kim (thuộc hành Kim)
 - Màu tương hỗ: Vàng, nâu đất (thuộc hành Thổ)
-- Mẫu skin phù hợp: Skin vân đá cẩm thạch trắng, skin màu bạc, skin họa tiết hình học màu vàng kim
-- Tránh màu: Xanh lá (Mộc khắc Kim)
+- Mẫu skin gợi ý: Skin vân đá sáng, tông bạc hoặc họa tiết hình học ánh kim
+- Hạn chế dùng chủ đạo: Xanh lá đậm (theo quan niệm Mộc khắc Kim)
 
-#### Mệnh Mộc (sinh năm 1982, 1983, 1990, 1991, 1998, 1999...):
+#### Mệnh Mộc:
 - Màu tương sinh: Đen, xanh dương (thuộc hành Thủy)
 - Màu tương hỗ: Xanh lá, xanh lục (thuộc hành Mộc)
-- Mẫu skin phù hợp: Skin họa tiết thiên nhiên, skin màu xanh lá, skin gradient xanh dương
-- Tránh màu: Vàng, nâu (Thổ khắc Mộc)
+- Mẫu skin gợi ý: Skin họa tiết thiên nhiên, xanh lá dịu hoặc gradient xanh dương
+- Hạn chế dùng chủ đạo: Vàng, nâu đất (theo quan niệm Thổ khắc Mộc)
 
-#### Mệnh Thủy (sinh năm 1980, 1981, 1988, 1989, 1996, 1997...):
+#### Mệnh Thủy:
 - Màu tương sinh: Đen, xanh dương đậm (thuộc hành Thủy)
 - Màu tương hỗ: Trắng, bạc (thuộc hành Kim)
-- Mẫu skin phù hợp: Skin màu đen bóng, skin gradient xanh dương, skin họa tiết sóng nước
-- Tránh màu: Đỏ, hồng (Hỏa khắc Thủy)
+- Mẫu skin gợi ý: Skin đen nhám, gradient xanh dương hoặc họa tiết sóng nước
+- Hạn chế dùng chủ đạo: Đỏ, hồng (theo quan niệm Hỏa khắc Thủy)
 
-#### Mệnh Hỏa (sinh năm 1986, 1987, 1994, 1995, 2002, 2003...):
+#### Mệnh Hỏa:
 - Màu tương sinh: Xanh lá (thuộc hành Mộc)
 - Màu tương hỗ: Đỏ, hồng, tím (thuộc hành Hỏa)
-- Mẫu skin phù hợp: Skin màu đỏ đô, skin gradient hồng-tím, skin họa tiết lửa hoặc hoa
-- Tránh màu: Đen, xanh dương (Thủy khắc Hỏa)
+- Mẫu skin gợi ý: Skin đỏ rượu, gradient hồng-tím hoặc họa tiết hoa lá sáng
+- Hạn chế dùng chủ đạo: Đen, xanh dương đậm (theo quan niệm Thủy khắc Hỏa)
 
-#### Mệnh Thổ (sinh năm 1978, 1979, 1990, 1991, 2002, 2003...):
+#### Mệnh Thổ:
 - Màu tương sinh: Đỏ, hồng (thuộc hành Hỏa)
 - Màu tương hỗ: Vàng, nâu đất (thuộc hành Thổ)
-- Mẫu skin phù hợp: Skin vân đá marble vàng, skin màu nâu đất, skin họa tiết hình học màu vàng
-- Tránh màu: Xanh dương (Thủy khắc Thổ)
+- Mẫu skin gợi ý: Skin tông be, nâu đất hoặc họa tiết hình học vàng trầm
+- Hạn chế dùng chủ đạo: Xanh dương đậm (theo quan niệm Thủy khắc Thổ)
 
 ### 3. Họa Tiết Và Biểu Tượng May Mắn Trong Phong Thủy
 
@@ -92,25 +92,16 @@ Bạn tin vào phong thủy và muốn mang đến năng lượng tích cực ch
 - Đá phong thủy phù hợp với mệnh
 - Vật phẩm bằng kim loại (cho người mệnh Kim)
 
-### 5. Chia Sẻ Từ Người Dùng Về Skin Laptop Phong Thủy
+## Dịch Vụ Thiết Kế & Dán Skin Laptop Theo Sở Thích Tại Đà Nẵng
 
-#### Chị Nguyễn Thị Mai - Nhân viên kinh doanh:
-"Sau khi thay đổi skin laptop sang màu vàng kim phù hợp với mệnh Kim của mình, tôi cảm thấy công việc thuận lợi hơn, đặc biệt là trong giao tiếp với khách hàng. Có thể là do tâm lý, nhưng tôi thực sự cảm thấy tự tin và may mắn hơn."
-
-#### Anh Lê Văn Tùng - Kỹ sư phần mềm:
-"Ban đầu tôi khá hoài nghi về việc chọn skin laptop theo phong thủy, nhưng sau khi dán skin màu xanh dương đậm phù hợp với mệnh Thủy, tôi cảm thấy tập trung hơn khi làm việc. Màu sắc này cũng giúp giảm mỏi mắt khi làm việc lâu."
-
-## Dịch Vụ Dán Skin Laptop Theo Phong Thủy Tại Đà Nẵng
-
-INUT Design tự hào là địa chỉ dán skin laptop theo phong thủy uy tín tại Đà Nẵng với:
-- Tư vấn chọn màu sắc, họa tiết phù hợp với mệnh
-- Đa dạng mẫu mã skin phong thủy
-- Thiết kế riêng theo yêu cầu
-- Chất liệu cao cấp, bền màu
-- Bảo hành dài hạn
+Các gợi ý màu sắc ngũ hành ở trên mang tính tham khảo theo sở thích và phong thủy cá nhân để bạn phối góc làm việc hài hòa hơn. Khi đặt skin tại INUT Design, bạn có thể gửi bảng màu hoặc họa tiết mong muốn cùng tên model máy để được tư vấn cụ thể:
+- Nền Decal 3M có cấu trúc tản nhiệt, rãnh thoát khí dễ dán và không để lại keo dư khi tháo đúng cách
+- In UV kết hợp lớp màng bảo vệ chống tia UV; tùy chọn bề mặt nhám (Matte), bóng (Glossy) hoặc vân nổi (Texture)
+- File cắt CNC theo từng model laptop và MacBook; hỗ trợ chỉnh sửa bố cục trước khi in
+- Áp dụng [chính sách bảo hành và đổi trả trong 7 ngày](/policies-terms/chinh-sach-bao-hanh-doi-tra) nếu có lỗi kỹ thuật in ấn hoặc giao sai quy cách đơn hàng
 
 Tham khảo những mẫu có sẵn tại đây nha:
-- Skin laptop: [https://inutdesign.com/products](/products)
+- Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
 - Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
