@@ -44,7 +44,7 @@ Bồi decal lên Formex tạo dạng bảng nhẹ, cứng hơn so với decal đ
 
 Chuẩn bị kích thước thành phẩm, file hình ảnh rõ nét, nội dung cuối cùng và vị trí dự kiến lắp đặt. Rà soát chính tả, logo, màu sắc và lề an toàn. Nếu có chữ nhỏ hoặc chi tiết mảnh, hãy kiểm tra khả năng đọc ở kích thước thật.
 
-INUT hỗ trợ in số lượng linh hoạt, trang sản phẩm nêu mức tối thiểu từ **1 tấm**. Thông tin về thời gian có cả mốc tiêu chuẩn và trường hợp nhanh nhất; hãy xác nhận thời gian thực tế theo chất liệu, kích thước, số lượng và địa điểm nhận. Nhanh nhất không đồng nghĩa với SLA được bảo đảm.
+INUT hỗ trợ in số lượng linh hoạt, trang sản phẩm nêu mức từ **1 tấm**. Tiến độ sản xuất thực tế phụ thuộc vào chất liệu, kích thước, số lượng và thời điểm đặt hàng; nếu cần gấp, hãy báo trước ngày nhận để được xác nhận lịch phù hợp.
 
 Xem [dịch vụ in Poster decal theo yêu cầu tại INUT Design](/services/an-pham-su-kien/poster-decal) để trao đổi về chất liệu và gửi yêu cầu.
 

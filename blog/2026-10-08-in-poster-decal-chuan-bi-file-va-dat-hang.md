@@ -39,7 +39,7 @@ Trang dịch vụ đề cập giấy PP, decal sữa, decal trong và decal bồ
 - Có file thiết kế hoàn chỉnh hay cần hỗ trợ kiểm tra bố cục?
 - Bề mặt nơi dán là gì và có ảnh thực tế không?
 
-Trang sản phẩm ghi nhận nhận in từ **1 tấm**. Thời gian hoàn thiện tùy trường hợp; có nội dung đề cập mốc tiêu chuẩn và lựa chọn nhanh nhất. Hãy xác nhận lịch theo đơn thực tế, đặc biệt khi cần sản phẩm cho một mốc khai trương hoặc sự kiện.
+Trang sản phẩm ghi nhận nhận in từ **1 tấm**, thời gian hoàn thiện phụ thuộc vào chất liệu, kích thước và số lượng thực tế. Hãy xác nhận lịch sản xuất theo đơn cụ thể, đặc biệt khi cần sản phẩm cho một mốc khai trương hoặc sự kiện.
 
 ## Duyệt file trước khi in
 

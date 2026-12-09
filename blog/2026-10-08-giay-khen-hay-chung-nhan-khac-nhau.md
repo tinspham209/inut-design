@@ -22,7 +22,7 @@ Giấy chứng nhận thường xác nhận kết quả, năng lực, tư cách,
 
 ## Chọn cấu trúc và chất liệu phù hợp
 
-Trang dịch vụ giới thiệu các loại giấy Couche, mỹ thuật, Fort, Bristol và Ivory, cùng những lựa chọn gia công như ép kim, dập nổi hoặc cán màng mờ. A4 là kích thước phổ biến được nêu trong nội dung trang, ngoài ra có thể trao đổi kích thước khác theo nhu cầu.
+Trang dịch vụ giới thiệu các loại giấy như Couche, mỹ thuật, Fort và Ivory, cùng những lựa chọn gia công như ép kim, dập nổi, cán màng mờ hoặc đóng khung. Hãy trao đổi trước kích thước và định lượng giấy mong muốn theo mục đích sử dụng.
 
 Trước khi dàn trang, chuẩn bị tên người nhận, nội dung khen thưởng hoặc xác nhận, ngày cấp, chữ ký, logo và con dấu nếu cần. Nếu mỗi bản có tên khác nhau, xác nhận danh sách dữ liệu và cách kiểm tra chính tả trước khi in.
 

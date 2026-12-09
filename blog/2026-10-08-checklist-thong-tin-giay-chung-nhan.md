@@ -22,7 +22,7 @@ Nếu mỗi bản có tên hoặc thông tin riêng, chuẩn bị danh sách tro
 
 ## Kiểm tra thiết kế ở kích thước thành phẩm
 
-Trang sản phẩm nêu A4 và A5 cùng các lựa chọn giấy Couche, giấy mỹ thuật, Fort, Bristol hoặc Ivory. Bố cục nên cân đối, chữ rõ, khung viền và họa tiết không lấn nội dung. Nếu chọn ép kim, dập nổi, cán màng hoặc đóng khung, xác nhận các chi tiết đó trước khi chốt bản cuối.
+Trang sản phẩm nêu các lựa chọn giấy như Couche, giấy mỹ thuật, Fort hoặc Ivory; kích thước cụ thể cần trao đổi trước khi dàn trang. Bố cục nên cân đối, chữ rõ, khung viền và họa tiết không lấn nội dung. Nếu chọn ép kim, dập nổi, cán màng mờ hoặc đóng khung, xác nhận các chi tiết đó trước khi chốt bản cuối.
 
 Cuối cùng, người có thẩm quyền cần duyệt một bản hoàn chỉnh chứa đúng tên, nội dung và dấu hiệu nhận diện. Với chứng nhận thuộc chương trình có quy định riêng, đơn vị cấp chịu trách nhiệm xác nhận tính chính xác và yêu cầu áp dụng.
 
