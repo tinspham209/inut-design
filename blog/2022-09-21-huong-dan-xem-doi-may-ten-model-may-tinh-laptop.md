@@ -18,9 +18,7 @@ date: '2022-09-21T11:30:45.369Z'
 Dell XPS, Asus Vivobook chỉ là tên dòng sản phẩm. Tên Model Laptop thường có định dạng như: Dell Inspiron N4110, Acer Nitro 5 515054, Asus Vivobook 14 A412FA,…
 
 ## 1. Xem tên máy ở mặt sau của Laptop
-Thông thường mặt sau Laptop sẽ có các tem nhãn, bạn chỉ cần tìm đến dòng chữ Model hoặc Model No, đó chính là tên model laptop của bạn
-
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663760245/inut/Screenshot_3-1024x574_f0mlyy.png
+Thông thường mặt sau Laptop sẽ có các tem nhãn, bạn chỉ cần tìm đến dòng chữ Model hoặc Model No, đó chính là tên model laptop của bạn.
 
 ## 2. Kiểm tra trong Windows
 Trong trường hợp bạn không tìm thấy mã máy do bị rách, quá cũ không thể nhìn thấy thì bạn dùng lệnh sau.
@@ -31,7 +29,7 @@ Theo [tài liệu PowerShell của Microsoft](https://learn.microsoft.com/en-us/
 
 ## 3. Ngoài ra ở mặt bàn phím của một số dòng máy cũng có ghi tên Laptop
 
-https://res.cloudinary.com/dmspucdtf/image/upload/v1663760327/inut/0205_Cachxemdoimaylaptop-11_avoaun.jpg
+Trên một số dòng máy, tem thông số hoặc dòng chữ in ở khu vực kê tay, viền bàn phím hoặc cạnh bản lề cũng có thể ghi tên model cụ thể để bạn đối chiếu nhanh.
 
 ## 4. Cách xem đúng model MacBook trước khi đặt skin
 
@@ -44,7 +42,7 @@ Nếu tên trên máy không khớp với các lựa chọn, hãy gửi tên ki�
 Chúc các bạn tìm được đúng tên Model laptop của mình và sắm cho mình một bộ skin mới cho Laptop cá nhân tại INUT nhé.
 
 Tham khảo những mẫu có sẵn tại đây nha:
-- Skin laptop: [https://inutdesign.com/products](/products)
+- Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
 - Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
