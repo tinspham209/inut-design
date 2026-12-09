@@ -14,7 +14,7 @@ Bì thư thường là một trong những điểm chạm đầu tiên khi doanh
 
 ## Chọn thông tin cần xuất hiện
 
-Trang nội dung dịch vụ gợi ý logo, tên thương hiệu, địa chỉ, email, hotline, website và thông tin người nhận nếu cần. Chọn những mục phục vụ mục đích gửi thư; kiểm tra số điện thoại, địa chỉ và tên miền trước khi đưa vào file. Nếu doanh nghiệp có nhiều chi nhánh, xác nhận thông tin nào cần in cố định.
+Các thông tin thường có trên mặt bì gồm logo, tên thương hiệu, địa chỉ, email, hotline, website và phần thông tin người nhận nếu cần. Chọn những mục phục vụ mục đích gửi thư; kiểm tra số điện thoại, địa chỉ và tên miền trước khi đưa vào file. Nếu doanh nghiệp có nhiều chi nhánh, xác nhận thông tin nào cần in cố định.
 
 ## Tổ chức bố cục theo mặt bì
 
@@ -22,7 +22,7 @@ Giữ logo và tên thương hiệu ở vị trí dễ nhận ra, còn thông ti
 
 ## Đồng bộ thiết kế với mục đích gửi
 
-Bì thư Fort được brief mô tả là phổ biến, dễ viết và phù hợp nhu cầu văn phòng; Couche có bề mặt mịn, thể hiện màu sắc nổi bật; Kraft gợi phong cách tự nhiên. Có thể chọn chất liệu theo loại tài liệu và hình ảnh muốn truyền tải. Bì thư cũng được giới thiệu với các dạng A4, A5 và A6/DL.
+Trang dịch vụ giới thiệu các chất liệu như giấy Fort, Couche hoặc giấy mỹ thuật với định lượng phù hợp. Có thể chọn chất liệu theo loại tài liệu và hình ảnh muốn truyền tải; bì thư cũng được giới thiệu với các dạng A4, A5 và A6/DL.
 
 Trước khi xuất file, kiểm tra kích thước, hệ màu, độ phân giải, bleed và font theo hướng dẫn của đơn vị in. Nếu cần lớp keo chờ hoặc băng dính hai mặt, xác nhận cách đóng nắp trong brief sản xuất.
 

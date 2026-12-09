@@ -26,7 +26,7 @@ Thu thập ảnh gốc rõ nét, ghi chú thời điểm hoặc sự kiện nế
 
 ## Duyệt bản dàn trang và quy cách
 
-Trang sản phẩm giới thiệu kỷ yếu có thể đóng keo gáy và nêu lựa chọn bìa cứng, ruột Couche khi cần thể hiện hình ảnh. Số trang, kích thước và cấu tạo thực tế nên được chốt dựa trên nội dung đã gom. Khi xem bản dàn trang, rà thứ tự trang, nội dung sát gáy, ảnh, tên riêng và phần bìa.
+Trang sản phẩm giới thiệu kỷ yếu đóng keo gáy với bìa cứng và hỗ trợ in ảnh sắc nét. Số trang, kích thước, chất liệu giấy ruột và gia công thực tế nên được trao đổi, chốt dựa trên nội dung đã gom. Khi xem bản dàn trang, rà thứ tự trang, nội dung sát gáy, ảnh, tên riêng và phần bìa.
 
 Xem [dịch vụ in sổ tay và kỷ yếu tại INUT Design](/services/an-pham-van-phong/so-tay-ky-yeu-so-bam-ghim) để trao đổi cấu trúc cuốn và phương án đóng phù hợp.
 

@@ -26,7 +26,7 @@ Sổ bấm ghim được giới thiệu như dạng booklet mỏng, dùng cho t�
 
 ## Chuẩn bị brief cho sổ
 
-Chốt mục đích, kích thước, số trang dự kiến, nội dung ruột, chất liệu bìa và kiểu đóng. Trang nội dung sản phẩm nêu A5, A4, A6 và kích thước tùy chỉnh; các vật liệu ví dụ gồm bìa Couche, Ivory, Bristol, giấy mỹ thuật hoặc Kraft, cùng ruột Fort hay Couche tùy mục đích. Trao đổi cụ thể để chọn cấu hình phù hợp, không mặc định mọi tổ hợp đều áp dụng được.
+Chốt mục đích, kích thước, số trang dự kiến, nội dung ruột, chất liệu bìa và kiểu đóng (lò xo, keo gáy hoặc bấm ghim). Trang sản phẩm nhận in từ 10 cuốn và hỗ trợ gia công bìa như cán màng, ép kim, bo góc; hãy trao đổi cụ thể để chọn chất liệu bìa và giấy ruột phù hợp với mục đích sử dụng.
 
 Tham khảo [dịch vụ in sổ tay, kỷ yếu và sổ bấm ghim tại INUT Design](/services/an-pham-van-phong/so-tay-ky-yeu-so-bam-ghim) để đối chiếu kiểu đóng với nội dung dự kiến.
 

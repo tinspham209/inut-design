@@ -14,17 +14,17 @@ Chọn bì thư theo tài liệu bên trong giúp gửi hồ sơ gọn gàng và
 
 ## Đối chiếu các kích thước được giới thiệu
 
-Trang INUT nêu ba lựa chọn phổ biến: bì thư A4 dùng cho tài liệu khổ A4 không cần gấp; A5 phù hợp với giấy A4 gấp đôi; A6 thường dùng cho thư ngỏ, thiệp hoặc giấy tờ nhỏ. Nội dung trang cũng ghi kích thước tham khảo lần lượt là 250 × 340 mm, 180 × 250 mm và 120 × 220 mm.
+Trang INUT nêu ba lựa chọn phổ biến: bì thư lớn (A4) đựng tài liệu, hợp đồng khổ A4; bì thư vừa (A5) đựng hóa đơn, thư mời khổ A5; và bì thư nhỏ (A6/DL) dùng cho thư ngỏ, thiệp. Bì thư A5 cũng thường phù hợp với giấy A4 gấp đôi.
 
 Hãy đo cả xấp tài liệu nếu gửi nhiều tờ, đồng thời tính đến cách đặt vào bì. Nếu tài liệu có bìa cứng hoặc tờ gấp đặc biệt, nên trao đổi kích thước thực tế thay vì chỉ dựa vào tên khổ giấy.
 
 ## Chọn giấy theo cách sử dụng
 
-Giấy Fort được giới thiệu là lựa chọn văn phòng, dễ viết; Couche có bề mặt mịn, hỗ trợ hiển thị màu; Kraft tạo phong cách tự nhiên. Cân nhắc người nhận có cần ghi chú lên bì, mức độ đồng bộ với nhận diện và loại tài liệu thường gửi.
+Trang dịch vụ giới thiệu các chất liệu như giấy Fort, Couche hoặc giấy mỹ thuật với định lượng phù hợp. Cân nhắc người nhận có cần ghi chú lên bì, mức độ đồng bộ với nhận diện và loại tài liệu thường gửi.
 
 ## Chuẩn bị nội dung và file
 
-Các chi tiết thường có gồm logo, tên thương hiệu, địa chỉ, email, hotline và website. Sắp xếp thông tin gọn, dễ đọc, đồng bộ với bộ nhận diện. Brief trang bì thư nêu các thiết lập file 300 DPI, CMYK, bleed 3 mm và chuyển font thành outline; hãy xác nhận lại theo khuôn và quy cách thành phẩm được chọn.
+Các chi tiết thường có gồm logo, tên thương hiệu, địa chỉ, email, hotline và website. Sắp xếp thông tin gọn, dễ đọc, đồng bộ với bộ nhận diện; trước khi in, hãy trao đổi về định dạng file, hệ màu và khuôn bì thư theo quy cách thành phẩm đã chọn.
 
 Nếu cần nắp dán, keo chờ hoặc băng dính hai mặt, chốt lựa chọn hoàn thiện cùng lúc với kích thước. Trước khi in, rà lại địa chỉ liên hệ và xem thử mẫu có đủ chỗ cho tài liệu thực tế hay không.
 
