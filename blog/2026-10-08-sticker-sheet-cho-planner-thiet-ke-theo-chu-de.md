@@ -44,8 +44,6 @@ Trang sản phẩm có các lựa chọn khổ A5 và A6. Khi quyết định, h
 
 Nếu cần trao đổi khổ và phương án dàn trang cho planner, xem [dịch vụ Sticker Sheet Kisscut tại INUT Design](/services/sticker/sticker-sheet) và gửi ý tưởng hoặc file hiện có.
 
-- [https://inutdesign.com/services/sticker/sticker-sheet](/services/sticker/sticker-sheet)
-
 ## Kết luận
 
 Một Sticker Sheet dành cho planner hữu ích khi các hình phục vụ thói quen sử dụng thật, có thứ bậc rõ và được bố trí để dễ bóc. Hãy bắt đầu từ cách người dùng ghi chép, rồi chọn số nhóm artwork vừa đủ cho một tờ.

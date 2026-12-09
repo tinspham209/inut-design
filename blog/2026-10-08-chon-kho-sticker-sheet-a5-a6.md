@@ -41,8 +41,6 @@ Chuẩn bị file từng hình hoặc bản dàn trang, ghi rõ khổ A5/A6 mong
 
 Tham khảo [dịch vụ in Sticker Sheet khổ A5 và A6 tại INUT Design](/services/sticker/sticker-sheet) để xem thông tin sản phẩm và gửi bản thiết kế cần tư vấn.
 
-- [https://inutdesign.com/services/sticker/sticker-sheet](/services/sticker/sticker-sheet)
-
 ## Kết luận
 
 Chọn A5 khi cần thêm không gian cho một bộ hình đa dạng; chọn A6 khi ưu tiên sự gọn nhẹ và nội dung cô đọng. Hãy kiểm tra bản dàn trang ở kích thước thật trước khi duyệt để mỗi hình vừa dễ nhìn, vừa thuận tiện khi bóc.

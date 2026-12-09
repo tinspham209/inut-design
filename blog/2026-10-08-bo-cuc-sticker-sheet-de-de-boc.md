@@ -45,8 +45,6 @@ Nếu bạn tự chuẩn bị file, phân biệt artwork với đường cắt v
 
 Để trao đổi về file và cách bố trí nhiều artwork, xem [dịch vụ Sticker Sheet Kisscut tại INUT Design](/services/sticker/sticker-sheet) và gửi bản thiết kế dự kiến.
 
-- [https://inutdesign.com/services/sticker/sticker-sheet](/services/sticker/sticker-sheet)
-
 ## Kết luận
 
 Bố cục Sticker Sheet tốt giúp bộ hình có chủ đề rõ ràng và từng sticker dễ sử dụng. Hãy bắt đầu từ hình chủ đạo, phân cấp các mẫu còn lại, giữ đường cắt tách biệt và kiểm tra ở kích thước thành phẩm trước khi duyệt.

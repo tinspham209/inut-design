@@ -45,8 +45,6 @@ Viết một câu mô tả ngắn cho mỗi mẫu, nêu chủ đề và điểm 
 
 Khi cần trao đổi về dàn nhiều mẫu lên khổ A5 hoặc A6, hãy gửi danh mục và xem [dịch vụ in Sticker Sheet tại INUT Design](/services/sticker/sticker-sheet) để hỏi về phương án phù hợp.
 
-- [https://inutdesign.com/services/sticker/sticker-sheet](/services/sticker/sticker-sheet)
-
 ## Kết luận
 
 Danh mục artwork giúp bộ Sticker Sheet dễ phát triển và dễ kiểm tra qua nhiều lần cập nhật. Chọn chủ đề chung, đặt tên file nhất quán, ghi rõ phiên bản và duyệt từng sheet ở đúng khổ trước khi xác nhận.
