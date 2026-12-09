@@ -37,7 +37,7 @@ Skin được chọn theo đúng tông màu & chất liệu giúp:
 UI/UX designer thường di chuyển: quán cà phê, workshop, onsite client.
 - Chống trầy xước vỏ máy (MacBook, Surface, ThinkPad...)
 - Giảm hư hỏng do va đập nhẹ
-- Giữ thiết bị "như mới" → Tăng giá trị bán lại
+- Giữ bề mặt vỏ máy gọn sạch khi dùng lâu dài hoặc khi nhượng lại máy
 - Tránh bám vân tay, mài mòn bề mặt nguyên bản
 
 ### 4. Tăng Sự Tự Tin Khi Thuyết Trình
@@ -55,14 +55,14 @@ Một laptop có skin tinh tế:
 
 ## Tâm Lý Màu Sắc & Chất Liệu Cho Designer
 
-| Mục tiêu                  | Màu khuyên dùng       | Cảm xúc kích hoạt    | Chất liệu đề xuất      |
-| ------------------------- | --------------------- | -------------------- | ---------------------- |
-| Tập trung wireframe       | Xám lạnh, Navy        | Logic, ổn định       | Matte Vinyl            |
-| Sáng tạo UI mới           | Vàng nhạt, Tím pastel | Ý tưởng, trực giác   | Textured Soft-touch    |
-| Pitch dự án premium       | Đen mờ, Graphite      | Cao cấp, quyền lực   | Sandblast giả kim loại |
-| Thiết kế sản phẩm fintech | Xanh lam, Xanh ngọc   | Tin cậy, rõ ràng     | Mờ chống vân tay       |
-| Thiết kế app trẻ trung    | Gradient hồng → tím   | Năng lượng, sáng tạo | UV in nổi              |
-| Tái tạo năng lượng        | Xanh lá dịu, Be đất   | Cân bằng, thư giãn   | Eco-friendly film      |
+| Mục tiêu | Màu khuyên dùng | Cảm xúc kích hoạt | Bề mặt gợi ý |
+| --- | --- | --- | --- |
+| Tập trung wireframe | Xám lạnh, Navy | Logic, ổn định | Nhám (Matte) |
+| Sáng tạo UI mới | Vàng nhạt, Tím pastel | Ý tưởng, trực giác | Vân nổi nhẹ (Texture) / Nhám |
+| Pitch dự án trang trọng | Đen mờ, Graphite | Gọn gàng, chuyên nghiệp | Texture giả kim loại / Nhám |
+| Thiết kế sản phẩm fintech | Xanh lam, Xanh ngọc | Tin cậy, rõ ràng | Nhám (Matte) hạn chế vân tay |
+| Thiết kế app trẻ trung | Gradient hồng → tím | Năng lượng, sáng tạo | Bóng (Glossy) rực màu |
+| Tái tạo năng lượng | Xanh lá dịu, Be đất | Cân bằng, thư giãn | Nhám (Matte) dịu mắt |
 
 ## Top 8 Phong Cách Skin Laptop Cho UI/UX Designer
 
@@ -103,10 +103,10 @@ Một laptop có skin tinh tế:
 - Dành cho designer làm UX analytics, dashboard UI
 - Thể hiện chiều sâu tư duy hệ thống
 
-### 8. Eco & Calm Nature
+### 8. Thiên Nhiên & Calm Nature
 - Lá tối giản outline, vân gỗ trừu tượng mờ
-- Hỗ trợ giảm căng thẳng khi multi-tasking
-- Gợi reminder về balance & sustainable design
+- Hỗ trợ cảm giác nhẹ nhàng khi làm việc nhiều giờ
+- Gợi nhắc sự cân bằng trong không gian bàn làm việc
 
 ## Tích Hợp Skin Vào Quy Trình Thiết Kế
 
@@ -131,82 +131,53 @@ Một laptop có skin tinh tế:
 | ----------------------------------- | ------------------------------------------------ | ----------------------------------------- |
 | Chọn màu quá chói (đỏ neon)         | Gây mỏi mắt khi focus UI light mode              | Ưu tiên tone dịu, saturation vừa phải     |
 | Họa tiết quá rối                    | Mất tập trung khi làm việc với nhiều layer Figma | Chọn pattern nhịp độ thấp (low-frequency) |
-| Chất liệu bóng loáng                | Phản chiếu ánh đèn → giảm trải nghiệm            | Dùng matte / soft-touch                   |
+| Chất liệu bóng loáng dưới đèn gắt | Dễ phản chiếu ánh sáng đèn bàn | Ưu tiên bề mặt nhám (Matte) |
 | Không liên quan thương hiệu cá nhân | Giảm tính nhận diện chuyên nghiệp                | Thêm logo nhỏ hoặc color token            |
 | Dán chất liệu kém, bong mép         | Ảnh hưởng hình ảnh chuyên nghiệp                 | Dán tại địa chỉ uy tín (INUT Design)      |
 | Màu lệch với phụ kiện khác          | Workspace "vỡ layout"                            | Lập bảng màu trước khi chọn               |
 
 ## Checklist Chọn Skin Cho UI/UX Designer
 
-✅ Tương thích phong cách thiết kế cá nhân  
-✅ Không làm nhiễu thị giác khi làm việc dài  
-✅ Chất liệu dễ vệ sinh, chống vân tay  
-✅ Màu sắc liên quan đến brand palette  
-✅ Có thể chụp ảnh portfolio đẹp  
-✅ Không gây phản chiếu ánh sáng mạnh  
-✅ Bền 12–18 tháng, tháo không để lại keo  
-✅ Có thể đặt custom (logo, tagline)  
-✅ Phù hợp mood mong muốn (calm / energetic / premium)  
+- ✅ Tương thích phong cách thiết kế cá nhân
+- ✅ Không làm nhiễu thị giác khi làm việc dài
+- ✅ Chất liệu dễ vệ sinh, chống vân tay
+- ✅ Màu sắc liên quan đến brand palette
+- ✅ Có thể chụp ảnh portfolio đẹp
+- ✅ Không gây phản chiếu ánh sáng mạnh ở vùng kê tay
+- ✅ Có rãnh thoát khí dễ dán và không để lại keo dư khi tháo đúng cách
+- ✅ Có thể đặt thiết kế riêng (logo, bảng màu cá nhân)
 
-## Case Study Thực Tế
+## Gợi Ý Kết Hợp Không Gian Làm Việc Cho Designer
 
-### Designer 1: Phong (Product Designer SaaS)
-"Mình dùng skin màu navy minimalist với grid mờ. Khi demo component library cho khách hàng, họ khen setup rất chỉn chu. Thực sự giúp mình tự tin hơn khi nói về spacing & layout."
-
-### Designer 2: An (Freelance UI/UX)
-"Sau khi dán skin gradient pastel có logo cá nhân, lượt tương tác trên bài đăng workspace của mình tăng gấp đôi. Khách hàng mới inbox hỏi về dịch vụ thiết kế. Skin đúng là công cụ branding tiện lợi."
-
-### Designer 3: Ly (UX Researcher)
-"Mình chọn skin vân giấy Eco màu be. Không gây chói, phối với sổ tay và tablet trông rất hài hòa. Làm việc cả ngày ít mỏi mắt hơn hẳn so với trước."
-
-## Gợi Ý Combo Nâng Cấp Workspace
-
-- Skin Laptop + Mousepad tone đồng nhất
-- Skin Laptop + Sticker icon UI (Figma, Accessibility, Grid)
+- Skin Laptop + Mousepad tông đồng nhất
+- Skin Laptop + Sticker nhỏ cho sổ tay, bình nước
 - Skin Laptop + Túi chống sốc minimal
-- Skin Laptop + Decal mini cho tablet / sketchbook
+- Kết hợp thêm [skin nút phím MacBook (MACNUT)](/san-pham/skin-nut-phim) nếu bạn dùng MacBook
 
 ## Quy Trình Custom Skin Tại INUT Design Cho Designer
 
-1. Thu thập phong cách (Behance / Dribbble / Portfolio hiện tại)
-2. Xác định mục tiêu sử dụng (pitching / daily / branding)
-3. Đề xuất 2–3 concept (moodboard + color tokens)
-4. Hiệu chỉnh typography / logo alignment
-5. In & dán tiêu chuẩn chống bọt khí
-6. Hướng dẫn bảo quản & vệ sinh
+1. Gửi tên model máy chính xác và chọn phần bề mặt muốn dán
+2. Xác định phong cách hoặc gửi artwork, bảng màu cá nhân
+3. Kiểm tra bản xem trước bố cục (căn chỉnh logo, typography) trước khi in UV
+4. Cắt CNC chuẩn theo model trên nền Decal 3M có rãnh thoát khí; hỗ trợ dán trực tiếp tại Đà Nẵng hoặc gửi giao tận nơi
 
 ## Mẹo Bảo Quản Cho Người Thiết Kế
 
-- Lau bằng khăn microfiber mỗi 5–7 ngày
+- Lau bằng khăn microfiber mềm khi bám bụi hoặc dấu tay
 - Tránh cọ xát cạnh bàn kim loại sắc
-- Không để laptop dưới ánh nắng direct > 30 phút
-- Thay skin sau 12–18 tháng để làm mới aesthetic
+- Không để laptop dưới ánh nắng trực tiếp lâu
+- Thay skin mới khi lớp dán đã cũ hoặc muốn đổi sang concept mới
 - Cất trong túi chống sốc khi mang đi workshop
 
 ## Kết Luận
 
-Một chiếc skin laptop phù hợp giúp **UI/UX Designer**: 
-- Tối ưu thẩm mỹ workspace
-- Tăng sự tập trung & flow sáng tạo
-- Thể hiện phong cách và thương hiệu cá nhân
-- Bảo vệ tài sản làm việc giá trị cao
-- Tạo điểm nhấn chuyên nghiệp trong mọi buổi demo, pitching
-
-Đầu tư đúng skin = Đầu tư vào hiệu suất, hình ảnh và trải nghiệm thiết kế mỗi ngày. Hãy để **INUT Design** đồng hành trong hành trình xây dựng không gian làm việc thẩm mỹ & hiệu quả của bạn.
+Một bộ skin laptop phù hợp giúp **UI/UX Designer** đồng bộ thẩm mỹ bàn làm việc, giữ vỏ máy được dán sạch gọn và tạo dấu ấn riêng khi gặp khách hàng. Hãy liên hệ **INUT Design** tại Đà Nẵng nếu cần tư vấn chi tiết (áp dụng [chính sách bảo hành và đổi trả trong 7 ngày](/policies-terms/chinh-sach-bao-hanh-doi-tra) khi có lỗi kỹ thuật hoặc sai quy cách đơn hàng).
 
 ## Dịch Vụ Dán Skin Laptop Tại Đà Nẵng
 
-INUT Design tự hào cung cấp dịch vụ dán skin laptop chuyên nghiệp tại Đà Nẵng với:
-
-- Skin chống lóa, bảo vệ màn hình chuyên dụng
-- Đa dạng mẫu mã skin theo phong cách thiết kế
-- Chất liệu cao cấp, không ảnh hưởng đến hiển thị màu sắc
-- Dịch vụ dán không bọt khí, chuyên nghiệp
-- Tư vấn chọn skin phù hợp với từng ngành thiết kế
-
 Tham khảo những mẫu có sẵn tại đây nha:
 
-- Skin laptop: [https://inutdesign.com/products](/products)
+- Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
 - Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn:

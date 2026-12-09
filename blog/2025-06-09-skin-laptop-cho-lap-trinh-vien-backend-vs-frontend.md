@@ -52,17 +52,16 @@ Bài viết này giúp bạn (dù là backend hay frontend) chọn được phon
 | Thể hiện cá tính | Đen mờ + viền mảnh        | Chuyên nghiệp         | Gradient nổi bật / Abstract soft | Hiện đại, sáng tạo             |
 | Pitch demo       | Đen + xanh dương hệ thống | Tin cậy               | Tím than + điểm nhấn neon        | Gây ấn tượng thị giác đầu tiên |
 
-## Chất Liệu Nên Chọn
+## Bề Mặt Hoàn Thiện Nên Chọn
 
 ### Backend Developer:
-- Matte Vinyl: Không phản chiếu ánh sáng → Tập trung dài
-- Sandblast giả kim loại: Tạo cảm giác bền bỉ, hệ thống
-- Soft-touch mờ: Xúc giác êm, giảm stress khi nghỉ tay
+- Bề mặt Nhám (Matte): Không phản chiếu ánh sáng đèn, hạn chế dấu vân tay ở vùng kê tay
+- Bề mặt Texture giả kim loại: Tông tối gọn gàng, cứng cáp
+- Cắt tỉa theo yêu cầu: Giữ thoáng phần vỏ nguyên bản nếu bạn chỉ thích nhấn logo hoặc đường viền mảnh
 
 ### Frontend Developer:
-- UV in nổi tinh tế: Tạo chiều sâu nhẹ không gây phân tán
-- Gradient phủ mờ: Mềm mại, không bị gắt ánh
-- Eco textured (vân giấy / linen nhẹ): Cân bằng khi làm UI sáng
+- Bề mặt Bóng (Glossy) hoặc Nhám (Matte) phối chuyển sắc: Làm nổi bật dải gradient hoặc dịu mắt khi mở giao diện sáng
+- Artwork tùy biến: Có thể đặt cắt tỉa theo bố cục hình khối riêng hoặc in theo palette dự án cá nhân
 
 ## 7 Phong Cách Skin Cho Backend Developer
 
@@ -131,7 +130,7 @@ Bài viết này giúp bạn (dù là backend hay frontend) chọn được phon
 | ------------------------------ | ------------------------------- | --------------------------- |
 | Skin quá sặc sỡ (đỏ neon full) | Giảm thời gian vào deep work    | Chuyển sang navy / xám tối  |
 | Pattern fractal phức tạp       | Não liên tục xử lý hình nền phụ | Dùng texture mịn hoặc solid |
-| Chất liệu bóng                 | Phản chiếu đèn → mỏi mắt        | Matte / soft-touch          |
+| Chất liệu bóng                 | Phản chiếu đèn → mỏi mắt        | Bề mặt nhám (Matte)         |
 | Accent quá lớn giữa trung tâm  | Gây phân tán thị giác           | Đưa accent về mép / góc     |
 
 ## Những Sai Lầm Khi Frontend Chọn Skin
@@ -159,62 +158,38 @@ Bài viết này giúp bạn (dù là backend hay frontend) chọn được phon
 - Đồng bộ thương hiệu cá nhân nếu làm freelance
 - Chụp ảnh workspace đẹp (Behance / LinkedIn)
 
-## Case Study Thực Tế
+## Gợi Ý Phối Góc Làm Việc Theo Vai Trò
 
-### Minh – Backend Golang Developer
-"Sau khi đổi sang skin navy tối, mình cảm nhận rõ thời gian vào trạng thái tập trung nhanh hơn. Trước đó dùng skin màu đỏ rất dễ bị phân tâm khi code buổi chiều."
-
-### Thảo – Frontend React Developer
-"Mình chọn skin gradient tím → xanh ngọc giống palette dự án chính. Khi chụp ảnh chia sẻ thiết kế component library, mọi người khen setup đồng bộ rất chuyên nghiệp."
-
-### Khang – Fullstack Developer
-"Skin hai nửa: trái tối giản, phải có abstract shape. Cảm giác chuyển đổi mindset giữa logic backend và UI frontend thú vị hơn hẳn."
-
-## Gợi Ý Combo Theo Vai Trò
-
-| Vai trò            | Combo đề xuất                                             |
-| ------------------ | --------------------------------------------------------- |
-| Backend            | Skin Monochrome + Bàn di chuột đen + Sticker nhỏ terminal |
-| Frontend           | Skin Gradient + Sticker icon UI + Mousepad màu bổ trợ     |
-| Fullstack          | Dual Tone Skin + Keyboard keycaps tuỳ biến                |
-| Freelance frontend | Brand Identity Skin + Name Tag Sticker                    |
+| Vai trò | Gợi ý phối gọn |
+| --- | --- |
+| Backend | Skin Monochrome (Nhám Matte) + Bàn di chuột tối màu |
+| Frontend | Skin Gradient + Bộ [Sticker Diecut](/services/sticker/sticker-diecut) trang trí sổ/bình nước |
+| MacBook Dev | Skin mặt nắp + [Skin nút phím MacBook (MACNUT)](/san-pham/skin-nut-phim) |
+| Freelance dev | Skin kèm logo hoặc bảng màu cá nhân |
 
 ## Quy Trình Custom Skin Tại INUT Design Cho Dev
 
-1. Xác định vai trò (backend / frontend / fullstack)
-2. Hỏi thói quen làm việc (IDE, Figma, thời lượng code)
-3. Đề xuất 2–3 mood (Focus / Creative / Hybrid)
-4. Tinh chỉnh màu & pattern theo sở thích
-5. In & dán chuẩn chống bọt khí
-6. Hướng dẫn vệ sinh & bảo quản dài hạn
+1. Xác nhận đúng model laptop và phần bề mặt muốn dán
+2. Chọn mẫu sẵn hoặc gửi ý tưởng, tông màu theo thói quen làm việc
+3. Duyệt bản xem trước bố cục trước khi in UV và cắt CNC theo model
+4. Chọn tự dán (trên nền Decal 3M có rãnh thoát khí) hoặc ghé cửa hàng tại Đà Nẵng để được hỗ trợ dán
 
 ## Mẹo Bảo Quản & Sử Dụng Tối Ưu
 
-- Vệ sinh hàng tuần bằng khăn microfiber
+- Lau nhẹ bằng khăn microfiber khi bám bụi
 - Tránh để cạnh vật kim loại sắc trong balo
-- Không phơi dưới nắng trực tiếp quá lâu
-- Thay skin sau 12–18 tháng để làm mới cảm hứng
-- Kết hợp ánh sáng bàn làm việc dịu (4000–5000K)
+- Không phơi máy dưới nắng trực tiếp quá lâu
+- Thay skin mới khi lớp dán đã cũ hoặc muốn đổi cảm hứng làm việc
 
 ## Kết Luận
 
-Skin laptop đúng giúp backend developer **giảm nhiễu – tăng sâu tập trung** và frontend developer **tăng cảm hứng – củng cố bản sắc thị giác**. Chọn sai có thể gây mệt mỏi, mất tập trung hoặc thiếu động lực sáng tạo. Hãy xem đây là một phần trong việc tối ưu hóa "developer experience" cá nhân.
-
-Đến ngay **INUT Design** để được tư vấn chọn skin theo đúng vai trò, phong cách và nhu cầu làm việc thực tế của bạn.
+Chọn phong cách skin hợp thói quen nhìn màn hình và bàn làm việc giúp backend developer giảm nhiễu thị giác và frontend developer giữ nguồn cảm hứng thẩm mỹ mỗi ngày. Đến **INUT Design** để được tư vấn chọn bề mặt, cắt CNC đúng model và áp dụng [chính sách bảo hành và đổi trả trong 7 ngày](/policies-terms/chinh-sach-bao-hanh-doi-tra) khi phát sinh lỗi kỹ thuật hoặc sai quy cách.
 
 ## Dịch Vụ Dán Skin Laptop Tại Đà Nẵng
 
-INUT Design tự hào cung cấp dịch vụ dán skin laptop chuyên nghiệp tại Đà Nẵng với:
-
-- Skin chống lóa, bảo vệ màn hình chuyên dụng
-- Đa dạng mẫu mã skin theo phong cách thiết kế
-- Chất liệu cao cấp, không ảnh hưởng đến hiển thị màu sắc
-- Dịch vụ dán không bọt khí, chuyên nghiệp
-- Tư vấn chọn skin phù hợp với từng ngành thiết kế
-
 Tham khảo những mẫu có sẵn tại đây nha:
 
-- Skin laptop: [https://inutdesign.com/products](/products)
+- Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
 - Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn:
