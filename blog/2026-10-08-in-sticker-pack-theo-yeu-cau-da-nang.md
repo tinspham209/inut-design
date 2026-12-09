@@ -71,8 +71,6 @@ INUT Design nhận đơn từ **10 pack**, phù hợp cả khi artist muốn th�
 
 INUT Design hỗ trợ tư vấn cơ cấu pack, lựa chọn số mẫu và cách phối kích thước theo concept. Xem thông tin [in Sticker Pack theo yêu cầu tại Đà Nẵng](/services/sticker/sticker-pack), sau đó gửi yêu cầu để được kiểm tra file và báo giá.
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Một Sticker Pack hiệu quả bắt đầu từ concept nhất quán, số lượng hình phù hợp và kiểu đóng gói phục vụ đúng mục đích. Chuẩn bị sớm artwork cùng thông tin quy cách sẽ giúp quá trình tư vấn và sản xuất thuận lợi hơn — dù bạn làm bộ merchandise để bán hay quà tặng cho khách hàng.

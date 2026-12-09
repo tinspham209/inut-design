@@ -39,8 +39,6 @@ Gửi artwork của từng sticker, số lượng mẫu, kiểu card mong muốn
 
 Để trao đổi kiểu trình bày phù hợp cho bộ merchandise của bạn, xem [dịch vụ in Sticker Pack tại INUT Design](/services/sticker/sticker-pack).
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Card kẹp đầu thường hợp với pack đặt nằm hoặc trao tay; card có lỗ treo hữu ích khi cần trưng bày trên móc. Xác định nơi bán và cách đóng gói trước sẽ giúp bạn chọn kiểu card, bố cục và vùng đặt artwork hợp lý.

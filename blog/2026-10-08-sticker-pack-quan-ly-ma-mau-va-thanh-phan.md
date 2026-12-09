@@ -56,8 +56,6 @@ Nếu pack có card kẹp đầu hoặc cách trình bày riêng, ghi rõ phiên
 
 Khi đã có bảng thành phần, hãy gửi kèm file đã duyệt cùng thông tin **số bộ mỗi phiên bản, số miếng mỗi mã và phần giao rời (nếu có)** qua [dịch vụ Sticker Pack theo yêu cầu tại INUT Design](/services/sticker/sticker-pack) để trao đổi cơ cấu và nhận tư vấn.
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Mã pack, bảng thành phần và quy ước phiên bản giúp quản lý bộ Sticker Pack nhiều mẫu minh bạch hơn. Hãy hoàn tất đối chiếu trước khi gửi file để giảm rủi ro thiếu artwork hoặc dùng nhầm bản.

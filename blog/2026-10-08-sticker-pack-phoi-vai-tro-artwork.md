@@ -41,8 +41,6 @@ Trang Sticker Pack của INUT giới thiệu các pack có nhiều sticker Diecu
 
 Để thảo luận cách phối artwork thành bộ, xem [dịch vụ Sticker Pack tại INUT Design](/services/sticker/sticker-pack) và gửi danh sách mẫu dự kiến.
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Sticker Pack cân đối khi có một hình đại diện, các mẫu bổ trợ khác vai trò và một ngôn ngữ thị giác thống nhất. Hãy rà soát cả bộ ở kích thước thành phẩm trước khi duyệt từng artwork.

@@ -42,8 +42,6 @@ Khi gửi file, đính kèm danh sách artwork, số mẫu mỗi pack, số lư�
 
 Bạn có thể trao đổi checklist và quy cách cho bộ sắp ra mắt qua [dịch vụ Sticker Pack theo yêu cầu tại INUT Design](/services/sticker/sticker-pack).
 
-- [https://inutdesign.com/services/sticker/sticker-pack](/services/sticker/sticker-pack)
-
 ## Kết luận
 
 Rà soát từng file, tổng thể bộ sưu tập và cách đóng gói trước khi duyệt giúp hạn chế nhầm phiên bản hoặc thiếu mẫu. Một danh sách yêu cầu rõ ràng cũng giúp quá trình trao đổi và báo giá thuận tiện hơn.
