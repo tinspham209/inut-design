@@ -87,7 +87,7 @@ const WORKFLOW_STEPS = [
 		step: "02",
 		title: "Duyệt mẫu trước khi sản xuất",
 		description:
-			"INUT chỉ tiến hành sản xuất sau khi khách hàng xác nhận nội dung, kích thước, số lượng, chất liệu và quy cách gia công trên bản duyệt.",
+			"INUT chỉ tiến hành sản xuất sau khi khách hàng xác nhận nội dung, kích thước, số lượng, chất liệu, màu sắc và quy cách gia công trên bản duyệt.",
 		icon: AssignmentTurnedInOutlined,
 	},
 	{
@@ -101,7 +101,7 @@ const WORKFLOW_STEPS = [
 		step: "04",
 		title: "Kiểm tra & hỗ trợ sau bàn giao",
 		description:
-			"Kiểm tra sản phẩm và phản hồi kèm hình ảnh/video trong 03 ngày kể từ khi nhận hàng; hỗ trợ đổi mới trong 07 ngày với lỗi kỹ thuật in/cắt hoặc sai quy cách đơn hàng.",
+			"Kiểm tra sản phẩm và phản hồi kèm hình ảnh/video trong 03 ngày kể từ khi nhận hàng (sau 03 ngày không tiếp nhận khiếu nại theo chính sách duyệt in); hỗ trợ đổi hàng trong 07 ngày với lỗi kỹ thuật in/cắt hoặc sai quy cách đã duyệt.",
 		icon: FactCheckOutlined,
 	},
 ];

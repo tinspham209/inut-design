@@ -40,7 +40,7 @@ Khi bạn cần xử lý đơn gấp hoặc đặt thử số lượng nhỏ, th
 
 Thay vì ước lượng cảm tính, bạn nên chia tiến độ thành 3 chặng độc lập và cộng thêm khoảng dự phòng:
 
-- **Chặng 1 — Kiểm tra file & duyệt mẫu:** Xưởng chỉ bắt đầu sản xuất sau khi bạn xác nhận duyệt in về nội dung, kích thước, chất liệu và số lượng (theo [chính sách duyệt in và sản xuất](/policies-terms/chinh-sach-duyet-in-va-san-xuat)). Phản hồi duyệt file càng nhanh, đơn hàng càng sớm vào lịch máy.
+- **Chặng 1 — Kiểm tra file & duyệt mẫu:** Xưởng chỉ bắt đầu sản xuất sau khi bạn xác nhận duyệt in về nội dung, kích thước, số lượng, chất liệu, màu sắc và quy cách gia công (theo [chính sách duyệt in và sản xuất](/policies-terms/chinh-sach-duyet-in-va-san-xuat)). Phản hồi duyệt file càng nhanh, đơn hàng càng sớm vào lịch máy.
 - **Chặng 2 — Thời gian sản xuất tại xưởng:** Phụ thuộc từng dòng sản phẩm và lịch máy thực tế. Ở điều kiện tiêu chuẩn sau khi duyệt file, các ấn phẩm giấy như card visit, voucher, thank card, postcard và sticker pack/magnet thường nằm trong khung **3–4 ngày làm việc**; các sản phẩm gia công mica/acrylic như pin cài áo, móc khóa, acrylic magnet thường **3–5 ngày làm việc**. Với đơn cần tiến độ rút ngắn hơn khung tiêu chuẩn, hãy trao đổi trực tiếp để xưởng kiểm tra lịch máy hiện tại thay vì tự giả định lấy ngay.
 - **Chặng 3 — Bàn giao tại Đà Nẵng hoặc vận chuyển toàn quốc:**
   - *Tại Đà Nẵng:* Bạn có thể chủ động đến xưởng nhận trong giờ làm việc (`08:00 – 17:30`, Thứ 2 đến Thứ 7) hoặc hẹn giao nội thành theo lịch thống nhất.
@@ -51,7 +51,7 @@ Thay vì ước lượng cảm tính, bạn nên chia tiến độ thành 3 ch�
 - **Giảm khâu gia công phức tạp nếu quỹ thời gian hẹp:** Các kỹ thuật như ép kim, dập nổi hoặc bế tạo hình phức tạp thường đòi hỏi thêm công đoạn và thời gian hoàn thiện. Khi lịch sự kiện gấp, hãy hỏi xưởng phương án chất liệu/gia công tiêu chuẩn nhưng vẫn giữ được độ chỉn chu.
 - **Tách phần cần trước và phần có thể nhận sau:** Nếu sự kiện có nhiều hạng mục (banner/standee, hashtag cầm tay, thẻ đeo, quà lưu niệm mica), hãy báo rõ hạng mục nào bắt buộc có trước giờ khai mạc để xưởng sắp xếp ưu tiên phù hợp.
 - **Duyệt kỹ chính tả, ngày giờ và mã QR trước khi chốt:** Sai ngày tổ chức hoặc hỏng link QR trên vé mời/voucher sẽ khiến toàn bộ lô in không dùng được. Luôn tự quét thử QR code trên bản duyệt trước khi xác nhận in.
-- **Kiểm hàng ngay khi nhận:** Kiểm tra đủ số lượng, đúng nội dung và tình trạng ngoại quan ngay lúc nhận hàng để kịp phản hồi trong mốc **03 ngày** theo chính sách duyệt in và được hỗ trợ đổi mới trong **07 ngày** theo [chính sách bảo hành và đổi trả](/policies-terms/chinh-sach-bao-hanh-doi-tra) nếu phát sinh lỗi kỹ thuật in/cắt.
+- **Kiểm hàng ngay khi nhận:** Kiểm tra đủ số lượng, đúng nội dung và tình trạng ngoại quan ngay lúc nhận hàng, phản hồi kèm hình ảnh/video trong vòng **03 ngày** kể từ khi nhận hàng (sau 03 ngày không tiếp nhận khiếu nại theo chính sách duyệt in) để INUT đối chiếu lệnh in và hỗ trợ đổi hàng trong **07 ngày** theo [chính sách bảo hành và đổi trả](/policies-terms/chinh-sach-bao-hanh-doi-tra) nếu phát sinh lỗi kỹ thuật in/cắt hoặc sai quy cách đã duyệt.
 
 Gửi ngay file, số lượng và ngày cần nhận qua [trang liên hệ chính thức của INUT Design](/contact) để đội ngũ kiểm tra lịch xưởng và báo phương án sản xuất phù hợp cho đơn hàng của bạn.
 

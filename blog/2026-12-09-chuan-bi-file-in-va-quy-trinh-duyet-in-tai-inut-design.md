@@ -48,19 +48,19 @@ Chuẩn bị đúng định dạng ngay từ đầu giúp đội ngũ kỹ thu�
 Để hạn chế rủi ro nhầm phiên bản hoặc sai quy cách, đơn hàng tại INUT Design đi qua 4 bước rõ ràng:
 
 1. **Tiếp nhận nhu cầu và rà soát file:** Bạn gửi file thiết kế (hoặc ý tưởng), kích thước, chất liệu dự kiến, số lượng và thời điểm mong muốn nhận hàng. Đội ngũ kiểm tra độ nét, bleed, cutline và tư vấn phương án phù hợp.
-2. **Gửi bản xem trước và xác nhận duyệt in:** Bạn kiểm tra kỹ nội dung chữ, chính tả, số điện thoại, QR code, kích thước, chất liệu, số lượng và quy cách gia công. Theo [chính sách duyệt in và sản xuất của INUT Design](/policies-terms/chinh-sach-duyet-in-va-san-xuat), xưởng chỉ tiến hành sản xuất sau khi khách hàng xác nhận duyệt in.
-3. **Sản xuất theo lệnh in đã duyệt và kiểm soát sai lệch màu:** Màu sắc thành phẩm chịu ảnh hưởng bởi thiết bị hiển thị, hệ màu, chất liệu giấy/decal/mica và công nghệ in. INUT cam kết độ tương đồng màu sắc khoảng **90–95%** so với bản thiết kế và không đảm bảo trùng khớp tuyệt đối với màn hình. Với đơn hàng yêu cầu khắt khe về sắc độ thương hiệu, bạn nên trao đổi để duyệt mẫu in thực tế trước khi chạy số lượng lớn.
+2. **Gửi bản xem trước và xác nhận duyệt in:** Bạn kiểm tra kỹ thiết kế, nội dung chữ, chính tả, số điện thoại, QR code, kích thước, số lượng, chất liệu, màu sắc và quy cách gia công. Theo [chính sách duyệt in và sản xuất của INUT Design](/policies-terms/chinh-sach-duyet-in-va-san-xuat), xưởng chỉ tiến hành sản xuất sau khi khách hàng xác nhận duyệt in; việc xác nhận đồng nghĩa khách hàng đã kiểm tra và đồng ý với thông tin sản xuất cùng chính sách áp dụng.
+3. **Sản xuất theo lệnh in đã duyệt và kiểm soát sai lệch màu:** Màu sắc thành phẩm chịu ảnh hưởng bởi thiết bị hiển thị, hệ màu, chất liệu giấy/decal/mica và công nghệ in. INUT cam kết độ tương đồng màu sắc khoảng **90–95%**, không đảm bảo trùng khớp tuyệt đối với màn hình. Với đơn hàng yêu cầu khắt khe về sắc độ thương hiệu, bạn nên trao đổi để duyệt mẫu in thực tế trước khi chạy số lượng lớn.
 4. **Bàn giao, kiểm tra hàng và hỗ trợ sau in:** Sau khi nhận hàng, bạn cần kiểm tra ngoại quan, nội dung và số lượng thực tế ngay để kịp thời xử lý nếu phát sinh sự cố.
 
 ## Quyền lợi kiểm hàng 03 ngày và đổi mới 07 ngày
 
-- **Mốc kiểm tra và phản hồi 03 ngày:** Theo chính sách duyệt in, khách hàng kiểm tra sản phẩm và gửi phản hồi kèm hình ảnh hoặc video trong vòng **03 ngày** kể từ khi nhận hàng để INUT đối chiếu với lệnh in hoặc mẫu đã duyệt.
-- **Mốc đổi mới 07 ngày cho lỗi kỹ thuật:** Theo [chính sách bảo hành và đổi trả](/policies-terms/chinh-sach-bao-hanh-doi-tra), sản phẩm bị lỗi kỹ thuật in/cắt, giao thiếu hoặc không đúng quy cách đơn hàng đã duyệt sẽ được hỗ trợ đổi mới trong vòng **07 ngày** kể từ thời điểm giao hàng thành công (với điều kiện sản phẩm chưa qua sử dụng, không dơ bẩn).
-- **Trách nhiệm đối với nội dung đã duyệt:** Các sai sót về chính tả, số điện thoại hoặc thay đổi yêu cầu nằm ngoài nội dung khách đã xác nhận duyệt in sẽ không thuộc phạm vi lỗi sản xuất, vì vậy bước rà soát bản duyệt trước khi bấm chốt là bước quan trọng nhất.
+- **Mốc kiểm tra và khiếu nại 03 ngày:** Theo chính sách duyệt in, khách hàng kiểm tra sản phẩm và gửi phản hồi kèm hình ảnh hoặc video trong vòng **03 ngày** kể từ khi nhận hàng để INUT đối chiếu với lệnh in hoặc mẫu đã duyệt. Sau **03 ngày**, INUT không tiếp nhận khiếu nại (trừ các trường hợp pháp luật có quy định khác).
+- **Mốc đổi hàng 07 ngày cho lỗi kỹ thuật:** Theo [chính sách bảo hành và đổi trả](/policies-terms/chinh-sach-bao-hanh-doi-tra), sản phẩm bị lỗi kỹ thuật in/cắt, giao thiếu hoặc không đúng quy cách đơn hàng đã duyệt sẽ được hỗ trợ đổi hàng (**01 lần duy nhất**, không áp dụng hoàn tiền) trong vòng **07 ngày** kể từ thời điểm đơn hàng được giao thành công, với điều kiện sản phẩm chưa qua sử dụng, không dơ bẩn và đã phản hồi tình trạng trong thời hạn kiểm hàng.
+- **Trách nhiệm sau khi duyệt in:** INUT sản xuất theo đúng lệnh in hoặc mẫu in đã được khách hàng xác nhận và chỉ xử lý các lỗi sản xuất không đúng với lệnh/mẫu đã duyệt. INUT không chịu trách nhiệm đối với các sai sót có sẵn trong nội dung khách đã duyệt (như chính tả, số điện thoại), sai sót ngoài nội dung đã duyệt hoặc thay đổi phát sinh từ phía khách hàng.
 
 Bạn cũng có thể tìm hiểu thêm về cách làm việc của xưởng tại trang [giới thiệu INUT Design](/about-us) trước khi gửi đơn hàng đầu tiên.
 
-Khám phá toàn bộ [danh mục dịch vụ in ấn tại INUT Design](/services) để chọn đúng sản phẩm và gửi file cho đội ngũ kiểm tra miễn phí trước khi sản xuất.
+Khám phá toàn bộ [danh mục dịch vụ in ấn tại INUT Design](/services) để chọn đúng sản phẩm và gửi file cho đội ngũ kiểm tra kỹ thuật trước khi sản xuất.
 
 - [https://inutdesign.com/services](/services)
 
