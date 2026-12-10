@@ -16,6 +16,10 @@ Load from trusted base. Match by semantic impact and affected consumers; paths b
 | R4 Worker/runtime/dependencies/secrets | lint/typecheck, pnpm build:vinext where relevant, pnpm migration:check-worker-graph, pnpm migration:check-secrets (use build-required flags when checking built output), pnpm migration:check-manifests as appropriate | Owner review, safe install audit; never run deployment |
 | Generated artifacts / unknown | Compare source and semantic output; enumerate coverage and dependencies | Unmapped or inaccessible material changes hold auto-merge |
 
+## Semantic route impact
+
+An existing public page path is a signal to inspect route impact, not proof of a route/runtime change. The advisory planner emits a semantic-route-impact-review flag for page/config/SEO-policy paths; the reviewer must inspect the actual diff and consumers. Supply routeContractChanged for changed routes/redirects/headers, indexingChanged for changed indexing policy, and runtimeChanged for runtime changes. Route contracts require route, SEO and Vinext build checks; indexing-only changes require SEO checks; runtime changes require the applicable build. Copy-only changes still need relevant content, lint/type-check and targeted rendering checks, not an unrelated full build. Do not infer absence of impact from omitted flags or treat the planner as the authoritative gate.
+
 ## Artifact traps
 
 - migration:seo generates public/sitemap.xml and public/robots.txt before verifying. These are currently ignored; distinguish source policy from generated runtime output, preserve any committed candidate before regenerating and inspect resulting routes.
