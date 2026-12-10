@@ -60,6 +60,38 @@ fill_form() {
     agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
 }
 
+# Read-only self-service checks. Run with --self-service-only as the second
+# argument to exit before the existing write-producing regression phases.
+echo -e "\n${BLUE}--- Self-service quote gate (no submissions) ---${NC}"
+agent-browser open "$URL/contact/form?from=lighters-customize"
+agent-browser wait --text "Tự thiết kế & đặt hàng"
+assert_browser() {
+    local result
+    result=$(agent-browser eval "$1")
+    [[ "$result" == "true" ]]
+    log_result $? "$2"
+}
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === true && !!document.querySelector("a[href=\"/builder/lighters\"]")' "Quantity 1: builder offered and submit blocked."
+agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === false' "Explicit manual help enables submit."
+agent-browser fill "input[name=quantity]" "9"
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === true' "Changing quantity to 9 resets confirmation."
+agent-browser fill "input[name=quantity]" "10"
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Quantity 10: original form flow."
+agent-browser fill "input[name=quantity]" "1"
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === true' "Returning below 10 requires fresh confirmation."
+agent-browser find role link click --name "Tự thiết kế & đặt hàng"
+agent-browser wait --load domcontentloaded
+assert_browser 'location.pathname.replace(/\\/$/, "") === "/builder/lighters"' "Builder CTA opens the existing builder route."
+agent-browser open "$URL/contact/form?from=sticker"
+agent-browser wait --text "Đăng ký nhận báo giá"
+assert_browser 'document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
+if [[ "${2:-}" == "--self-service-only" ]]; then
+    agent-browser close
+    [[ $TEST_FAIL -eq 0 ]]
+    exit $?
+fi
+
 echo -e "\n${BLUE}--- Phase 1: Open Quote Form ---${NC}"
 agent-browser open "$URL/contact/form"
 sleep 3
