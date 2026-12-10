@@ -30,3 +30,43 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+
+
+# INUT SEO constraints: external service, billing and approval rules.
+context: |
+  SEO/content changes for inutdesign.com must follow the shared skill reference
+  .agents/skills/inut-content-writer/references/openseo-free-only.md, which also
+  applies when agents work directly without OpenSpec.
+  OpenSEO STRICT FREE ONLY:
+  the OpenSEO budget is zero credits and zero additional monetary charges.
+  Resolve the project by domain, read shared Project Context and use only tools
+  explicitly documented as free with no recurring charge. Never initiate paid
+  SERP, keyword, domain, backlink, AI visibility, local rank or rendered audit
+  research, paid trackers, subscriptions or top-ups. Unknown cost means do not call.
+  Use GSC, GA4, Search Opportunities and existing audit/report results when
+  connected; otherwise use supplied handoff evidence, live site and repository.
+  Record observed date ranges, sources and limitations; keep credit balances
+  before and after OpenSEO use in the private delivery summary only. Stop on a
+  charge indication or balance decrease and report the anomaly. Do not commit
+  actual balances or private credit usage records to repository artifacts.
+  Keep credentials, private analytics data and account identifiers out of git,
+  generated public files, browser bundles, logs and client-side code.
+  Research and handoff are draft-only unless the owner explicitly authorizes
+  implementation. Do not infer permission to commit, publish or deploy.
+  For new blogs prioritize distinct intent; for authorized edits preserve scope.
+  Do not reopen unrelated bulk audits or duplicate content.
+  Read the relevant repository skills under .agents/skills before implementation.
+  Verify live routes, canonical, internal links and technical/product claims;
+  do not invent prices, MOQ, production promises, volume or conversion metrics.
+  GSC impressions are observed visibility, not search volume; GA4 zero measured
+  purchases do not establish zero real orders. Record data lag and coverage.
+  These SEO-specific constraints do not change non-SEO tasks or existing approvals.
+
+rules:
+  proposal:
+    - For SEO changes, state target search intent, evidence, existing-page overlap, scope, and authorization.
+    - For SEO changes, state the zero-credit budget, verification status (not used / verified / unverified), and data limitations; never claim zero actual spend unless verified, report any anomaly, and keep actual balances in private delivery summaries only.
+  tasks:
+    - For SEO changes, include source verification, correct CTA, canonical and relevant content validation.
+    - For blog changes, validate content and regenerate required blog and search-index artifacts using existing repository scripts.
+    - Distinguish completed checks from pending checks; never claim deployment or indexation without evidence.

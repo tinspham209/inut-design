@@ -1,5 +1,10 @@
 # Blog batch contract
 
+For direct or OpenSpec-driven creation, updates, and SEO/metadata work, read
+[OpenSEO free-only evidence policy](openseo-free-only.md) before researching.
+Use relevant first-party data if accessible; do not block scoped edits on missing
+analytics. The batch input below is optional for a specific existing-post edit.
+
 Accept `Tên sản phẩm | số bài | URL đích` (one group per line); positive integer
 counts, optional keyword/audience/date/angles. Full canonical site URLs or root
 relative routes are accepted. Resolve against actual page source/product data

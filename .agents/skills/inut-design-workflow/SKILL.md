@@ -14,6 +14,10 @@ description: "Use for Inut Design engineering changes: Next.js pages/components/
 - Features/bugs: [input recipes](references/task-recipes.md).
 - Blog rendering: [pipeline](references/blog-pipeline.md); prose also uses
   [writer](../inut-content-writer/SKILL.md).
+- Blog/content SEO, metadata, canonical, internal linking or search visibility:
+  read the writer's [OpenSEO free-only policy](../inut-content-writer/references/openseo-free-only.md)
+  even for direct tasks without OpenSpec. Pure rendering/bug fixes need no
+  unrelated SEO data pulls; never call paid OpenSEO tools.
 
 ## Execute
 
