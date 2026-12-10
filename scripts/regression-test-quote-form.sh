@@ -82,7 +82,7 @@ agent-browser fill "input[name=quantity]" "1"
 assert_browser 'document.querySelector("button[type=submit]")?.disabled === true' "Returning below 10 requires fresh confirmation."
 agent-browser find role link click --name "Tự thiết kế & đặt hàng"
 agent-browser wait --load domcontentloaded
-assert_browser 'location.pathname.replace(/\\/$/, "") === "/builder/lighters"' "Builder CTA opens the existing builder route."
+assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pathname)' "Builder CTA opens the existing builder route."
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
 assert_browser 'document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
