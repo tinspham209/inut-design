@@ -10,6 +10,8 @@ const good = {
   "snapshot": {
     "head": "h",
     "base": "b",
+    "repository": "repo",
+    "pr": "12",
     "policy": "p",
     "requirement": "r",
     "inputs": "i"
@@ -17,6 +19,8 @@ const good = {
   "evidence": {
     "head": "h",
     "base": "b",
+    "repository": "repo",
+    "pr": "12",
     "policy": "p",
     "requirement": "r",
     "inputs": "i"
@@ -24,8 +28,10 @@ const good = {
   "authorized": true,
   "scopeAllowed": true,
   "risk": 1,
+  "requiredCheckIds": ["blog"],
   "requiredChecks": [
     {
+      "id": "blog",
       "status": "PASS",
       "head": "h",
       "base": "b",
@@ -56,7 +62,8 @@ for (const [name, patch, expected] of [
   [
     "duplicate",
     {
-      "duplicate": true
+      "duplicate": true,
+      "priorActionConfirmed": true
     },
     "NOOP"
   ],
@@ -66,7 +73,9 @@ for (const [name, patch, expected] of [
       "evidence": {
         "head": "new",
         "base": "b",
-        "policy": "p",
+        "repository": "repo",
+    "pr": "12",
+    "policy": "p",
         "requirement": "r",
         "inputs": "i"
       }
@@ -79,7 +88,9 @@ for (const [name, patch, expected] of [
       "evidence": {
         "head": "h",
         "base": "new",
-        "policy": "p",
+        "repository": "repo",
+    "pr": "12",
+    "policy": "p",
         "requirement": "r",
         "inputs": "i"
       }
@@ -92,7 +103,9 @@ for (const [name, patch, expected] of [
       "evidence": {
         "head": "h",
         "base": "b",
-        "policy": "p",
+        "repository": "repo",
+    "pr": "12",
+    "policy": "p",
         "requirement": "new",
         "inputs": "i"
       }
@@ -225,3 +238,8 @@ for (const [name, patch, expected] of [
     "MERGED"
   ]
 ]) test(name, () => assert.equal(decide({...good,...patch}), expected));
+
+test("omitted required check", () => assert.equal(decide({...good, requiredChecks: []}), "BLOCKED"));
+test("unconfirmed duplicate", () => assert.equal(decide({...good, duplicate:true}), "BLOCKED"));
+test("wrong check id", () => assert.equal(decide({...good, requiredChecks:[{...good.requiredChecks[0], id:"other"}]}), "BLOCKED"));
+test("cross-PR evidence", () => assert.equal(decide({...good, evidence:{...good.evidence, pr:"13"}}), "BLOCKED"));
