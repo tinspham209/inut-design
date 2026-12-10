@@ -16,17 +16,24 @@ if (
 } else {
 	try {
 		register("./typescript-loader.mjs", import.meta.url);
-		const [{ getLighterOrderById }, { dispatchPersistedLighterOrderNotification }] =
-			await Promise.all([
-				import("../api-client/sanity-server.ts"),
-				import("../utils/telegram/lighter-order.server.ts"),
-			]);
-		const order = await getLighterOrderById(orderId);
-		await dispatchPersistedLighterOrderNotification(order);
-		console.log(`Persisted lighter order notification retried for ${order.orderNumber}.`);
+		const { retryLighterOrderNotificationWithClient } = await import(
+			"../utils/telegram/lighter-order.server.ts"
+		);
+		const outcome = await retryLighterOrderNotificationWithClient(orderId);
+		if (!outcome.allowed) {
+			console.error(outcome.message);
+			process.exitCode = 1;
+		} else if (!outcome.result.sent) {
+			console.error(
+				`Pending notification dispatch did not confirm delivery (status: ${outcome.result.status}). Inspect Sanity Studio and Telegram before following up directly.`,
+			);
+			process.exitCode = 1;
+		} else {
+			console.log(`Pending lighter order notification claimed and sent for ${outcome.orderNumber}.`);
+		}
 	} catch {
 		console.error(
-			"Retry failed. Check server environment, Sanity connectivity, and prior Telegram delivery before retrying.",
+			"Retry failed. Check server environment, Sanity connectivity, and prior Telegram delivery before following up manually.",
 		);
 		process.exitCode = 1;
 	}

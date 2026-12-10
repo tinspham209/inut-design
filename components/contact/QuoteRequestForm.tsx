@@ -1,6 +1,6 @@
 import { useSubmitQuoteRequest } from "@/hooks/useSubmitQuoteRequest";
-import { useTelegramQuoteNotification } from "@/hooks/useTelegramQuoteNotification";
 import { usePhoneZaloCheck } from "@/hooks/usePhoneZaloCheck";
+import { semanticQuoteRequestInput } from "@/utils/quoteRequest";
 import {
 	CreateQuoteRequestInput,
 	DesignStatusValue,
@@ -100,9 +100,10 @@ const DEVICE_MODEL_PURPOSE = [
 
 export default function QuoteRequestFormComponent() {
 	const { submit, isSubmitting } = useSubmitQuoteRequest();
-	const { sendNotification } = useTelegramQuoteNotification();
 	const dialogSlice = useDialogSlice();
 	const zaloConfirmRef = useRef(false);
+	const submissionLockRef = useRef(false);
+	const submissionAttemptRef = useRef<{ key: string; semantic: string } | null>(null);
 	const [submitSuccess, setSubmitSuccess] = React.useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 
@@ -204,22 +205,35 @@ export default function QuoteRequestFormComponent() {
 		await onSubmit(payload);
 	};
 
+	const generateQuoteSubmissionKey = () => {
+		if (typeof window !== "undefined" && typeof window.crypto?.randomUUID === "function") {
+			return window.crypto.randomUUID();
+		}
+		return `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+	};
+
 	const onSubmit = async (data: CreateQuoteRequestInput) => {
+		if (submissionLockRef.current) return;
+		submissionLockRef.current = true;
+		const semantic = semanticQuoteRequestInput(data);
+		if (!submissionAttemptRef.current || submissionAttemptRef.current.semantic !== semantic) {
+			submissionAttemptRef.current = {
+				key: generateQuoteSubmissionKey(),
+				semantic,
+			};
+		}
+
 		try {
 			setIsLoading(true);
-			const result = await submit(data);
+			await submit({
+				input: data,
+				idempotencyKey: submissionAttemptRef.current.key,
+			});
 
+			submissionAttemptRef.current = null;
 			trackFormSubmit("quote_request", data.usagePurpose);
 
 			toast.success("Gửi yêu cầu báo giá thành công!");
-
-			// Send Telegram notification
-			try {
-				await sendNotification({ quoteData: result });
-			} catch (telegramError) {
-				console.error("Failed to send Telegram notification:", telegramError);
-				// Don't fail the whole flow if Telegram fails
-			}
 
 			setSubmitSuccess(true);
 			window.scrollTo(0, 0);
@@ -228,6 +242,7 @@ export default function QuoteRequestFormComponent() {
 			console.error("Error submitting quote request:", error);
 			toast.error("Có lỗi xảy ra. Vui lòng thử lại!");
 		} finally {
+			submissionLockRef.current = false;
 			setIsLoading(false);
 		}
 	};

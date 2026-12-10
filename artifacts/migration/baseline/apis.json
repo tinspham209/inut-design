@@ -228,17 +228,18 @@
       "methods": [
         "POST"
       ],
-      "authMode": "public",
-      "bodyLimit": "Next default 1 MB",
+      "authMode": "browser-route-origin",
+      "bodyLimit": "65,536 bytes",
       "inputSchema": "JSON object: validated quote request fields",
-      "successShape": "JSON object: created quote request",
+      "successShape": "JSON object: created or replayed quote request without internal delivery state",
       "errorShape": "object with an error message or stable error code",
       "rateLimit": "quote-rate-limit",
-      "idempotency": "not-required",
+      "idempotency": "optional-idempotency-key",
       "sideEffects": [
-        "sanity-write"
+        "sanity-write",
+        "telegram-notification"
       ],
-      "allowedTestMode": "mock-sanity",
+      "allowedTestMode": "mock-sanity-notification",
       "expectedCache": "no-store",
       "file": "pages/api/quote-request.ts"
     },
@@ -302,17 +303,15 @@
       "methods": [
         "POST"
       ],
-      "authMode": "browser-route-origin",
-      "bodyLimit": "Next default 1 MB",
-      "inputSchema": "JSON object: allow-listed quote notification fields",
-      "successShape": "JSON object: notification acceptance",
+      "authMode": "legacy-non-sending-relay",
+      "bodyLimit": "65,536 bytes",
+      "inputSchema": "JSON object: legacy quoteData compatibility payload",
+      "successShape": "JSON object: compatible non-sending 200 acknowledgement",
       "errorShape": "object with an error message or stable error code",
       "rateLimit": "notification-rate-limit",
-      "idempotency": "deduplicate-identifier",
-      "sideEffects": [
-        "telegram-notification"
-      ],
-      "allowedTestMode": "mock-telegram",
+      "idempotency": "no-op",
+      "sideEffects": [],
+      "allowedTestMode": "fixture",
       "expectedCache": "no-store",
       "file": "pages/api/telegram/send-quote-notification.ts"
     },

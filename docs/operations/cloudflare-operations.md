@@ -69,6 +69,90 @@ with backlog instead of the old 409 capacity response. Rollback restores the pri
 Worker and its scheduler expectations. The prior Worker ignores the checkpoint;
 do not delete orders or the checkpoint as part of rollback.
 
+## Commerce Telegram Notification Operations
+
+New lighter orders (`ordersLighter` in `sanity/schemas/ordersLighter.js`) and
+quote requests (`form-nhan-bao-gia` in `sanity/schemas/formNhanBaoGia.js`)
+initialize `telegramNotification` atomically (`state: "pending"`) at creation.
+Dispatch acquires a revision-guarded claim (`pending -> dispatching` with a
+random `nonce`) and performs a single bounded 10-second attempt via
+`sendCommerceTelegramOnce` (`utils/telegram/index.ts`), never automatically
+retrying timeouts, 5xx, network errors, or ambiguous responses.
+
+### Sanity Record Inspection
+
+1. Open the record from the alert link or directly in Sanity Studio:
+   - Lighter orders: `https://inut-design.sanity.studio/desk/ordersLighter;<orderId>`
+   - Quote requests: `https://inut-design.sanity.studio/desk/form-nhan-bao-gia;<quoteId>`
+2. Inspect the read-only `telegramNotification` object (technical coordination fields
+   `nonce` and `idempotencyFingerprint` are hidden from the Studio UI):
+   - `state`:
+     - `sent`: Telegram confirmed delivery (`messageId` recorded). Do not resend.
+     - `failed`: definite provider rejection (`PROVIDER_REJECTED_400`, `TELEGRAM_NOT_CONFIGURED`, etc.). Follow up with the customer directly.
+     - `unknown` or stale `dispatching`: ambiguous outcome (timeout, network error, 5xx, invalid response, interrupted Worker, or result-write failure). Use the document's `_updatedAt` timestamp when checking stale `dispatching`, and treat it as `unknown`.
+     - `pending`: record created, dispatch never claimed (e.g., Worker stopped before claiming).
+   - `messageId`: Telegram message ID when `state` is `sent`.
+   - `outcome`: concise status/failure reason without message bodies or credentials.
+3. Legacy documents created before this change do not have `telegramNotification`
+   and are excluded from automatic scans and retry scripts.
+
+### Direct Customer Follow-Up
+
+1. Check the primary Telegram notification chat (`TELEGRAM_CHAT_ID`) first to see
+   whether the order or quote notification actually arrived (for `unknown` / stale
+   `dispatching` states, Telegram may have accepted the message before the response
+   or Sanity write failed).
+2. If the notification is missing in Telegram, read customer contact details from
+   the Sanity document (`customerName`, `customerPhone` / `phone`, `customerEmail`
+   / `email`, `deliveryAddress`, `receiveQuoteChannel`) and contact the customer
+   directly via phone, Zalo, or email.
+3. Do not manually edit `telegramNotification.state` or use retry tooling to bypass
+   claims. `scripts/retry-lighter-order-notification.mjs` refuses `legacy`,
+   `sent`, `unknown`, `dispatching`, and `failed` records without calling Telegram,
+   and only permits `pending` records through the atomic claim path.
+
+### Best-Effort Failure Alert Limitations
+
+- When `dispatchClaimedCommerceNotification` (`utils/telegram/commerce-delivery.server.ts`)
+  catches a claim failure, result-write failure, `failed`, or `unknown` outcome,
+  it attempts a single bounded (3-second) alert using `SPX_SYNC_TELEGRAM_BOT_TOKEN`
+  and `SPX_SYNC_TELEGRAM_CHAT_ID`.
+- Alerts contain only `event`, `status`, `outcome`, and the Sanity Studio
+  record link — never customer data, credentials, or chat IDs.
+- Alert failures are logged safely without recursive alerts or retry loops.
+- If the Worker crashes or hits a hard platform limit before executing the alert
+  handler, or if the SPX Telegram channel is unavailable, no alert is sent and
+  the durable state (`pending`, `dispatching`, `unknown`, or `failed`) remains in
+  Sanity without scheduled alerts or automated recovery.
+
+### SPX Bot Permission Verification
+
+Before a separately authorized rollout, verify the SPX alert bot and channel:
+
+1. Confirm `SPX_SYNC_TELEGRAM_BOT_TOKEN` and `SPX_SYNC_TELEGRAM_CHAT_ID` are set
+   in Worker secrets (never committed in repository files).
+2. Confirm with the channel owner that the bot is a member of the target SPX
+   channel/group with permission to send messages (for example, via an authorized
+   `getMe` / channel post check outside automated CI/safe tests).
+
+### Transition and Rollback Risks
+
+- **Legacy browser bundles during rollout**: Open tabs running pre-deploy JS
+  continue calling `POST /api/telegram/send-quote-notification` after
+  `POST /api/quote-request`. The retired relay validates the payload and returns
+  `200 { success: true }` without calling Telegram, preventing duplicate sends.
+- **In-flight pre-deploy Workers**: Requests already executing on an old Worker
+  instance during deployment cannot be fenced by the new claim logic; deploy
+  during a quiet traffic window and monitor Telegram and Sanity Studio.
+- **Older clients without idempotency keys**: `POST /api/quote-request` remains
+  compatible when `Idempotency-Key` is omitted, without cross-request
+  deduplication for those older sessions.
+- **Rollback risk**: Rolling back to pre-change Worker code restores
+  `sendWithRetry` on ambiguous responses and browser-triggered quote
+  notifications, which can reintroduce duplicate Telegram messages. Retain
+  `telegramNotification` and `idempotencyFingerprint` fields in Sanity and
+  evaluate duplicate risk before any operator-directed rollback.
+
 ## Runtime Verification
 
 `pnpm regression:safe` runs mocked upload/phone handlers on the installed local

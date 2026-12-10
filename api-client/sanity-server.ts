@@ -3,6 +3,7 @@ import {
 	CreateLighterOrderResponse,
 	OrderLighter,
 } from "@/models/cart";
+import type { CreateQuoteRequestResponse, StoredQuoteRequest } from "@/models/quoteRequest";
 import {
 	authoritativeLighterOrder,
 	LighterOrderError,
@@ -10,7 +11,16 @@ import {
 	semanticLighterOrderInput,
 	type LighterPricingRecords,
 } from "@/utils/lighterOrder";
+import {
+	parseQuoteRequestInput,
+	QUOTE_IDEMPOTENCY_KEY_PATTERN,
+	quoteIdempotencyFingerprint,
+	QuoteRequestError,
+	semanticQuoteRequestInput,
+} from "@/utils/quoteRequest";
 import { requireServerEnv } from "@/utils/server-env";
+import { createInitialCommerceNotification } from "@/utils/telegram/commerce-delivery.server";
+import { secureRandomUuid, sha256Hex } from "@/utils/worker-crypto";
 
 export function getSanityServerClient() {
 	if (typeof window !== "undefined") throw new Error("Server-only Sanity adapter");
@@ -104,6 +114,7 @@ export async function createLighterOrderWithClient(
 		_type: "ordersLighter",
 		orderNumber,
 		orderDate: new Date().toISOString(),
+		telegramNotification: createInitialCommerceNotification(),
 	};
 
 	// Ask Sanity for the mutation result so concurrent requests can distinguish
@@ -140,6 +151,108 @@ export async function createLighterOrder(
 ): Promise<CreateLighterOrderResponse> {
 	return createLighterOrderWithClient(
 		getSanityServerClient() as unknown as LighterOrderClient,
+		value,
+		idempotencyKey,
+	);
+}
+
+type QuoteRequestClient = {
+	getDocument: (id: string) => Promise<unknown>;
+	mutate: (
+		mutations: Array<Record<string, unknown>>,
+		options: Record<string, unknown>,
+	) => Promise<{ results?: Array<{ operation?: string }> }>;
+};
+
+export async function createQuoteRequestWithClient(
+	client: QuoteRequestClient,
+	value: unknown,
+	idempotencyKey?: string,
+): Promise<CreateQuoteRequestResponse> {
+	const parsed = parseQuoteRequestInput(value);
+	const fingerprint = quoteIdempotencyFingerprint(parsed);
+
+	if (idempotencyKey !== undefined) {
+		if (!QUOTE_IDEMPOTENCY_KEY_PATTERN.test(idempotencyKey)) {
+			throw new QuoteRequestError("INVALID_IDEMPOTENCY_KEY", "Invalid idempotency key", 400);
+		}
+		const quoteId = `quote-request-${sha256Hex(idempotencyKey)}`;
+		const existing = (await client.getDocument(quoteId)) as StoredQuoteRequest | undefined;
+		if (existing) {
+			const matches =
+				existing._type === "form-nhan-bao-gia" &&
+				(existing.idempotencyFingerprint
+					? existing.idempotencyFingerprint === fingerprint
+					: semanticQuoteRequestInput(existing) === semanticQuoteRequestInput(parsed));
+			if (!matches) {
+				throw new QuoteRequestError(
+					"IDEMPOTENCY_CONFLICT",
+					"Mã gửi yêu cầu đã được sử dụng cho thông tin báo giá khác.",
+					409,
+				);
+			}
+			return { quote: existing, created: false };
+		}
+
+		const newQuote: StoredQuoteRequest = {
+			_id: quoteId,
+			_type: "form-nhan-bao-gia",
+			createdAt: new Date().toISOString(),
+			...parsed,
+			idempotencyFingerprint: fingerprint,
+			telegramNotification: createInitialCommerceNotification(),
+		};
+
+		const mutationResult = await client.mutate(
+			[{ createIfNotExists: newQuote }],
+			{ returnDocuments: false, returnFirst: true, visibility: "sync" },
+		);
+		const quote = (await client.getDocument(quoteId)) as StoredQuoteRequest | undefined;
+		if (!quote) {
+			throw new Error("Quote request was not available after idempotent create");
+		}
+		const created = mutationResult.results?.[0]?.operation === "create";
+		const matches =
+			quote._type === "form-nhan-bao-gia" &&
+			(quote.idempotencyFingerprint
+				? quote.idempotencyFingerprint === fingerprint
+				: semanticQuoteRequestInput(quote) === semanticQuoteRequestInput(parsed));
+		if (!created && !matches) {
+			throw new QuoteRequestError(
+				"IDEMPOTENCY_CONFLICT",
+				"Mã gửi yêu cầu đã được sử dụng cho thông tin báo giá khác.",
+				409,
+			);
+		}
+		return { quote, created };
+	}
+
+	const quoteId = `quote-request-${secureRandomUuid()}`;
+	const newQuote: StoredQuoteRequest = {
+		_id: quoteId,
+		_type: "form-nhan-bao-gia",
+		createdAt: new Date().toISOString(),
+		...parsed,
+		idempotencyFingerprint: fingerprint,
+		telegramNotification: createInitialCommerceNotification(),
+	};
+	await client.mutate(
+		[{ create: newQuote }],
+		{ returnDocuments: false, returnFirst: true, visibility: "sync" },
+	);
+	const quote = (await client.getDocument(quoteId)) as StoredQuoteRequest | undefined;
+	if (!quote) {
+		throw new Error("Quote request was not available after create");
+	}
+	return { quote, created: true };
+}
+
+export async function createQuoteRequest(
+	value: unknown,
+	idempotencyKey?: string,
+): Promise<CreateQuoteRequestResponse> {
+	return createQuoteRequestWithClient(
+		getSanityServerClient() as unknown as QuoteRequestClient,
 		value,
 		idempotencyKey,
 	);

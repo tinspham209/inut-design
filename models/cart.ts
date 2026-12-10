@@ -1,5 +1,6 @@
 import { SanityImage } from "./image";
 import { SanitySlug } from "./products";
+import { CommerceTelegramNotification } from "./telegramDelivery";
 
 // ==================== Product Types ====================
 
@@ -136,6 +137,7 @@ export type OrderLighter = {
 	readonly spxTrackingEventCode?: string;
 	readonly spxTrackingEventAt?: string;
 	readonly spxSyncError?: string;
+	readonly telegramNotification?: CommerceTelegramNotification;
 };
 
 export type CreateOrderItemLighterInput = Pick<

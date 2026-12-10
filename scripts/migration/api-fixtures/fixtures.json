@@ -99,9 +99,21 @@
     {
       "path": "/api/quote-request",
       "method": "POST",
-      "headers": { "content-type": "application/json" },
-      "body": { "fixture": true, "name": "MIGRATION", "request": "fixture" },
-      "mockAdapters": [{ "name": "sanity", "mode": "mock" }],
+      "headers": {
+        "content-type": "application/json",
+        "idempotency-key": "migration-quote-request-0001"
+      },
+      "body": {
+        "customerName": "MIGRATION",
+        "phone": "0901234567",
+        "usagePurpose": "sticker",
+        "quantity": 1,
+        "receiveQuoteChannel": "phone"
+      },
+      "mockAdapters": [
+        { "name": "sanity", "mode": "mock" },
+        { "name": "telegram", "mode": "no-op" }
+      ],
       "expectedSideEffects": 0
     },
     {
@@ -132,7 +144,14 @@
       "path": "/api/telegram/send-quote-notification",
       "method": "POST",
       "headers": { "content-type": "application/json" },
-      "body": { "fixture": true, "quoteId": "MIGRATION-QUOTE-0001" },
+      "body": {
+        "quoteData": {
+          "_id": "MIGRATION-QUOTE-0001",
+          "customerName": "MIGRATION",
+          "phone": "0901234567",
+          "usagePurpose": "sticker"
+        }
+      },
       "mockAdapters": [{ "name": "telegram", "mode": "no-op" }],
       "expectedSideEffects": 0
     },

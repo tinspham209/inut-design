@@ -1,9 +1,14 @@
-import { QuoteRequestForm } from "@/models/quoteRequest";
+import { QuoteRequestForm, StoredQuoteRequest } from "@/models/quoteRequest";
 
 const VIETNAM_TIMEZONE = "Asia/Ho_Chi_Minh";
 
-export function formatQuoteRequestMessage(quoteData: QuoteRequestForm): string {
+const escapeHtml = (value?: string): string =>
+	(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").trim();
+
+export function formatQuoteRequestMessage(quoteData: QuoteRequestForm | StoredQuoteRequest): string {
 	const {
+		_id,
+		createdAt,
 		customerName,
 		companyBrand,
 		phone,
@@ -80,29 +85,29 @@ export function formatQuoteRequestMessage(quoteData: QuoteRequestForm): string {
 	};
 
 	let message = `🔔 <b>YÊU CẦU BÁO GIÁ MỚI</b>\n\n`;
-	message += `👤 <b>Khách hàng:</b> ${customerName}\n`;
+	message += `👤 <b>Khách hàng:</b> ${escapeHtml(customerName)}\n`;
 
 	if (companyBrand) {
-		message += `🏢 <b>Công ty/Brand:</b> ${companyBrand}\n`;
+		message += `🏢 <b>Công ty/Brand:</b> ${escapeHtml(companyBrand)}\n`;
 	}
 
-	message += `📱 <b>Số điện thoại:</b> ${phone}\n`;
+	message += `📱 <b>Số điện thoại:</b> ${escapeHtml(phone)}\n`;
 
 	if (email) {
-		message += `📧 <b>Email:</b> ${email}\n`;
+		message += `📧 <b>Email:</b> ${escapeHtml(email)}\n`;
 	}
 
-	message += `📥 <b>Nhận báo giá qua:</b> ${
-		receiveQuoteChannelLabels[receiveQuoteChannel] || receiveQuoteChannel
-	}\n`;
+	message += `📥 <b>Nhận báo giá qua:</b> ${escapeHtml(
+		receiveQuoteChannelLabels[receiveQuoteChannel] || receiveQuoteChannel || "Chưa chọn"
+	)}\n`;
 	if (receiveQuoteChannel === "other" && receiveQuoteChannelOtherDetail) {
-		message += `   └ <i>${receiveQuoteChannelOtherDetail}</i>\n`;
+		message += `   └ <i>${escapeHtml(receiveQuoteChannelOtherDetail)}</i>\n`;
 	}
 
-	message += `\n🎯 <b>Mục đích:</b> ${usagePurposeLabels[usagePurpose] || usagePurpose}\n`;
+	message += `\n🎯 <b>Mục đích:</b> ${escapeHtml(usagePurposeLabels[usagePurpose] || usagePurpose)}\n`;
 
 	if (usagePurpose === "other" && usagePurposeOtherDetail) {
-		message += `   └ <i>${usagePurposeOtherDetail}</i>\n`;
+		message += `   └ <i>${escapeHtml(usagePurposeOtherDetail)}</i>\n`;
 	}
 
 	if (quantity) {
@@ -110,31 +115,42 @@ export function formatQuoteRequestMessage(quoteData: QuoteRequestForm): string {
 	}
 
 	if (deviceModel) {
-		message += `💻 <b>Model thiết bị:</b> ${deviceModel}\n`;
+		message += `💻 <b>Model thiết bị:</b> ${escapeHtml(deviceModel)}\n`;
 	}
 
 	if (designStatus) {
-		message += `🎨 <b>Thiết kế:</b> ${designStatusLabels[designStatus] || designStatus}\n`;
+		message += `🎨 <b>Thiết kế:</b> ${escapeHtml(designStatusLabels[designStatus] || designStatus)}\n`;
 	}
 
 	if (priorityLevel) {
-		message += `⚡ <b>Ưu tiên:</b> ${priorityLabels[priorityLevel] || priorityLevel}\n`;
+		message += `⚡ <b>Ưu tiên:</b> ${escapeHtml(priorityLabels[priorityLevel] || priorityLevel)}\n`;
 		if (priorityLevel === "gap" && urgentDate) {
 			const dateObj = new Date(urgentDate);
-			const formattedDate = dateObj.toLocaleDateString("vi-VN", {
-				timeZone: VIETNAM_TIMEZONE,
-			});
+			const formattedDate = Number.isNaN(dateObj.getTime())
+				? escapeHtml(urgentDate)
+				: dateObj.toLocaleDateString("vi-VN", {
+						timeZone: VIETNAM_TIMEZONE,
+				  });
 			message += `   └ <b>Ngày cần:</b> ${formattedDate}\n`;
 		}
 	}
 
 	if (notes) {
-		message += `\n💬 <b>Ghi chú:</b>\n${notes}\n`;
+		message += `\n💬 <b>Ghi chú:</b>\n${escapeHtml(notes)}\n`;
 	}
 
-	message += `\n⏰ <b>Thời gian:</b> ${new Date().toLocaleString("vi-VN", {
+	const timestamp = createdAt ? new Date(createdAt) : new Date();
+	const formattedTimestamp = (
+		Number.isNaN(timestamp.getTime()) ? new Date() : timestamp
+	).toLocaleString("vi-VN", {
 		timeZone: VIETNAM_TIMEZONE,
-	})}`;
+	});
+	message += `\n⏰ <b>Thời gian:</b> ${formattedTimestamp}`;
+
+	if (_id) {
+		const sanityStudioUrl = `https://inut-design.sanity.studio/desk/form-nhan-bao-gia;${encodeURIComponent(_id)}`;
+		message += `\n\n🔗 Xem trong Sanity Studio: ${escapeHtml(sanityStudioUrl)}`;
+	}
 
 	return message;
 }

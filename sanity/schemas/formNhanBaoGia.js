@@ -169,6 +169,41 @@ export default {
 			initialValue: () => new Date().toISOString(),
 			readOnly: true,
 		},
+		{
+			name: "idempotencyFingerprint",
+			title: "Idempotency Fingerprint (Automated)",
+			type: "string",
+			description: "SHA-256 semantic input fingerprint for submission idempotency.",
+			readOnly: true,
+			hidden: true,
+		},
+		{
+			name: "telegramNotification",
+			title: "Telegram Notification (Automated)",
+			type: "object",
+			description: "Durable Telegram delivery state managed by the server.",
+			readOnly: true,
+			fields: [
+				{
+					name: "state",
+					title: "Delivery State",
+					type: "string",
+					options: {
+						list: [
+							{ title: "Pending", value: "pending" },
+							{ title: "Dispatching", value: "dispatching" },
+							{ title: "Sent", value: "sent" },
+							{ title: "Failed", value: "failed" },
+							{ title: "Unknown", value: "unknown" },
+						],
+					},
+					readOnly: true,
+				},
+				{ name: "messageId", title: "Telegram Message ID", type: "string", readOnly: true },
+				{ name: "outcome", title: "Outcome", type: "string", readOnly: true },
+				{ name: "nonce", title: "Claim Nonce", type: "string", readOnly: true, hidden: true },
+			],
+		},
 	],
 	preview: {
 		select: {

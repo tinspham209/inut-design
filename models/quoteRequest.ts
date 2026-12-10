@@ -1,3 +1,5 @@
+import type { CommerceTelegramNotification } from "./telegramDelivery";
+
 export enum UsagePurposeValue {
 	KINH_DOANH = "kinh-doanh",
 	CA_NHAN = "ca-nhan",
@@ -69,4 +71,25 @@ export type CreateQuoteRequestInput = {
 	notes?: string;
 };
 
-export type QuoteRequestForm = CreateQuoteRequestInput & { _id?: string };
+export type QuoteRequestForm = CreateQuoteRequestInput & {
+	_id?: string;
+	_type?: string;
+	createdAt?: string;
+};
+
+export type StoredQuoteRequest = Partial<CreateQuoteRequestInput> & {
+	_id: string;
+	_type: "form-nhan-bao-gia";
+	_rev?: string;
+	createdAt: string;
+	customerName: string;
+	phone: string;
+	usagePurpose: UsagePurposeValue;
+	readonly idempotencyFingerprint?: string;
+	readonly telegramNotification?: CommerceTelegramNotification;
+};
+
+export type CreateQuoteRequestResponse = {
+	quote: StoredQuoteRequest;
+	created: boolean;
+};

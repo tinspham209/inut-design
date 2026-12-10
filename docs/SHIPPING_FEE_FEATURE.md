@@ -66,21 +66,28 @@ managed in Sanity.
 
 ## Notification failure handling
 
-New lighter orders are persisted before Telegram is attempted. The browser
-does not submit a Telegram snapshot, and the retired
-`/api/telegram/send-order-notification` route returns HTTP 410. A Telegram
-failure is logged with the persisted order ID and does not make the order
-retryable.
+New lighter orders are persisted with an initial `telegramNotification` state
+(`pending`) in the same Sanity creation mutation before Telegram is attempted.
+The browser does not submit a Telegram snapshot, and the retired
+`/api/telegram/send-order-notification` route returns HTTP 410. Dispatch uses a
+revision-guarded claim (`pending -> dispatching`) and a single bounded 10-second
+attempt without automatic retries on ambiguous outcomes.
 
-After an operator confirms that no Telegram message was delivered, retry a
-single notification from the persisted record:
+When a delivery, claim, or result-write failure is caught, the handler attempts a
+single bounded best-effort alert to the SPX Telegram channel without customer
+details or credentials. Operators should inspect the Sanity `ordersLighter`
+record (`telegramNotification`) and Telegram history, and follow up with the
+customer directly if needed.
+
+The hardened helper script cannot bypass delivery claims and refuses `legacy`,
+`sent`, `unknown`, `dispatching`, and `failed` records without calling Telegram:
 
 ```text
 node scripts/retry-lighter-order-notification.mjs \
   --order=lighter-order-<idempotency-key> --confirm-not-sent
 ```
 
-The retry command reads the authoritative Sanity order and formats its stored
-totals. It requires the normal server Sanity and Telegram environment. It must
-not be used when provider delivery is merely uncertain, because Telegram does
-not currently receive a durable delivery receipt in the lighter order schema.
+Only unattempted `pending` records (for example, if a Worker stopped before
+claiming) can be claimed once through that script. See
+`docs/operations/cloudflare-operations.md` ("Commerce Telegram Notification Operations")
+for full inspection, SPX bot permission verification, and rollback procedures.

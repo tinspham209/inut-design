@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createLighterOrder } from "@/api-client/sanity-server";
 import { OrderLighter } from "@/models/cart";
 import { LighterOrderError } from "@/utils/lighterOrder";
+import { sanitizePublicLighterOrder } from "@/utils/telegram/commerce-delivery.server";
 import { dispatchPersistedLighterOrderNotification } from "@/utils/telegram/lighter-order.server";
 import rateLimit, { getRequestRateLimitToken } from "@/utils/rateLimit";
 import { validateBrowserJsonRequest } from "@/utils/server/request-guard";
@@ -39,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 		const result = await createLighterOrder(req.body, idempotencyKey);
 		if (result.created) {
 			try {
-				await dispatchPersistedLighterOrderNotification(result.order);
+				await dispatchPersistedLighterOrderNotification(result.order._id || result.order);
 			} catch (error) {
 				console.error("Failed to send persisted lighter order notification:", {
 					orderId: result.order._id,
@@ -49,7 +50,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse<
 			}
 		}
 		res.setHeader("X-Order-Created", result.created ? "true" : "false");
-		return res.status(200).json(result.order);
+		return res.status(200).json(sanitizePublicLighterOrder(result.order));
 	} catch (error) {
 		if (error instanceof LighterOrderError) {
 			return res.status(error.status).json({ error: error.message });

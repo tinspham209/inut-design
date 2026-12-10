@@ -78,6 +78,7 @@ export class TelegramClient {
 		success: boolean;
 		messageId?: number;
 		error?: string;
+		providerRejected?: boolean;
 		diagnostic?: TelegramFailureDiagnostic;
 	}> {
 		try {
@@ -118,22 +119,24 @@ export class TelegramClient {
 			return {
 				success: false,
 				error: "TELEGRAM_SEND_FAILED",
+				...(data?.ok === false ? { providerRejected: true } : {}),
 				diagnostic: {
 					statusCode: response.status,
-					errorCode: safeTelegramErrorCode(data.error_code),
+					errorCode: safeTelegramErrorCode(data?.error_code),
 					errorClass: "http",
 				},
 			};
 		}
-		if (data.ok && typeof data.result?.message_id === "number") {
+		if (data?.ok && typeof data.result?.message_id === "number") {
 			return { success: true, messageId: data.result.message_id };
 		}
 		return {
 			success: false,
 			error: "TELEGRAM_SEND_FAILED",
+			...(data?.ok === false ? { providerRejected: true } : {}),
 			diagnostic: {
 				statusCode: response.status,
-				errorCode: safeTelegramErrorCode(data.error_code),
+				errorCode: safeTelegramErrorCode(data?.error_code),
 				errorClass: "telegram_api",
 			},
 		};
@@ -249,6 +252,108 @@ export async function sendWithRetry(
 	}
 
 	return { success: false, error: lastError || "TELEGRAM_SEND_FAILED", diagnostic: lastDiagnostic, attempts: attempt };
+}
+
+export const COMMERCE_TELEGRAM_TIMEOUT_MS = 10_000;
+
+export type CommerceTelegramSendOutcome = {
+	state: "sent" | "failed" | "unknown";
+	outcome: string;
+	messageId?: string;
+};
+
+/**
+ * Single-attempt Telegram delivery policy for commerce order and quote flows.
+ * Uses a bounded 10s timeout and conservatively classifies ambiguous outcomes as unknown
+ * so automatic retries never duplicate accepted messages.
+ */
+export async function sendCommerceTelegramOnce(
+	client: Pick<TelegramClient, "sendMessage">,
+	chatId: string | number,
+	message: string,
+	options?: {
+		parseMode?: "HTML" | "Markdown" | "MarkdownV2";
+		disableWebPagePreview?: boolean;
+		disableNotification?: boolean;
+		deadlineAt?: number;
+		requestTimeoutMs?: number;
+	}
+): Promise<CommerceTelegramSendOutcome> {
+	const maxTimeout = options?.requestTimeoutMs ?? COMMERCE_TELEGRAM_TIMEOUT_MS;
+	const remaining =
+		options?.deadlineAt !== undefined ? options.deadlineAt - Date.now() : maxTimeout;
+	if (remaining <= 0) {
+		return {
+			state: "failed",
+			outcome: "DEADLINE_BEFORE_SEND",
+		};
+	}
+
+	const requestTimeoutMs = Math.max(1, Math.min(maxTimeout, remaining));
+	let result: Awaited<ReturnType<TelegramClient["sendMessage"]>>;
+	try {
+		result = await client.sendMessage(chatId, message, {
+			parseMode: options?.parseMode ?? "HTML",
+			disableWebPagePreview: options?.disableWebPagePreview ?? true,
+			disableNotification: options?.disableNotification ?? false,
+			requestTimeoutMs,
+			suppressErrorLogs: true,
+		});
+	} catch {
+		return {
+			state: "unknown",
+			outcome: "TRANSPORT_OUTCOME_UNKNOWN",
+		};
+	}
+
+	if (result.success && typeof result.messageId === "number") {
+		return {
+			state: "sent",
+			outcome: "DELIVERED",
+			messageId: String(result.messageId),
+		};
+	}
+
+	if (result.success) {
+		return {
+			state: "unknown",
+			outcome: "PROVIDER_OUTCOME_UNKNOWN",
+		};
+	}
+
+	const diagnostic = result.diagnostic;
+	const statusCode = diagnostic?.statusCode;
+	const errorCode = diagnostic?.errorCode;
+	const errorClass = diagnostic?.errorClass || "unexpected";
+
+	const isClear4xxRejection =
+		typeof statusCode === "number" &&
+		statusCode >= 400 &&
+		statusCode < 500 &&
+		statusCode !== 408 &&
+		(result.providerRejected === true || errorCode !== undefined);
+	const isClearTelegramApiRejection =
+		errorClass === "telegram_api" &&
+		(result.providerRejected === true || errorCode !== undefined);
+
+	if (isClear4xxRejection || isClearTelegramApiRejection) {
+		return {
+			state: "failed",
+			outcome: statusCode ? `PROVIDER_REJECTED_${statusCode}` : "PROVIDER_REJECTED",
+		};
+	}
+
+	if (errorClass === "timeout" || errorClass === "network") {
+		return {
+			state: "unknown",
+			outcome: "TRANSPORT_OUTCOME_UNKNOWN",
+		};
+	}
+
+	return {
+		state: "unknown",
+		outcome: statusCode ? `PROVIDER_OUTCOME_UNKNOWN_${statusCode}` : "PROVIDER_OUTCOME_UNKNOWN",
+	};
 }
 
 /**

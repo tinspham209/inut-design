@@ -1,13 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { TelegramClient, sendWithRetry } from "@/utils/telegram";
-import { validateTelegramEnv } from "@/utils/telegram/validateTelegramEnv";
 import rateLimit from "@/utils/rateLimit";
 import {
 	browserRateLimitToken,
 	validateBrowserJsonRequest,
 } from "@/utils/server/request-guard";
-import { requireServerEnv } from "@/utils/server-env";
-import { formatQuoteRequestMessage } from "@/utils/telegram/formatQuoteRequestMessage";
 import { QuoteRequestForm } from "@/models/quoteRequest";
 
 const limiter = rateLimit({
@@ -26,7 +22,10 @@ interface SendQuoteNotificationResponse {
 }
 
 /**
- * API Route: Send Telegram notification for new quote request
+ * Legacy compatibility relay for previously loaded browser clients.
+ * Quote creation (/api/quote-request) now owns server-side Telegram dispatch;
+ * this endpoint validates the request and returns a non-sending 200 response
+ * so open clients do not fail or trigger duplicate Telegram messages.
  * POST /api/telegram/send-quote-notification
  */
 export default async function handler(
@@ -46,78 +45,23 @@ export default async function handler(
 		return res.status(429).json({ success: false, error: "Rate limit exceeded" });
 	}
 
-	try {
-		const envValidation = validateTelegramEnv();
-		if (!envValidation.isValid) {
-			console.error("[Telegram API] Environment validation failed:", envValidation.errors);
-			return res.status(500).json({
-				success: false,
-				error: "Telegram configuration error: " + envValidation.errors.join(", "),
-			});
-		}
-
-		const botToken = requireServerEnv("TELEGRAM_BOT_TOKEN");
-		const chatId = requireServerEnv("TELEGRAM_CHAT_ID");
-
-		const { quoteData } = req.body as SendQuoteNotificationRequest;
-
-		if (!quoteData) {
-			return res.status(400).json({
-				success: false,
-				error: "Missing quoteData in request body",
-			});
-		}
-
-		const requiredFields = ["customerName", "phone", "usagePurpose"];
-		for (const field of requiredFields) {
-			if (!quoteData[field as keyof typeof quoteData]) {
-				return res.status(400).json({
-					success: false,
-					error: `Missing required field: ${field}`,
-				});
-			}
-		}
-
-		const telegram = new TelegramClient(botToken);
-		const message = formatQuoteRequestMessage(quoteData);
-
-		const maxRetries = Number(process.env.TELEGRAM_MAX_RETRIES || 3);
-		const baseDelayMs = Number(process.env.TELEGRAM_RETRY_BASE_DELAY || 1000);
-
-		const result = await sendWithRetry(telegram, chatId, message, {
-			parseMode: "HTML",
-			disableWebPagePreview: true,
-			maxRetries,
-			baseDelayMs,
-		});
-
-		if (result.success) {
-			console.log("[Telegram API] Quote notification sent successfully:", {
-				customer: quoteData.customerName,
-				messageId: result.messageId,
-				attempts: result.attempts,
-			});
-
-			return res.status(200).json({
-				success: true,
-				messageId: result.messageId,
-			});
-		} else {
-			console.error("[Telegram API] Failed to send quote notification:", result.error, {
-				attempts: result.attempts,
-			});
-
-			return res.status(500).json({
-				success: false,
-				error: result.error || "Failed to send Telegram notification",
-			});
-		}
-	} catch (error) {
-		console.error("[Telegram API] Unexpected error:", error);
-
-		return res.status(500).json({
+	const { quoteData } = (req.body || {}) as Partial<SendQuoteNotificationRequest>;
+	if (!quoteData || typeof quoteData !== "object") {
+		return res.status(400).json({
 			success: false,
-			error: error instanceof Error ? error.message : "Internal server error",
+			error: "Missing quoteData in request body",
 		});
 	}
+
+	const requiredFields = ["customerName", "phone", "usagePurpose"] as const;
+	for (const field of requiredFields) {
+		if (!quoteData[field]) {
+			return res.status(400).json({
+				success: false,
+				error: `Missing required field: ${field}`,
+			});
+		}
+	}
+
+	return res.status(200).json({ success: true });
 }
