@@ -68,15 +68,15 @@ take_screenshot() {
 }
 
 # Fill the required fields of the quote form.
-# usagePurpose (MUI Autocomplete) is typed + Enter to select the highlighted option.
+# Select the explicit MUI Autocomplete option; do not press Enter in the form.
 fill_form() {
     local name=$1
     local phone=$2
     local channel=$3
     agent-browser fill "input[name=customerName]" "$name"
     agent-browser fill "input[name=phone]" "$phone"
-    agent-browser type "input[name=usagePurpose]" "Bật lửa custom"
-    agent-browser press Enter
+    agent-browser fill 'input[role="combobox"]' "Bật lửa custom"
+    agent-browser find role option click --name "Bật lửa custom theo yêu cầu"
     agent-browser find role radio click --name "$channel"
     agent-browser find role radio click --name "Đã có, chỉ cần tư vấn in ấn"
     agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
@@ -111,7 +111,7 @@ assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pa
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
 agent-browser wait 700
-assert_browser 'document.querySelector("input[name=usagePurpose]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
+assert_browser 'document.querySelector("input[role=combobox]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
 if [[ "$MODE" == "--self-service-only" ]]; then
     echo "Read-only checks passed; no quote submission attempted."
     exit 0
