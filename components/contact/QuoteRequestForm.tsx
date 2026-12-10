@@ -10,6 +10,7 @@ import {
 import { COLOR_CODE } from "@/utils";
 import { isZaloPhoneCheckEnabled } from "@/utils/env-const";
 import { trackEvent, trackFormSubmit } from "@/utils/analytics";
+import { trackUmamiEvent } from "@/utils/umamiAnalytics";
 import { isValidVietnamesePhone, normalizePhone } from "@/utils/phone";
 import useDialogSlice from "@/store/dialog/slice";
 import { DIALOG_TYPES } from "@/store/dialog/type";
@@ -19,6 +20,7 @@ import {
 	Button,
 	Card,
 	CardContent,
+	Checkbox,
 	CircularProgress,
 	FormControl,
 	FormControlLabel,
@@ -98,6 +100,12 @@ const DEVICE_MODEL_PURPOSE = [
 	UsagePurposeValue.PHONE_CUSTOMIZE,
 ];
 
+const isSmallLighterQuote = (purpose: UsagePurposeValue, quantity: number) =>
+	purpose === UsagePurposeValue.LIGHTER_CUSTOMIZE &&
+	Number.isInteger(Number(quantity)) &&
+	Number(quantity) >= 1 &&
+	Number(quantity) < 10;
+
 export default function QuoteRequestFormComponent() {
 	const { submit, isSubmitting } = useSubmitQuoteRequest();
 	const dialogSlice = useDialogSlice();
@@ -106,6 +114,7 @@ export default function QuoteRequestFormComponent() {
 	const submissionAttemptRef = useRef<{ key: string; semantic: string } | null>(null);
 	const [submitSuccess, setSubmitSuccess] = React.useState(false);
 	const [isLoading, setIsLoading] = useState(false);
+	const [manualLighterHelp, setManualLighterHelp] = useState(false);
 
 	const router = useRouter();
 	const fromQuery = router.query.from as string;
@@ -138,6 +147,23 @@ export default function QuoteRequestFormComponent() {
 	});
 
 	const usagePurpose = watch("usagePurpose");
+	const quantity = watch("quantity");
+	const showLighterSuggestion = isSmallLighterQuote(usagePurpose, quantity);
+
+	useEffect(() => {
+		setManualLighterHelp(false);
+	}, [usagePurpose, quantity]);
+
+	const trackLighterChoice = (cta: string, confirmed?: boolean) => {
+		const params = {
+			cta,
+			category: UsagePurposeValue.LIGHTER_CUSTOMIZE,
+			quantity: Number(quantity),
+			...(confirmed !== undefined ? { confirmed: String(confirmed) } : {}),
+		};
+		trackEvent("cta_click", params);
+		trackUmamiEvent("cta_click", params);
+	};
 	const receiveQuoteChannel = watch("receiveQuoteChannel");
 	const priorityLevel = watch("priorityLevel");
 	const phoneValue = watch("phone");
@@ -153,6 +179,10 @@ export default function QuoteRequestFormComponent() {
 	}, [fromQuery, noteQuery, setValue]);
 
 	const handleSubmitForm = async (data: CreateQuoteRequestInput) => {
+		if (isSmallLighterQuote(data.usagePurpose, data.quantity) && !manualLighterHelp) {
+			toast.error("Vui lòng xác nhận bạn cần INUT hỗ trợ thiết kế trước khi gửi báo giá.");
+			return;
+		}
 		const normalizedPhone = normalizePhone(data.phone);
 		const payload = { ...data, phone: normalizedPhone };
 
@@ -237,6 +267,7 @@ export default function QuoteRequestFormComponent() {
 
 			setSubmitSuccess(true);
 			window.scrollTo(0, 0);
+			setManualLighterHelp(false);
 			reset();
 		} catch (error) {
 			console.error("Error submitting quote request:", error);
@@ -455,6 +486,7 @@ export default function QuoteRequestFormComponent() {
 										onChange={(_, newValue) => {
 											onChange(newValue ? newValue.value : null);
 											setValue("deviceModel", "");
+											setManualLighterHelp(false);
 										}}
 										isOptionEqualToValue={(option, value) => option.value === value.value}
 										renderInput={(params) => (
@@ -488,6 +520,10 @@ export default function QuoteRequestFormComponent() {
 										{...field}
 										fullWidth
 										type="number"
+										onChange={(event) => {
+											field.onChange(event);
+											setManualLighterHelp(false);
+										}}
 										label="Số lượng *"
 										error={!!errors.quantity}
 										helperText={errors.quantity?.message}
@@ -496,6 +532,43 @@ export default function QuoteRequestFormComponent() {
 								)}
 							/>
 						</Grid>
+
+						{showLighterSuggestion && (
+							<Grid item xs={12}>
+								<Alert severity="info" sx={{ "& .MuiAlert-message": { width: "100%" } }}>
+									<Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+										Tự thiết kế bật lửa và đặt hàng online
+									</Typography>
+									<Typography variant="body2" sx={{ mb: 2 }}>
+										Với đơn bật lửa dưới 10 cái, bạn có thể tải ảnh hoặc file thiết kế có sẵn,
+										xem trước mẫu bật lửa và đặt hàng trực tiếp mà không cần chờ báo giá.
+										Bạn có thể điều chỉnh số lượng trong giỏ hàng.
+									</Typography>
+									<Button
+										component={Link}
+										href="/builder/lighters"
+										variant="contained"
+										fullWidth
+										onClick={() => trackLighterChoice("quote_lighter_open_builder")}
+									>
+										Tự thiết kế & đặt hàng
+									</Button>
+									<FormControlLabel
+										sx={{ mt: 1, mr: 0 }}
+										control={
+											<Checkbox
+												checked={manualLighterHelp}
+												onChange={(_, checked) => {
+													setManualLighterHelp(checked);
+													trackLighterChoice("quote_lighter_manual_help", checked);
+												}}
+											/>
+										}
+										label="Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+									/>
+								</Alert>
+							</Grid>
+						)}
 
 						{/* Device Model (Conditional) */}
 						{usagePurpose && DEVICE_MODEL_PURPOSE.includes(usagePurpose) && (
@@ -677,7 +750,7 @@ export default function QuoteRequestFormComponent() {
 								color="primary"
 								size="large"
 								fullWidth
-								disabled={isSubmitting || isLoading}
+								disabled={isSubmitting || isLoading || (showLighterSuggestion && !manualLighterHelp)}
 								startIcon={isSubmitting || isLoading ? <CircularProgress size={20} /> : null}
 							>
 								{isSubmitting || isLoading
