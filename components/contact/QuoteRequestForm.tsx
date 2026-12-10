@@ -540,7 +540,7 @@ export default function QuoteRequestFormComponent() {
 										Tự thiết kế bật lửa và đặt hàng online
 									</Typography>
 									<Typography variant="body2" sx={{ mb: 2 }}>
-										Với đơn bật lửa dưới 10 cái, bạn có thể tải ảnh hoặc file thiết kế có sẵn,
+										Với đơn bật lửa dưới 10 cái, bạn có thể tải ảnh thiết kế có sẵn,
 										xem trước mẫu bật lửa và đặt hàng trực tiếp mà không cần chờ báo giá.
 										Bạn có thể điều chỉnh số lượng trong giỏ hàng.
 									</Typography>
