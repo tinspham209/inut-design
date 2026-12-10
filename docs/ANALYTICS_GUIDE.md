@@ -393,3 +393,7 @@ SPA navigation with a synthetic `?design=<uuid>` value. Confirm the outbound
 payload contains only the path and no query, referrer query, Sanity URL, design
 ID, request ID, or image bytes. Repeat with analytics disabled. A static test
 does not replace this browser network verification.
+
+### Small custom lighter quote self-service
+
+On `/contact/form`, custom lighter quotes of 1–9 units expose two choices. Both GA4 and Umami receive one `cta_click` per user action: `cta=quote_lighter_open_builder` when opening `/builder/lighters`, or `cta=quote_lighter_manual_help` when toggling the explicit manual-help confirmation (`confirmed` is `"true"` or `"false"`). Both include `category=lighters-customize` and numeric `quantity`. No contact details are sent. Existing quote submission and purchase events remain unchanged.
