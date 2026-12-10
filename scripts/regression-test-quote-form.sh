@@ -57,6 +57,7 @@ fill_form() {
     agent-browser press Enter
     agent-browser find role radio click --name "$channel"
     agent-browser find role radio click --name "Đã có, chỉ cần tư vấn in ấn"
+    agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
 }
 
 echo -e "\n${BLUE}--- Phase 1: Open Quote Form ---${NC}"
