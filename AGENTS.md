@@ -20,7 +20,7 @@ Read `.agents/skills/<name>/SKILL.md`:
 
 | Skill                          | Task                                                                        |
 | ------------------------------ | --------------------------------------------------------------------------- |
-| `inut-design-workflow`         | Frontend, Sanity, analytics, blog rendering, features, bugs, checkout audit |
+| `inut-design-workflow`         | Frontend, Sanity, analytics, blog rendering, features, bugs, checkout audit, PR review |
 | `inut-content-writer`          | Vietnamese product copy and blog batches                                    |
 | `inut-product-page-automation` | New landing page from brief; draft-only requests                            |
 | `product-page-generator`       | Existing `content.md` to typed product data/template route                  |

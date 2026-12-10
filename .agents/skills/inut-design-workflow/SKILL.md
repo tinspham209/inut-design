@@ -1,12 +1,15 @@
 ---
 name: inut-design-workflow
-description: "Use for Inut Design engineering changes: Next.js pages/components/hooks/store/utils, frontend UI, Sanity schemas/GROQ/api-client/models, GA4/GTM + Umami analytics, blog parsing/rendering, feature delivery, root-cause bug fixes, checkout regression audits and shared contracts. Read before changing order payloads, localStorage, pricing or tracking, even for small changes. Vietnamese blog/product prose also uses inut-content-writer."
+description: "Use for Inut Design engineering changes: Next.js pages/components/hooks/store/utils, frontend UI, Sanity schemas/GROQ/api-client/models, GA4/GTM + Umami analytics, blog parsing/rendering, feature delivery, root-cause bug fixes, checkout regression audits, pull request review and shared contracts. Read before changing order payloads, localStorage, pricing or tracking, even for small changes. Vietnamese blog/product prose also uses inut-content-writer."
 ---
 
 # Safe engineering workflow
 
 ## Load relevant references
 
+- Pull request review: [PR review policy](references/pr-review.md) and
+  [verification matrix](references/pr-review-verification-matrix.md). Optional advisory
+  planner and gate tests: `node --test .agents/skills/inut-design-workflow/scripts/pr-review-plan.test.mjs`.
 - All engineering: [project conventions](references/project-conventions.md).
 - Sanity schemas, GROQ, clients, models or writes: [Sanity](references/sanity.md).
 - New behaviors/pages/interactions or tracking: [analytics](references/analytics.md).
