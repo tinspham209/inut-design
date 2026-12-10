@@ -85,7 +85,7 @@ fill_form() {
 # Read-only self-service checks run by default and before any opted-in writes.
 echo -e "\n${BLUE}--- Self-service quote gate (no submissions) ---${NC}"
 agent-browser open "$URL/contact/form?from=lighters-customize"
-agent-browser wait --text "Tự thiết kế & đặt hàng"
+agent-browser wait 'a[href="/builder/lighters"]'
 assert_browser() {
     local result
     result=$(agent-browser eval "$1")
@@ -106,7 +106,7 @@ assert_browser 'document.querySelector("input[name=quantity]")?.value === "10" &
 agent-browser fill "input[name=quantity]" "1"
 assert_browser 'document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("input[type=checkbox]")?.checked === false && document.querySelector("button[type=submit]")?.disabled === true && !!document.querySelector("a[href=\"/builder/lighters\"]")' "Returning below 10 requires fresh confirmation."
 agent-browser find role link click --name "Tự thiết kế & đặt hàng"
-agent-browser wait --load domcontentloaded
+agent-browser wait --url "**/builder/lighters*"
 assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pathname)' "Builder CTA opens the existing builder route."
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
