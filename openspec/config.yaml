@@ -45,8 +45,10 @@ context: |
   research, paid trackers, subscriptions or top-ups. Unknown cost means do not call.
   Use GSC, GA4, Search Opportunities and existing audit/report results when
   connected; otherwise use supplied handoff evidence, live site and repository.
-  Record observed date ranges, sources, limitations, and credit balance before
-  and after OpenSEO use; stop on a charge indication or balance decrease.
+  Record observed date ranges, sources and limitations; keep credit balances
+  before and after OpenSEO use in the private delivery summary only. Stop on a
+  charge indication or balance decrease and report the anomaly. Do not commit
+  actual balances or private credit usage records to repository artifacts.
   Keep credentials, private analytics data and account identifiers out of git,
   generated public files, browser bundles, logs and client-side code.
   Research and handoff are draft-only unless the owner explicitly authorizes
@@ -63,7 +65,7 @@ context: |
 rules:
   proposal:
     - For SEO changes, state target search intent, evidence, existing-page overlap, scope, and authorization.
-    - For SEO changes, state zero OpenSEO spend and any data limitations.
+    - For SEO changes, state the zero-credit budget, verification status (not used / verified / unverified), and data limitations; never claim zero actual spend unless verified, report any anomaly, and keep actual balances in private delivery summaries only.
   tasks:
     - For SEO changes, include source verification, correct CTA, canonical and relevant content validation.
     - For blog changes, validate content and regenerate required blog and search-index artifacts using existing repository scripts.
