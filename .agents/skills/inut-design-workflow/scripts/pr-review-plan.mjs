@@ -23,15 +23,17 @@ export function plan(paths) {
 }
 
 export function decide(input) {
-  const {snapshot,evidence,authorized,scopeAllowed,risk,requiredChecks,findings,coverage,attempts,lockHeld,rulesSatisfied,provenanceVerified,alreadyMerged,mergeReceipt,duplicate,repairable}=input;
+  const {snapshot,evidence,authorized,scopeAllowed,risk,requiredCheckIds,requiredChecks,findings,coverage,attempts,lockHeld,rulesSatisfied,provenanceVerified,alreadyMerged,mergeReceipt,duplicate,repairable}=input;
   if(alreadyMerged===true && typeof mergeReceipt==="string" && mergeReceipt.length) return "MERGED";
-  if(duplicate===true) return "NOOP";
+  if(duplicate===true && input.priorActionConfirmed===true) return "NOOP";
+  if(duplicate===true) return "BLOCKED";
   if(authorized!==true) return "REVIEW_ONLY";
-  if(!snapshot||!evidence||!["head","base","policy","requirement","inputs"].every(k=>typeof snapshot[k]==="string"&&snapshot[k].length>0&&snapshot[k]===evidence[k])) return "BLOCKED";
+  if(!snapshot||!evidence||!["repository","pr","head","base","policy","requirement","inputs"].every(k=>typeof snapshot[k]==="string"&&snapshot[k].length>0&&snapshot[k]===evidence[k])) return "BLOCKED";
   if(provenanceVerified!==true||scopeAllowed!==true||!Number.isInteger(risk)||risk<0||risk>=3||!Number.isInteger(attempts)||attempts<0||attempts>3||coverage!==true||!Array.isArray(findings)||!Array.isArray(requiredChecks)) return "BLOCKED";
   if(findings.some(f=>!f||typeof f.mergeBlocking!=="boolean"||typeof f.status!=="string"||f.sensitive===true)) return "BLOCKED";
   const blockers=findings.filter(f=>f.mergeBlocking&& !["FIXED","NOT_APPLICABLE"].includes(f.status));
   if(requiredChecks.some(c=>!c||!["PASS","FAIL"].includes(c.status)||c.head!==snapshot.head||c.base!==snapshot.base||c.inputs!==snapshot.inputs)) return "BLOCKED";
+  if (!Array.isArray(requiredCheckIds) || requiredCheckIds.length===0 || new Set(requiredCheckIds).size!==requiredCheckIds.length || requiredChecks.length!==requiredCheckIds.length || !requiredCheckIds.every(id=>typeof id==="string" && id.length>0 && requiredChecks.filter(c=>c.id===id).length===1)) return "BLOCKED";
   const failed=requiredChecks.some(c=>c.status==="FAIL");
   if(blockers.length||failed) return attempts<3&&repairable===true?"NEEDS_FIX":"BLOCKED";
   return lockHeld===true&&rulesSatisfied===true?"MERGE_READY":"BLOCKED";
