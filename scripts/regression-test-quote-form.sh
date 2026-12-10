@@ -16,8 +16,8 @@ usage_error() {
 }
 
 [[ $# -le 2 ]] || usage_error "Unexpected arguments."
-URL=${1:-"http://localhost:3000"}
-MODE=${2:---self-service-only}
+URL=${1-"http://localhost:3000"}
+MODE=${2---self-service-only}
 [[ "$URL" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]+)?$ ]] || usage_error "Expected an origin URL without a path."
 case "$MODE" in
     --self-service-only) ;;
@@ -110,7 +110,8 @@ agent-browser wait --load domcontentloaded
 assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pathname)' "Builder CTA opens the existing builder route."
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
-assert_browser 'document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
+agent-browser wait 700
+assert_browser 'document.querySelector("input[name=usagePurpose]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
 if [[ "$MODE" == "--self-service-only" ]]; then
     echo "Read-only checks passed; no quote submission attempted."
     exit 0
@@ -119,12 +120,14 @@ fi
 # Before submitting, verify that the browser has not redirected away from the
 # explicitly opted-in test origin. URL is restricted to a safe origin above.
 assert_test_target() {
+    [[ $TEST_FAIL -eq 0 ]] || { echo "Previous regression assertion failed; aborting before any further submissions." >&2; return 1; }
     assert_browser "location.origin === new URL('$URL').origin && ['/contact/form', '/contact/form/'].includes(location.pathname)" "Browser is on the isolated quote form origin."
 }
 
 open_test_form() {
     agent-browser open "$URL/contact/form"
     agent-browser wait --text "Đăng ký nhận báo giá"
+    agent-browser wait 700
     assert_test_target
 }
 
