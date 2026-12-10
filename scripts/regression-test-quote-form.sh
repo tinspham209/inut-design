@@ -1,14 +1,36 @@
 #!/bin/bash
+set -euo pipefail
 
 # Inut Design - Quote Request Form Regression Test
-# Exercises the phone validation, Zalo advisory hint, and Zalo confirmation dialog.
-# Usage: ./scripts/regression-test-quote-form.sh [URL]
-#
-# NOTE: Each successful submit writes a real `form-nhan-bao-gia` Sanity doc and
-# fires the Telegram notification (normal form run). Sanity/Telegram side effects
-# beyond the UI cannot be asserted here; verify them manually when this passes.
+# Default: read-only self-service assertions, never submit.
+# Usage: ./scripts/regression-test-quote-form.sh [URL] [--self-service-only]
+# Explicit write mode (isolated test Sanity dataset and mocked notifications only):
+# INUT_QUOTE_TEST_BACKEND=isolated ./scripts/regression-test-quote-form.sh http://127.0.0.1:3123 --allow-test-writes
+# The environment variable attests that the operator has configured isolation;
+# loopback alone does not prove the backend is isolated.
 
-URL=${1:-"http://localhost:3000"}
+usage_error() {
+    echo "Error: $1" >&2
+    echo "Usage: $0 [http(s)://HOST[:PORT]] [--self-service-only|--allow-test-writes]" >&2
+    exit 2
+}
+
+[[ $# -le 2 ]] || usage_error "Unexpected arguments."
+URL=${1-"http://localhost:3000"}
+MODE=${2---self-service-only}
+[[ "$URL" =~ ^https?://[a-zA-Z0-9.-]+(:[0-9]+)?$ ]] || usage_error "Expected an origin URL without a path."
+case "$MODE" in
+    --self-service-only) ;;
+    --allow-test-writes)
+        [[ $# -eq 2 && -n "${1:-}" ]] || usage_error "Write mode requires an explicit origin."
+        [[ "$URL" =~ ^http://(localhost|127\.0\.0\.1):[0-9]+$ ]] || usage_error "Write mode requires an explicit loopback HTTP origin and port."
+        [[ "${INUT_QUOTE_TEST_BACKEND:-}" == isolated ]] || usage_error "Write mode requires INUT_QUOTE_TEST_BACKEND=isolated and a verified test backend."
+        ;;
+    *) usage_error "Unknown mode: $MODE" ;;
+esac
+
+# Always close the browser on failures after argument validation.
+trap 'agent-browser close >/dev/null 2>&1 || true' EXIT
 
 # Colors for output
 GREEN='\033[0;32m'
@@ -46,22 +68,71 @@ take_screenshot() {
 }
 
 # Fill the required fields of the quote form.
-# usagePurpose (MUI Autocomplete) is typed + Enter to select the highlighted option.
+# Select the explicit MUI Autocomplete option; do not press Enter in the form.
 fill_form() {
     local name=$1
     local phone=$2
     local channel=$3
     agent-browser fill "input[name=customerName]" "$name"
     agent-browser fill "input[name=phone]" "$phone"
-    agent-browser type "input[name=usagePurpose]" "Bật lửa custom"
-    agent-browser press Enter
+    agent-browser fill 'input[role="combobox"]' "Bật lửa custom"
+    agent-browser find role option click --name "Bật lửa custom theo yêu cầu"
     agent-browser find role radio click --name "$channel"
     agent-browser find role radio click --name "Đã có, chỉ cần tư vấn in ấn"
+    agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+}
+
+# Read-only self-service checks run by default and before any opted-in writes.
+echo -e "\n${BLUE}--- Self-service quote gate (no submissions) ---${NC}"
+agent-browser open "$URL/contact/form?from=lighters-customize"
+agent-browser wait 'a[href="/builder/lighters"]'
+assert_browser() {
+    local result
+    result=$(agent-browser eval "$1")
+    if [[ "$result" == "true" ]]; then
+        log_result 0 "$2"
+    else
+        log_result 1 "$2"
+        return 1
+    fi
+}
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === true && !!document.querySelector("a[href=\"/builder/lighters\"]")' "Quantity 1: builder offered and submit blocked."
+agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("input[type=checkbox]")?.checked === true && document.querySelector("button[type=submit]")?.disabled === false' "Explicit manual help enables submit."
+agent-browser fill "input[name=quantity]" "9"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "9" && document.querySelector("input[type=checkbox]")?.checked === false && document.querySelector("button[type=submit]")?.disabled === true && !!document.querySelector("a[href=\"/builder/lighters\"]")' "Changing quantity to 9 resets confirmation."
+agent-browser fill "input[name=quantity]" "10"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "10" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Quantity 10: original form flow."
+agent-browser fill "input[name=quantity]" "1"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("input[type=checkbox]")?.checked === false && document.querySelector("button[type=submit]")?.disabled === true && !!document.querySelector("a[href=\"/builder/lighters\"]")' "Returning below 10 requires fresh confirmation."
+agent-browser find role link click --name "Tự thiết kế & đặt hàng"
+agent-browser wait --url "**/builder/lighters*"
+assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pathname)' "Builder CTA opens the existing builder route."
+agent-browser open "$URL/contact/form?from=sticker"
+agent-browser wait --text "Đăng ký nhận báo giá"
+agent-browser wait 700
+assert_browser 'document.querySelector("input[role=combobox]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
+if [[ "$MODE" == "--self-service-only" ]]; then
+    echo "Read-only checks passed; no quote submission attempted."
+    exit 0
+fi
+
+# Before submitting, verify that the browser has not redirected away from the
+# explicitly opted-in test origin. URL is restricted to a safe origin above.
+assert_test_target() {
+    [[ $TEST_FAIL -eq 0 ]] || { echo "Previous regression assertion failed; aborting before any further submissions." >&2; return 1; }
+    assert_browser "location.origin === new URL('$URL').origin && ['/contact/form', '/contact/form/'].includes(location.pathname)" "Browser is on the isolated quote form origin."
+}
+
+open_test_form() {
+    agent-browser open "$URL/contact/form"
+    agent-browser wait --text "Đăng ký nhận báo giá"
+    agent-browser wait 700
+    assert_test_target
 }
 
 echo -e "\n${BLUE}--- Phase 1: Open Quote Form ---${NC}"
-agent-browser open "$URL/contact/form"
-sleep 3
+open_test_form
 SNAPSHOT=$(agent-browser snapshot -i)
 if [[ "$SNAPSHOT" == *"Đăng ký nhận báo giá"* ]]; then
     log_result 0 "Quote form loaded."
@@ -72,6 +143,7 @@ take_screenshot "phase1_open"
 
 echo -e "\n${BLUE}--- Phase 2: Invalid phone is blocked inline (AC1) ---${NC}"
 fill_form "Test Khách Hàng" "08683612311" "phone"
+assert_test_target
 agent-browser click "button[type=submit]"
 sleep 3
 SNAPSHOT=$(agent-browser snapshot -i)
@@ -89,8 +161,9 @@ take_screenshot "phase2_invalid_blocked"
 
 echo -e "\n${BLUE}--- Phase 3: Valid phone (non-zalo) submits (AC2) ---${NC}"
 agent-browser fill "input[name=phone]" "0912345678"
+assert_test_target
 agent-browser click "button[type=submit]"
-agent-browser wait --text "Gửi yêu cầu báo giá thành công" 2>/dev/null
+agent-browser wait --text "Cảm ơn bạn đã gửi yêu cầu báo giá"
 SNAPSHOT=$(agent-browser snapshot -i)
 if [[ "$SNAPSHOT" == *"Gửi yêu cầu báo giá thành công"* ]] || [[ "$SNAPSHOT" == *"Cảm ơn bạn đã gửi yêu cầu báo giá"* ]]; then
     log_result 0 "Valid phone submitted with success toast."
@@ -100,9 +173,9 @@ fi
 take_screenshot "phase3_valid_submit"
 
 echo -e "\n${BLUE}--- Phase 4: Zalo channel shows confirmation dialog; Cancel aborts (AC6) ---${NC}"
-agent-browser open "$URL/contact/form"
-sleep 3
+open_test_form
 fill_form "Test Khách Hàng" "0912345678" "Zalo"
+assert_test_target
 agent-browser click "button[type=submit]"
 sleep 3
 SNAPSHOT=$(agent-browser snapshot -i)
@@ -130,10 +203,12 @@ fi
 take_screenshot "phase4_cancel"
 
 echo -e "\n${BLUE}--- Phase 5: Zalo dialog Confirm submits (AC7) ---${NC}"
+assert_test_target
 agent-browser click "button[type=submit]"
 sleep 3
+assert_test_target
 agent-browser find role button click --name "Xác nhận gửi"
-agent-browser wait --text "Gửi yêu cầu báo giá thành công" 2>/dev/null
+agent-browser wait --text "Cảm ơn bạn đã gửi yêu cầu báo giá"
 SNAPSHOT=$(agent-browser snapshot -i)
 if [[ "$SNAPSHOT" == *"Gửi yêu cầu báo giá thành công"* ]] || [[ "$SNAPSHOT" == *"Cảm ơn bạn đã gửi yêu cầu báo giá"* ]]; then
     log_result 0 "Confirm submitted the form successfully."
@@ -143,11 +218,11 @@ fi
 take_screenshot "phase5_confirm"
 
 echo -e "\n${BLUE}--- Phase 6: +84 formatted phone normalizes and submits (AC4) ---${NC}"
-agent-browser open "$URL/contact/form"
-sleep 3
+open_test_form
 fill_form "Test Khách Hàng" "+84 912 345 678" "phone"
+assert_test_target
 agent-browser click "button[type=submit]"
-agent-browser wait --text "Gửi yêu cầu báo giá thành công" 2>/dev/null
+agent-browser wait --text "Cảm ơn bạn đã gửi yêu cầu báo giá"
 SNAPSHOT=$(agent-browser snapshot -i)
 if [[ "$SNAPSHOT" == *"Gửi yêu cầu báo giá thành công"* ]] || [[ "$SNAPSHOT" == *"Cảm ơn bạn đã gửi yêu cầu báo giá"* ]]; then
     log_result 0 "+84 formatted phone submitted successfully (normalized to 0)."
@@ -157,9 +232,9 @@ fi
 take_screenshot "phase6_normalize"
 
 echo -e "\n${BLUE}--- Phase 7: No advisory Zalo hint when format invalid (AC5) ---${NC}"
-agent-browser open "$URL/contact/form"
-sleep 3
+open_test_form
 fill_form "Test Khách Hàng" "9999" "phone"
+assert_test_target
 agent-browser click "button[type=submit]"
 sleep 2
 SNAPSHOT=$(agent-browser snapshot -i)
@@ -172,7 +247,6 @@ take_screenshot "phase7_no_hint"
 
 echo -e "\n${BLUE}--- Quote Form Regression Summary ---${NC}"
 echo -e "${GREEN}✅ Passed: $TEST_PASS${NC}  ${RED}❌ Failed: $TEST_FAIL${NC}"
-agent-browser close
 if [ $TEST_FAIL -gt 0 ]; then
     exit 1
 fi
