@@ -8,6 +8,9 @@ description: "Use for a new INUT product landing page from scratch: draft brief,
 Read [inputs and brief recipe](references/input-recipes.md), the
 [writer](../inut-content-writer/SKILL.md) for grounded landing copy, and
 [engineering workflow](../inut-design-workflow/SKILL.md) for implementation.
+For SEO research and positioning, also read the shared
+[OpenSEO free-only policy](../inut-content-writer/references/openseo-free-only.md)
+whether or not the task uses OpenSpec.
 
 1. Read authoritative sources and existing route/category patterns. Draft a
    concise brief: positioning, 3–5 pain points, 3–5 value propositions, technical

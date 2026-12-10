@@ -34,7 +34,10 @@ schema: spec-driven
 
 # INUT SEO constraints: external service, billing and approval rules.
 context: |
-  SEO/content changes for inutdesign.com must follow OpenSEO STRICT FREE ONLY:
+  SEO/content changes for inutdesign.com must follow the shared skill reference
+  .agents/skills/inut-content-writer/references/openseo-free-only.md, which also
+  applies when agents work directly without OpenSpec.
+  OpenSEO STRICT FREE ONLY:
   the OpenSEO budget is zero credits and zero additional monetary charges.
   Resolve the project by domain, read shared Project Context and use only tools
   explicitly documented as free with no recurring charge. Never initiate paid
@@ -48,7 +51,8 @@ context: |
   generated public files, browser bundles, logs and client-side code.
   Research and handoff are draft-only unless the owner explicitly authorizes
   implementation. Do not infer permission to commit, publish or deploy.
-  Prioritize distinct new blog intent, not bulk re-audits or duplicate content.
+  For new blogs prioritize distinct intent; for authorized edits preserve scope.
+  Do not reopen unrelated bulk audits or duplicate content.
   Read the relevant repository skills under .agents/skills before implementation.
   Verify live routes, canonical, internal links and technical/product claims;
   do not invent prices, MOQ, production promises, volume or conversion metrics.

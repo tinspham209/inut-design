@@ -23,6 +23,15 @@ Blog work: [blog contract](references/blog-contract.md) and
 New complete landing page: [automation](../inut-product-page-automation/SKILL.md).
 Existing content-to-code: [generator](../product-page-generator/SKILL.md).
 
+## OpenSEO research (direct skill and OpenSpec)
+
+Read [OpenSEO free-only evidence policy](references/openseo-free-only.md)
+for all blog creation, updates, SEO audits/metadata and product SEO copy, even
+when no OpenSpec change exists. Follow its mandatory zero-credit gate and use
+relevant free first-party evidence when available; reuse sufficient handoffs
+and fall back to free sources when not connected. Report evidence and credit
+verification outside customer-facing copy.
+
 ## Workflow
 
 1. Read authoritative `data/product-pages/`, `utils/seo-constants.ts`,
@@ -32,9 +41,10 @@ Existing content-to-code: [generator](../product-page-generator/SKILL.md).
 2. Validate each group/product/route. Correct an unambiguous old route with a
    reported mapping; flag ambiguity rather than silently guessing.
 3. Plan distinct search intents/titles, checking existing slugs and articles
-   (130+ live posts) to avoid cannibalization. Vary naturally; don't claim
+   (current inventory, not a fixed baseline) to avoid cannibalization. Vary naturally; don't claim
    measured SEO research without evidence.
-4. Write new posts only unless specific existing files were authorized for update.
+4. Create or update only the posts explicitly within the requested scope. An
+   authorized direct update does not require OpenSpec.
    Preserve user edits. Never invent price, MOQ, SLA, specifications, fake
    testimonials or production steps. Ground policy statements strictly in
    `/policies-terms/chinh-sach-duyet-in-va-san-xuat` (approval before print,
@@ -47,7 +57,7 @@ Existing content-to-code: [generator](../product-page-generator/SKILL.md).
    then regenerate `data/blog-posts.json` and `public/search-index.json` via
    `pnpm migration:blog-data && pnpm migration:search-index`. Manually review
    factual accuracy, intent diversity, contextual CTA and mobile rendering.
-6. Report created files, per-group counts, canonical routes, sources,
+6. Report created/updated files, per-group counts, canonical routes, sources,
    assumptions/gaps and checks. Parsing is not browser rendering proof.
 
 Run `node .agents/skills/inut-content-writer/scripts/validate-blog.mjs --spec
