@@ -458,7 +458,7 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 		title:
 			"In Banner & Standee theo yêu cầu tại Đà Nẵng - Chuyên nghiệp, Nhanh chóng | INUT Design",
 		description:
-			"Dịch vụ in banner hiflex, standee quảng cáo chất lượng cao tại Đà Nẵng. Màu sắc sống động, khung cơ cấu chắc chắn, giao hàng nhanh. Lý tưởng cho sự kiện, triển lãm, khai trương!",
+			"In banner và standee theo yêu cầu tại Đà Nẵng. Trao đổi quy cách, số lượng, tiến độ và nhu cầu lắp đặt theo từng đơn.",
 		url: "https://inutdesign.com/services/an-pham-su-kien/banner-standee",
 		thumbnailUrl: HERO_IMAGE,
 		breadcrumbs: [
@@ -482,20 +482,14 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [{ label: "Chọn banner và standee theo không gian sự kiện", href: "/blog/chon-banner-standee-theo-khong-gian-su-kien" }],
 	hero: {
 		title: "Banner & Standee",
 		description:
-			"Giải pháp trưng bày thương hiệu chuyên nghiệp với dịch vụ in banner và standee chất lượng cao: màu sắc nổi bật, khung dựng bền chắc và kích thước linh hoạt theo từng không gian sự kiện.",
+			"Banner và standee cho sự kiện, cửa hàng và không gian trưng bày. Liên hệ để xác nhận quy cách phù hợp.",
 		image: `/services/an-pham-su-kien/banner-standee/1.avif`,
-		chips: ["In sắc nét", "Khung cơ cấu chắc chắn", "Giao hàng nhanh"],
+		chips: ["Theo nhu cầu", "Tư vấn quy cách", "Xác nhận tiến độ"],
 		secondaryCtaLabel: "Xem portfolio",
-		ticker: ["In Banner Hiflex", "Standee Sự Kiện", "Dựng Lắp Tận Nơi", "Giao Hàng Toàn Quốc"],
-		stats: [
-			{ value: "5.000", unit: "+", label: "m2 banner đã xuất xưởng" },
-			{ value: "300", unit: "+", label: "Đối tác tin dùng" },
-			{ value: "5.0", unit: "★", label: "Đánh giá từ khách hàng" },
-			{ value: "24", unit: "h", label: "Giao hàng nhanh nhất" },
-		],
 	},
 	introduction: {
 		eyebrow: "Giải pháp trưng bày",
@@ -504,28 +498,28 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 			"Banner và standee là công cụ truyền thông trực quan không thể thiếu tại mọi sự kiện, hội nghị, khai trương hay không gian bán lẻ.",
 		bullets: [
 			"Banner và standee giúp thương hiệu hiện diện mạnh mẽ tại mọi không gian sự kiện — từ hội nghị, triển lãm đến khai trương và điểm bán lẻ.",
-			"Sử dụng công nghệ in kỹ thuật số khổ lớn, đảm bảo độ phân giải cao và màu sắc trung thực so với bản thiết kế gốc.",
-			"Đa dạng chất liệu từ bạt Hiflex, vải PP dệt đến Backlit film, phù hợp sử dụng cả trong nhà và ngoài trời.",
-			"Khung cơ cấu standee bằng nhôm cao cấp — nhẹ, chắc chắn, dễ tháo lắp và mang theo khi di chuyển.",
-			"Thời gian hoàn thiện nhanh chóng, hỗ trợ số lượng linh hoạt từ 1 chiếc đến hàng loạt cho chiến dịch lớn.",
+			"Duyệt thiết kế và màu sắc trước khi in.",
+			"Trao đổi chất liệu phù hợp với không gian sử dụng.",
+			"Xác nhận kiểu khung và khả năng lắp đặt theo nhu cầu.",
+			"Xác nhận số lượng và tiến độ theo từng đơn.",
 		],
 		highlights: [
 			{
 				title: "Chất lượng in ấn",
 				description:
-					"Mực in cao cấp kháng UV, bám màu bền và dải màu rộng — hình ảnh sắc nét dù nhìn gần hay xa.",
+					"Trao đổi yêu cầu về hình ảnh và màu sắc trước khi in.",
 				icon: <LocalPrintshopIcon fontSize="small" />,
 			},
 			{
 				title: "Khung cơ cấu đa dạng",
 				description:
-					"X-Banner, Roll-up, L-Banner, khung Pop-up... lựa chọn phù hợp cho từng không gian và ngân sách.",
+					"Trao đổi kiểu khung phù hợp với không gian và nhu cầu.",
 				icon: <DesignServicesIcon fontSize="small" />,
 			},
 			{
-				title: "Độ bền vượt trội",
+				title: "Chất liệu theo nhu cầu",
 				description:
-					"Chất liệu kháng nước, chịu tia UV và gió nhẹ ngoài trời, duy trì vẻ đẹp suốt chiến dịch.",
+					"Xác nhận chất liệu theo điều kiện sử dụng thực tế.",
 				icon: <WorkspacePremiumIcon fontSize="small" />,
 			},
 			{
@@ -558,7 +552,7 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 			},
 			{
 				name: "Banner Hiflex",
-				description: "Khổ lớn, chịu thời tiết ngoài trời.",
+				description: "Trao đổi quy cách theo không gian sử dụng.",
 				image: HERO_IMAGE,
 			},
 		],
@@ -567,18 +561,18 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 		eyebrow: "Cam kết từ INUT",
 		title: "Vì sao chọn dịch vụ tại INUT Design?",
 		description:
-			"Chúng tôi không chỉ in — chúng tôi đồng hành từ thiết kế đến lắp đặt, giúp thương hiệu của bạn hiện diện ấn tượng nhất tại mọi sự kiện.",
+			"Trao đổi thiết kế, quy cách và nhu cầu lắp đặt trước khi đặt hàng.",
 		productionProcess: {
 			title: "Quy trình sản xuất chuyên nghiệp",
 			items: [
 				{
 					title: "Thời gian linh hoạt",
-					description: "Sản xuất nhanh, đáp ứng tiến độ gấp cho sự kiện.",
+					description: "Xác nhận tiến độ theo yêu cầu và lịch xưởng.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
-					title: "Lắp dựng tận nơi",
-					description: "Hỗ trợ lắp đặt tại địa điểm sự kiện theo yêu cầu.",
+					title: "Nhu cầu lắp đặt",
+					description: "Trao đổi khả năng hỗ trợ lắp đặt theo từng đơn.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -616,31 +610,9 @@ export const BANNER_STANDEE_DATA: ProductPageData = {
 		},
 		commitment: {
 			title: "Cam kết chất lượng",
-			description: "Bản in sắc nét, màu sắc trung thực, khung cơ cấu chắc chắn — đúng hẹn mọi lần.",
+			description: "Khách kiểm tra và duyệt quy cách trước khi in.",
 			icon: <VerifiedIcon />,
 		},
-	},
-	testimonials: {
-		eyebrow: "Ý kiến đối tác",
-		title: "Khách hàng nói gì về <em>INUT?</em>",
-		items: [
-			{
-				name: "Sky Coffee & Co.",
-				role: "Chuỗi F&B · Đà Nẵng",
-				text: "Đặt 20 bộ standee cho chuỗi khai trương, INUT giao đúng hẹn và lắp đặt tận nơi. Chất lượng in vượt kỳ vọng, màu sắc chuẩn nhận diện thương hiệu.",
-				initials: "SC",
-				color: "#1a3d5c",
-			},
-			{
-				name: "Minh Khoa Events",
-				role: "Tổ chức sự kiện · Đà Nẵng",
-				text: "Là đơn vị tổ chức sự kiện, mình cần đối tác in ấn đáng tin cậy. INUT luôn xử lý file chuẩn và giao hàng đúng deadline — kể cả những đơn gấp nhất.",
-				initials: "MK",
-				color: "#1a5c2a",
-			},
-		],
-		score: "5.0★",
-		countText: "Dựa trên 300+ đánh giá",
 	},
 	contact: {
 		eyebrow: "Nhận báo giá",

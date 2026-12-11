@@ -454,6 +454,7 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [{ label: "So sánh sticker magnet và acrylic magnet", href: "/blog/sticker-magnet-hay-acrylic-magnet" }],
 	hero: {
 		title: "Sticker Magnet",
 		description:

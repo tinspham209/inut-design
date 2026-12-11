@@ -76,7 +76,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
 
 	{
 		name: "Skin laptop - nút phím",
-		sub: "Dán lại không dính keo · Cắt CNC chuẩn xác 99% cho mọi dòng máy.",
+		sub: "Thiết kế theo yêu cầu · Xác nhận mẫu phù hợp với model của bạn.",
 		tag: "400+ MẪU",
 		tagVariant: "dark",
 		href: "#macnuts",
@@ -87,7 +87,7 @@ const STATS: StatItem[] = [
 	{ num: "5K+", label: "Đơn hoàn thành" },
 	{ num: "1000+", label: "Mẫu sẵn có" },
 	{ num: "5★", label: "200+ Reviews", yellow: true },
-	{ num: "24h", label: "Giao tại Đà Nẵng" },
+	{ num: "Theo đơn", label: "Xác nhận tiến độ" },
 ];
 
 const tickerMove = keyframes`
@@ -101,9 +101,9 @@ const TICKER_ITEMS = [
 	"Báo Giá 15 Phút",
 	"Không Cần Đặt Cọc",
 	"Giao Hàng Toàn Quốc",
-	"Giao 24h Tại Đà Nẵng",
-	"Cắt CNC Chuẩn Xác 99%",
-	"Dán Lại Không Dính Keo",
+	"Xác Nhận Tiến Độ Theo Đơn",
+	"Xác Nhận Model Trước Khi Đặt",
+	"Tư Vấn Chất Liệu Theo Nhu Cầu",
 	"Skin · Sticker · Bật Lửa · In Ấn",
 ];
 
@@ -315,7 +315,7 @@ export function HeroSection({
 												outlineOffset: 2,
 											},
 										}}
-									 component={Link} key={card.name} href={card.href}>
+									 component="a" key={card.name} href={card.href}>
 										<Stack spacing={0.375}>
 											<Typography
 												sx={{

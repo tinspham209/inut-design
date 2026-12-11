@@ -906,10 +906,11 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [{ label: "So sánh acrylic magnet và sticker magnet", href: "/blog/sticker-magnet-hay-acrylic-magnet" }],
 	hero: {
 		title: "Acrylic Magnet",
 		description:
-			"Nâng tầm vật phẩm lưu niệm với nam châm mica cao cấp: bề mặt bóng gương sang trọng and in UV bền màu.",
+			"Nâng tầm vật phẩm lưu niệm với nam châm mica cao cấp: bề mặt bóng gương sang trọng và in UV bền màu.",
 		image: `/services/an-pham-luu-niem/thumbnail/acrylic-magnet.avif`,
 		chips: ["Bề mặt bóng gương", "Nam châm mạnh"],
 		ctaLabel: "Nhận báo giá nhanh",
@@ -924,12 +925,12 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 	},
 	introduction: {
 		eyebrow: "Nam châm cao cấp",
-		title: "Sang trọng and bền bỉ",
+		title: "Sang trọng và bền bỉ",
 		description:
-			"Acrylic Magnet là sự kết hợp hoàn hảo giữa tính thẩm mỹ của mica bóng gương and sự tiện dụng của nam châm vĩnh cửu, tạo nên vật lưu niệm đẳng cấp.",
+			"Acrylic Magnet là sự kết hợp hoàn hảo giữa tính thẩm mỹ của mica bóng gương và sự tiện dụng của nam châm vĩnh cửu, tạo nên vật lưu niệm đẳng cấp.",
 		bullets: [
-			"Acrylic Magnet là dòng nam châm mica cao cấp, nổi bật nhờ bề mặt bóng đẹp and độ bền vượt trội.",
-			"Phù hợp cho fanart, merchandise, quà tặng doanh nghiệp and các chiến dịch marketing cần điểm chạm thương hiệu.",
+			"Acrylic Magnet là dòng nam châm mica cao cấp, nổi bật nhờ bề mặt bóng đẹp và độ bền vượt trội.",
+			"Phù hợp cho fanart, merchandise, quà tặng doanh nghiệp và các chiến dịch marketing cần điểm chạm thương hiệu.",
 			"Gia công theo hình tự do (die cut), cá nhân hóa không giới hạn theo logo, nhân vật hoặc artwork riêng.",
 			"Sản xuất tại xưởng INUT Design Đà Nẵng, tối thiểu từ 10 cái, thời gian sản xuất tiêu chuẩn 3–5 ngày làm việc sau khi duyệt file.",
 		],
@@ -937,7 +938,7 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			{
 				title: "Bền bỉ vượt trội",
 				description:
-					"Acrylic dày 3–5mm kết hợp in UV cho độ bền màu cao, chống nước and chống tia UV.",
+					"Acrylic dày 3–5mm kết hợp in UV cho độ bền màu cao, chống nước và chống tia UV.",
 				icon: <ShieldIcon fontSize="small" />,
 			},
 			{
@@ -949,7 +950,7 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			{
 				title: "Cá nhân hóa linh hoạt",
 				description:
-					"Hỗ trợ in theo mọi ý tưởng: logo, nhân vật, ảnh cá nhân, artwork and cắt CNC theo đường cutline riêng.",
+					"Hỗ trợ in theo mọi ý tưởng: logo, nhân vật, ảnh cá nhân, artwork và cắt CNC theo đường cutline riêng.",
 				icon: <DesignServicesIcon fontSize="small" />,
 			},
 			{
@@ -1050,14 +1051,14 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			{
 				name: "Minh Anh",
 				role: "Digital Artist",
-				text: "Magnet in UV ngược mặt sau nên hình ảnh được bảo vệ tuyệt đối bởi lớp mica dày, nhìn rất trong and sang trọng. Cảm ơn xưởng!",
+				text: "Magnet in UV ngược mặt sau nên hình ảnh được bảo vệ tuyệt đối bởi lớp mica dày, nhìn rất trong và sang trọng. Cảm ơn xưởng!",
 				initials: "MA",
 				color: "#00bcd4",
 			},
 			{
 				name: "Team Marketing",
 				role: "F&B Brand",
-				text: "Lực hút nam châm rất mạnh, không bị rơi khi đóng mở cửa tủ lạnh. Một món quà tặng brand rất hiệu quả and bền bỉ.",
+				text: "Lực hút nam châm rất mạnh, không bị rơi khi đóng mở cửa tủ lạnh. Một món quà tặng brand rất hiệu quả và bền bỉ.",
 				initials: "TM",
 				color: "#4caf50",
 			},
@@ -1067,7 +1068,7 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 	},
 	contact: {
 		eyebrow: "Liên hệ ngay",
-		description: "Liên hệ ngay để được tư vấn mẫu acrylic magnet and nhận báo giá nhanh nhất.",
+		description: "Liên hệ ngay để được tư vấn mẫu acrylic magnet và nhận báo giá nhanh nhất.",
 		type: "acrylic-magnet",
 		address: "K574/5 Ông Ích Khiêm, Phường Hải Châu, Thành phố Đà Nẵng",
 		persons: [

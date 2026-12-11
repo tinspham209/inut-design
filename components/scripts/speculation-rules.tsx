@@ -5,7 +5,7 @@
  */
 
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
 	getSpeculationRules,
 	serializeSpeculationRules,
@@ -18,7 +18,6 @@ import {
  */
 export function SpeculationRulesScript() {
 	const router = useRouter();
-	const [rulesScript, setRulesScript] = useState<string | null>(null);
 
 	useEffect(() => {
 		// Only inject if browser supports speculation rules
@@ -33,17 +32,21 @@ export function SpeculationRulesScript() {
 		const rules = getSpeculationRules(router.pathname);
 		const scriptContent = serializeSpeculationRules(rules);
 
-		setRulesScript(scriptContent);
+		const script = document.createElement("script");
+		script.type = "speculationrules";
+		script.dataset.inutRouteRules = "true";
+		script.textContent = scriptContent;
+		document.head.appendChild(script);
 
 		if (process.env.NODE_ENV === "development") {
 			console.log("[SpeculationRules] Injected rules for path:", router.pathname);
 		}
+		return () => {
+			script.remove();
+		};
 	}, [router.pathname]);
 
-	// Don't render if browser doesn't support speculation rules
-	if (!rulesScript) return null;
-
-	return <script type="speculationrules" dangerouslySetInnerHTML={{ __html: rulesScript }} />;
+	return null;
 }
 
 /**

@@ -37,7 +37,7 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 	seo: {
 		title: "Skin Laptop Custom theo yêu cầu - INUT Design",
 		description:
-			"Dịch vụ in Skin Laptop theo yêu cầu. Decal 3M cao cấp, in UV sắc nét, cắt CNC chuẩn xác 99% cho mọi dòng máy như Macbook, Dell, HP, Asus...",
+			"In skin laptop theo thiết kế riêng tại Đà Nẵng. Gửi model máy để được tư vấn mẫu phù hợp và duyệt thiết kế trước khi in.",
 		url: "https://inutdesign.com/services/ca-nhan-hoa/skin-laptop-customize",
 		thumbnailUrl:
 			"https://cdn.sanity.io/images/soud11bs/production/4846e038f2fe54ea6e3de137c0fe47f06c2d08db-1200x630.jpg",
@@ -65,23 +65,10 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 	hero: {
 		title: "Skin Laptop Custom",
 		description:
-			"Dịch vụ in Skin Laptop theo yêu cầu. Decal 3M cao cấp, in UV sắc nét, cắt CNC chuẩn xác 99% cho mọi dòng máy.",
+			"In skin laptop theo thiết kế riêng. Gửi model máy để được tư vấn mẫu phù hợp trước khi in.",
 		image:
 			"https://cdn.sanity.io/images/soud11bs/production/4846e038f2fe54ea6e3de137c0fe47f06c2d08db-1200x630.jpg",
-		chips: ["Decal 3M cao cấp", "In UV sắc nét", "Cắt CNC chuẩn xác"],
-		ticker: [
-			"Decal 3M Cao Cấp",
-			"In UV Sắc Nét",
-			"Cắt CNC Chính Xác",
-			"Tản Nhiệt Tốt",
-			"Không Để Lại Keo",
-		],
-		stats: [
-			{ value: "99", unit: "%", label: "Độ chính xác CNC" },
-			{ value: "3M", unit: "", label: "Chất liệu cao cấp" },
-			{ value: "5.0", unit: "★", label: "Đánh giá hài lòng" },
-			{ value: "24", unit: "h", label: "Giao hàng nhanh" },
-		],
+		chips: ["Thiết kế theo yêu cầu", "Xác nhận model", "Duyệt trước khi in"],
 	},
 	introduction: {
 		eyebrow: "Bảo vệ & Phong cách",
@@ -89,22 +76,22 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 		description:
 			"Skin laptop không chỉ giúp bảo vệ máy khỏi trầy xước mà còn là cách để bạn thể hiện cá tính riêng biệt qua từng thiết kế độc bản.",
 		bullets: [
-			"Custom mọi dòng máy: Macbook, Dell, HP, Asus, Lenovo, Acer, MSI...",
-			"Vật liệu Decal chuyên dụng có cấu trúc tản nhiệt, không lo nóng máy",
-			"Công nghệ in đạt chuẩn sắc độ tươi tắn và độ phân giải cao",
-			"Thiết kế sẵn rãnh thoát khí dưới lớp keo giúp tự dán cực kỳ dễ dàng",
-			"File cắt CNC chính xác 99% theo kích thước cụ thể từng mẫu máy",
-			"Tư vấn chỉnh sửa hình ảnh miễn phí đến khi khách hàng ưng ý",
+			"Gửi model máy để INUT kiểm tra và tư vấn mẫu phù hợp.",
+			"Trao đổi chất liệu và bề mặt phù hợp với nhu cầu sử dụng.",
+			"Kiểm tra thiết kế, màu sắc và quy cách trước khi duyệt in.",
+			"Màu thực tế có thể chênh lệch so với màn hình; độ tương đồng khoảng 90–95%.",
+			"Nếu yêu cầu màu cao, khách nên duyệt mẫu in thực tế trước khi sản xuất hàng loạt.",
+			"INUT nhận dán mọi thiết bị tại 574/5 Ông Ích Khiêm, Phường Hải Châu, Thành phố Đà Nẵng; đặt lịch qua biểu mẫu liên hệ bên dưới.",
 		],
 		highlights: [
 			{
 				title: "Chất lượng màng dán",
-				description: "Decal 3M cao cấp, không để lại keo dư, dễ dán và cực dễ bóc.",
+				description: "Trao đổi với INUT về chất liệu phù hợp trước khi đặt.",
 				icon: <WorkspacePremiumIcon color="primary" />,
 			},
 			{
 				title: "In ấn sắc nét",
-				description: "Công nghệ in UV tiên tiến, màu đẹp mịn và không phai theo thời gian.",
+				description: "Duyệt thiết kế và màu sắc trước khi sản xuất.",
 				icon: <LocalPrintshopIcon color="primary" />,
 			},
 			{
@@ -113,8 +100,8 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 				icon: <DesignServicesIcon color="primary" />,
 			},
 			{
-				title: "Bảo vệ toàn diện",
-				description: "Chống trầy xước, bụi bẩn, bảo vệ ngoại hình máy tuyệt đối.",
+				title: "Trang trí bề mặt",
+				description: "Trang trí và góp phần hạn chế vết xước trên bề mặt được dán.",
 				icon: <BoltIcon color="primary" />,
 			},
 		],
@@ -127,38 +114,38 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 			{
 				name: "Skin Laptop Nhám (Matte)",
 				description:
-					"Bề mặt Matte chống bám mồ hôi, vân tay, mang lại cảm giác cầm êm tay, sang trọng",
+					"Bề mặt mờ là một lựa chọn theo sở thích; xác nhận chất liệu khi đặt.",
 				image: SKIN_LAPTOP_IMAGES[1],
 			},
 			{
 				name: "Skin Laptop Bóng (Glossy)",
 				description:
-					"Màng bóng rực rỡ, giúp làm nổi bật sâu sắc các mảng màu sắc trên thiết kế gốc",
+					"Bề mặt bóng tạo điểm nhấn cho thiết kế; xác nhận chất liệu khi đặt.",
 				image: SKIN_LAPTOP_IMAGES[2],
 			},
 			{
 				name: "Skin Laptop Texture",
-				description: "Sử dụng vật liệu có hiệu ứng bề mặt như giả carbon, kim loại, hoặc vân nổi",
+				description: "Trao đổi các lựa chọn hiệu ứng bề mặt theo thiết kế.",
 				image: SKIN_LAPTOP_IMAGES[7],
 			},
 			{
 				name: "Skin Cắt Tỉa Theo Yêu Cầu",
 				description:
-					"Cắt sát layout logo hoặc viền chi tiết lạ mắt, tạo hình dán đa dạng ngoài kích thước chung",
+					"Trao đổi kiểu cắt theo logo hoặc hình dáng thiết kế.",
 				image: SKIN_LAPTOP_IMAGES[6],
 			},
 		],
 		specOptions: [
-			"Decal 3M nhập khẩu - Lột ra không bám keo, tuổi thọ sử dụng lên tới nhiều năm",
-			"Màng bảo vệ chuyên dụng - Chống tia UV giữ màu luôn mới, bảo vệ mặt in khỏi xước dăm",
-			"Cắt CNC gia công sẵn - Chuẩn xác mọi góc bo, logo; khi nhận chỉ việc lột và dán",
+			"Xác nhận chất liệu và cách sử dụng theo từng mẫu.",
+			"Trao đổi lựa chọn bề mặt hoàn thiện khi đặt.",
+			"Kiểm tra khả năng làm mẫu cắt theo model máy trước khi đặt.",
 		],
 	},
 	whyInut: {
 		eyebrow: "Tại sao chọn INUT",
 		title: "Lợi ích khi dán Skin Laptop",
 		description:
-			"Chúng tôi cam kết mang lại sản phẩm chất lượng cao nhất với dịch vụ tư vấn tận tâm.",
+			"Trao đổi nhu cầu và mẫu máy để được tư vấn phù hợp.",
 		applications: {
 			title: "Ứng dụng thực tế",
 			description: "Skin laptop phù hợp cho nhiều mục đích sử dụng khác nhau.",
@@ -180,7 +167,7 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 				},
 				{
 					title: "Bảo vệ tài sản",
-					description: "Giữ vỏ máy luôn như mới mẻ khi có ý định nhượng lại.",
+					description: "Trang trí bề mặt máy theo phong cách cá nhân.",
 					icon: <WorkspacePremiumIcon color="primary" />,
 				},
 			],
@@ -227,7 +214,7 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 	seo: {
 		title: "Custom Skin Nút Phím theo yêu cầu - INUT Design",
 		description:
-			"Dịch vụ in Skin nút phím cho laptop chuẩn xác mọi dòng máy. Cắt CNC rời từng phím, mỏng mịn, chống phai màu và bảo vệ phím bấm vượt trội.",
+			"In skin nút phím theo thiết kế riêng tại Đà Nẵng. Gửi model và bố cục bàn phím để được tư vấn trước khi in.",
 		url: "https://inutdesign.com/services/ca-nhan-hoa/skin-nut-phim-customize",
 		thumbnailUrl:
 			"https://cdn.sanity.io/images/soud11bs/production/b2be971a356214d16ddfceafc7b16f17f270a1ea-1200x630.jpg",
@@ -255,23 +242,10 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 	hero: {
 		title: "Skin Nút Phím Custom",
 		description:
-			"Dịch vụ in Skin nút phím cho laptop chuẩn xác mọi dòng máy. Cắt CNC rời từng phím, mỏng mịn, chống phai màu.",
+			"In skin nút phím theo thiết kế riêng. Xác nhận model và bố cục bàn phím trước khi đặt in.",
 		image:
 			"https://cdn.sanity.io/images/soud11bs/production/b2be971a356214d16ddfceafc7b16f17f270a1ea-1200x630.jpg",
-		chips: ["Cắt CNC chuẩn 99%", "Mỏng mịn", "Chống phai màu"],
-		ticker: [
-			"Skin Nút Phím",
-			"Cắt CNC Chính Xác",
-			"Chống Mờ Chữ",
-			"Dễ Dàng Tẩy Keo",
-			"In Xuyên Led",
-		],
-		stats: [
-			{ value: "99", unit: "%", label: "Độ chính xác cắt" },
-			{ value: "3M", unit: "", label: "Chất liệu cao cấp" },
-			{ value: "100", unit: "%", label: "Không bám keo" },
-			{ value: "24", unit: "h", label: "Hoàn thiện nhanh" },
-		],
+		chips: ["Thiết kế theo yêu cầu", "Xác nhận model", "Duyệt trước khi in"],
 	},
 	introduction: {
 		eyebrow: "Cảm hứng làm việc",
@@ -279,23 +253,23 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 		description:
 			"Skin nút phím giúp bảo vệ bàn phím khỏi mồ hôi, tróc sơn và mang lại vẻ đẹp mới mẻ, đầy cảm hứng cho mỗi lần gõ phím.",
 		bullets: [
-			"Khuôn cắt file sẵn chuẩn 99% cho mọi thiết bị: Macbook, Dell, Asus, Lenovo, HP...",
-			"Bóc dán an toàn, dễ dàng tẩy keo khi bạn không dùng nữa bằng nước rửa phụ kiện",
-			"Vẽ lại layout chính xác với cấu hình bàn phím quốc tế (US, UK, JP...)",
-			"Lên mockup 2D miễn phí để hình dung rõ tổng thể bàn phím trước khi chốt in",
-			"Hệ màu sRGB đạt chuẩn, không sai lệch so với bản vẽ",
+			"Gửi model máy và bố cục bàn phím để kiểm tra mẫu phù hợp.",
+			"Trao đổi chất liệu và cách tháo dán phù hợp với thiết bị.",
+			"Xác nhận bố cục bàn phím trước khi thiết kế.",
+			"Kiểm tra và duyệt thiết kế, nội dung, kích thước và chất liệu trước khi in.",
+			"Màu thực tế có thể chênh lệch so với màn hình, tương đồng khoảng 90–95%; nếu yêu cầu màu cao, nên duyệt mẫu in thực tế trước khi sản xuất hàng loạt.",
 		],
 		highlights: [
 			{
 				title: "Chất liệu siêu mỏng",
 				description:
-					"Độ dày vừa vặn, không ảnh hưởng đến độ nảy hay phản hồi của phím khi gõ, không chạm màn hình.",
+					"Trao đổi lựa chọn chất liệu phù hợp với bàn phím.",
 				icon: <WorkspacePremiumIcon color="primary" />,
 			},
 			{
-				title: "In xuyên thấu thông minh",
+				title: "Thiết kế ký tự",
 				description:
-					"Hỗ trợ cắt hở font chữ cho cả led phím xuyên qua (đối với một số dòng máy có led).",
+					"Trao đổi thiết kế ký tự theo model bàn phím.",
 				icon: <LocalPrintshopIcon color="primary" />,
 			},
 			{
@@ -319,31 +293,31 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 			{
 				name: "Decal Phím Cán Mờ (Matte)",
 				description:
-					"Phủ thêm lớp nhám mịn cho phím, chống bám dấu vân tay và mồ hôi cực kỳ hiệu quả",
+					"Trao đổi lựa chọn bề mặt mờ theo mẫu bàn phím.",
 				image: SKIN_NUT_PHIM_IMAGES[1],
 			},
 			{
 				name: "Decal Phím Xuyên Led",
 				description:
-					"Cắt hở phần ký tự, thích hợp sử dụng trong bóng tối, tôn lên vẻ đẹp nguyên bản",
+					"Trao đổi khả năng cắt hở ký tự theo mẫu bàn phím.",
 				image: SKIN_NUT_PHIM_IMAGES[2],
 			},
 			{
-				name: "Decal Set Phím Lẻ",
+				name: "Decal phím lẻ",
 				description:
-					"Chỉ in và dán một số phím thông dụng (Space, W A S D) theo ý định gaming, làm việc",
+					"Chọn một số phím theo nhu cầu làm việc hoặc giải trí.",
 				image: SKIN_NUT_PHIM_IMAGES[3],
 			},
 			{
-				name: "Decal Gradient Collection",
+				name: "Decal chuyển màu",
 				description: "Mẫu bộ sưu tập chuyển màu theo phong cách ombre mượt mà, rực rỡ",
 				image: SKIN_NUT_PHIM_IMAGES[4],
 			},
 		],
 		specOptions: [
-			"Chất liệu in 3M Controltac không co rút dưới nhiệt độ máy tỏa ra",
-			"Lớp cán bảo vệ vân cát (Matte) tăng cảm giác chạm xúc giác",
-			"Cắt demi sẵn hoàn thiện, không cần dùng dao rọc giấy thủ công",
+			"Xác nhận chất liệu phù hợp với thiết bị.",
+			"Trao đổi lựa chọn bề mặt hoàn thiện.",
+			"Xác nhận cách gia công theo thiết kế và mẫu máy.",
 		],
 	},
 	whyInut: {
@@ -361,7 +335,7 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 				},
 				{
 					title: "Bảo vệ nguyên bản",
-					description: "Vách ngăn giữa mồ hôi tay với lớp sơn phím, giữ phím lúc nào cũng mới.",
+					description: "Trang trí và góp phần hạn chế tiếp xúc trực tiếp với bề mặt phím.",
 					icon: <WorkspacePremiumIcon color="primary" />,
 				},
 				{
@@ -370,7 +344,7 @@ export const SKIN_NUT_PHIM_DATA: ProductPageData = {
 					icon: <StorefrontIcon color="primary" />,
 				},
 				{
-					title: "Quà tặng Geek/IT",
+					title: "Quà tặng công nghệ",
 					description: "Không thể phù hợp hơn làm quà cho các tín đồ sưu tầm, công nghệ.",
 					icon: <EventAvailableIcon color="primary" />,
 				},
@@ -571,8 +545,8 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 	seo: {
 		title: "In Bật Lửa Cricket Custom Theo Yêu Cầu Tại Đà Nẵng | INUT Design",
 		description:
-			"In bật lửa Cricket custom tại Đà Nẵng — màu sắc nét, lớp phủ matte/chrome/glitter, giao trong 24h. Nhận đơn lẻ lẫn sỉ. Báo giá trong 15 phút.",
-		url: "https://inutdesign.com/services/ca-nhan-hoa/skin-bat-lua-customize/",
+			"In bật lửa Cricket theo yêu cầu tại Đà Nẵng. Xác nhận số lượng và tiến độ theo đơn; báo giá trong 15 phút.",
+		url: "https://inutdesign.com/services/ca-nhan-hoa/skin-bat-lua-customize",
 		thumbnailUrl: HERO_IMAGE,
 		breadcrumbs: [
 			{ name: "Trang chủ", item: "/" },
@@ -598,16 +572,9 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 	hero: {
 		title: "Bật lửa custom",
 		description:
-			"Vật dụng cầm tay mỗi ngày — in thành thứ người ta không nỡ bỏ đi. Bật lửa Cricket in theo yêu cầu: màu chuẩn file, lớp phủ đa dạng, giao trong 24h.",
+			"Bật lửa Cricket in theo thiết kế riêng. Liên hệ để xác nhận số lượng và tiến độ theo đơn.",
 		image: `/services/ca-nhan-hoa/skin-bat-lua-customize/1.avif`,
-		chips: ["Phôi Cricket chính hãng", "In sắc nét", "Giao trong 24h"],
-		ticker: ["Bật Lửa Cricket", "In Màu Sắc Nét", "Thiết Kế Độc Bản", "Giao Hàng Toàn Quốc"],
-		stats: [
-			{ value: "10.000", unit: "+", label: "Bật lửa đã in" },
-			{ value: "300", unit: "+", label: "Shop tin dùng" },
-			{ value: "5.0", unit: "★", label: "Đánh giá trung bình" },
-			{ value: "24", unit: "h", label: "Hoàn thiện nhanh nhất" },
-		],
+		chips: ["Bật lửa Cricket", "In theo yêu cầu", "Báo giá trong 15 phút"],
 	},
 	introduction: {
 		eyebrow: "Bật lửa Cricket Custom",
@@ -617,9 +584,9 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 		bullets: [
 			"Phôi bật lửa Cricket chính hãng từ Pháp — chất lượng đốt ổn định, thân máy bền.",
 			"In màu trực tiếp lên thân — sắc nét đến từng chi tiết nhỏ, không cần dán decal.",
-			"3 lớp phủ: matte sang trọng, chrome bóng kim loại, glitter lấp lánh — chọn theo mood.",
-			"Nhận đơn từ lẻ đến sỉ — không ép số lượng tối thiểu lớn.",
-			"Giao trong 24h với đơn tiêu chuẩn — hỗ trợ tiến độ gấp cho sự kiện.",
+			"Trao đổi lựa chọn lớp phủ phù hợp với thiết kế.",
+			"Số lượng được xác nhận theo từng đơn.",
+			"Trao đổi tiến độ sản xuất và giao hàng theo từng đơn.",
 		],
 		highlights: [
 			{
@@ -629,8 +596,8 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 				icon: <WorkspacePremiumIcon color="primary" />,
 			},
 			{
-				title: "Giao trong 24h",
-				description: "Xử lý đơn ngay khi duyệt file — hỗ trợ tiến độ gấp không cần thêm phụ phí.",
+				title: "Tiến độ theo đơn",
+				description: "Xác nhận lịch thực hiện sau khi trao đổi yêu cầu và duyệt file.",
 				icon: <BoltIcon color="primary" />,
 			},
 			{
@@ -640,9 +607,9 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 				icon: <DesignServicesIcon color="primary" />,
 			},
 			{
-				title: "Sỉ lẻ đều nhận",
+				title: "Số lượng theo yêu cầu",
 				description:
-					"Đơn lẻ vài chục hay sỉ vài nghìn cái — giá tốt theo số lượng, không phân biệt.",
+					"Gửi số lượng dự kiến để được tư vấn và báo giá.",
 				icon: <LocalPrintshopIcon color="primary" />,
 			},
 		],
@@ -700,12 +667,12 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 				},
 				{
 					title: "Bán lẻ tại shop",
-					description: "Thêm SKU độc lạ — thêm doanh thu không tốn chi phí hàng tồn.",
+					description: "Bổ sung một lựa chọn mang dấu ấn riêng cho cửa hàng.",
 					icon: <StorefrontIcon color="primary" />,
 				},
 				{
 					title: "Phụ kiện cá nhân",
-					description: "Mang trên người thứ chỉ mình mày có.",
+					description: "Mang theo thiết kế mang dấu ấn riêng.",
 					icon: <WorkspacePremiumIcon color="primary" />,
 				},
 			],

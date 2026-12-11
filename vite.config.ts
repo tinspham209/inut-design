@@ -131,7 +131,9 @@ export default defineConfig({
 				"@mui/material > react-is",
 				"@mui/material > prop-types > react-is",
 			],
-			exclude: ["next"],
+			// Keep MUI on one SSR module graph: split optimized and source contexts
+			// otherwise disagree about theme default props during hydration.
+			exclude: ["next", "@mui/material", "@mui/system"],
 		},
 	},
 	css: {

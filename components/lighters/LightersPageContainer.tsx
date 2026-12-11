@@ -169,7 +169,7 @@ const LightersPageContainer: React.FC<LightersPageContainerProps> = ({
 				data={{
 					title: "Bật Lửa Custom Đà Nẵng — In Theo Yêu Cầu | INUT Design",
 					description:
-						"In bật lửa theo yêu cầu tại Đà Nẵng. Nhận từ 1 cái, giao trong 2–3 ngày. Upload hình, INUT thiết kế miễn phí, duyệt rồi mới in. Zalo: 0327 124 321.",
+						"In bật lửa theo yêu cầu tại Đà Nẵng. Xác nhận số lượng và tiến độ theo đơn, duyệt thiết kế trước khi in. Báo giá trong 15 phút.",
 					url: "https://inutdesign.com/san-pham/lighters",
 					thumbnailUrl:
 						(banner && !isEmpty(banner) && sanityImageUrl(banner[0]?.image, "seo")) ||

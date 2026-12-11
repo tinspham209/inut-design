@@ -231,7 +231,7 @@ export const IN_BI_THU_DATA: ProductPageData = {
 	seo: {
 		title: "In Bì Thư Chuyên Nghiệp Tại Đà Nẵng | INUT Design",
 		description:
-			"Dịch vụ in bì thư (bao thư) chất lượng cao cho doanh nghiệp. Đầy đủ các kích thước A4, A5, A6. Thiết kế chuyên nghiệp, in sắc nét, giá cả cạnh tranh.",
+			"In bì thư theo yêu cầu cho doanh nghiệp tại Đà Nẵng. Xác nhận kích thước, chất liệu, số lượng và tiến độ theo đơn.",
 		url: "https://inutdesign.com/services/an-pham-van-phong/in-bi-thu",
 		thumbnailUrl: `/services/an-pham-van-phong/thumbnail/bi-thu.avif`,
 		breadcrumbs: [
@@ -255,6 +255,7 @@ export const IN_BI_THU_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [{ label: "Chọn kích thước bì thư theo tài liệu", href: "/blog/chon-kich-thuoc-bi-thu-theo-tai-lieu" }],
 	hero: {
 		title: "In Bì Thư Doanh Nghiệp",
 		description:
@@ -263,28 +264,16 @@ export const IN_BI_THU_DATA: ProductPageData = {
 		chips: ["Thiết kế đồng bộ", "In sắc nét"],
 		ctaLabel: "Nhận báo giá nhanh",
 		secondaryCtaLabel: "Xem portfolio",
-		ticker: [
-			"In Bì Thư Doanh Nghiệp",
-			"Kích Thước A4 A5 A6",
-			"Chất Liệu Giấy Fort",
-			"In Offset Sắc Nét",
-		],
-		stats: [
-			{ value: "50.000", unit: "+", label: "Bì thư đã xuất xưởng" },
-			{ value: "300", unit: "+", label: "Doanh nghiệp tin dùng" },
-			{ value: "100", unit: "%", label: "Chất lượng keo dán" },
-			{ value: "3-5", unit: "ngày", label: "Thời gian in offset" },
-		],
 	},
 	introduction: {
 		eyebrow: "Nhận diện thương hiệu",
 		title: "Chuyên nghiệp từ chi tiết nhỏ",
 		description:
-			"Bì thư không chỉ bảo vệ tài liệu mà còn là công cụ truyền thông hiệu quả, thể hiện sự chuyên nghiệp and chỉn chu của doanh nghiệp trong mọi giao dịch.",
+			"Bì thư không chỉ bảo vệ tài liệu mà còn là công cụ truyền thông hiệu quả, thể hiện sự chuyên nghiệp và chỉn chu của doanh nghiệp trong mọi giao dịch.",
 		bullets: [
 			"Bì thư là một phần quan trọng trong bộ nhận diện.",
 			"Giúp bảo mật tài liệu, thư từ khi gửi đối tác.",
-			"Thể hiện sự chuyên nghiệp and tôn trọng người nhận.",
+			"Thể hiện sự chuyên nghiệp và tôn trọng người nhận.",
 			"Đa dạng kích thước phù hợp với mục đích sử dụng.",
 		],
 		highlights: [
@@ -296,26 +285,26 @@ export const IN_BI_THU_DATA: ProductPageData = {
 			},
 			{
 				title: "Đa dạng kích thước",
-				description: "Bì thư lớn (A4), bì thư vừa (A5) and bì thư nhỏ (A6/DL) đáp ứng mọi nhu cầu.",
+				description: "Trao đổi kích thước bì thư phù hợp với tài liệu.",
 				icon: <BusinessIcon fontSize="small" />,
 			},
 			{
 				title: "Chất liệu giấy tốt",
-				description: "Sử dụng giấy Fort, Couche hoặc giấy mỹ thuật định lượng phù hợp, độ bền cao.",
+				description: "Xác nhận loại giấy và định lượng theo yêu cầu.",
 				icon: <LocalPrintshopIcon fontSize="small" />,
 			},
 			{
 				title: "Gia công hoàn thiện",
 				description:
-					"Dán thành phẩm chắc chắn, có sẵn lớp keo chờ hoặc băng dính hai mặt tiện lợi.",
+					"Trao đổi cách hoàn thiện và dán bì thư theo đơn.",
 				icon: <WorkspacePremiumIcon fontSize="small" />,
 			},
 		],
 	},
 	types: {
-		eyebrow: "Kích thước tiêu chuẩn",
+		eyebrow: "Kích thước tham khảo",
 		title: "Quy cách bì thư",
-		description: "Đa dạng các kích thước tiêu chuẩn cho doanh nghiệp.",
+		description: "Các kích thước dưới đây là gợi ý; xác nhận quy cách thực tế theo tài liệu.",
 		items: [
 			{
 				name: "Bì thư A4",
@@ -343,12 +332,12 @@ export const IN_BI_THU_DATA: ProductPageData = {
 			items: [
 				{
 					title: "Thời gian linh hoạt",
-					description: "Sản xuất từ 2-4 ngày.",
+					description: "Xác nhận tiến độ theo đơn và lịch xưởng.",
 					icon: <TimerIcon fontSize="small" />,
 				},
 				{
 					title: "Đa dạng số lượng",
-					description: "Hỗ trợ in offset số lượng lớn.",
+					description: "Trao đổi số lượng và phương thức in theo đơn.",
 					icon: <DoneAllIcon fontSize="small" />,
 				},
 				{
@@ -386,31 +375,9 @@ export const IN_BI_THU_DATA: ProductPageData = {
 		},
 		commitment: {
 			title: "Cam kết chất lượng",
-			description: "Giấy dày dặn, in sắc nét, keo dán chắc chắn.",
+			description: "Khách xác nhận chất liệu và quy cách trước khi in.",
 			icon: <VerifiedIcon />,
 		},
-	},
-	testimonials: {
-		eyebrow: "Đánh giá đối tác",
-		title: "Khách hàng nói gì về <em>chúng tôi?</em>",
-		items: [
-			{
-				name: "Anh Hoàng",
-				role: "Giám đốc Công ty Xây dựng",
-				text: "Bì thư in rất sắc nét, màu logo chuẩn xác. Giấy Fort 120gsm dày dặn, gửi hồ sơ thầu rất yên tâm.",
-				initials: "AH",
-				color: "#3e2723",
-			},
-			{
-				name: "Chị Lan Anh",
-				role: "Phòng Hành chính · Logistics",
-				text: "Dịch vụ in nhanh, dán keo sẵn rất tiện lợi cho việc gửi thư từ hàng ngày của công ty.",
-				initials: "LA",
-				color: "#e65100",
-			},
-		],
-		score: "5.0★",
-		countText: "Dựa trên 300+ doanh nghiệp",
 	},
 	contact: {
 		eyebrow: "Nhận báo giá",
