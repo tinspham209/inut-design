@@ -24,6 +24,17 @@ Trang sản phẩm giới thiệu cắt die-cut theo hình dạng thiết kế v
 
 Trang dịch vụ có nêu khả năng tích hợp QR code, barcode và số lô sản xuất. Quét thử QR từ bản cuối và kiểm tra barcode bằng thiết bị đọc phù hợp nếu quy trình sử dụng cần điều đó. Nếu mỗi nhãn có mã riêng, chốt nguồn dữ liệu, thứ tự mã và cách đối chiếu với từng lô trước khi duyệt.
 
+### Nếu QR quét được trên bàn nhưng khó quét sau khi dán lên chai
+
+Quét ảnh trên màn hình chỉ giúp kiểm tra mã dẫn tới đúng trang. Để duyệt in, hãy giữ một bản tem mẫu nằm phẳng và dán một bản giống hệt lên đúng chai hoặc hũ sẽ dùng. Hai bản cần có cùng mã, kích thước, nền và lớp cán. Nếu chai trong, thử với sản phẩm bên trong để nhìn đúng nền phía sau mã.
+
+- **Cả hai bản đều khó quét:** kiểm tra mã trong file gốc, độ tương phản và khoảng trống quanh mã. Đừng cắt sát khoảng trống hoặc kéo giãn ảnh để vừa chỗ.
+- **Bản phẳng quét được, bản dán khó quét:** giữ nguyên tem và thử chuyển mã khỏi vùng bo gắt hoặc đường nối nhãn. Nếu chỉ lỗi khi đèn hắt lên mã, so sánh hai mẫu khác lớp cán ở cùng vị trí, giữ các yếu tố khác như cũ.
+
+Ví dụ: tem mẫu quét được khi nằm phẳng, nhưng bản trên vai chai chỉ đọc được khi nghiêng điện thoại tránh vệt sáng. Trước khi đổi kích thước mã, thử mẫu cùng kích thước ở phần thân ít cong hơn. Thử lại bằng hai điện thoại dưới ánh sáng thường và ánh sáng tại quầy dự kiến; ghi máy nào đọc được, trong điều kiện nào và có mở đúng trang không. Nếu mẫu vẫn không đọc ổn trong điều kiện sẽ dùng, chưa duyệt in hàng loạt.
+
+Đây là cách thử QR mở link bằng điện thoại. Nếu mã dùng để thanh toán hoặc quét tại quầy, hãy kiểm riêng với thiết bị và quy trình thực tế. Tham khảo [hướng dẫn tạo mã QR của DENSO WAVE](https://www.qrcode.com/en/howto/generate.html) và [hướng dẫn GS1 về hình dạng bao bì, độ tương phản và độ bóng](https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/).
+
 ## Xác nhận nền vật liệu và màu sắc
 
 Nền giấy, PP trong/trắng hay PET bạc/vàng có thể ảnh hưởng cách nhìn màu và độ tương phản. Ghi rõ loại bao bì, bề mặt dán và yêu cầu màu nhận diện để trao đổi lựa chọn vật liệu. Nếu nhãn cần cán matte/glossy hoặc dùng keo theo môi trường đặc biệt, đưa yêu cầu vào brief thay vì bổ sung sau khi file đã duyệt.
