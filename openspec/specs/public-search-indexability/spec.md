@@ -42,3 +42,11 @@ Danh mục `/llms.txt` SHALL chỉ giới thiệu thông tin doanh nghiệp đã
 - **WHEN** consumer đọc `/llms.txt` production
 - **THEN** link nội bộ dẫn đến URL canonical trả `200`, đủ điều kiện index, không có query cá nhân hoá
 - **AND** giờ mở cửa, giá, vận chuyển và cam kết nếu được nêu phải khớp nguồn public đã được xác nhận; mục chưa rõ bị lược bỏ thay vì suy đoán
+
+### Requirement: Lighter service canonical matches the final public URL
+Trang dịch vụ bật lửa SHALL khai báo canonical là URL public cuối cùng không có dấu gạch chéo, nhất quán với breadcrumb, liên kết nội bộ và sitemap liên quan; các URL hiện hữu SHALL tiếp tục hoạt động theo hành vi chuyển hướng đã xác minh.
+
+#### Scenario: Crawler follows the lighter service URL
+- **WHEN** crawler truy cập `/services/ca-nhan-hoa/skin-bat-lua-customize/` hoặc URL không có dấu gạch chéo
+- **THEN** URL cuối là `https://inutdesign.com/services/ca-nhan-hoa/skin-bat-lua-customize`, trả 200 và tự khai báo canonical đó
+- **AND** sitemap, breadcrumb và các liên kết discovery liên quan trỏ đến cùng URL cuối; CTA vẫn dẫn đến đích đúng chức năng

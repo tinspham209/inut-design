@@ -1,6 +1,6 @@
 ---
 slug: cach-chon-thiet-ke-in-bat-lua-cricket
-title: Cách Chọn Thiết Kế Và Bề Mặt Khi In Bật Lửa Cricket
+title: "Cách Chọn Thiết Kế Và Bề Mặt Khi In Bật Lửa Cricket"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -40,7 +40,7 @@ Thông tin dịch vụ cho biết có thể gửi logo hoặc ý tưởng để 
 
 Chuẩn bị: artwork hoặc logo, lựa chọn phôi tiêu chuẩn/mini, kiểu bề mặt dự kiến, số lượng, mục đích sử dụng và ngày cần nhận. Nếu chưa chắc loại hoàn thiện nào phù hợp, hãy mô tả phong cách mong muốn và hỏi về mẫu thực tế.
 
-Trang dịch vụ giới thiệu thời gian hoàn thiện tham khảo trong 24h với đơn tiêu chuẩn, còn báo giá và tiến độ cụ thể phụ thuộc vào phôi, số lượng và yêu cầu thiết kế, nên hãy trao đổi theo đơn cụ thể.
+Hãy trao đổi và xác nhận báo giá cùng tiến độ theo phôi, số lượng và yêu cầu thiết kế của từng đơn.
 
 Xem [dịch vụ in bật lửa Cricket custom tại INUT Design](/services/ca-nhan-hoa/skin-bat-lua-customize) để tham khảo các lựa chọn và gửi yêu cầu.
 

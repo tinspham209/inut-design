@@ -28,7 +28,7 @@ Sticker Magnet và Acrylic Magnet đều có thể gắn trên bề mặt kim lo
 | Dùng phù hợp      | Ghi chú, nhận diện trên thiết bị kim loại, magnet linh hoạt | Merchandise, quà lưu niệm hoặc sản phẩm trưng bày |
 | Điều cần làm rõ   | Bề mặt có từ tính và hình dáng mong muốn                    | Artwork, hình cắt và cách thể hiện mặt in         |
 
-Không có lựa chọn nào phù hợp với mọi tình huống. Nếu mục tiêu là một vật phẩm gọn để thay đổi vị trí, hãy bắt đầu bằng Sticker Magnet. Nếu cần bề mặt mica làm điểm nhấn cho artwork hoặc quà lưu niệm, cân nhắc Acrylic Magnet.
+Không có lựa chọn nào phù hợp với mọi tình huống. Nếu mục tiêu là một vật phẩm gọn để thay đổi vị trí, hãy bắt đầu bằng Sticker Magnet. Nếu cần bề mặt mica làm điểm nhấn cho artwork hoặc quà lưu niệm, cân nhắc [Acrylic Magnet mặt mica](/services/an-pham-luu-niem/acrylic-magnet).
 
 ## Hãy kiểm tra bề mặt trước
 
@@ -43,6 +43,8 @@ Cả hai loại đều cần bề mặt kim loại có khả năng hút nam châ
 Khi gửi yêu cầu, nói rõ sản phẩm sẽ đặt ở đâu, mục đích sử dụng, kích thước dự kiến và số lượng. Việc này giúp phân biệt ngay bạn cần nam châm dẻo hay nam châm mặt mica.
 
 Nếu bạn cần dạng nam châm dẻo để đặt linh hoạt trên kim loại, xem [dịch vụ Sticker Magnet in theo yêu cầu của INUT Design](/services/sticker/sticker-magnet) để được tư vấn quy cách.
+
+- [https://inutdesign.com/services/sticker/sticker-magnet](/services/sticker/sticker-magnet)
 
 ## Kết luận
 
