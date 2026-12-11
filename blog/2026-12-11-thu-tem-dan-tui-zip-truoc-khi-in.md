@@ -6,6 +6,7 @@ author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
 author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
+ogImage: https://inutdesign.com/branding/og-image/root.jpg
 tags: [decal nhan mac, tem dan tui zip, duyet mau in]
 date: '2026-12-11T08:00:00.000Z'
 ---
