@@ -37,6 +37,14 @@ Một mặt có artwork, mặt kia có tên, thông điệp hoặc thông tin s�
 
 Trang sản phẩm INUT giới thiệu móc khóa mica trong, in UV hai mặt và cắt laser theo hình. Khi gửi file, hãy hỏi cách thể hiện hai mặt trong bản duyệt và kiểm tra hướng của chữ/hình trước khi xác nhận.
 
+## Tự kiểm hai mặt trong bản xem trước 2D
+
+Với mẫu mica trong, mở [công cụ thiết kế móc khóa mica](/builder/keychain), tải ảnh mặt trước và chọn **2D**. Ở phần **Mặt sau**, chọn **In hai mặt** nếu muốn dùng lại ảnh mặt trước hoặc **Ảnh riêng** nếu mặt kia có nội dung khác. Ví dụ, một mặt là hình mèo, mặt còn lại là biệt danh “Miu”; hai ảnh có thể dùng chung đường bao nhưng không cần cùng cách đặt chữ.
+
+Chuyển lần lượt giữa **Mặt trước** và **Mặt sau**. Kiểm tra chữ có đọc đúng chiều không, chi tiết quan trọng có nằm sát lỗ khoen hoặc đường cắt không, rồi ghi lại mặt nào cần sửa. Khi chọn cắt theo viền ảnh, nền trắng hoặc đen trơn có thể dùng để công cụ nhận viền; với nền phức tạp, nên chuẩn bị PNG nền trong trước khi tải lên. Nhận viền và tách nền tự động là hai việc khác nhau.
+
+Bản 2D giúp chốt bố cục; không dùng để duyệt màu in hoặc độ bền chỗ gắn khoen. Trước khi xác nhận sản xuất, gửi xưởng hai mặt đã chọn và đánh dấu vùng cần trong suốt, vùng cần lót trắng hoặc nét cắt quá mảnh để xưởng kiểm. Xem thêm [quy trình chuẩn bị file và duyệt in](/blog/chuan-bi-file-in-va-quy-trinh-duyet-in-tai-inut-design).
+
 ## Cách duyệt bộ nhiều mẫu
 
 Nếu làm nhiều mẫu, tạo một bảng đối chiếu gồm tên thiết kế, file mặt trước, file mặt sau, kích thước và số lượng. Mở bản xem trước ở tỷ lệ thành phẩm để kiểm tra cả chi tiết hình ảnh lẫn nội dung chữ. Ghi lại điểm cần sửa theo từng mã mẫu thay vì mô tả chung như “sửa mặt sau”.
