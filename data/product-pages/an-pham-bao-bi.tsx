@@ -55,7 +55,7 @@ export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 	hero: {
 		title: "Decal Nhãn Mác",
 		description:
-			"Bao bì không có nhãn là sản phẩm chưa hoàn chỉnh. Nhãn mác in đẹp — đúng màu thương hiệu, bám chắc trên mọi bề mặt, chống nước và không bong tróc khi vận chuyển.",
+			"In nhãn theo thiết kế cho chai, lọ và hộp. Cho INUT biết chất liệu bao bì, điều kiện lúc dán và cách bảo quản để được tư vấn loại nhãn phù hợp.",
 		image: `/services/an-pham-bao-bi/thumbnail/decal-nhan-mac.avif`,
 		chips: ["Cắt theo hình tự do", "Chống nước & bền dính", "Đặt từ 50 cái"],
 		secondaryCtaLabel: "Xem portfolio",
@@ -100,7 +100,7 @@ export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 			{
 				title: "Chống nước & bền dính",
 				description:
-					"Keo và chất liệu chuyên dụng theo bề mặt dán — bám chắc dù tiếp xúc nước, nhiệt hay va đập khi vận chuyển.",
+					"Nhãn chịu ẩm sau khi dán không đồng nghĩa với nhãn dán được lên bề mặt đang ướt. Nên thử độ bám trên bao bì thật trong điều kiện sử dụng.",
 				icon: <WaterDropIcon fontSize="small" />,
 			},
 			{
@@ -179,7 +179,7 @@ export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 				{
 					title: "Thực phẩm & Đồ uống",
 					description:
-						"Nhãn chai, lọ, hộp — chịu ẩm, chịu lạnh, đạt yêu cầu ghi nhãn hàng hóa thực phẩm.",
+						"Với đồ uống lạnh, cho INUT biết bạn dán khi chai còn khô rồi mới làm lạnh, hay dán khi chai đã lạnh và đọng sương. Nếu chai đã đọng sương, hãy báo trước để kiểm tra loại keo phù hợp với lúc dán.",
 					icon: <Inventory2Icon fontSize="small" />,
 				},
 				{
