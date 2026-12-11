@@ -1,18 +1,10 @@
 Affect: <!-- Briefly describe what changed or which area is affected. -->
 
-Impact: <!-- Briefly describe the effect on users, workflows, or the codebase. -->
+Before merge: <!-- [nothing, or the action] -->
 
 ### Screenshot
 
-<!-- Keep this section only if the PR affects the UI. Use the same route, state, and viewport for both screenshots. -->
-
-**Before**
-
-<!-- Add the before screenshot. If it is unavailable, explain why. -->
-
-**After**
-
-<!-- Add the after screenshot. If it is unavailable, explain why. -->
+<!-- Keep this section only if the PR affects the UI. Use the same route, state, and viewport for both screenshots before/after, or a flow strip for a journey -->
 
 ### Cause
 
@@ -26,6 +18,13 @@ Impact: <!-- Briefly describe the effect on users, workflows, or the codebase. -
 
 - [ ] <!-- List the checks and evidence. Check off only checks that were run and passed. Note any checks you could not run. -->
 
-### Additional Notes
+<!-- Optional: "### Solution" (Built: A — why. Not built: B — why.), "### Open questions" (question — default you built),
+"Known, not fixed here:" (a known issue and where it is tracked).-->
 
-- <!-- Add relevant notes if needed; otherwise remove this section. -->
+<!-- Optional: "### Additional Notes" Add relevant notes if needed; otherwise remove this section. -->
+
+<details><summary>Details</summary>
+
+<!-- Test output, files, migration steps, extra screenshots. Delete this block if empty. -->
+
+</details>
