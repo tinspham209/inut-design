@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "f292659545745b981b2b1375449aac25f314d8ce64d3662774a5764764310d2c",
-  "generatedAt": "2026-12-11T06:51:23.383Z",
-  "sourceCommit": "139bab8f7a220b9748c0dd7bca1b20efb9aaa2df",
-  "documentCount": 681,
-  "documentsHash": "f292659545745b981b2b1375449aac25f314d8ce64d3662774a5764764310d2c",
+  "version": "a14e8daafd85ed8c04f4b0d1956e0a05c1d7eaa0510ba3dd7e4bfd176f75462c",
+  "generatedAt": "2026-12-11T08:06:59.960Z",
+  "sourceCommit": "e95bdd3a3d620cc319cff799c71079b2f4745b23",
+  "documentCount": 682,
+  "documentsHash": "a14e8daafd85ed8c04f4b0d1956e0a05c1d7eaa0510ba3dd7e4bfd176f75462c",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1864,6 +1864,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "662e1f2b767ef83c2e122982cec9bafdfc27a98b323c054b7c5f223d2538f41d",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:thu-tem-dan-tui-zip-truoc-khi-in",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Thử Tem Dán Túi Zip Đầy Hàng Trước Khi In Số Lượng",
+      "url": "/blog/thu-tem-dan-tui-zip-truoc-khi-in",
+      "summary": "\nCó những mẫu tem nhìn phẳng khi túi zip còn rỗng, nhưng lại nhăn hoặc bật góc khi túi đã đầy. Trước khi đặt in cả lô, hãy thử trên đúng túi sẽ dùng, tách riêng hai câu hỏi: tem có nằm đúng chỗ không, và lớp keo có hợp với mặt ngoài của túi không?\n\n",
+      "keywords": "thu tem dan tui zip day hang truoc khi in so luong blog thu-tem-dan-tui-zip-truoc-khi-in co nhung mau tem nhin phang khi tui zip con rong, nhung lai nhan hoac bat goc khi tui da day. truoc khi dat in ca lo, hay thu tren dung tui se dung, tach rieng hai cau hoi: tem co nam dung cho khong, va lop keo co hop voi mat ngoai cua tui khong? co nhung mau tem nhin phang khi tui zip con rong, nhung lai nhan hoac bat goc khi tui da day. truoc khi dat in ca lo, hay thu tren dung tui se dung, tach rieng hai cau hoi: tem co nam dung cho khong, va lop keo co hop voi mat ngoai cua tui khong? do tui khi da dong dung luong hang do dung luong san pham vao tui, dong khoa roi dat tui nhu luc len ke hoac dong thung. quan sat phan phong o giua, duong han hai ben va nep gap day. uom mot mieng giay cat dung co nhan de xem ten hang co con nam tron tren mat truoc hay bi cuon sang canh tui. mieng giay giup chon co va vi tri; no khong dung de ket luan ve do bam. vi du minh hoa: tui dung tra khi dong hang con mot vung dan phang rong 72 mm. hai nhan thu deu cao 45 mm, nhung rong 60 mm va 75 mm. mau 75 mm vuot vung phang, con mau 60 mm la ung vien de uom tiep. ban van can kiem chieu cao, chua khoang quanh duong han va xem chu co du de doc. cac so do tren chi minh hoa cach chon, khong phai kich thuoc chuan. dan thu hai vi tri truoc khi doi keo dung hai tui cung lo, cung luong hang va cung mot mau nhan. dan mot mau o vung phang, mau kia gan vi tri ban dang phan van. giu thao tac dan va thoi gian cho nhu nhau theo huong dan cua vat lieu. sau do cam, xep hoac dong mo tui nhu khi su dung that. chi mau gan nep gap bi nhan hoac bat goc: thu doi nhan vao vung phang hoac giam co truoc. so sanh nay goi y van de o vi tri, chua du de ket luan keo tot hay kem. ca mau o vung phang cung bong hoac truot: ghi lai dieu kien luc dan va hoi xuong ve lop keo phu hop voi mat ngoai tui. khi thu lua chon keo khac, giu nguyen tui, vi tri va co tem de de so sanh. tui trong khong nhat thiet la cung mot loai nhua. hai tui giong nhau ve ve ngoai co the co lop mang khac nhau. chang han, 3m xep pe va pp vao nhom be mat kho dan hon ; do la ly do nen gui mau tui hoac thong so lop ngoai neu nha cung cap co. dung chon keo chi theo ten “tui zip” hoac nhan “chong nuoc”. gui ket qua thu cung yeu cau in ghi ngan gon: loai tui hoac ma mau, luong hang, co tem, vi tri dan va ket qua sau khi cam hoac xep tui. mot anh mat truoc cua tui da dong hang va mot anh can goc bi bong giup xuong nhin thay dung van de. neu chua co mau nhan that, gui kich thuoc vung phang va anh tui de trao doi truoc, thay vi coi ban in giay la da duyet do bam. neu con phan van giua giay, nhua va cac kieu hoan thien, xem cach chon decal nhan theo be mat bao bi . khi da co tui mau, gui anh va ket qua thu qua dich vu in decal nhan mac cua inut design de trao doi truoc khi chot vat lieu. https://inutdesign.com/services/an-pham-bao-bi/decal-nhan-mac thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "b81d0527f701c8663558094647d798e0aedf5f026ebed55be5a549510e69fcc6",
       "sourcePrecedence": 20
     },
     {
