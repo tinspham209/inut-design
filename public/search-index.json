@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "5317828c0b1894938dcb305f43e7bed2b026a4ce2690bb15afa4dea33dea10a8",
-  "generatedAt": "2026-12-11T12:10:30.574Z",
-  "sourceCommit": "d13cbc3b8b4b46f7b96496ac24798a15fcfb6420",
-  "documentCount": 681,
-  "documentsHash": "5317828c0b1894938dcb305f43e7bed2b026a4ce2690bb15afa4dea33dea10a8",
+  "version": "33840aceed596a70cf23eabd48cf564563084bb150c2c12647d3fc5dd37a186a",
+  "generatedAt": "2026-12-12T03:11:43.511Z",
+  "sourceCommit": "a1f491a9b353322487b98a77c49dc82b5018d964",
+  "documentCount": 682,
+  "documentsHash": "33840aceed596a70cf23eabd48cf564563084bb150c2c12647d3fc5dd37a186a",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1578,6 +1578,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "332aea9af5c2ff152df2204216c5bb82ef6e43d70fce82791bcc5cc6661cc363",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-binh-nuoc-co-rua-may-duoc-khong",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Bình Nước Có Rửa Máy Được Không? Hai Việc Cần Kiểm Trước Khi In",
+      "url": "/blog/sticker-dan-binh-nuoc-co-rua-may-duoc-khong",
+      "summary": "\nSticker dán bình nước chịu được nước bắn không đồng nghĩa với việc đem cả bình đi rửa máy. Trước khi đặt in tên cho bình cá nhân hoặc một lô quà tặng, cần kiểm hai việc riêng: hãng có cho rửa máy đúng bộ phận bạn định dán không, và cấu hình sticker đã được xác nhận cho cách rửa đó chưa?\n\n",
+      "keywords": "sticker dan binh nuoc co rua may duoc khong? hai viec can kiem truoc khi in blog sticker-dan-binh-nuoc-co-rua-may-duoc-khong sticker dan binh nuoc chiu duoc nuoc ban khong dong nghia voi viec dem ca binh di rua may. truoc khi dat in ten cho binh ca nhan hoac mot lo qua tang, can kiem hai viec rieng: hang co cho rua may dung bo phan ban dinh dan khong, va cau hinh sticker da duoc xac nhan cho cach rua do chua? sticker dan binh nuoc chiu duoc nuoc ban khong dong nghia voi viec dem ca binh di rua may. truoc khi dat in ten cho binh ca nhan hoac mot lo qua tang, can kiem hai viec rieng: hang co cho rua may dung bo phan ban dinh dan khong, va cau hinh sticker da duoc xac nhan cho cach rua do chua? xem huong dan cua than binh, dung suy tu phan nap tim ten hoac ma binh roi mo huong dan cham soc cua hang. doc ky phan than, nap, ong hut neu chung co huong dan rieng. vi du, huong dan cham soc binh underlatta cua ikea ghi chi rua bang tay, trong khi huong dan undersoka cua ikea cho phep ve sinh mau binh do bang may. day la hai mau cu the, khong phai quy tac chung cho binh giu nhiet. neu hang khong cho rua may dung phan dinh dan, hay giu cach ve sinh hang quy dinh. neu hang cho phep, do moi la xac nhan ve binh, chua noi gi ve sticker dan them. hoi xuong ve dung sticker va cach rua thuc te may rua chen khong chi lam uot nhan: sticker con tiep xuc voi nhiet, chat tay va tia nuoc trong mot chu trinh. cung duoc mo ta la decal nhua co can mang, nhung dieu kien su dung co the khac nhau. chang han, sticksy huong dan rua tay voi sticker cua ho du co lop can bao ve. khong lay huong dan cua mot hang sticker de suy cho mau khac. khi gui yeu cau in, cho xuong biet: binh va vi tri dan: mau binh, anh than ngoai, vi tri phang hay cong, be mat nhan hay nham. cach ve sinh: rua tay hay may, phan nao di vao may; neu rua may, gui chuong trinh thuong dung va gioi han hang binh neu. dieu can xac nhan: decal, keo va lop can cua dung mau co phu hop voi cach rua do khong. neu chua xac nhan duoc, dung ghi “rua may duoc” len bao bi qua tang. neu can chon decal theo mau va be mat binh, xem bai so sanh bon chat lieu sticker . neu chua biet dan o dau, xem cach can va miet sticker diecut . thu tren mot binh truoc khi dat ca lo vi du, ban chuan bi mot lo binh co sticker ten va huong dan cua than binh chi cho rua tay. chon mot binh dung mau, dan sticker thu o than ngoai, tranh mieng binh va cho tiep xuc do uong. hoi xuong khi nao co the bat dau kiem sau khi dan. chup hinh mep tem truoc khi rua, ve sinh dung huong dan cua binh, de kho roi xem tem co nhac goc, phong hoac doi mau hay khong. ghi ket qua cung loai binh va mau tem. mot lan kiem giup phat hien loi som, khong chung minh tem chiu duoc moi che do hoac ben sau nhieu lan rua. neu rua may la yeu cau bat buoc, chi chon cach do khi ca huong dan cua binh va quy cach sticker deu cho phep; neu chua ro, trao doi truoc khi duyet don. ban co the gui anh binh, vi tri dan va cach ve sinh du kien khi trao doi ve sticker diecut voi inut design . https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "073fa7235fa05f9b1d97844b5f2c530af245f2d3095e76cb252bac1e91c66fcc",
       "sourcePrecedence": 20
     },
     {
