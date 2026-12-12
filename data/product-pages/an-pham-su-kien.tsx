@@ -869,13 +869,13 @@ export const SU_KIEN_TRON_GOI_DATA: ProductPageData = {
 		title: "Dịch Vụ Sự Kiện Trọn Gói tại Đà Nẵng – Chuyên Nghiệp, Đồng Bộ | INUT Design",
 		description:
 			"Dịch vụ sự kiện trọn gói tại Đà Nẵng: thiết kế, in ấn, thi công và set up đồng bộ. Phù hợp khai trương, hội nghị, workshop, activation. Báo giá nhanh trong 15 phút.",
-		url: "https://inutdesign.com/services/an-pham-su-kien/su-kien-tron-goi",
+		url: "https://inutdesign.com/services/an-pham-su-kien/su-kien-tron-goi-da-nang",
 		thumbnailUrl: "/services/an-pham-su-kien/thumbnail/su-kien-tron-goi.avif",
 		breadcrumbs: [
 			{ name: "Trang chủ", item: "/" },
 			{ name: "Dịch vụ", item: "/services" },
 			{ name: "Ấn phẩm sự kiện", item: "/services/an-pham-su-kien" },
-			{ name: "Sự Kiện Trọn Gói", item: "/services/an-pham-su-kien/su-kien-tron-goi" },
+			{ name: "Sự Kiện Trọn Gói", item: "/services/an-pham-su-kien/su-kien-tron-goi-da-nang" },
 		],
 		productStructuredData: {
 			"@context": "https://schema.org",
