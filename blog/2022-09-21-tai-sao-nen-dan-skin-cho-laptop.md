@@ -1,6 +1,6 @@
 ---
 slug: tai-sao-nen-dan-skin-cho-laptop
-title: Có nên dán decal laptop? Những lưu ý cần biết trước khi tân trang laptop với decal
+title: "Có nên dán decal laptop? Những lưu ý cần biết trước khi tân trang laptop với decal"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -29,6 +29,14 @@ Nguy cơ bị xước máy trong quá trình dán
 ### Nguy cơ hỏng màn hình, linh kiện
 Để dán decal được vào trọn vẹn mọi ngóc ngách vỏ máy laptop, chúng ta sẽ phải dùng nhiều dụng cụ và quá trình dán có thể vô tình cắm vào các bộ phận khác của máy. Việc hư máy sau khi dán decal không thường xuyên xảy ra nhưng không phải là không thể.
 
+### Khi MacBook có phụ kiện ở mặt trong, nên tháo gì trước khi gập?
+
+Skin dán ở mặt lưng nằm bên ngoài nắp máy. Miếng che webcam, tấm phủ phím và miếng che vùng kê tay lại nằm giữa màn hình và thân máy khi gập. Hai vị trí này cần được xem xét riêng. Nếu bạn chỉ muốn đổi họa tiết mặt ngoài, hãy chọn phần lưng thay vì mặc định đặt cả phần trong máy.
+
+Theo [hướng dẫn của Apple](https://support.apple.com/en-asia/102051), khoảng hở giữa màn hình và thân máy rất nhỏ. Apple khuyên tháo miếng che webcam, tấm phủ bàn phím và miếng che kê tay trước khi đóng màn hình. Nếu đang dùng một tấm phủ phím rời, hãy lấy tấm đó ra rồi mới gập. Không thử ép nắp xuống để xem phụ kiện có vừa hay không.
+
+Nếu đang cân nhắc dán phần kê tay, hãy xem đúng vị trí miếng dán trên model của bạn trước khi chọn. Một bài hướng dẫn về tấm phủ phím không chứng minh miếng dán kê tay cụ thể tương thích với máy của bạn. Khi chưa chắc phần dán bên trong có phù hợp, giữ mặt trong nguyên bản là lựa chọn đơn giản.
+
 ### Ảnh hưởng tới loa và bộ phận tản nhiệt
 Bao giờ ở laptop cũng có phần lỗ hở của loa âm thanh và bộ phận tản nhiệt. Nhưng vì các lỗ hở này quá nhỏ nên người dán mà không kỹ tính thì sẽ dán decal bịt cả vào đó. Ngay cả toàn bộ vỏ máy cũng cần được “thông thoáng” để tản nhiệt trong quá trình sử dụng. Dán decal laptop vào có thể làm máy nóng hơn.
 
@@ -48,11 +56,11 @@ https://cdn.hubs.vn/pv-blog/2020/05/dan-decal-laptop-phong-vu-1.jpg
 
 Dù thế nào thì dán decal laptop cũng có cả mặt lợi lẫn hại. Nhưng một khi đã lựa chọn cẩn thận và thật sự hiểu chiếc máy của mình, bạn hãy cứ tự tin đem laptop thân yêu đi tân trang. Hãy tạo ra một chiếc laptop mang đậm dấu ấn cá nhân của riêng mình theo cách mà bạn muốn!
 
-Tham khảo những mẫu có sẵn tại đây nha:
-- Skin laptop: [https://inutdesign.com/products](/products)
-- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
+Nếu chỉ muốn đổi họa tiết mặt ngoài, xem [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop) và chọn phần lưng phù hợp với máy.
 
-Liên hệ shop để được tư vấn chi tiết hơn :
+- [https://inutdesign.com/creativa/skin-laptop](/creativa/skin-laptop)
+
+### Thông Tin Liên Hệ
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
 - Facebook : [facebook.com/inutdesign](https://www.facebook.com/inutdesign)
 - Địa chỉ : [K574/5 Ông Ích Khiêm, Đà Nẵng, Việt Nam](https://maps.app.goo.gl/dAdKSbnBEvarx6LK8)
