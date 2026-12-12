@@ -1,6 +1,6 @@
 ---
 slug: in-poster-decal-chuan-bi-file-va-dat-hang
-title: In Poster Decal Cần Chuẩn Bị File Và Thông Tin Đặt Hàng Gì
+title: "In Poster Decal Cần Chuẩn Bị File Và Thông Tin Đặt Hàng Gì"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -44,6 +44,18 @@ Trang sản phẩm ghi nhận nhận in từ **1 tấm**, thời gian hoàn thi�
 ## Duyệt file trước khi in
 
 Trước khi xác nhận, đối chiếu kích thước, nội dung, chính tả, chất liệu và hướng hiển thị. Với decal trong, trao đổi về màu nền và cách thiết kế sẽ nhìn trên kính; với decal bồi Formex, kiểm tra hình dạng và kích thước tấm. Lưu lại đúng phiên bản cuối cùng để tránh nhầm file.
+
+### Decal dán mặt trong kính nhưng đọc từ ngoài: ghi gì khi gửi file?
+
+Khi đặt in logo hoặc giờ mở cửa, hãy ghi riêng **mặt dán** và **phía người đọc**. “Dán lên cửa kính” chưa đủ: miếng decal có thể nằm ngoài cửa hoặc nằm bên trong, trong khi khách vẫn cần đọc từ vỉa hè.
+
+- **Dán ngoài, đọc từ ngoài:** Ghi rõ hai ý này để bản duyệt thể hiện chữ theo chiều đọc thông thường.
+- **Dán trong, đọc từ ngoài:** Người đọc nhìn xuyên qua kính. Xưởng cần xác nhận loại decal, phía keo và cách xử lý chiều in cho phương án đó. Gửi file gốc đúng chiều đọc, đừng tự lật chữ nếu chưa thống nhất ai sẽ xử lý.
+- **Cần đọc ở cả hai phía:** Nêu rõ yêu cầu ngay từ đầu. Một thiết kế đọc đúng từ một phía không mặc định đọc đúng từ phía còn lại.
+
+Ví dụ, ghi trên brief: “Dán mặt trong cửa kính; khách ngoài đường đọc đúng chữ OPEN và giờ 08:00–21:00; giữ trong suốt phần nền quanh chữ.” Gửi kèm ảnh cửa chụp từ ngoài. Nếu chữ khó nhìn trên nền phía sau, đánh dấu riêng phần cần nổi để xưởng tư vấn có cần lót trắng không.
+
+Khi duyệt, yêu cầu bản xem trước ghi rõ “nhìn từ ngoài”. Đọc thử chữ, số và kiểm chiều mũi tên nếu có. Nếu nền sáng hoặc phản chiếu mạnh, xem mẫu trên đúng ô kính trước khi chốt cả lô.
 
 Tham khảo [dịch vụ in Poster decal của INUT Design](/services/an-pham-su-kien/poster-decal) để gửi file và yêu cầu báo giá.
 
