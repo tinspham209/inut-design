@@ -17,7 +17,7 @@ Sticker dán bình nước chịu được nước bắn không đồng nghĩa v
 
 ## Xem hướng dẫn của thân bình, đừng suy từ phần nắp
 
-Tìm tên hoặc mã bình rồi mở hướng dẫn chăm sóc của hãng. Đọc kỹ phần thân, nắp, ống hút nếu chúng có hướng dẫn riêng. Ví dụ, [hướng dẫn Insulated Eco Bottle của Tupperware](https://appng.tupperware.eu/service/appng/tupperware-products/rest/manuals/20680/User%20manual%20Insulated%20Eco%20Bottle%20Global.pdf#page=34) yêu cầu rửa thân bình bằng tay, trong khi [hướng dẫn UNDERSÖKA của IKEA](https://www.ikea.com/ph/en/manuals/undersoeka-insulated-steel-flask-black__AA-2176455-2-2.pdf#page=15) cho phép vệ sinh mẫu bình đó bằng máy. Đây là hai mẫu cụ thể, không phải quy tắc chung cho bình giữ nhiệt.
+Tìm tên hoặc mã bình rồi mở hướng dẫn chăm sóc của hãng. Đọc kỹ phần thân, nắp, ống hút nếu chúng có hướng dẫn riêng. Ví dụ, [hướng dẫn chăm sóc bình UNDERLÄTTA của IKEA](https://www.ikea.com/lt/en/p/underlaetta-vacuum-flask-black-30360232/) ghi chỉ rửa bằng tay, trong khi [hướng dẫn UNDERSÖKA của IKEA](https://www.ikea.com/ph/en/manuals/undersoeka-insulated-steel-flask-black__AA-2176455-2-2.pdf#page=15) cho phép vệ sinh mẫu bình đó bằng máy. Đây là hai mẫu cụ thể, không phải quy tắc chung cho bình giữ nhiệt.
 
 Nếu hãng không cho rửa máy đúng phần định dán, hãy giữ cách vệ sinh hãng quy định. Nếu hãng cho phép, đó mới là xác nhận về bình, chưa nói gì về sticker dán thêm.
 
