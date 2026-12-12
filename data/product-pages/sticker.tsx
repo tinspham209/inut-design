@@ -46,6 +46,10 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	},
 	guides: [
 		{
+			label: "Sticker có chữ nhỏ: chọn decal nhựa sữa hay hologram?",
+			href: "/blog/so-sanh-4-chat-lieu-sticker-theo-be-mat-dan",
+		},
+		{
 			label: "Sticker Diecut và Kisscut khác nhau như thế nào?",
 			href: "/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut",
 		},
