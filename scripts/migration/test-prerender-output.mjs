@@ -17,9 +17,31 @@ try {
   save(path.join(root, 'artifacts/migration/runtime/current-slugs.json'), { paths: [], validation: { status: 'pass' } });
   save(path.join(cache, 'index.json'), { [id]: { kind: 'pages' } });
   const next = { buildId, page: '/', props: { pageProps: {} } };
-  const data = { html: `<script id="__NEXT_DATA__">${JSON.stringify(next)}</script>`, pageData: next.props };
+  const html = (head) => `<html><head>${head}</head><body><script id="__NEXT_DATA__">${JSON.stringify(next)}</script></body></html>`;
+  const data = { html: html('<meta name="robots" content="index,follow">'), pageData: next.props };
   save(path.join(cache, `${id}.pages`), data);
   if (checkPrerenderOutput(root) !== 1) throw new Error('Valid fixture failed');
+  for (const head of [
+    '<meta name="robots" content="noindex,nofollow">',
+    "<META CONTENT='follow, NOINDEX' NAME='GoogleBot'>",
+    '<meta name=robots content=none>',
+    '<meta name="robots" content="index,follow"><meta name="robots" content="noindex">',
+  ]) {
+    save(path.join(cache, `${id}.pages`), { ...data, html: html(head) });
+    let rejected = false;
+    try { checkPrerenderOutput(root); } catch (error) { rejected = /Non-indexable public prerender/.test(error.message); }
+    if (!rejected) throw new Error(`Non-indexable HTML fixture was accepted: ${head}`);
+  }
+  for (const head of [
+    '<meta name="robots" content="index,follow">',
+    '<meta name="robots" content="nosnippet,nofollow">',
+    '<meta name="otherbot" content="noindex">',
+    `<!-- <meta name="robots" content="noindex"> --><script>const example = '<meta name="robots" content="noindex">';</script>`,
+  ]) {
+    save(path.join(cache, `${id}.pages`), { ...data, html: html(head) });
+    if (checkPrerenderOutput(root) !== 1) throw new Error(`Indexable HTML fixture failed: ${head}`);
+  }
+  save(path.join(cache, `${id}.pages`), data);
   manifest.routes[0].route = '/checkout/lighters';
   save(path.join(root, 'dist/server/vinext-prerender.json'), manifest);
   let rejected = false;

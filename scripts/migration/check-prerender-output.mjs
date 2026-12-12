@@ -3,6 +3,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const forbidden = /^\/(?:api|builder|cart|checkout|order-tracking|search)(?:\/|$)|^\/contact\/form(?:\/|$)|^\/creativa\/(?:cart|checkout|order-tracking)(?:\/|$)/;
+// Public prerender entries must not freeze an unavailable/noindex fallback into
+// the static cache while their URLs are still advertised by the sitemap.
+function assertIndexableHead(html, page, file) {
+  const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1];
+  if (head === undefined) throw new Error(`Missing HTML head for ${page} in ${file}`);
+  const markup = head.replace(/<!--[\s\S]*?-->|<(script|style|title)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  for (const tag of markup.matchAll(/<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)) {
+    const attrs = new Map([...tag[0].matchAll(/([^\s=/"'<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)]
+      .map(([, name, double, single, bare]) => [name.toLowerCase(), (double ?? single ?? bare).toLowerCase().trim()]));
+    if (!['robots', 'googlebot'].includes(attrs.get('name'))) continue;
+    if ((attrs.get('content') ?? '').split(/[\s,]+/).some((directive) => directive === 'noindex' || directive === 'none')) {
+      throw new Error(`Non-indexable public prerender: ${page} in ${file} (${attrs.get('name')}: ${attrs.get('content')})`);
+    }
+  }
+}
+
 export function checkPrerenderOutput(root) {
   const inventory = JSON.parse(readFileSync(path.join(root, 'scripts/migration/prerender-route-inventory.json'), 'utf8'));
   const allowed = new Set(inventory.publicPages.map((file) => {
@@ -37,6 +53,7 @@ export function checkPrerenderOutput(root) {
     if (!match) throw new Error(`Missing Next data in ${file}`);
     const next = JSON.parse(match[1]);
     if (typeof next.page !== 'string' || !allowed.has(next.page) || forbidden.test(next.page) || next.buildId !== manifest.buildId) throw new Error(`Prohibited or invalid HTML page in ${file}`);
+    assertIndexableHead(data.html, next.page, file);
     if (JSON.stringify(next.props) !== JSON.stringify(data.pageData)) throw new Error(`HTML and navigation data differ in ${file}`);
   }
   files.delete('index.json');
