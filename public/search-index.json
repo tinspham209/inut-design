@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "3080953ed74392ef93df504fcc32bca618de310be36633a585c9860d23398bab",
-  "generatedAt": "2026-12-12T16:39:24.469Z",
-  "sourceCommit": "7d13ef4c1e05dcdb274ed476644a7ce261488217",
-  "documentCount": 682,
-  "documentsHash": "3080953ed74392ef93df504fcc32bca618de310be36633a585c9860d23398bab",
+  "version": "5ecbc588f509c1773c061c002b084a6323d4593d23325ffa4ae9bedb823f0cb7",
+  "generatedAt": "2026-12-13T03:09:21.414Z",
+  "sourceCommit": "b7b9bbe8a53e0f33a4620fbc4a3abafa222db314",
+  "documentCount": 683,
+  "documentsHash": "5ecbc588f509c1773c061c002b084a6323d4593d23325ffa4ae9bedb823f0cb7",
   "fieldAllowList": [
     "id",
     "kind",
@@ -512,6 +512,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "a5a2c8b980a78931bc453d573fa27be0bff2e70cdb67aa656c1149e66d314402",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:can-anh-in-sticker-magnet",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Căn Ảnh In Sticker Magnet: Giữ Đủ Người Khi Cắt Khung",
+      "url": "/blog/can-anh-in-sticker-magnet",
+      "summary": "\nẢnh nhóm ngang có thể mất người đứng sát mép khi đưa vào khung nam châm vuông. Trước khi đặt in Sticker Magnet, hãy thử khung trên ảnh gốc để biết nên cắt bớt nền, chừa viền hay đổi sang khung ngang.\n\n",
+      "keywords": "can anh in sticker magnet: giu du nguoi khi cat khung blog can-anh-in-sticker-magnet anh nhom ngang co the mat nguoi dung sat mep khi dua vao khung nam cham vuong. truoc khi dat in sticker magnet, hay thu khung tren anh goc de biet nen cat bot nen, chua vien hay doi sang khung ngang. anh nhom ngang co the mat nguoi dung sat mep khi dua vao khung nam cham vuong. truoc khi dat in sticker magnet, hay thu khung tren anh goc de biet nen cat bot nen, chua vien hay doi sang khung ngang. thu khung truoc khi chot hinh dang mo anh goc trong ung dung chinh anh va chon ty le khung du dinh. neu hai nguoi ngoai cung dung sat mep, thu dich khung sang trai roi sang phai: co vi tri nao van giu duoc ca hai, cung nhung chi tiet quan trong nhu ban tay, ten hay dong chu o goc anh khong? dung chi xem khuon mat o giua. vi du, tu anh ngang 1.200 × 900 px , khung vuong lon nhat lay tu anh goc la 900 × 900 px . neu dat giua, ban se bo khoang 150 px moi ben. dich khung chi chuyen phan bi cat tu ben nay sang ben kia, khong lam khung rong them. day la vi du ve ty le anh, khong phai kich thuoc in hay yeu cau do phan giai cua xuong. ban co the dung cong cu cat anh theo ty le, chang han crop trong photoshop . chon cach giu du chi tiet cat cho anh kin khung: phu hop khi phan bo di chi la nen thua. so lai hai mep truoc khi luu de khong mat nguoi, chu hoac chi tiet nhan dien. doi sang khung ngang: neu nguoi dung trai deu hai ben va ban van muon hinh phu het mat, giu ty le gan voi anh goc truoc, roi trao doi kich thuoc thanh pham. dung keo bep anh ngang de ep vao khung vuong. giu du anh va chua nen: neu bo qua phai dong loat dung khung vuong, dat nguyen anh ngang o giua roi de dai nen tren va duoi. kiem tra khuon mat con du de nhin o kich thuoc mong muon. neu khong, chon anh goc khac chup rong hon quanh chu the de co cho cat. gui anh goc va ghi ro phan khong duoc cat giu lai file goc, gui kem mot ban xem thu co danh dau phan can giu, thay vi chi gui anh da cat. co the ghi: “anh nhom 01, giu du 5 nguoi. neu lam khung vuong thi chon co nen. nho xuong chi ro phan nam trong duong cat tren ban duyet.” neu co nhieu anh, danh ma tung tam de hai ben doi chieu dung ban. o ban duyet, xem lai bo cuc tai kich thuoc du kien va kiem duong cat co sat mat, chu hoac vat the quan trong khong. viec can anh tren dien thoai giup chot bo cuc; kich thuoc, vung an toan va duong cat thuc te can doi chieu voi xuong theo quy trinh chuan bi file va duyet in . neu du dinh gan len tu lanh o nha, kiem tra dung be mat truoc khi dat thay vi gia dinh moi mat tu deu giu nam cham. ban co the gui anh goc, khung mong muon va phan can giu qua dich vu sticker magnet tai inut design de trao doi ban duyet. https://inutdesign.com/services/sticker/sticker-magnet thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9222c36cc531e37cf2b6e0d3b3a6892d1acf488adef73a7c3624d598093577ef",
       "sourcePrecedence": 20
     },
     {
