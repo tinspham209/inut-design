@@ -422,32 +422,28 @@ export const trackPurchase = (
 };
 
 /**
- * Track abandoned checkout (user filled phone + address but didn't submit)
- * @param customerPhone - Customer's phone number for follow-up
- * @param products - Array of products in cart
- * @param deliveryAddress - Optional delivery address
+ * Track abandoned checkout without customer PII or freeform cart details
+ * @param itemCount - Number of distinct line items in cart
  */
-export const trackAbandonedCheckout = (
-	customerPhone: string,
-	products: ProductData[],
-	deliveryAddress?: string
-): void => {
-	gtag("event", "abandoned_checkout", {
-		customer_phone: customerPhone,
-		item_count: products.length,
-		items: products.map((p) => `${p.name} (${p.quantity})`).join(", "),
-		delivery_address: deliveryAddress || "N/A",
-	});
+export const trackAbandonedCheckout = (itemCount: number): void => {
+	const safeItemCount =
+		typeof itemCount === "number" && Number.isFinite(itemCount)
+			? Math.max(0, Math.floor(itemCount))
+			: 0;
 
-	// Track to Umami
-	const umamiProducts: UmamiProductData[] = products.map((p) => ({
-		id: p.id,
-		name: p.name,
-		category: p.category,
-		price: p.price,
-		quantity: p.quantity,
-	}));
-	trackUmamiAbandonedCheckout(customerPhone, umamiProducts, deliveryAddress);
+	try {
+		gtag("event", "abandoned_checkout", {
+			item_count: safeItemCount,
+		});
+	} catch {
+		// Isolate analytics errors so operational notifications are never blocked
+	}
+
+	try {
+		trackUmamiAbandonedCheckout(safeItemCount);
+	} catch {
+		// Isolate analytics errors so operational notifications are never blocked
+	}
 };
 
 // ============================================

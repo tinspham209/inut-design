@@ -150,22 +150,13 @@ const LighterCheckout: NextPageWithLayout = () => {
 			if (!shouldTrack()) return;
 			hasFiredAbandonedRef.current = true;
 
-			const customerPhone = watch("customerPhone");
-			const deliveryAddress = watch("deliveryAddress");
 			const payload = buildAbandonedPayload();
 
-			trackAbandonedCheckout(
-				customerPhone,
-				items.map((item) => ({
-					id: item.productId,
-					name: item.productName,
-					category: "Lighters",
-					variant: item.lighterTypeName,
-					price: item.unitPrice,
-					quantity: item.quantity,
-				})),
-				deliveryAddress
-			);
+			try {
+				trackAbandonedCheckout(items.length);
+			} catch (error) {
+				console.error("Failed to track abandoned checkout analytics:", error);
+			}
 
 			if (source === "beforeunload") {
 				sendNotificationKeepAlive(payload);
