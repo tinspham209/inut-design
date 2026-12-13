@@ -291,18 +291,16 @@ export const trackUmamiTimeOnPage = (pageName: string, seconds: number): void =>
 };
 
 /**
- * Track abandoned checkout (user filled phone + address but didn't submit)
+ * Track abandoned checkout without customer PII or freeform cart details
  */
-export const trackUmamiAbandonedCheckout = (
-	customerPhone: string,
-	items: UmamiProductData[],
-	deliveryAddress?: string
-): void => {
+export const trackUmamiAbandonedCheckout = (itemCount: number): void => {
+	const safeItemCount =
+		typeof itemCount === "number" && Number.isFinite(itemCount)
+			? Math.max(0, Math.floor(itemCount))
+			: 0;
+
 	umami.track("abandoned_checkout", {
-		customerPhone,
-		itemCount: items.length,
-		items: items.map((i) => `${i.name} (${i.quantity})`).join(", "),
-		deliveryAddress: deliveryAddress || "N/A",
+		itemCount: safeItemCount,
 	});
 };
 
