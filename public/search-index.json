@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "5ecbc588f509c1773c061c002b084a6323d4593d23325ffa4ae9bedb823f0cb7",
-  "generatedAt": "2026-12-13T03:09:21.414Z",
-  "sourceCommit": "b7b9bbe8a53e0f33a4620fbc4a3abafa222db314",
-  "documentCount": 683,
-  "documentsHash": "5ecbc588f509c1773c061c002b084a6323d4593d23325ffa4ae9bedb823f0cb7",
+  "version": "a1e7c4d5399e33bb0b2ea3c8234845a0e641047d0803b02fea2341964dd931ac",
+  "generatedAt": "2026-12-13T08:01:21.711Z",
+  "sourceCommit": "26379fd0ae3d0110336689e4785dfb9d9c2fc9fc",
+  "documentCount": 684,
+  "documentsHash": "a1e7c4d5399e33bb0b2ea3c8234845a0e641047d0803b02fea2341964dd931ac",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1019,6 +1019,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "8e97e2da6bfaa0a95036b4fd17670ee37e3c36d3ad8852f5c583848c2843db35",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:kiem-layout-ban-phim-macbook-truoc-khi-dat-skin",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Kiểm Layout Bàn Phím MacBook Trước Khi Đặt Skin Nút Phím",
+      "url": "/blog/kiem-layout-ban-phim-macbook-truoc-khi-dat-skin",
+      "summary": "\nKhi đặt skin dán từng nút phím MacBook, tên máy chưa đủ để xác định hình từng phím. Hãy kiểm phím Return và chụp cả bàn phím thật để xưởng đối chiếu khuôn trước khi bạn chốt thiết kế.\n\n",
+      "keywords": "kiem layout ban phim macbook truoc khi dat skin nut phim blog kiem-layout-ban-phim-macbook-truoc-khi-dat-skin khi dat skin dan tung nut phim macbook, ten may chua du de xac dinh hinh tung phim. hay kiem phim return va chup ca ban phim that de xuong doi chieu khuon truoc khi ban chot thiet ke. khi dat skin dan tung nut phim macbook, ten may chua du de xac dinh hinh tung phim. hay kiem phim return va chup ca ban phim that de xuong doi chieu khuon truoc khi ban chot thiet ke. so hinh phim return tren may that truoc het, ghi ten model, kich thuoc va chip hoac nam neu man hinh thong tin may hien thi. neu chua biet xem o dau, dung huong dan tim model macbook . sau do nhin truc tiep vao ban phim, ke ca khi nguoi ban da ghi la may my hay may nhat. tim phim return o ben phai vung chu va so duong vien cua phim voi ba hinh nhan dien ansi, iso va japanese cua apple . neu chi thay return nam ngang hay cao ma chua biet khop hinh nao, dung chon theo mot dac diem do. kiem ca cac phim ngay hai ben thanh cach va quanh shift trai de co anh du cho xuong doi chieu. ban khong can tu dat ten layout neu van chua chac. dung lay chu tren phim hoac ngon ngu go thay cho hinh phim vi du, ban mua mot macbook cu duoc rao la phim nhat, nhung cac phim chu nhin giong bo us. neu return tren may van khop hinh japanese trong huong dan cua apple, dung chon khuon ansi chi vi thay chu latin. gui anh ban phim that va ghi rang phan chu khac anh mau. viec doi ngon ngu nhap trong macos cung khong lam thay doi hinh hoac vi tri cua phim vat ly. khi xem ban duyet, so thu return, cum phim canh thanh cach va shift trai voi anh cua chinh may minh. neu hinh hoac vi tri cua mot phim khong khop, danh dau phim do va de nghi kiem lai truoc khi duyet. buoc nay dung cho skin dan tung nut; neu ban chi dan mat lung macbook thi khong can doi chieu cum phim. gui mot anh du thay cac phim o ria chup tu phia tren cho thay toan bo ban phim, khong cat mat mep trai, mep phai hay hang duoi cung. kem ten model va ghi ro muon dan ca bo hay chi vai phim. khong can gui so se-ri. ban co the ghi: “macbook air 13 inch, m3, 2024. em muon dan tung nut. nho doi chieu return va hang phim duoi theo anh truoc khi chon khuon.” gui model va anh ban phim qua dich vu skin nut phim theo yeu cau cua inut design de trao doi cau hinh phu hop truoc khi chot in. https://inutdesign.com/services/ca-nhan-hoa/skin-nut-phim-customize thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "dcc47c857939e041047d1f443304a6a841cc9553a3161ea583b923e38c4e14d2",
       "sourcePrecedence": 20
     },
     {
