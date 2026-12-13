@@ -157,6 +157,10 @@ const organizationStructuredData = JSON.stringify({
 		addressCountry: "VN",
 	},
 	sameAs: ["https://www.facebook.com/inutdesign"],
+	hasMerchantReturnPolicy: {
+		"@type": "MerchantReturnPolicy",
+		merchantReturnLink: "https://inutdesign.com/policies-terms/chinh-sach-bao-hanh-doi-tra",
+	},
 });
 
 const AboutUsPage: NextPageWithLayout = () => {
