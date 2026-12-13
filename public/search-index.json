@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "534698a3416296c16ab073093f232f47aa85bee831a44180c1b3835778675864",
-  "generatedAt": "2026-12-13T08:37:37.552Z",
-  "sourceCommit": "92e16218c6042dd00ebe97d7d7322aacae780524",
-  "documentCount": 683,
-  "documentsHash": "534698a3416296c16ab073093f232f47aa85bee831a44180c1b3835778675864",
+  "version": "978ae349ebf968662585542f6df190710df63e69e595911be415f6e0815dab6f",
+  "generatedAt": "2026-12-13T12:01:44.099Z",
+  "sourceCommit": "1a41206e97f91da47979733972c010a4fc1c4293",
+  "documentCount": 684,
+  "documentsHash": "978ae349ebf968662585542f6df190710df63e69e595911be415f6e0815dab6f",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1630,6 +1630,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "21da7ae93c21dc943267c4ed6de9e3bf17024ed045a5371e5e2c68e6130fff4a",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-diecut-khoang-rong-co-can-khoet",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Diecut Có Khoảng Rỗng: Giữ Nền Hay Khoét Bỏ?",
+      "url": "/blog/sticker-diecut-khoang-rong-co-can-khoet",
+      "summary": "\nPhần giữa chữ O nhìn như một lỗ trên màn hình, nhưng chưa chắc sẽ thành lỗ trên sticker. Trước khi đặt in Sticker Diecut, hãy chỉ rõ vùng nào giữ nguyên decal, vùng nào không in và vùng nào cần khoét bỏ.\n\n",
+      "keywords": "sticker diecut co khoang rong: giu nen hay khoet bo? blog sticker-diecut-khoang-rong-co-can-khoet phan giua chu o nhin nhu mot lo tren man hinh, nhung chua chac se thanh lo tren sticker. truoc khi dat in sticker diecut, hay chi ro vung nao giu nguyen decal, vung nao khong in va vung nao can khoet bo. phan giua chu o nhin nhu mot lo tren man hinh, nhung chua chac se thanh lo tren sticker. truoc khi dat in sticker diecut, hay chi ro vung nao giu nguyen decal, vung nao khong in va vung nao can khoet bo. mot logo dang vong, ba ket qua khac nhau hay hinh dung ban muon dan mot logo hinh chu o len hop mau xanh dam. mep ngoai van co the cat theo hinh tron o ca ba phuong an, nhung phan giua se khac: giu nen duc: neu chon decal trang va chi in vong tron, phan giua khong in van la mau trang cua vat lieu. ban se thay mot vong tron tren nen trang, khong thay mau xanh cua hop o giua. giu vat lieu trong, khong in o giua: mau xanh cua hop co the nhin thay qua lop decal trong. phan giua van co vat lieu phu len hop, tuc la khong co lo. neu co lop muc trang o vung khac, hay ghi ro vung giua can chua khong in. yeu cau khoet bo phan giua: ban muon nhin truc tiep be mat hop, khong qua lop decal. hay danh dau do la vung can cat va lay bo vat lieu, roi de xuong kiem tra co lam duoc o kich thuoc va chat lieu da chon khong. neu ban chi can thay mau hop o giua, hay trao doi phuong an decal trong truoc. neu giua logo can ho de khong che mot chi tiet tren vat dan, hay ghi ro yeu cau khoet thay vi chi noi “de nen trong”. co the xem them cach chon decal nhua trong hay nhua sua neu con phan van ve nen. neu artwork co chi tiet roi o giua thu hinh dung co them mot cham nho trong chu o ma khong cham vao vong ngoai. neu khoet het khoang trong quanh cham, no khong con noi voi vong. dung mac dinh sticker se van nam thanh mot mieng lien khi boc va dan. hay danh dau cham la phan phai giu va hoi xuong nen giu nen trong hay dieu chinh hinh de cac phan van o dung vi tri. trong file vector, compound path cua illustrator co the lam vung giua trong trong suot. do la cach the hien artwork, khong phai chi dan dao cat. ngay ca khi ban da xuat png nen trong, van nen chi ro duong nao can cat va vung nao chi can chua khong in. gui ban chu thich de duyet dung gui artwork goc va ghi kich thuoc thanh pham mong muon. kem anh be mat dinh dan neu mau nen anh huong den cach nhin logo. tren mot anh chu thich rieng, danh dau duong cat ngoai, vung giu nguyen khong in va vung muon khoet, neu co. neu chua co file duong cat, dung ve chu thich de len file artwork goc. khi xem ban duyet, kiem lai xem co hay khong duong cat ben trong va phan nao se duoc lay bo. neu chi tiet giua long hinh qua nho hoac tach roi, cho xuong xac nhan truoc khi chot. vi du ghi trong brief: “cat theo vien ngoai. phan giua giu decal trong, khong in va khong khoet.” neu muon de ho that, doi thanh “khoanh giua la vung can khoet bo, nho kiem tra phan con lai co giu lien va boc duoc o kich thuoc nay khong.” ban co the gui kich thuoc va ban chu thich qua dich vu in sticker diecut cua inut design de trao doi cach xu ly phu hop voi file. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "6b385ddd34e1150ba7f56c8c8f7b6276dcfbe5d712a01eabc45f26384580e3d2",
       "sourcePrecedence": 20
     },
     {
