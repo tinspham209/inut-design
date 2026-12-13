@@ -41,6 +41,26 @@ try {
     save(path.join(cache, `${id}.pages`), { ...data, html: html(head) });
     if (checkPrerenderOutput(root) !== 1) throw new Error(`Indexable HTML fixture failed: ${head}`);
   }
+  next.page = '/creativa/skin-laptop/[slug]';
+  next.query = { slug: 'macbook-air', secret: 'do-not-log' };
+  save(path.join(root, 'scripts/migration/prerender-route-inventory.json'), { publicPages: ['pages/index.tsx', 'pages/creativa/skin-laptop/[slug].tsx'] });
+  save(path.join(cache, `${id}.pages`), { ...data, html: html('<meta name="robots" content="noindex">') });
+  try {
+    checkPrerenderOutput(root);
+    throw new Error('Dynamic noindex fixture was accepted');
+  } catch (error) {
+    if (!error.message.includes('/creativa/skin-laptop/[slug] (slug: macbook-air)') || error.message.includes('do-not-log')) throw error;
+  }
+  next.query.slug = 'bad\nslug';
+  save(path.join(cache, `${id}.pages`), { ...data, html: html('<meta name="robots" content="noindex">') });
+  try {
+    checkPrerenderOutput(root);
+    throw new Error('Unsafe slug fixture was accepted');
+  } catch (error) {
+    if (!error.message.includes('Non-indexable public prerender') || error.message.includes('bad\nslug')) throw error;
+  }
+  next.page = '/';
+  delete next.query;
   save(path.join(cache, `${id}.pages`), data);
   manifest.routes[0].route = '/checkout/lighters';
   save(path.join(root, 'dist/server/vinext-prerender.json'), manifest);

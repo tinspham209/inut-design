@@ -53,7 +53,11 @@ export function checkPrerenderOutput(root) {
     if (!match) throw new Error(`Missing Next data in ${file}`);
     const next = JSON.parse(match[1]);
     if (typeof next.page !== 'string' || !allowed.has(next.page) || forbidden.test(next.page) || next.buildId !== manifest.buildId) throw new Error(`Prohibited or invalid HTML page in ${file}`);
-    assertIndexableHead(data.html, next.page, file);
+    // Only log a safe public slug; never include the remaining query or props.
+    const slug = next.query?.slug;
+    const diagnosticPage = typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+      ? `${next.page} (slug: ${slug})` : next.page;
+    assertIndexableHead(data.html, diagnosticPage, file);
     if (JSON.stringify(next.props) !== JSON.stringify(data.pageData)) throw new Error(`HTML and navigation data differ in ${file}`);
   }
   files.delete('index.json');
