@@ -194,7 +194,7 @@ const policySections = [
 		),
 	},
 	{
-		title: "Hoàn tiền & Chi phí vận chuyển",
+		title: "Hình thức xử lý & Chi phí vận chuyển",
 		icon: CurrencyExchangeOutlined,
 		value: (
 			<Stack spacing={1.5}>
@@ -203,15 +203,15 @@ const policySections = [
 						variant="body1"
 						sx={{ fontWeight: 700, color: COLOR_CODE.TEXT_DARK, lineHeight: 1.6 }}
 					>
-						Cách thức lấy lại tiền:
+						Đổi sản phẩm, không hoàn tiền:
 					</Typography>
 					<Typography
 						variant="body1"
 						sx={{ fontWeight: 500, color: COLOR_CODE.TEXT_DARK, lineHeight: 1.6 }}
 					>
-						Sau khi nhận lại sản phẩm và kiểm tra tình trạng, INUT Design sẽ liên lạc khách hàng và
-						hoàn tiền trong vòng 7 ngày qua tài khoản ngân hàng của khách hàng hoặc theo phương thức
-						thanh toán ban đầu.
+						Với sản phẩm lỗi đáp ứng điều kiện đổi hàng, INUT Design hỗ trợ đổi sản phẩm một lần trong
+						vòng 07 ngày kể từ ngày giao hàng thành công. Hình thức xử lý theo chính sách này là
+						đổi sản phẩm, không hoàn tiền.
 					</Typography>
 				</Box>
 				<Box>
@@ -260,9 +260,7 @@ const policySections = [
 					}}
 				>
 					<li>
-						INUT Design chỉ áp dụng chính sách đổi trả hàng hóa{" "}
-						<b>cho đến khi quý khách hài lòng</b> nhưng{" "}
-						<b>không áp dụng chính sách hoàn trả lại tiền</b> đối với tất cả các trường hợp.
+						Vui lòng đối chiếu điều kiện đổi hàng và thời hạn 07 ngày nêu trên trước khi gửi sản phẩm.
 					</li>
 					<li>
 						Quý khách chịu trách nhiệm trực tiếp về nội dung khi xác nhận mua hàng, sử dụng dịch vụ
