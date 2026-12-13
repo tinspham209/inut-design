@@ -684,6 +684,10 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 			label: "Sticker Sheet A5 hay A6: chọn khổ theo bộ hình?",
 			href: "/blog/chon-kho-sticker-sheet-a5-a6",
 		},
+		{
+			label: "Cách bố cục sticker sheet nhiều hình để dễ nhìn, dễ bóc",
+			href: "/blog/bo-cuc-sticker-sheet-de-de-boc",
+		},
 	],
 	hero: {
 		title: "Sticker Sheet",
@@ -894,6 +898,9 @@ export const STICKER_PACK_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [
+		{ label: "Checklist duyệt sticker pack trước khi mở bán hoặc tặng khách", href: "/blog/checklist-duyet-sticker-pack-truoc-mo-ban" },
+	],
 	hero: {
 		title: "Sticker Pack",
 		description:

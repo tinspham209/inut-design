@@ -486,6 +486,9 @@ export const MOC_KHOA_MICA_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [
+		{ label: "Đặt móc khóa mica theo yêu cầu cần chuẩn bị những gì", href: "/blog/dat-moc-khoa-mica-can-chuan-bi-gi" },
+	],
 	hero: {
 		title: "Móc Khóa Mica In Hình",
 		description:
@@ -692,6 +695,9 @@ export const PIN_CAI_AO_MICA_DATA: ProductPageData = {
 			},
 		},
 	},
+	guides: [
+		{ label: "File thiết kế pin cài áo mica: cutline và lưu ý trước khi in", href: "/blog/file-thiet-ke-pin-cai-ao-mica-cutline" },
+	],
 	hero: {
 		title: "Pin Cài Áo Mica",
 		description:
@@ -906,7 +912,14 @@ export const ACRYLIC_MAGNET_DATA: ProductPageData = {
 			},
 		},
 	},
-	guides: [{ label: "So sánh acrylic magnet và sticker magnet", href: "/blog/sticker-magnet-hay-acrylic-magnet" }],
+	guides: [
+		{ label: "So sánh acrylic magnet và sticker magnet", href: "/blog/sticker-magnet-hay-acrylic-magnet" },
+		{ label: "Acrylic magnet là gì? Nam châm mica làm quà lưu niệm", href: "/blog/acrylic-magnet-la-gi-nam-cham-mica-luu-niem" },
+		{ label: "Acrylic magnet nên dùng ảnh hay minh họa?", href: "/blog/acrylic-magnet-chon-photo-hay-illustration" },
+		{ label: "Chuẩn bị artwork acrylic magnet in UV mặt sau", href: "/blog/file-artwork-acrylic-magnet-in-uv" },
+		{ label: "Thiết kế bộ sưu tập acrylic magnet theo chủ đề địa phương", href: "/blog/acrylic-magnet-thiet-ke-bo-suu-tap-dia-phuong" },
+		{ label: "Trưng bày acrylic magnet ở quầy lưu niệm", href: "/blog/acrylic-magnet-trung-bay-quay-luu-niem" },
+	],
 	hero: {
 		title: "Acrylic Magnet",
 		description:
