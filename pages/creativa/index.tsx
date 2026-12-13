@@ -3,14 +3,19 @@ import Head from "next/head";
 import { CreativaLayout } from "@/components/layout";
 import { CreativaSeo } from "@/components/creativa/Seo";
 import { CreativaHomepage } from "@/components/creativa/Homepage";
+import { HOME_FEATURED_SLUGS, HOME_STYLES } from "@/data/creativa/homepage";
 import type { NextPageWithLayout } from "@/models/common";
 import type { CreativaCatalogPage } from "@/models/creativa";
 import { CreativaError } from "@/utils/creativa/contracts";
 import { validateStaticSlugs } from "@/server/static-paths";
 
-type Props = { catalog: CreativaCatalogPage | null; catalogError: string | null };
+type Props = {
+	catalog: CreativaCatalogPage | null;
+	catalogError: string | null;
+	styleSlugs: string[];
+};
 
-const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError }) => (
+const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError, styleSlugs }) => (
 	<>
 		<Head>
 			{/* Fonts are scoped to this marketing draft rather than every storefront page. */}
@@ -25,7 +30,11 @@ const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError }) => (
 			path="/creativa"
 			description="Khám phá skin MacBook INUT Creativa: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn."
 		/>
-		<CreativaHomepage catalog={catalog} catalogError={catalogError} />
+		<CreativaHomepage
+			catalog={catalog}
+			catalogError={catalogError}
+			styleSlugs={styleSlugs}
+		/>
 	</>
 );
 
@@ -36,10 +45,19 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 	try {
 		const catalog = await creativaCatalogApi.getPage();
 		validateStaticSlugs(catalog.items, "Sanity Creativa homepage");
+		const bySlug = new Map(catalog.items.map((product) => [product.slug.current, product]));
+		const featured = HOME_FEATURED_SLUGS.flatMap((slug) => {
+			const product = bySlug.get(slug);
+			return product ? [product] : [];
+		});
+		const featuredIds = new Set(featured.map((product) => product._id));
+		const items = [...featured, ...catalog.items.filter((product) => !featuredIds.has(product._id))];
+		const styleSlugs = HOME_STYLES.filter(({ slug }) => bySlug.has(slug)).map(({ slug }) => slug);
 		return {
 			props: {
-				catalog: { ...catalog, items: catalog.items.slice(0, 4), cursor: null },
+				catalog: { ...catalog, items: items.slice(0, 4), cursor: null },
 				catalogError: null,
+				styleSlugs,
 			},
 		};
 	} catch (failure) {
@@ -49,6 +67,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 		return {
 			props: {
 				catalog: null,
+				styleSlugs: [],
 				catalogError:
 					failure instanceof CreativaError ? failure.message : "Không thể tải bộ sưu tập lúc này.",
 			},
