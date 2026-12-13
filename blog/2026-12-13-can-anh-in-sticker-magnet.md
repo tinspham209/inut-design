@@ -6,6 +6,7 @@ author_title: INUT Design
 author_url: https://www.inutdesign.com
 author_image_url: https://inutdesign.com/branding/pwa-icon-192.avif
 tags: [sticker magnet, nam cham deo, in anh]
+ogImage: https://inutdesign.com/branding/og-image/root.jpg
 date: '2026-12-13T03:00:00.000Z'
 ---
 
