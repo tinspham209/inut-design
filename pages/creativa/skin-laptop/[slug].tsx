@@ -30,8 +30,7 @@ import toast from "react-hot-toast";
 import "yet-another-react-lightbox/styles.css";
 import { CreativaLayout } from "@/components/layout";
 import { CreativaSeo } from "@/components/creativa/Seo";
-import { CREATIVA_LIFESTYLE, MACBOOK_MODEL_GUIDE } from "@/data/creativa/homepage";
-import { ConceptImage } from "@/components/creativa/ConceptImage";
+import { MACBOOK_MODEL_GUIDE } from "@/data/creativa/homepage";
 import { CreativaBreadcrumbs } from "@/components/creativa/Breadcrumbs";
 import { useCreativaProduct, useCreativaProductRetry } from "@/hooks/creativa/useApi";
 import { sanityImageUrl } from "@/api-client/sanity-image";
@@ -107,7 +106,6 @@ function ProductContent(initial: Props) {
 	const coverageId = selectedCoverage || options.coverages[0]?._id || "";
 	const coverage = options.coverages.find((item) => item._id === coverageId);
 	const model = options.models.find((item) => item._id === modelId);
-	const lifestyle = CREATIVA_LIFESTYLE[product.slug.current];
 	const fullPreviewImages = coverage?.code === "full"
 		? (["top", "interior", "bottom"] as const).flatMap((view) => {
 				const image = product.images.find((item) => item.view === view);
@@ -585,17 +583,6 @@ function ProductContent(initial: Props) {
 						</Stack>
 					</Grid>
 				</Grid>
-				{lifestyle && (
-					<Box component="section" aria-labelledby="creativa-lifestyle" sx={{ mt: 5, maxWidth: 440 }}>
-						<Typography component="h2" variant="h5" id="creativa-lifestyle" mb={1}>
-							Mẫu skin trong không gian hằng ngày
-						</Typography>
-						<ConceptImage src={lifestyle.image} alt={lifestyle.alt} aspect="4 / 5" />
-						<Typography variant="caption" color="text.secondary">
-							Ảnh phối cảnh minh họa họa tiết mặt lưng.
-						</Typography>
-					</Box>
-				)}
 			</Container>
 		</>
 	);

@@ -72,7 +72,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 				catalog: { ...catalog, items: items.slice(0, 4), cursor: null },
 				catalogError: null,
 				styleSlugs,
-				teaserSlugs: GALLERY_TEASER.filter(({ slug }) => bySlug.has(slug)).map(({ slug }) => slug),
+				teaserSlugs: [...new Set(GALLERY_TEASER.filter(({ slug }) => bySlug.has(slug)).map(({ slug }) => slug))],
 			},
 		};
 	} catch (failure) {

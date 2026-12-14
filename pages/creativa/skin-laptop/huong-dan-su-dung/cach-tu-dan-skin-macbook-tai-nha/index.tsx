@@ -3,7 +3,6 @@ import {
 	Accordion,
 	AccordionDetails,
 	AccordionSummary,
-	Alert,
 	Box,
 	Button,
 	Checkbox,
@@ -16,8 +15,10 @@ import {
 	Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { CreativaBreadcrumbs } from "@/components/creativa/Breadcrumbs";
 import { CreativaSeo } from "@/components/creativa/Seo";
 import { CreativaLayout } from "@/components/layout";
@@ -134,6 +135,170 @@ const questions = [
 	},
 ];
 
+const GUIDE_VIDEO_ID = "8ob1mlZf5XE";
+const GUIDE_VIDEO_URL = "https://youtube.com/shorts/8ob1mlZf5XE";
+
+function GuideVideoSection() {
+	const [playing, setPlaying] = useState(false);
+
+	return (
+		<Box component="section" id="video-huong-dan" sx={{ mt: 5, scrollMarginTop: "88px" }}>
+			<Typography component="h2" variant="h5" gutterBottom>
+				Xem video hướng dẫn
+			</Typography>
+			<Box
+				sx={{
+					mt: 2,
+					display: "grid",
+					gridTemplateColumns: { xs: "1fr", sm: "320px minmax(0, 1fr)" },
+					gap: { xs: 2.5, sm: 4 },
+					alignItems: "center",
+				}}
+			>
+				<Box sx={{ width: "100%", maxWidth: { xs: 340, sm: "100%" }, mx: { xs: "auto", sm: 0 } }}>
+					<Box
+						sx={{
+							position: "relative",
+							aspectRatio: "9 / 16",
+							borderRadius: 2,
+							overflow: "hidden",
+							bgcolor: "#1c1410",
+							boxShadow: 2,
+						}}
+					>
+						{playing ? (
+							<Box
+								component="iframe"
+								src={`https://www.youtube-nocookie.com/embed/${GUIDE_VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
+								title="Video hướng dẫn tự dán Skin MacBook tại nhà"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+								allowFullScreen
+								sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0 }}
+							/>
+						) : (
+							<Box
+								component="button"
+								type="button"
+								aria-label="Phát video hướng dẫn tự dán skin MacBook"
+								onClick={() => {
+									setPlaying(true);
+									trackCreativa("cta_click", {
+										surface: "guide_video",
+										cta_name: "play_video",
+										target: GUIDE_VIDEO_ID,
+									});
+								}}
+								sx={{
+									position: "absolute",
+									inset: 0,
+									width: "100%",
+									height: "100%",
+									p: 0,
+									border: 0,
+									cursor: "pointer",
+									bgcolor: "transparent",
+									"&:hover .guide-play-btn": { transform: "translate(-50%, -50%) scale(1.08)" },
+									"&:focus-visible": { outline: "3px solid #fd4d01", outlineOffset: 2 },
+								}}
+							>
+								<Image
+									src="/creativa/huong-dan-su-dung/cach-tu-dan-skin-macbook-tai-nha/video-poster.avif"
+									alt="Xem trước video hướng dẫn tự dán skin MacBook tại nhà"
+									fill
+									unoptimized
+									sizes="(min-width: 600px) 320px, 340px"
+									style={{ objectFit: "cover" }}
+								/>
+								<Box
+									sx={{
+										position: "absolute",
+										inset: 0,
+										background:
+											"linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.22) 60%, rgba(0,0,0,0.58) 100%)",
+									}}
+								/>
+								<Box
+									className="guide-play-btn"
+									sx={{
+										position: "absolute",
+										top: "50%",
+										left: "50%",
+										transform: "translate(-50%, -50%)",
+										width: 68,
+										height: 68,
+										borderRadius: "50%",
+										bgcolor: "#fd4d01",
+										color: "#fffcf2",
+										display: "flex",
+										alignItems: "center",
+										justifyContent: "center",
+										boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
+										transition: "transform .2s ease",
+									}}
+								>
+									<PlayArrowRoundedIcon sx={{ fontSize: 40, ml: 0.25 }} />
+								</Box>
+								<Typography
+									component="span"
+									sx={{
+										position: "absolute",
+										left: 12,
+										bottom: 12,
+										px: 1.25,
+										py: 0.5,
+										borderRadius: 10,
+										bgcolor: "rgba(255, 252, 242, 0.92)",
+										color: "#24150f",
+										fontSize: 12,
+										fontWeight: 700,
+									}}
+								>
+									36s · Video hướng dẫn
+								</Typography>
+							</Box>
+						)}
+					</Box>
+					<Box sx={{ mt: 1, textAlign: { xs: "center", sm: "left" } }}>
+						<MuiLink href={GUIDE_VIDEO_URL} target="_blank" rel="noopener noreferrer" variant="caption">
+							Mở trực tiếp trên YouTube ↗
+						</MuiLink>
+					</Box>
+				</Box>
+
+				<Stack spacing={2} alignItems="flex-start">
+					<Typography component="h3" variant="h6" fontWeight={700}>
+						Tóm tắt nhanh thao tác trong 36 giây
+					</Typography>
+					<Stack component="ul" spacing={1} sx={{ pl: 2.5, m: 0, color: "text.secondary" }}>
+						<Typography component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
+							Ướm thử toàn bộ miếng skin lên máy trước khi bóc giấy đế để căn đều các mép.
+						</Typography>
+						<Typography component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
+							Bóc một phần nhỏ giấy đế cố định mép trước, sau đó kéo đế và vuốt dần từ giữa ra hai bên.
+						</Typography>
+						<Typography component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
+							Với mặt đáy, kê tay và trackpad: căn chuẩn theo chân đế, khe thông gió và viền cắt sẵn.
+						</Typography>
+						<Typography component="li" variant="body2" sx={{ lineHeight: 1.7 }}>
+							Dùng nhíp nhựa tách và căn từng sticker phím cho thẳng hàng.
+						</Typography>
+					</Stack>
+					<Button
+						component="a"
+						href="#cac-buoc"
+						variant="outlined"
+						onClick={() =>
+							trackCreativa("cta_click", { surface: "guide_video", cta_name: "jump_steps" })
+						}
+					>
+						Xem chi tiết 8 bước bên dưới
+					</Button>
+				</Stack>
+			</Box>
+		</Box>
+	);
+}
+
 const Guide: NextPageWithLayout = () => (
 	<>
 		<CreativaSeo
@@ -164,15 +329,7 @@ const Guide: NextPageWithLayout = () => (
 					</Typography>
 				</Stack>
 
-				<Box component="section" id="video-huong-dan" sx={{ mt: 5, scrollMarginTop: "88px" }}>
-					<Typography component="h2" variant="h5" gutterBottom>
-						Xem video hướng dẫn
-					</Typography>
-					<Alert severity="info">
-						Video hướng dẫn đang được chuẩn bị. Bạn có thể làm theo các bước bên dưới trong khi chờ
-						video.
-					</Alert>
-				</Box>
+				<GuideVideoSection />
 
 				<Box
 					component="nav"

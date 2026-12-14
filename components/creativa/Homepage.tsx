@@ -7,12 +7,15 @@ import {
 	Box,
 	Button,
 	Grid,
+	IconButton,
 	Stack,
 	Typography,
 } from "@mui/material";
 import { keyframes } from "@mui/material/styles";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import AddIcon from "@mui/icons-material/Add";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -22,10 +25,10 @@ import {
 	HOME_CATALOG,
 	HOME_DETAILS,
 	HOME_GUIDES,
-	MACBOOK_MODEL_GUIDE,
+	HOME_MODELS,
 	HOME_STYLES,
 } from "@/data/creativa/homepage";
-import { CREATIVA_GALLERY, GALLERY_TEASER } from "@/data/creativa/gallery";
+import { CREATIVA_GALLERY, GALLERY_TEASER, type CreativaGalleryPhoto } from "@/data/creativa/gallery";
 import type { CreativaCatalogPage } from "@/models/creativa";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
@@ -157,6 +160,102 @@ function Products({
 					))}
 				</Grid>
 			)}
+		</Box>
+	);
+}
+
+function LifestyleCarousel({ photos }: { photos: CreativaGalleryPhoto[] }) {
+	const trackRef = useRef<HTMLDivElement>(null);
+	const slide = (direction: -1 | 1) => {
+		const el = trackRef.current;
+		if (!el) return;
+		el.scrollBy({ left: direction * Math.max(el.clientWidth * 0.72, 280), behavior: "smooth" });
+	};
+	return (
+		<Box component="section" aria-labelledby="v2-lifestyle" sx={{ ...section, bgcolor: "#e8f4fa" }}>
+			<Stack direction="row" alignItems="flex-end" justifyContent="space-between" gap={2}>
+				<Box>
+					<Typography component="h2" id="v2-lifestyle" sx={title}>
+						MacBook theo bạn đi đâu?
+					</Typography>
+					<Typography sx={{ mt: 1.5, mb: 2.5 }}>
+						Góc bàn, giờ nghỉ hay lúc mang máy theo: xem skin trong những phối cảnh đời thường.
+					</Typography>
+				</Box>
+				<Stack direction="row" gap={1} sx={{ display: { xs: "none", sm: "flex" }, mb: 2.5, flexShrink: 0 }}>
+					<IconButton
+						aria-label="Xem ảnh trước"
+						onClick={() => slide(-1)}
+						sx={{ border: `1px solid ${orange}`, color: brown, bgcolor: cream, "&:hover": { bgcolor: "#fff" } }}
+					>
+						<ChevronLeftIcon />
+					</IconButton>
+					<IconButton
+						aria-label="Xem ảnh tiếp theo"
+						onClick={() => slide(1)}
+						sx={{ border: `1px solid ${orange}`, color: brown, bgcolor: cream, "&:hover": { bgcolor: "#fff" } }}
+					>
+						<ChevronRightIcon />
+					</IconButton>
+				</Stack>
+			</Stack>
+			<Box
+				ref={trackRef}
+				sx={{
+					display: "grid",
+					gridAutoFlow: "column",
+					gridAutoColumns: { xs: "62%", sm: "34%", md: "23%", lg: "19%" },
+					gap: { xs: 1.25, md: 2 },
+					overflowX: "auto",
+					scrollSnapType: "x mandatory",
+					scrollBehavior: "smooth",
+					scrollbarWidth: "none",
+					"&::-webkit-scrollbar": { display: "none" },
+					p: 0.5,
+					m: -0.5,
+				}}
+			>
+				{photos.map((photo) => (
+					<Box
+						key={photo.id}
+						component={Link}
+						href={CREATIVA_GALLERY}
+						aria-label={`${photo.name} — Xem gallery skin`}
+						onClick={() =>
+							trackCreativa("cta_click", {
+								surface: "home_v2",
+								cta_name: "gallery_teaser",
+								target: photo.slug,
+								gallery_image: photo.id,
+							})
+						}
+						sx={{
+							display: "block",
+							position: "relative",
+							aspectRatio: "3 / 4",
+							overflow: "hidden",
+							borderRadius: 1,
+							bgcolor: cream,
+							scrollSnapAlign: "start",
+							"&:focus-visible": { outline: `2px solid ${orange}`, outlineOffset: 3 },
+						}}
+					>
+						<Image
+							src={photo.image}
+							alt={photo.alt}
+							unoptimized
+							fill
+							sizes="(min-width: 1200px) 19vw, (min-width: 900px) 23vw, (min-width: 600px) 34vw, 62vw"
+							style={{ objectFit: "cover", objectPosition: "50% 58%" }}
+						/>
+					</Box>
+				))}
+			</Box>
+			<Box mt={2.5}>
+				<HomeLink name="gallery_open" href={CREATIVA_GALLERY} outlined>
+					Xem gallery skin
+				</HomeLink>
+			</Box>
 		</Box>
 	);
 }
@@ -315,35 +414,91 @@ export function CreativaHomepage({
 
 			<Box component="section" aria-labelledby="v2-models" sx={section}>
 				<Typography variant="overline" sx={{ letterSpacing: ".12em", fontWeight: 700 }}>
-					CHỌN ĐÚNG DÒNG MÁY
-				</Typography>
-				<Typography component="h2" id="v2-models" sx={{ ...title, mb: 1.5 }}>
-					Trước hết, bạn dùng MacBook nào?
-				</Typography>
-				<Typography sx={{ mb: 2, color: "text.secondary" }}>
-					Neo, Air hay Pro? Mở mẫu bạn thích, rồi kiểm tra tùy chọn dòng máy trước khi đặt.
+					CHỌN THEO DÒNG MÁY
 				</Typography>
 				<Stack
 					direction={{ xs: "column", sm: "row" }}
-					alignItems={{ xs: "flex-start", sm: "center" }}
-					gap={{ xs: 0.5, sm: 2 }}
+					justifyContent="space-between"
+					alignItems={{ sm: "end" }}
+					gap={1}
+					mb={2.5}
 				>
-					<HomeLink name="model_catalog" outlined>
-						Xem mẫu rồi chọn model
-					</HomeLink>
-					<HomeLink name="model_guide" href={MACBOOK_MODEL_GUIDE}>
-						Chưa biết model máy?
-					</HomeLink>
+					<Typography component="h2" id="v2-models" sx={title}>
+						Trước hết, bạn dùng MacBook nào?
+					</Typography>
+				</Stack>
+				<Typography sx={{ mb: 2, color: "text.secondary" }}>
+					Neo, Air hay Pro? Chọn đúng dòng máy trước khi tìm skin.
+				</Typography>
+				<Box
+					sx={{
+						display: "grid",
+						gridTemplateColumns: { xs: "repeat(3, minmax(0, 1fr))" },
+						gap: { xs: 1, md: 2 },
+					}}
+				>
+					{HOME_MODELS.map((model) => (
+						<Box
+							onClick={() =>
+								trackCreativa("cta_click", {
+									surface: "home_v2",
+									cta_name: "model_catalog",
+									target: model.id,
+								})
+							}
+							sx={{ textDecoration: "none" }}
+							component={Link}
+							key={model.id}
+							href={HOME_CATALOG}
+						>
+							<ConceptImage
+								src={model.image}
+								alt="Gợi ý phong cách skin MacBook"
+								aspect="4 / 5"
+							/>
+							<Stack direction="row" justifyContent="space-between" gap={0.5} mt={1}>
+								<Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: 12, md: 18 } }}>
+									{model.name}
+								</Typography>
+								<ArrowForwardIcon sx={{ fontSize: { xs: 16, md: 22 }, color: orange }} />
+							</Stack>
+							<Typography variant="caption" sx={{ fontSize: { xs: 10, md: 12 } }}>
+								Xem skin
+							</Typography>
+						</Box>
+					))}
+				</Box>
+			</Box>
+
+			<Box
+				component="section"
+				aria-labelledby="v2-outfit"
+				sx={{ display: "grid", gridTemplateColumns: { md: "1fr 1fr" }, bgcolor: "#e8f4fa" }}
+			>
+				<ConceptImage
+					src="/creativa/gallery/43-cham-bi-do-do.avif"
+					alt="Phối cảnh MacBook skin Chấm bi đỏ đô trên giá đỡ tại bàn làm việc cùng sách và cà phê đá"
+					aspect="4 / 3"
+				/>
+				<Stack alignItems="flex-start" justifyContent="center" gap={2} sx={section}>
+					<Typography component="h2" id="v2-outfit" sx={title}>
+						Từng họa tiết đều có điều để kể.
+					</Typography>
+					<Typography sx={{ maxWidth: 500 }}>
+						Tụi mình tin một ô caro, vài đường kẻ hay nhành hoa cũng đủ tạo khác biệt. INUT Creativa
+						làm skin để bạn mang cái gu ấy đi khắp nơi.
+					</Typography>
+					<HomeLink name="outfit">Gặp INUT Creativa</HomeLink>
 				</Stack>
 			</Box>
 
 			{styles.length > 0 && (
-				<Box component="section" aria-labelledby="v2-style" sx={{ ...section, pt: { xs: 1, md: 3 } }}>
+				<Box component="section" aria-labelledby="v2-style" sx={{ ...section, pb: { xs: 2, md: 3 } }}>
 					<Typography component="h2" id="v2-style" sx={{ ...title, mb: 1.5 }}>
 						{styles.length === 3 ? "Cùng một góc, ba kiểu skin." : "Chọn họa tiết bạn thích."}
 					</Typography>
 					<Typography sx={{ mb: 2.5, color: "text.secondary" }}>
-						Ảnh phối cảnh minh họa. Mở từng mẫu để xem ảnh sản phẩm và tùy chọn dòng máy.
+						Vẫn là góc bàn quen, nhưng chỉ cần thay áo cho MacBook là đã có ngay một cảm hứng mới.
 					</Typography>
 					<Box
 						sx={{
@@ -401,53 +556,9 @@ export function CreativaHomepage({
 				</Box>
 			)}
 
-			<Box
-				component="section"
-				aria-labelledby="v2-outfit"
-				sx={{ display: "grid", gridTemplateColumns: { md: "1fr 1fr" }, bgcolor: "#e8f4fa" }}
-			>
-				<ConceptImage
-					src="/creativa/homepage/editorial.jpg"
-					alt="MacBook họa tiết sọc được sử dụng tại bàn làm việc"
-					aspect="4 / 3"
-				/>
-				<Stack alignItems="flex-start" justifyContent="center" gap={2} sx={section}>
-					<Typography component="h2" id="v2-outfit" sx={title}>
-						Từng họa tiết đều có điều để kể.
-					</Typography>
-					<Typography sx={{ maxWidth: 500 }}>
-						Tụi mình tin một ô caro, vài đường kẻ hay nhành hoa cũng đủ tạo khác biệt. INUT Creativa
-						làm skin để bạn mang cái gu ấy đi khắp nơi.
-					</Typography>
-					<HomeLink name="outfit">Gặp INUT Creativa</HomeLink>
-				</Stack>
-			</Box>
-
 			<Products catalog={catalog} error={catalogError} />
 
-			{teaser.length > 0 && (
-				<Box component="section" aria-labelledby="v2-lifestyle" sx={{ ...section, bgcolor: "#e8f4fa" }}>
-					<Typography component="h2" id="v2-lifestyle" sx={title}>
-						MacBook theo bạn đi đâu?
-					</Typography>
-					<Typography sx={{ my: 1.5 }}>
-						Góc bàn, giờ nghỉ hay lúc mang máy theo: xem skin trong những phối cảnh đời thường.
-					</Typography>
-					<Grid container spacing={{ xs: 1, md: 2 }} sx={{ maxWidth: 780 }}>
-						{teaser.map((photo) => (
-							<Grid item xs={4} key={photo.id}>
-								<Box sx={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", bgcolor: cream }}>
-									<Image src={photo.image} alt={photo.alt} unoptimized fill
-										style={{ objectFit: "cover", objectPosition: "50% 58%" }} />
-								</Box>
-							</Grid>
-						))}
-					</Grid>
-					<Box mt={2}>
-						<HomeLink name="gallery_open" href={CREATIVA_GALLERY} outlined>Xem gallery skin</HomeLink>
-					</Box>
-				</Box>
-			)}
+			{teaser.length > 0 && <LifestyleCarousel photos={teaser} />}
 
 			<Box
 				component="section"
