@@ -19,13 +19,13 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ConceptImage } from "@/components/creativa/ConceptImage";
 import { CreativaDesignCard } from "@/components/creativa/DesignCard";
 import {
-	CREATIVA_LIFESTYLE,
 	HOME_CATALOG,
 	HOME_DETAILS,
 	HOME_GUIDES,
 	MACBOOK_MODEL_GUIDE,
 	HOME_STYLES,
 } from "@/data/creativa/homepage";
+import { CREATIVA_GALLERY, GALLERY_TEASER } from "@/data/creativa/gallery";
 import type { CreativaCatalogPage } from "@/models/creativa";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
@@ -165,12 +165,15 @@ export function CreativaHomepage({
 	catalog,
 	catalogError,
 	styleSlugs,
+	teaserSlugs,
 }: {
 	catalog: CreativaCatalogPage | null;
 	catalogError: string | null;
 	styleSlugs: string[];
+	teaserSlugs: string[];
 }) {
 	const styles = HOME_STYLES.filter(({ slug }) => styleSlugs.includes(slug));
+	const teaser = GALLERY_TEASER.filter(({ slug }) => teaserSlugs.includes(slug));
 	return (
 		<Box
 			sx={{
@@ -379,6 +382,7 @@ export function CreativaHomepage({
 								<Box sx={{ position: "relative", aspectRatio: "3 / 4", bgcolor: blue }}>
 									<Image
 										src={image}
+										unoptimized
 										alt=""
 										fill
 										style={{ objectFit: "cover", objectPosition: "50% 58%" }}
@@ -421,33 +425,27 @@ export function CreativaHomepage({
 
 			<Products catalog={catalog} error={catalogError} />
 
-			{styleSlugs.includes("elegant-caro-do-macbook-skin") && (
-				<Box
-					component="section"
-					aria-labelledby="v2-lifestyle"
-					sx={{
-						...section,
-						display: "grid",
-						gridTemplateColumns: { sm: "minmax(0, 1fr) minmax(0, 1.5fr)" },
-						gap: { xs: 2, sm: 4 },
-						alignItems: "center",
-						bgcolor: "#e8f4fa",
-					}}
-				>
-					<ConceptImage
-						src={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].image}
-						alt={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].alt}
-						aspect="4 / 3"
-					/>
-					<Stack alignItems="flex-start" gap={1}>
-						<Typography component="h2" id="v2-lifestyle" sx={title}>
-							Caro đỏ cho một góc làm việc ấm hơn.
-						</Typography>
-						<Typography>Ảnh phối cảnh minh họa. Xem trang sản phẩm để chọn phần dán.</Typography>
-						<HomeLink name="lifestyle_caro_do" href={`${HOME_CATALOG}/elegant-caro-do-macbook-skin`}>
-							Xem mẫu Caro đỏ
-						</HomeLink>
-					</Stack>
+			{teaser.length > 0 && (
+				<Box component="section" aria-labelledby="v2-lifestyle" sx={{ ...section, bgcolor: "#e8f4fa" }}>
+					<Typography component="h2" id="v2-lifestyle" sx={title}>
+						Nhìn gần từng họa tiết.
+					</Typography>
+					<Typography sx={{ my: 1.5 }}>
+						Từ caro đỏ đến sọc nhẹ, xem các phối cảnh minh họa trong gallery Creativa.
+					</Typography>
+					<Grid container spacing={{ xs: 1, md: 2 }} sx={{ maxWidth: 780 }}>
+						{teaser.map((photo) => (
+							<Grid item xs={4} key={photo.id}>
+								<Box sx={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", bgcolor: cream }}>
+									<Image src={photo.image} alt={`Phối cảnh skin ${photo.name}`} unoptimized fill
+										style={{ objectFit: "cover", objectPosition: "50% 58%" }} />
+								</Box>
+							</Grid>
+						))}
+					</Grid>
+					<Box mt={2}>
+						<HomeLink name="gallery_open" href={CREATIVA_GALLERY} outlined>Xem gallery skin</HomeLink>
+					</Box>
 				</Box>
 			)}
 

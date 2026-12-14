@@ -127,6 +127,11 @@
       "canonicalUrl": "https://inutdesign.com/creativa/checkout"
     },
     {
+      "path": "/creativa/gallery",
+      "status": 200,
+      "canonicalUrl": "https://inutdesign.com/creativa/gallery"
+    },
+    {
       "path": "/creativa/order-tracking",
       "status": 200,
       "canonicalUrl": "https://inutdesign.com/creativa/order-tracking"

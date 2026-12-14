@@ -69,8 +69,8 @@ for (const file of required.filter(
 
 if (routes) {
 	if (routes.schemaVersion !== 1) errors.push("routes.json has unsupported schemaVersion.");
-	if (routes.count !== 74 || routes.routes?.length !== 74) {
-		errors.push(`routes.json must contain 74 public modules; found ${routes.routes?.length ?? 0}.`);
+	if (routes.count !== 75 || routes.routes?.length !== 75) {
+		errors.push(`routes.json must contain 75 public modules; found ${routes.routes?.length ?? 0}.`);
 	}
 	const paths = routes.routes?.map((record) => record.path) ?? [];
 	assertSorted(paths, "routes.json paths");

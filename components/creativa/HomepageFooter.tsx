@@ -2,10 +2,12 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
 import Link from "next/link";
 import { HOME_CATALOG, HOME_GUIDES, HOME_SOCIALS, MACBOOK_MODEL_GUIDE } from "@/data/creativa/homepage";
+import { CREATIVA_GALLERY } from "@/data/creativa/gallery";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
 const links = [
 	{ label: "Xem skin MacBook", href: HOME_CATALOG },
+	{ label: "Gallery skin", href: CREATIVA_GALLERY },
 	{ label: "Hướng dẫn sử dụng", href: HOME_GUIDES },
 	{ label: "Tra cứu đơn hàng", href: "/creativa/order-tracking" },
 	{ label: "Về INUT Design", href: "/" },

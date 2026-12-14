@@ -30,6 +30,7 @@ export function ConceptImage({
 		>
 			<Image
 				src={src}
+				unoptimized={src.startsWith("/creativa/gallery/")}
 				alt={alt}
 				fill
 				style={{ objectFit: "cover" }}

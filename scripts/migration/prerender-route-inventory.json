@@ -4,6 +4,7 @@
     "pages/blog/[slug].tsx",
     "pages/blog/index.tsx",
     "pages/contact/index.tsx",
+    "pages/creativa/gallery/index.tsx",
     "pages/creativa/index.tsx",
     "pages/creativa/skin-laptop/[slug].tsx",
     "pages/creativa/skin-laptop/huong-dan-su-dung/cach-tu-dan-skin-macbook-tai-nha/index.tsx",

@@ -5,15 +5,15 @@ export const MACBOOK_MODEL_GUIDE =
 
 export const CREATIVA_LIFESTYLE: Record<string, { image: string; alt: string }> = {
 	"elegant-caro-do-macbook-skin": {
-		image: "/creativa/homepage/lifestyle-caro-do.webp",
+		image: "/creativa/gallery/06-caro-do.avif",
 		alt: "Phối cảnh MacBook skin Caro đỏ đặt cạnh ly cà phê",
 	},
 	"elegant-soc-xanh-bo-macbook-skin": {
-		image: "/creativa/homepage/lifestyle-soc-xanh-bo.webp",
+		image: "/creativa/gallery/05-soc-xanh-bo.avif",
 		alt: "Phối cảnh MacBook skin Sọc xanh bơ trên sofa sáng màu",
 	},
 	"elegant-cham-bi-do-do-macbook-skin": {
-		image: "/creativa/homepage/compare-cham-bi-do-do.webp",
+		image: "/creativa/gallery/03-cham-bi-do-do.avif",
 		alt: "Phối cảnh MacBook skin Chấm bi đỏ đô trên sofa sáng màu",
 	},
 };
@@ -29,17 +29,17 @@ export const HOME_STYLES = [
 	{
 		slug: "elegant-soc-vang-macbook-skin",
 		title: "Sọc vàng",
-		image: "/creativa/homepage/compare-soc-vang.webp",
+		image: "/creativa/gallery/02-soc-vang.avif",
 	},
 	{
 		slug: "elegant-caro-do-macbook-skin",
 		title: "Caro đỏ",
-		image: "/creativa/homepage/compare-caro-do.webp",
+		image: "/creativa/gallery/01-caro-do.avif",
 	},
 	{
 		slug: "elegant-cham-bi-do-do-macbook-skin",
 		title: "Chấm bi đỏ đô",
-		image: "/creativa/homepage/compare-cham-bi-do-do.webp",
+		image: "/creativa/gallery/03-cham-bi-do-do.avif",
 	},
 ];
 
