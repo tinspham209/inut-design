@@ -1,4 +1,5 @@
 import { createClient } from "@sanity/client";
+import { CREATIVA_COLLECTIONS } from "@/data/creativa/collections";
 import { base64UrlDecode, base64UrlEncode } from "@/utils/worker-crypto";
 import type {
 	CoverageCode,
@@ -275,8 +276,8 @@ export async function getCreativaOptions(): Promise<CreativaOptions> {
 	return parseOptions(result.models, result.coverages, result.bank);
 }
 
-type Cursor = { v: 1; q: string; at: string; id: string };
-export function parseCatalogCursor(cursor: string | undefined, q: string): Cursor | null {
+type Cursor = { v: 1; q: string; group?: string; at: string; id: string };
+export function parseCatalogCursor(cursor: string | undefined, q: string, group = ""): Cursor | null {
 	if (!cursor) return null;
 	try {
 		if (cursor.length > 1000 || !/^[A-Za-z0-9_-]+$/.test(cursor)) throw new Error("cursor");
@@ -285,13 +286,14 @@ export function parseCatalogCursor(cursor: string | undefined, q: string): Curso
 			!isRecord(value) ||
 			value.v !== 1 ||
 			value.q !== q ||
+			(value.group ?? "") !== group ||
 			typeof value.at !== "string" ||
 			!Number.isFinite(Date.parse(value.at)) ||
 			typeof value.id !== "string" ||
 			!/^[A-Za-z0-9_-]{1,128}$/.test(value.id)
 		)
 			throw new Error("cursor");
-		return { v: 1, q, at: value.at, id: value.id };
+		return { v: 1, q, ...(group && { group }), at: value.at, id: value.id };
 	} catch {
 		throw new CreativaError(
 			"INVALID_CURSOR",
@@ -303,15 +305,21 @@ export function parseCatalogCursor(cursor: string | undefined, q: string): Curso
 
 export async function getCreativaCatalog(
 	query = "",
-	cursor?: string
+	cursor?: string,
+	collection = ""
 ): Promise<CreativaCatalogPage> {
 	const q = query.trim();
 	if (q.length > 80) throw new CreativaError("INVALID_QUERY", "Tìm kiếm tối đa 80 ký tự.", 400);
-	const after = parseCatalogCursor(cursor, q);
+	const group = CREATIVA_COLLECTIONS.find((item) => item.id === collection);
+	if (collection && !group) {
+		throw new CreativaError("INVALID_QUERY", "Nhóm họa tiết không hợp lệ.", 400);
+	}
+	const after = parseCatalogCursor(cursor, q, collection);
 	const grouped = await publicClient().fetch<unknown>(
 		`{
 		"items": *[${ELIGIBLE} &&
 			($q == "" || lower(name) match $pattern) &&
+			(!$hasCollection || slug.current in $collectionSlugs) &&
 			($after == false || _createdAt < $at || (_createdAt == $at && _id < $id))
 		] | order(_createdAt desc,_id desc)[0...25]{
 			_id,_rev,_createdAt,name,slug{current},active,printAssetPath,
@@ -327,6 +335,8 @@ export async function getCreativaCatalog(
 			q,
 			pattern: `*${q.toLowerCase().replace(/[\\*?[\]{}]/g, "\\$&")}*`,
 			reserved: RESERVED_SKIN_SLUGS,
+			hasCollection: !!group,
+			collectionSlugs: group?.slugs ?? [],
 			after: !!after,
 			at: after?.at || "",
 			id: after?.id || "",
@@ -346,6 +356,7 @@ export async function getCreativaCatalog(
 						JSON.stringify({
 							v: 1,
 							q,
+							...(collection && { group: collection }),
 							at: last._createdAt,
 							id: last._id,
 						}),
@@ -353,6 +364,19 @@ export async function getCreativaCatalog(
 				: null,
 		fromPrice: Math.min(...options.coverages.map((c) => c.price)),
 	};
+}
+
+async function getPublishedCreativaCards(slugs: string[]): Promise<CreativaProduct[]> {
+	if (!slugs.length) return [];
+	const result = await publicClient().fetch<unknown>(
+		`*[${ELIGIBLE} && slug.current in $slugs]{
+			_id,_rev,_createdAt,name,slug{current},active,printAssetPath,
+			"images": images[0...2]${CREATIVA_IMAGE_PROJECTION}
+		}`,
+		{ slugs, reserved: RESERVED_SKIN_SLUGS }
+	);
+	if (!Array.isArray(result)) throw commerceConfigurationError();
+	return result.map((item) => parseCreativaProduct(item, true));
 }
 
 export async function getCreativaProduct(
@@ -373,6 +397,7 @@ export async function getCreativaProduct(
 }
 
 export const creativaCatalogApi = {
+	getPublishedCards: getPublishedCreativaCards,
 	getPage: (query = "", cursor?: string | null) => getCreativaCatalog(query, cursor || undefined),
 	async getProductBySlug(slug: string): Promise<CreativaProduct | null> {
 		try {

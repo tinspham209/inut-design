@@ -16,14 +16,14 @@ import AddIcon from "@mui/icons-material/Add";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
-import { CreativaBreadcrumbs } from "@/components/creativa/Breadcrumbs";
 import { ConceptImage } from "@/components/creativa/ConceptImage";
 import { CreativaDesignCard } from "@/components/creativa/DesignCard";
 import {
+	CREATIVA_LIFESTYLE,
 	HOME_CATALOG,
 	HOME_DETAILS,
 	HOME_GUIDES,
-	HOME_MODELS,
+	MACBOOK_MODEL_GUIDE,
 	HOME_STYLES,
 } from "@/data/creativa/homepage";
 import type { CreativaCatalogPage } from "@/models/creativa";
@@ -164,10 +164,13 @@ function Products({
 export function CreativaHomepage({
 	catalog,
 	catalogError,
+	styleSlugs,
 }: {
 	catalog: CreativaCatalogPage | null;
 	catalogError: string | null;
+	styleSlugs: string[];
 }) {
+	const styles = HOME_STYLES.filter(({ slug }) => styleSlugs.includes(slug));
 	return (
 		<Box
 			sx={{
@@ -309,114 +312,90 @@ export function CreativaHomepage({
 
 			<Box component="section" aria-labelledby="v2-models" sx={section}>
 				<Typography variant="overline" sx={{ letterSpacing: ".12em", fontWeight: 700 }}>
-					CHỌN THEO DÒNG MÁY
+					CHỌN ĐÚNG DÒNG MÁY
+				</Typography>
+				<Typography component="h2" id="v2-models" sx={{ ...title, mb: 1.5 }}>
+					Trước hết, bạn dùng MacBook nào?
+				</Typography>
+				<Typography sx={{ mb: 2, color: "text.secondary" }}>
+					Neo, Air hay Pro? Mở mẫu bạn thích, rồi kiểm tra tùy chọn dòng máy trước khi đặt.
 				</Typography>
 				<Stack
 					direction={{ xs: "column", sm: "row" }}
-					justifyContent="space-between"
-					alignItems={{ sm: "end" }}
-					gap={1}
-					mb={2.5}
+					alignItems={{ xs: "flex-start", sm: "center" }}
+					gap={{ xs: 0.5, sm: 2 }}
 				>
-					<Typography component="h2" id="v2-models" sx={title}>
-						Trước hết, bạn dùng MacBook nào?
-					</Typography>
+					<HomeLink name="model_catalog" outlined>
+						Xem mẫu rồi chọn model
+					</HomeLink>
+					<HomeLink name="model_guide" href={MACBOOK_MODEL_GUIDE}>
+						Chưa biết model máy?
+					</HomeLink>
 				</Stack>
-				<Typography sx={{ mb: 2, color: "text.secondary" }}>
-					Neo, Air hay Pro? Chọn đúng dòng máy trước khi tìm skin.
-				</Typography>
-				<Box
-					sx={{
-						display: "grid",
-						gridTemplateColumns: { xs: "repeat(3, minmax(0, 1fr))" },
-						gap: { xs: 1, md: 2 },
-					}}
-				>
-					{HOME_MODELS.map((model) => (
-						<Box
-								
-								onClick={() =>
-									trackCreativa("cta_click", {
-										surface: "home_v2",
-										cta_name: "model_catalog",
-										target: model.id,
-									})
-								}
-								sx={{ textDecoration: "none" }}
-							 component={Link} key={model.id} href={HOME_CATALOG}>
-								<ConceptImage
-									src={model.image}
-									alt="Gợi ý phong cách skin MacBook"
-									aspect="4 / 5"
-								/>
-								<Stack direction="row" justifyContent="space-between" gap={0.5} mt={1}>
-									<Typography component="h3" sx={{ fontWeight: 700, fontSize: { xs: 12, md: 18 } }}>
-										{model.name}
-									</Typography>
-									<ArrowForwardIcon sx={{ fontSize: { xs: 16, md: 22 }, color: orange }} />
-								</Stack>
-								<Typography variant="caption" sx={{ fontSize: { xs: 10, md: 12 } }}>
-									Xem skin
-								</Typography>
-							</Box>
-					))}
-				</Box>
 			</Box>
 
-			<Box component="section" aria-labelledby="v2-style" sx={{ ...section, pt: { xs: 1, md: 3 } }}>
-				<Stack direction="row" alignItems="end" justifyContent="space-between" gap={1} mb={2}>
-					<Typography component="h2" id="v2-style" sx={title}>
-						Rồi đến gu của bạn.
+			{styles.length > 0 && (
+				<Box component="section" aria-labelledby="v2-style" sx={{ ...section, pt: { xs: 1, md: 3 } }}>
+					<Typography component="h2" id="v2-style" sx={{ ...title, mb: 1.5 }}>
+						{styles.length === 3 ? "Cùng một góc, ba kiểu skin." : "Chọn họa tiết bạn thích."}
 					</Typography>
-				</Stack>
-				<Typography sx={{ mb: 2, color: "text.secondary" }}>
-					Có hôm chỉ muốn tối giản. Có hôm lại thích nổi bật một chút. Hôm nay bạn chọn mood nào?
-				</Typography>
-				<Box
-					sx={{
-						display: { xs: "flex", sm: "grid" },
-						gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-						gap: 1.5,
-						overflowX: "auto",
-						scrollSnapType: "x mandatory",
-						WebkitOverflowScrolling: "touch",
-						overscrollBehaviorX: "contain",
-						pb: 1,
-					}}
-				>
-					{HOME_STYLES.map((style) => (
-						<Box
-								
+					<Typography sx={{ mb: 2.5, color: "text.secondary" }}>
+						Ảnh phối cảnh minh họa. Mở từng mẫu để xem ảnh sản phẩm và tùy chọn dòng máy.
+					</Typography>
+					<Box
+						sx={{
+							display: "grid",
+							gridTemplateColumns: { sm: "repeat(3, minmax(0, 1fr))" },
+							gridAutoColumns: { xs: "76%", sm: "auto" },
+							gridAutoFlow: { xs: "column", sm: "row" },
+							gap: { xs: 1.5, sm: 2.5 },
+							overflowX: { xs: "auto", sm: "visible" },
+							scrollSnapType: { xs: "x mandatory", sm: "none" },
+							p: 0.75,
+							m: -0.75,
+						}}
+					>
+						{styles.map(({ slug, title: name, image }) => (
+							<Box
+								key={slug}
+								component={Link}
+								href={`${HOME_CATALOG}/${slug}`}
 								onClick={() =>
 									trackCreativa("cta_click", {
 										surface: "home_v2",
 										cta_name: "style_catalog",
-										target: style.id,
+										target: slug,
 									})
 								}
 								sx={{
-									flex: { xs: "0 0 78%", sm: "initial" },
+									display: "block",
 									minWidth: 0,
-									textDecoration: "none",
 									scrollSnapAlign: "start",
+									textDecoration: "none",
+									"&:hover h3": { textDecoration: "underline" },
+									"&:focus-visible": { outline: `2px solid ${orange}`, outlineOffset: 4 },
 								}}
-							 component={Link} key={style.id} href={HOME_CATALOG}>
-								<ConceptImage
-									src={style.image}
-									alternate={style.alternate}
-									alt="Cảm hứng skin MacBook trong không gian hằng ngày"
-								/>
-								<Stack direction="row" justifyContent="space-between" gap={1} mt={1.5}>
+							>
+								<Box sx={{ position: "relative", aspectRatio: "3 / 4", bgcolor: blue }}>
+									<Image
+										src={image}
+										alt=""
+										fill
+										style={{ objectFit: "cover", objectPosition: "50% 58%" }}
+										sizes="(min-width: 600px) 33vw, 76vw"
+									/>
+								</Box>
+								<Stack direction="row" alignItems="center" justifyContent="space-between" gap={1} mt={1.25}>
 									<Typography component="h3" sx={{ fontSize: 17, fontWeight: 700 }}>
-										{style.title}
+										{name}
 									</Typography>
 									<ArrowForwardIcon sx={{ color: orange }} />
 								</Stack>
-								<Typography variant="caption">Xem tất cả mẫu</Typography>
 							</Box>
-					))}
+						))}
+					</Box>
 				</Box>
-			</Box>
+			)}
 
 			<Box
 				component="section"
@@ -442,17 +421,35 @@ export function CreativaHomepage({
 
 			<Products catalog={catalog} error={catalogError} />
 
-			<Box component="section" sx={{ ...section, bgcolor: "#e8f4fa", textAlign: "center" }}>
-				<Typography
-					component="h2"
-					sx={{ ...title, color: orange, maxWidth: 880, mx: "auto", fontSize: { xs: 25, md: 39 } }}
+			{styleSlugs.includes("elegant-caro-do-macbook-skin") && (
+				<Box
+					component="section"
+					aria-labelledby="v2-lifestyle"
+					sx={{
+						...section,
+						display: "grid",
+						gridTemplateColumns: { sm: "minmax(0, 1fr) minmax(0, 1.5fr)" },
+						gap: { xs: 2, sm: 4 },
+						alignItems: "center",
+						bgcolor: "#e8f4fa",
+					}}
 				>
-					Có gu bên ngoài. Chỉn chu từng chi tiết.
-				</Typography>
-				<Box mt={2}>
-					<HomeLink name="brand_statement">Khám phá skin MacBook</HomeLink>
+					<ConceptImage
+						src={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].image}
+						alt={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].alt}
+						aspect="4 / 3"
+					/>
+					<Stack alignItems="flex-start" gap={1}>
+						<Typography component="h2" id="v2-lifestyle" sx={title}>
+							Caro đỏ cho một góc làm việc ấm hơn.
+						</Typography>
+						<Typography>Ảnh phối cảnh minh họa. Xem trang sản phẩm để chọn phần dán.</Typography>
+						<HomeLink name="lifestyle_caro_do" href={`${HOME_CATALOG}/elegant-caro-do-macbook-skin`}>
+							Xem mẫu Caro đỏ
+						</HomeLink>
+					</Stack>
 				</Box>
-			</Box>
+			)}
 
 			<Box
 				component="section"
@@ -504,17 +501,16 @@ export function CreativaHomepage({
 									{detail.id === "application" ? (
 										<>
 											Cứ xem{" "}
-											<Link href={HOME_GUIDES}>
-												<a
-													onClick={() =>
-														trackCreativa("cta_click", {
-															surface: "home_v2_details",
-															cta_name: "application_guide",
-														})
-													}
-												>
-													hướng dẫn
-												</a>
+											<Link
+												href={HOME_GUIDES}
+												onClick={() =>
+													trackCreativa("cta_click", {
+														surface: "home_v2_details",
+														cta_name: "application_guide",
+													})
+												}
+											>
+												hướng dẫn
 											</Link>{" "}
 											và căn mép từng chút một. Bạn có thể hỏi INUT nếu cần hỗ trợ.
 										</>

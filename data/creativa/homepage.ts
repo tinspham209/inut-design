@@ -1,24 +1,45 @@
 export const HOME_CATALOG = "/creativa/skin-laptop";
 export const HOME_GUIDES = `${HOME_CATALOG}/huong-dan-su-dung`;
+export const MACBOOK_MODEL_GUIDE =
+	"/blog/huong-dan-xem-doi-may-ten-model-may-tinh-laptop#4-c%C3%A1ch-xem-%C4%91%C3%BAng-model-macbook-tr%C6%B0%E1%BB%9Bc-khi-%C4%91%E1%BA%B7t-skin";
 
-export const HOME_MODELS = [
-	{ id: "neo", name: "MacBook Neo", image: "/creativa/homepage/gingham.jpg" },
-	{ id: "air", name: "MacBook Air", image: "/creativa/homepage/stripes.jpg" },
-	{ id: "pro", name: "MacBook Pro", image: "/creativa/homepage/check.jpg" },
+export const CREATIVA_LIFESTYLE: Record<string, { image: string; alt: string }> = {
+	"elegant-caro-do-macbook-skin": {
+		image: "/creativa/homepage/lifestyle-caro-do.webp",
+		alt: "Phối cảnh MacBook skin Caro đỏ đặt cạnh ly cà phê",
+	},
+	"elegant-soc-xanh-bo-macbook-skin": {
+		image: "/creativa/homepage/lifestyle-soc-xanh-bo.webp",
+		alt: "Phối cảnh MacBook skin Sọc xanh bơ trên sofa sáng màu",
+	},
+	"elegant-cham-bi-do-do-macbook-skin": {
+		image: "/creativa/homepage/compare-cham-bi-do-do.webp",
+		alt: "Phối cảnh MacBook skin Chấm bi đỏ đô trên sofa sáng màu",
+	},
+};
+
+export const HOME_FEATURED_SLUGS = [
+	"daisy-quilt-macbook-skin",
+	"elegant-soc-xanh-bo-macbook-skin",
+	"elegant-caro-do-macbook-skin",
+	"elegant-cham-bi-do-do-macbook-skin",
 ];
 
 export const HOME_STYLES = [
 	{
-		id: "minimal",
-		title: "Tối giản",
-		image: "/creativa/homepage/editorial.jpg",
-		alternate: "/creativa/homepage/creative.jpg",
+		slug: "elegant-soc-vang-macbook-skin",
+		title: "Sọc vàng",
+		image: "/creativa/homepage/compare-soc-vang.webp",
 	},
 	{
-		id: "creative",
-		title: "Sáng tạo",
-		image: "/creativa/homepage/gingham.jpg",
-		alternate: "/creativa/homepage/product-concept.jpg",
+		slug: "elegant-caro-do-macbook-skin",
+		title: "Caro đỏ",
+		image: "/creativa/homepage/compare-caro-do.webp",
+	},
+	{
+		slug: "elegant-cham-bi-do-do-macbook-skin",
+		title: "Chấm bi đỏ đô",
+		image: "/creativa/homepage/compare-cham-bi-do-do.webp",
 	},
 ];
 

@@ -69,11 +69,11 @@ const post = <T>(path: string, body: unknown, headers?: Record<string, string>) 
 	request<T>(`/api/creativa/${path}`, { method: "POST", body: JSON.stringify(body), headers });
 
 export const creativaApi = {
-	catalog: (query = "", cursor?: string | null, signal?: AbortSignal) =>
+	catalog: (query = "", cursor?: string | null, signal?: AbortSignal, collection = "") =>
 		request<CreativaCatalogPage>(
 			`/api/creativa/catalog?q=${encodeURIComponent(query)}${
 				cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""
-			}`,
+			}${collection ? `&collection=${encodeURIComponent(collection)}` : ""}`,
 			{ signal }
 		),
 	product: (slug: string) =>
