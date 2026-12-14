@@ -299,13 +299,20 @@ view includes its known initial coverage but no fabricated model choice.
 Homepage V2 uses `view_item_list` / `select_item` for real CMS designs with
 `surface=home` and `item_list_id=creativa_home_skin_laptop`. Concept/model tiles
 link to the general catalog and are tracked as `cta_click`, not product
-impressions or actual filters. Detail accordion actions emit one `cta_click`
+impressions or actual filters. Lifestyle gallery teaser cards and the `Xem gallery skin` CTA on `surface=home_v2`
+emit `cta_click` (`gallery_teaser` with `target` slug and `gallery_image`, or
+`gallery_open`). On `surface=gallery`, opening a masonry photo emits `cta_click`
+with `cta_name=gallery_product`, `product_id`, `target` slug, and
+`gallery_image`.
+Detail accordion actions emit one `cta_click`
 per expand/collapse; configured social links emit `social_click` once.
 The MacBook guide checklist emits `cta_click` per check/uncheck with
 `surface=guide_checklist`, `cta_name=inspection_item`, one-based `item_position`
 and `action=check` or `uncheck`; no checklist state is stored.
 Guide table-of-contents links emit `cta_click` with `surface=guide_toc` and a
-static target or one-based step position. FAQ accordions emit `cta_click` with
+static target or one-based step position. Guide video facade play and step-jump
+actions emit `cta_click` with `surface=guide_video` (`play_video` with `target`
+video ID, or `jump_steps`). FAQ accordions emit `cta_click` with
 `surface=guide_faq`, one-based question position and `action=expand` or
 `collapse`.
 

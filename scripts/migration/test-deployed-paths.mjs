@@ -43,6 +43,8 @@ for (const path of [
   '/_next/data/build/creativa/skin-laptop/huong-dan-su-dung.json',
   '/creativa/skin-laptop/huong-dan-su-dung/cach-tu-dan-skin-macbook-tai-nha',
   '/api/creativa/products/missing',
+  '/creativa/gallery',
+  '/_next/data/build/creativa/gallery.json',
   '/creativa/cart',
   '/creativa/checkout',
   '/cart/lighters',

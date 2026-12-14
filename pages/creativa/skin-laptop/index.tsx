@@ -17,7 +17,6 @@ import { CreativaLayout } from "@/components/layout";
 import { CreativaSeo } from "@/components/creativa/Seo";
 import { CreativaBreadcrumbs } from "@/components/creativa/Breadcrumbs";
 import { CreativaDesignCard } from "@/components/creativa/DesignCard";
-import { CREATIVA_COLLECTIONS } from "@/data/creativa/collections";
 import { useCreativaCatalog } from "@/hooks/creativa/useCatalog";
 import type { CreativaCatalogPage } from "@/models/creativa";
 import type { NextPageWithLayout } from "@/models/common";
@@ -28,7 +27,7 @@ const SkinCatalog: NextPageWithLayout<{
 	initial: CreativaCatalogPage | null;
 	initialError: string | null;
 }> = ({ initial, initialError }) => {
-	const { form, query, data, columns, collection, changeCollection, loading, error, search, changeColumns, retry, loadMore } =
+	const { form, query, data, columns, loading, error, search, changeColumns, retry, loadMore } =
 		useCreativaCatalog(initial, initialError);
 	const { ref, ...queryField } = form.register("query", {
 		onChange: (event) => search(event.target.value),
@@ -66,20 +65,6 @@ const SkinCatalog: NextPageWithLayout<{
 							))}
 						</Stack>
 					</Stack>
-					<Stack role="group" aria-label="Lọc theo họa tiết" direction="row" flexWrap="wrap" gap={0.75}>
-						{[{ id: "" as const, label: "Tất cả" }, ...CREATIVA_COLLECTIONS].map(({ id, label }) => (
-							<Button
-								key={id}
-								type="button"
-								size="small"
-								variant={collection === id ? "contained" : "outlined"}
-								aria-pressed={collection === id}
-								onClick={() => changeCollection(id)}
-							>
-								{label}
-							</Button>
-						))}
-					</Stack>
 					{error && (
 						<Alert
 							severity="error"
@@ -94,8 +79,8 @@ const SkinCatalog: NextPageWithLayout<{
 					)}
 					{!loading && !error && !data.items.length && (
 						<Alert severity="info">
-							{query.trim() || collection
-								? "Không tìm thấy thiết kế phù hợp. Thử nhóm họa tiết khác hoặc đổi từ khóa."
+							{query.trim()
+								? "Không tìm thấy thiết kế phù hợp. Thử từ khóa khác."
 								: "Bộ sưu tập đang được chuẩn bị. Sản phẩm sẽ hiển thị khi được công bố."}
 						</Alert>
 					)}

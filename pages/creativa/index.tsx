@@ -3,6 +3,7 @@ import Head from "next/head";
 import { CreativaLayout } from "@/components/layout";
 import { CreativaSeo } from "@/components/creativa/Seo";
 import { CreativaHomepage } from "@/components/creativa/Homepage";
+import { GALLERY_TEASER } from "@/data/creativa/gallery";
 import { HOME_FEATURED_SLUGS, HOME_STYLES } from "@/data/creativa/homepage";
 import type { NextPageWithLayout } from "@/models/common";
 import type { CreativaCatalogPage } from "@/models/creativa";
@@ -13,9 +14,10 @@ type Props = {
 	catalog: CreativaCatalogPage | null;
 	catalogError: string | null;
 	styleSlugs: string[];
+	teaserSlugs: string[];
 };
 
-const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError, styleSlugs }) => (
+const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError, styleSlugs, teaserSlugs }) => (
 	<>
 		<Head>
 			{/* Fonts are scoped to this marketing draft rather than every storefront page. */}
@@ -34,6 +36,7 @@ const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError, styleS
 			catalog={catalog}
 			catalogError={catalogError}
 			styleSlugs={styleSlugs}
+			teaserSlugs={teaserSlugs}
 		/>
 	</>
 );
@@ -46,7 +49,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 		const catalog = await creativaCatalogApi.getPage();
 		validateStaticSlugs(catalog.items, "Sanity Creativa homepage");
 		const bySlug = new Map(catalog.items.map((product) => [product.slug.current, product]));
-		const desired = [...new Set([...HOME_FEATURED_SLUGS, ...HOME_STYLES.map(({ slug }) => slug)])];
+		const desired = [...new Set([...HOME_FEATURED_SLUGS, ...[...HOME_STYLES, ...GALLERY_TEASER].map(({ slug }) => slug)])];
 		const missing = catalog.cursor ? desired.filter((slug) => !bySlug.has(slug)) : [];
 		if (missing.length) {
 			try {
@@ -69,6 +72,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 				catalog: { ...catalog, items: items.slice(0, 4), cursor: null },
 				catalogError: null,
 				styleSlugs,
+				teaserSlugs: [...new Set(GALLERY_TEASER.filter(({ slug }) => bySlug.has(slug)).map(({ slug }) => slug))],
 			},
 		};
 	} catch (failure) {
@@ -79,6 +83,7 @@ export const getStaticProps: GetStaticProps<Props> = async () => {
 			props: {
 				catalog: null,
 				styleSlugs: [],
+				teaserSlugs: [],
 				catalogError:
 					failure instanceof CreativaError ? failure.message : "Không thể tải bộ sưu tập lúc này.",
 			},

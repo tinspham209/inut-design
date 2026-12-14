@@ -60,6 +60,7 @@ const allowed = new Set([
 	"columns",
 	"previous_columns",
 	"image_index",
+	"gallery_image",
 	"query_length",
 	"results_count",
 	"page",

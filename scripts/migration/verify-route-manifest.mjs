@@ -71,8 +71,8 @@ const currentRoutes = await Promise.all(
 	}),
 ).then((routes) => routes.sort((left, right) => left.path.localeCompare(right.path)));
 
-if (currentRoutes.length !== 74) errors.push(`Expected 74 public page modules; found ${currentRoutes.length}.`);
-if (baselineRoutes.count !== 74) errors.push(`Baseline routes.json count must be 74; found ${baselineRoutes.count}.`);
+if (currentRoutes.length !== 75) errors.push(`Expected 75 public page modules; found ${currentRoutes.length}.`);
+if (baselineRoutes.count !== 75) errors.push(`Baseline routes.json count must be 75; found ${baselineRoutes.count}.`);
 
 for (const baseline of baselineRoutes.routes) {
 	const current = currentRoutes.find((route) => route.path === baseline.path);

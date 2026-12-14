@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionOrigin": "https://inutdesign.com",
-  "count": 74,
+  "count": 75,
   "routes": [
     {
       "path": "/",
@@ -128,6 +128,15 @@
       "status": 200,
       "canonicalUrl": "https://inutdesign.com/creativa/checkout",
       "requiresData": false
+    },
+    {
+      "path": "/creativa/gallery",
+      "file": "pages/creativa/gallery/index.tsx",
+      "renderMode": "ssg",
+      "getStaticPathsMode": "none",
+      "status": 200,
+      "canonicalUrl": "https://inutdesign.com/creativa/gallery",
+      "requiresData": true
     },
     {
       "path": "/creativa/order-tracking",
