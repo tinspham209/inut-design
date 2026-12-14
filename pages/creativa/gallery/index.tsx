@@ -25,7 +25,7 @@ const SkinGallery: NextPageWithLayout<Props> = ({ productIds }) => {
 			<CreativaSeo
 				title="Gallery skin MacBook"
 				path={CREATIVA_GALLERY}
-				description="Xem các mẫu skin MacBook của INUT Creativa trong góc sofa và bên ly cà phê, rồi mở đúng mẫu bạn thích."
+				description="Xem skin MacBook INUT Creativa trong góc làm việc, buổi nghỉ ở nhà và khi mang máy theo. Mở từng ảnh để xem đúng mẫu."
 				noindex={!scenes.length}
 			/>
 			<Container maxWidth="lg" sx={{ py: { xs: 2, md: 4 } }}>
@@ -35,15 +35,15 @@ const SkinGallery: NextPageWithLayout<Props> = ({ productIds }) => {
 						Skin MacBook trong góc của bạn
 					</Typography>
 					<Typography color="text.secondary">
-						Xem một họa tiết trong không gian quen thuộc trước khi chọn. Đây là ảnh phối cảnh minh họa,
-						không phải ảnh khách gửi. Mở mẫu để xem ảnh sản phẩm và chọn dòng máy.
+						Từ bàn làm việc đến lúc mang máy ra ngoài, mỗi góc nhìn cho thấy họa tiết theo một cách khác.
+						Đây là ảnh phối cảnh minh họa, không phải ảnh khách gửi. Mở ảnh để xem đúng mẫu và chọn dòng máy.
 					</Typography>
 				</Stack>
 				{scenes.length > 1 && (
 					<Stack component="nav" aria-label="Bối cảnh ảnh" direction="row" gap={1} flexWrap="wrap" mt={2.5}>
 						{scenes.map((scene) => (
 							<Button key={scene.id} component="a" href={`#${scene.id}`} variant="outlined">
-								{scene.id === "sofa" ? "Góc sofa" : "Cận họa tiết"}
+								{scene.label}
 							</Button>
 						))}
 					</Stack>
@@ -75,10 +75,13 @@ const SkinGallery: NextPageWithLayout<Props> = ({ productIds }) => {
 									}}
 								>
 									<Box sx={{ position: "relative", aspectRatio: "3 / 4", bgcolor: "#efe6db", overflow: "hidden", borderRadius: 1 }}>
-										<Image src={photo.image} alt={`Phối cảnh ${photo.name} ${scene.id === "sofa" ? "trên sofa" : "bên ly cà phê"}`} unoptimized fill style={{ objectFit: "cover", objectPosition: "50% 58%" }} />
+										<Image src={photo.image} alt={photo.alt} unoptimized fill style={{ objectFit: "cover", objectPosition: "50% 58%" }} />
 									</Box>
 									<Typography className="gallery-card-label" component="span" sx={{ display: "block", mt: 0.75, fontSize: { xs: 13, sm: 15 }, fontWeight: 700 }}>
 										Xem {photo.name}
+									</Typography>
+									<Typography component="span" variant="caption" color="text.secondary" sx={{ display: "block" }}>
+										{photo.caption}
 									</Typography>
 								</Box>
 							))}

@@ -428,16 +428,16 @@ export function CreativaHomepage({
 			{teaser.length > 0 && (
 				<Box component="section" aria-labelledby="v2-lifestyle" sx={{ ...section, bgcolor: "#e8f4fa" }}>
 					<Typography component="h2" id="v2-lifestyle" sx={title}>
-						Nhìn gần từng họa tiết.
+						MacBook theo bạn đi đâu?
 					</Typography>
 					<Typography sx={{ my: 1.5 }}>
-						Từ caro đỏ đến sọc nhẹ, xem các phối cảnh minh họa trong gallery Creativa.
+						Góc bàn, giờ nghỉ hay lúc mang máy theo: xem skin trong những phối cảnh đời thường.
 					</Typography>
 					<Grid container spacing={{ xs: 1, md: 2 }} sx={{ maxWidth: 780 }}>
 						{teaser.map((photo) => (
 							<Grid item xs={4} key={photo.id}>
 								<Box sx={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", bgcolor: cream }}>
-									<Image src={photo.image} alt={`Phối cảnh skin ${photo.name}`} unoptimized fill
+									<Image src={photo.image} alt={photo.alt} unoptimized fill
 										style={{ objectFit: "cover", objectPosition: "50% 58%" }} />
 								</Box>
 							</Grid>
