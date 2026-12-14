@@ -19,9 +19,11 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ConceptImage } from "@/components/creativa/ConceptImage";
 import { CreativaDesignCard } from "@/components/creativa/DesignCard";
 import {
+	CREATIVA_LIFESTYLE,
 	HOME_CATALOG,
 	HOME_DETAILS,
 	HOME_GUIDES,
+	MACBOOK_MODEL_GUIDE,
 	HOME_STYLES,
 } from "@/data/creativa/homepage";
 import type { CreativaCatalogPage } from "@/models/creativa";
@@ -326,7 +328,7 @@ export function CreativaHomepage({
 					<HomeLink name="model_catalog" outlined>
 						Xem mẫu rồi chọn model
 					</HomeLink>
-					<HomeLink name="model_guide" href={HOME_GUIDES}>
+					<HomeLink name="model_guide" href={MACBOOK_MODEL_GUIDE}>
 						Chưa biết model máy?
 					</HomeLink>
 				</Stack>
@@ -419,17 +421,35 @@ export function CreativaHomepage({
 
 			<Products catalog={catalog} error={catalogError} />
 
-			<Box component="section" sx={{ ...section, bgcolor: "#e8f4fa", textAlign: "center" }}>
-				<Typography
-					component="h2"
-					sx={{ ...title, color: orange, maxWidth: 880, mx: "auto", fontSize: { xs: 25, md: 39 } }}
+			{styleSlugs.includes("elegant-caro-do-macbook-skin") && (
+				<Box
+					component="section"
+					aria-labelledby="v2-lifestyle"
+					sx={{
+						...section,
+						display: "grid",
+						gridTemplateColumns: { sm: "minmax(0, 1fr) minmax(0, 1.5fr)" },
+						gap: { xs: 2, sm: 4 },
+						alignItems: "center",
+						bgcolor: "#e8f4fa",
+					}}
 				>
-					Có gu bên ngoài. Chỉn chu từng chi tiết.
-				</Typography>
-				<Box mt={2}>
-					<HomeLink name="brand_statement">Khám phá skin MacBook</HomeLink>
+					<ConceptImage
+						src={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].image}
+						alt={CREATIVA_LIFESTYLE["elegant-caro-do-macbook-skin"].alt}
+						aspect="4 / 3"
+					/>
+					<Stack alignItems="flex-start" gap={1}>
+						<Typography component="h2" id="v2-lifestyle" sx={title}>
+							Caro đỏ cho một góc làm việc ấm hơn.
+						</Typography>
+						<Typography>Ảnh phối cảnh minh họa. Xem trang sản phẩm để chọn phần dán.</Typography>
+						<HomeLink name="lifestyle_caro_do" href={`${HOME_CATALOG}/elegant-caro-do-macbook-skin`}>
+							Xem mẫu Caro đỏ
+						</HomeLink>
+					</Stack>
 				</Box>
-			</Box>
+			)}
 
 			<Box
 				component="section"

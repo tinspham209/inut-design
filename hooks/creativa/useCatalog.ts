@@ -6,10 +6,11 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import useSWRInfinite from "swr/infinite";
 import { creativaApi, CreativaRequestError } from "@/api-client/creativa-checkout";
 import type { CreativaCatalogPage, CreativaProduct } from "@/models/creativa";
+import type { CreativaCollectionId } from "@/data/creativa/collections";
 import { creativaSearchSchema } from "@/utils/creativa/forms";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
-type Page = CreativaCatalogPage & { query: string };
+type Page = CreativaCatalogPage & { query: string; collection: CreativaCollectionId };
 
 export function useCreativaCatalog(
 	initial: CreativaCatalogPage | null,
@@ -23,6 +24,7 @@ export function useCreativaCatalog(
 	const query = useWatch({ control: form.control, name: "query" });
 	const [committed, setCommitted] = useState<string | null>(null);
 	const [columns, setColumns] = useState(2);
+	const [collection, setCollection] = useState<CreativaCollectionId>("");
 	const currentQuery = useRef("");
 	const currentColumns = useRef(columns);
 	const impressed = useRef(new Set<string>());
@@ -80,14 +82,15 @@ export function useCreativaCatalog(
 	const request = useSWRInfinite<Page>(
 		(index, previous: Page | null) => {
 			if (committed === null || (index > 0 && !previous?.cursor)) return null;
-			return ["/api/creativa/catalog", committed, index === 0 ? null : previous.cursor];
+			return ["/api/creativa/catalog", committed, collection, index === 0 ? null : previous.cursor];
 		},
-		async ([, value, cursor]: [string, string, string | null]) => ({
-			...(await creativaApi.catalog(value, cursor)),
+		async ([, value, group, cursor]: [string, string, CreativaCollectionId, string | null]) => ({
+			...(await creativaApi.catalog(value, cursor, undefined, group)),
 			query: value,
+			collection: group,
 		}),
 		{
-			...(committed === "" && initial && { fallbackData: [{ ...initial, query: "" }] }),
+			...(committed === "" && !collection && initial && { fallbackData: [{ ...initial, query: "", collection: "" }] }),
 			revalidateOnMount: true,
 			revalidateOnFocus: false,
 			revalidateFirstPage: false,
@@ -102,10 +105,10 @@ export function useCreativaCatalog(
 	);
 	useEffect(() => {
 		if (committed !== null && committed !== currentQuery.current) return;
-		const visible = request.data?.filter((page) => page.query === committed);
+		const visible = request.data?.filter((page) => page.query === committed && page.collection === collection);
 		const presented = visible?.length
 			? visible
-			: (committed === null || committed === "") && initial
+			: !collection && (committed === null || committed === "") && initial
 			? [initial]
 			: [];
 		if (!presented.length) return;
@@ -129,7 +132,7 @@ export function useCreativaCatalog(
 				search_context: "catalog",
 			});
 		}
-	}, [request.data, committed, initial, reportList]);
+	}, [request.data, committed, collection, initial, reportList]);
 	useEffect(() => {
 		if (!router.isReady) return;
 		clearTimeout(timer.current);
@@ -139,10 +142,10 @@ export function useCreativaCatalog(
 		return () => clearTimeout(timer.current);
 	}, [router.isReady, router.query.q, form.setValue, commit]);
 
-	const pages = request.data?.filter((page) => page.query === committed);
+	const pages = request.data?.filter((page) => page.query === committed && page.collection === collection);
 	const active = pages?.length
 		? pages
-		: (committed === null || committed === "") && initial
+		: !collection && (committed === null || committed === "") && initial
 		? [initial]
 		: [];
 	const items = [
@@ -154,7 +157,9 @@ export function useCreativaCatalog(
 		cursor: last?.cursor || null,
 		fromPrice: last?.fromPrice ?? null,
 	};
-	const loading = request.isValidating || committed === null || query.trim() !== committed;
+	const loading =
+		request.isValidating || committed === null || query.trim() !== committed ||
+		(!!collection && !pages?.length && !request.error);
 	const error =
 		request.error instanceof Error ? request.error.message : !request.data ? initialError : null;
 	const additionalError = !!error && request.size > active.length && active.length > 0;
@@ -177,6 +182,14 @@ export function useCreativaCatalog(
 		query,
 		data,
 		columns,
+		collection,
+		changeCollection: (group: CreativaCollectionId) => {
+			if (group === collection) return;
+			impressed.current.clear();
+			batches.current.clear();
+			additional.current = null;
+			setCollection(group);
+		},
 		loading,
 		error,
 		search: (value: string) => {

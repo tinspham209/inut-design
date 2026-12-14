@@ -1,7 +1,7 @@
 /* eslint-disable camelcase */
 import { Box, Button, Stack, Typography } from "@mui/material";
 import Link from "next/link";
-import { HOME_CATALOG, HOME_GUIDES, HOME_SOCIALS } from "@/data/creativa/homepage";
+import { HOME_CATALOG, HOME_GUIDES, HOME_SOCIALS, MACBOOK_MODEL_GUIDE } from "@/data/creativa/homepage";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
 const links = [
@@ -25,19 +25,13 @@ export function CreativaHomepageFooter() {
 			}}
 		>
 			<Box sx={{ display: "grid", gridTemplateColumns: { md: "1fr 1fr" }, gap: { xs: 5, md: 9 } }}>
-				<Box>
-					<Typography
-						component="h2"
-						sx={{ fontSize: { xs: 28, md: 36 }, fontWeight: 700, lineHeight: 1.15 }}
-					>
-						Có gu thì khoe thôi.
-					</Typography>
-					<Typography sx={{ maxWidth: 430, mt: 2, mb: 2 }}>
-						Follow INUT Creativa để ngắm skin mới và tìm thêm cảm hứng cho chiếc MacBook của bạn.
-					</Typography>
-					<Stack direction="row" flexWrap="wrap" gap={1}>
-						{HOME_SOCIALS.map((social) =>
-							social.href ? (
+				{HOME_SOCIALS.some((social) => social.href) && (
+					<Box>
+						<Typography component="h2" sx={{ fontSize: 28, fontWeight: 700 }}>
+							Theo dõi INUT Creativa
+						</Typography>
+						<Stack direction="row" flexWrap="wrap" gap={1} mt={2}>
+							{HOME_SOCIALS.filter((social) => social.href).map((social) => (
 								<Button
 									key={social.id}
 									component="a"
@@ -45,39 +39,15 @@ export function CreativaHomepageFooter() {
 									target="_blank"
 									rel="noopener noreferrer"
 									variant="outlined"
-									onClick={() =>
-										trackCreativa("social_click", { surface: "home_v2_footer", method: social.id })
-									}
+									onClick={() => trackCreativa("social_click", { surface: "home_v2_footer", method: social.id })}
 									sx={{ color: "inherit", borderColor: "currentColor", borderRadius: 20 }}
 								>
 									{social.label}
 								</Button>
-							) : (
-								<Button
-									key={social.id}
-									disabled
-									variant="outlined"
-									aria-label={`${social.label} — sắp kết nối`}
-									sx={{
-										borderRadius: 20,
-										"&.Mui-disabled": {
-											color: "#38271d",
-											borderColor: "#733013",
-											borderStyle: "dashed",
-										},
-									}}
-								>
-									{social.label}
-								</Button>
-							)
-						)}
-					</Stack>
-					{HOME_SOCIALS.some((social) => !social.href) && (
-						<Typography variant="caption" sx={{ display: "block", mt: 1 }}>
-							Các kênh mạng xã hội đang được cập nhật.
-						</Typography>
-					)}
-				</Box>
+							))}
+						</Stack>
+					</Box>
+				)}
 				<Box>
 					<Typography
 						component="h2"
@@ -94,7 +64,7 @@ export function CreativaHomepageFooter() {
 								trackCreativa("cta_click", { surface: "home_v2_footer", cta_name: "model_guide" })
 							}
 							sx={{ color: "inherit", px: 0, mt: 1, textDecoration: "underline" }}
-						 component={Link} href={HOME_GUIDES}>
+						 component={Link} href={MACBOOK_MODEL_GUIDE}>
 							Xem cách kiểm tra model
 						</Button>
 					<Stack alignItems="flex-start" mt={2}>

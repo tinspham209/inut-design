@@ -1,5 +1,22 @@
 export const HOME_CATALOG = "/creativa/skin-laptop";
 export const HOME_GUIDES = `${HOME_CATALOG}/huong-dan-su-dung`;
+export const MACBOOK_MODEL_GUIDE =
+	"/blog/huong-dan-xem-doi-may-ten-model-may-tinh-laptop#4-c%C3%A1ch-xem-%C4%91%C3%BAng-model-macbook-tr%C6%B0%E1%BB%9Bc-khi-%C4%91%E1%BA%B7t-skin";
+
+export const CREATIVA_LIFESTYLE: Record<string, { image: string; alt: string }> = {
+	"elegant-caro-do-macbook-skin": {
+		image: "/creativa/homepage/lifestyle-caro-do.webp",
+		alt: "Phối cảnh MacBook skin Caro đỏ đặt cạnh ly cà phê",
+	},
+	"elegant-soc-xanh-bo-macbook-skin": {
+		image: "/creativa/homepage/lifestyle-soc-xanh-bo.webp",
+		alt: "Phối cảnh MacBook skin Sọc xanh bơ trên sofa sáng màu",
+	},
+	"elegant-cham-bi-do-do-macbook-skin": {
+		image: "/creativa/homepage/compare-cham-bi-do-do.webp",
+		alt: "Phối cảnh MacBook skin Chấm bi đỏ đô trên sofa sáng màu",
+	},
+};
 
 export const HOME_FEATURED_SLUGS = [
 	"daisy-quilt-macbook-skin",

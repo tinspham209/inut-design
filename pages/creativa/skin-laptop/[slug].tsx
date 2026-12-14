@@ -30,6 +30,8 @@ import toast from "react-hot-toast";
 import "yet-another-react-lightbox/styles.css";
 import { CreativaLayout } from "@/components/layout";
 import { CreativaSeo } from "@/components/creativa/Seo";
+import { CREATIVA_LIFESTYLE, MACBOOK_MODEL_GUIDE } from "@/data/creativa/homepage";
+import { ConceptImage } from "@/components/creativa/ConceptImage";
 import { CreativaBreadcrumbs } from "@/components/creativa/Breadcrumbs";
 import { useCreativaProduct, useCreativaProductRetry } from "@/hooks/creativa/useApi";
 import { sanityImageUrl } from "@/api-client/sanity-image";
@@ -48,6 +50,16 @@ import { validateStaticSlugs } from "@/server/static-paths";
 const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
 type Props = { product: CreativaProduct; options: CreativaOptions };
 type UnavailableProps = { slug: string; initialError: string };
+
+const surfaceName = {
+	top: "Mặt lưng",
+	interior: "Phím và kê tay",
+	bottom: "Mặt đáy",
+} as const;
+
+function imageLabel(image: CreativaImage, position: number) {
+	return image.view === "other" ? `Ảnh chi tiết ${position + 1}` : surfaceName[image.view];
+}
 
 function GalleryImage({ image, priority = false }: { image: CreativaImage; priority?: boolean }) {
 	const [failed, setFailed] = useState(false);
@@ -95,6 +107,13 @@ function ProductContent(initial: Props) {
 	const coverageId = selectedCoverage || options.coverages[0]?._id || "";
 	const coverage = options.coverages.find((item) => item._id === coverageId);
 	const model = options.models.find((item) => item._id === modelId);
+	const lifestyle = CREATIVA_LIFESTYLE[product.slug.current];
+	const fullPreviewImages = coverage?.code === "full"
+		? (["top", "interior", "bottom"] as const).flatMap((view) => {
+				const image = product.images.find((item) => item.view === view);
+				return image ? [image] : [];
+		  })
+		: [];
 	const { ref: quantityRef, ...quantityField } = form.register("quantity", { valueAsNumber: true });
 	useEffect(() => {
 		if (viewed.current) return;
@@ -187,7 +206,7 @@ function ProductContent(initial: Props) {
 							{product.images.map((image, imageIndex) => (
 								<Box
 									component="button"
-									aria-label={`Phóng to ảnh ${imageIndex + 1}`}
+									aria-label={`Phóng to: ${imageLabel(image, imageIndex)}`}
 									key={image._key || image.asset._ref}
 									onClick={() => {
 										lightboxIndex.current = imageIndex;
@@ -210,7 +229,7 @@ function ProductContent(initial: Props) {
 								<Box
 									component="button"
 									key={`thumb-${image._key || imageIndex}`}
-									aria-label={`Xem ảnh ${imageIndex + 1}`}
+									aria-label={`Xem: ${imageLabel(image, imageIndex)}`}
 									aria-pressed={index === imageIndex}
 									onClick={() => {
 										setIndex(imageIndex);
@@ -221,22 +240,24 @@ function ProductContent(initial: Props) {
 									}}
 									sx={{
 										flexShrink: 0,
-										width: 70,
-										height: 70,
-										position: "relative",
+										width: 96,
+										minHeight: 92,
+										p: 0.5,
+										display: "flex",
+										flexDirection: "column",
+										alignItems: "center",
 										bgcolor: "white",
 										border: "2px solid",
 										borderColor: index === imageIndex ? "primary.main" : "divider",
 										cursor: "pointer",
 									}}
 								>
-									<Image
-										src={sanityImageUrl(image, "tiny")}
-										alt={image.alt}
-										fill
-										sizes="70px"
-										style={{ objectFit: "contain" }}
-									/>
+									<Box sx={{ position: "relative", width: 65, height: 65 }}>
+										<Image src={sanityImageUrl(image, "tiny")} alt="" fill sizes="65px" style={{ objectFit: "contain" }} />
+									</Box>
+									<Typography variant="caption" sx={{ lineHeight: 1.15 }}>
+										{imageLabel(image, imageIndex)}
+									</Typography>
 								</Box>
 							))}
 						</Stack>
@@ -334,6 +355,9 @@ function ProductContent(initial: Props) {
 										: "Chưa có mẫu MacBook đang mở bán."}
 								</FormHelperText>
 							</FormControl>
+							<Link href={MACBOOK_MODEL_GUIDE} target="_blank" rel="noopener noreferrer">
+								Cách xem đúng model MacBook (mở tab mới)
+							</Link>
 							{!coverage && (
 								<Typography variant="caption">
 									Vui lòng chọn một phạm vi dán đang được hỗ trợ để tiếp tục.
@@ -348,6 +372,11 @@ function ProductContent(initial: Props) {
 									value={coverageId}
 									onChange={(event) => {
 										form.setValue("coverageId", event.target.value);
+										const code = options.coverages.find((item) => item._id === event.target.value)?.code;
+										const matchingImage = code && code !== "full"
+											? product.images.findIndex((image) => image.view === code)
+											: -1;
+										if (matchingImage >= 0) setIndex(matchingImage);
 										trackCreativa("product_option_change", {
 											product_id: product._id,
 											coverage_id: event.target.value,
@@ -382,6 +411,18 @@ function ProductContent(initial: Props) {
 										/>
 									))}
 								</RadioGroup>
+								{fullPreviewImages.length > 0 && (
+									<Stack aria-label="Ảnh minh họa phạm vi Full 3 mặt" direction="row" gap={1} mt={1}>
+										{fullPreviewImages.map((image) => (
+											<Box key={image.view} sx={{ flex: 1, minWidth: 0 }}>
+												<Box sx={{ position: "relative", aspectRatio: "1" }}>
+													<Image src={sanityImageUrl(image, "tiny")} alt={image.alt} fill sizes="104px" style={{ objectFit: "contain" }} />
+												</Box>
+												<Typography variant="caption">{imageLabel(image, 0)}</Typography>
+											</Box>
+										))}
+									</Stack>
+								)}
 							</FormControl>
 							<TextField
 								{...quantityField}
@@ -544,6 +585,17 @@ function ProductContent(initial: Props) {
 						</Stack>
 					</Grid>
 				</Grid>
+				{lifestyle && (
+					<Box component="section" aria-labelledby="creativa-lifestyle" sx={{ mt: 5, maxWidth: 440 }}>
+						<Typography component="h2" variant="h5" id="creativa-lifestyle" mb={1}>
+							Mẫu skin trong không gian hằng ngày
+						</Typography>
+						<ConceptImage src={lifestyle.image} alt={lifestyle.alt} aspect="4 / 5" />
+						<Typography variant="caption" color="text.secondary">
+							Ảnh phối cảnh minh họa họa tiết mặt lưng.
+						</Typography>
+					</Box>
+				)}
 			</Container>
 		</>
 	);
