@@ -1,6 +1,6 @@
 ---
 slug: dan-skin-macbook-tai-da-nang
-title: Dán skin macbook giá rẻ tại Đà Nẵng
+title: "Dán skin macbook giá rẻ tại Đà Nẵng"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -42,7 +42,9 @@ Tham khảo thêm:
 - Skin nút phím MacBook: [MACNUT skin nút phím MacBook](/san-pham/skin-nut-phim)
 - Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
 
-Liên hệ shop để được tư vấn chi tiết hơn :
+### Thông Tin Liên Hệ
+
+#### INUT Design - Dịch vụ thiết kế và in ấn tại Đà Nẵng
 - Sdt/Zalo : [0327 124 321](tel:0327124321)
 - Facebook : [facebook.com/inutdesign](https://www.facebook.com/inutdesign)
 - Địa chỉ : [K574/5 Ông Ích Khiêm, Đà Nẵng, Việt Nam](https://maps.app.goo.gl/dAdKSbnBEvarx6LK8)
