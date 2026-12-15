@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "version": "c5514b776c09b77f65c8fa9c165b2fc4997888d97569427cc92c2318f02b9471",
-  "generatedAt": "2026-12-15T14:04:34.252Z",
-  "sourceCommit": "40811469cd0e2d18a01970fdc03da7b09dc979b3",
+  "generatedAt": "2026-12-15T15:22:53.023Z",
+  "sourceCommit": "b9641c1e8522b2261be0d9055b17bca553fbf008",
   "documentCount": 684,
   "documentsHash": "c5514b776c09b77f65c8fa9c165b2fc4997888d97569427cc92c2318f02b9471",
   "fieldAllowList": [
