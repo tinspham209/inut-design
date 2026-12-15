@@ -88,6 +88,12 @@ export function creativaTrackingAllowed(): boolean {
 	return getCurrentConsent()?.analytics_storage !== "denied";
 }
 
+function safeCreativaTitle(pathname: string): string {
+	return /^\/(?:skin|creativa)\/order-tracking\//.test(pathname)
+		? "Tra cứu đơn hàng — INUT Skin"
+		: document.title;
+}
+
 export function trackCreativa(
 	event: string,
 	parameters: Parameters = {},
@@ -121,7 +127,7 @@ export function trackCreativa(
 		...(publicItems && { items: publicItems }),
 		page_location: safeCreativaUrl(window.location.href),
 		page_referrer: safeCreativaUrl(document.referrer || "/"),
-		page_title: document.title,
+		page_title: safeCreativaTitle(window.location.pathname),
 	});
 	const umamiData: Parameters = { ...data };
 	if (publicItems?.length) {
@@ -155,7 +161,7 @@ export function trackCreativaPage(url: string) {
 		page_path: safeCreativaUrl(url),
 		page_location: safeCreativaUrl(window.location.href),
 		page_referrer: safeCreativaUrl(document.referrer || "/"),
-		page_title: document.title,
+		page_title: safeCreativaTitle(window.location.pathname),
 	});
 }
 
@@ -163,7 +169,7 @@ export function trackCreativaPage(url: string) {
 export const CREATIVA_TELEMETRY_BOOTSTRAP = `
 (function () {
   function creator(url) {
-    try { return new RegExp("^(?:/(?:api/)?creativa(?:/|$)|/_next/data/[^/]+/creativa(?:/|$))").test(new URL(url, location.origin).pathname); }
+    try { return new RegExp("^(?:/(?:(?:api/)?creativa|skin)(?:/|$)|/_next/data/[^/]+/(?:skin|creativa)(?:/|$))").test(new URL(url, location.origin).pathname); }
     catch (_) { return false; }
   }
   function keychain(url) {
@@ -177,13 +183,13 @@ export const CREATIVA_TELEMETRY_BOOTSTRAP = `
       if (keychain(location.pathname) || keychain(url)) {
         parsed.search = ''; parsed.hash = '';
       } else if (creator(url)) {
-        parsed.pathname = parsed.pathname.replace(/^(\\/creativa\\/order-tracking)\\/[^/]+\\/?$/, '$1/[id]');
+        parsed.pathname = parsed.pathname.replace(/^(\\/(?:skin|creativa)\\/order-tracking)\\/[^/]+\\/?$/, '$1/[id]');
         parsed.pathname = parsed.pathname.replace(/^(\\/api\\/creativa\\/orders)\\/[A-Za-z0-9_-]{10}\\/?$/, '$1/[id]');
-        parsed.pathname = parsed.pathname.replace(/^(\\/_next\\/data\\/[^/]+\\/creativa\\/order-tracking)\\/[^/]+\\.json$/, '$1/[id].json');
+        parsed.pathname = parsed.pathname.replace(/^(\\/_next\\/data\\/[^/]+\\/(?:skin|creativa)\\/order-tracking)\\/[^/]+\\.json$/, '$1/[id].json');
         parsed.search = ''; parsed.hash = '';
       }
       return /^https?:/.test(url) ? parsed.href : parsed.pathname + parsed.search + parsed.hash;
-    } catch (_) { return '/creativa'; }
+    } catch (_) { return '/skin'; }
   }
   window.creativaSafeUrl = safe;
   if ((creator(location.pathname) || keychain(location.pathname)) && window.creativaGoogleId && typeof window.gtag !== 'function') {
@@ -202,7 +208,7 @@ export const CREATIVA_TELEMETRY_BOOTSTRAP = `
         if (consent && consent.analytics_storage === 'denied') return false;
       } catch (_) {}
       payload.url = safe(payload.url || location.pathname);
-      if (/^\\/creativa\\/order-tracking\\//.test(location.pathname)) payload.title = 'Tra cứu đơn hàng — INUT Creativa';
+      if (/^\\/(?:skin|creativa)\\/order-tracking\\//.test(location.pathname) || /^\\/(?:skin|creativa)\\/order-tracking\\//.test(payload.url || '')) payload.title = 'Tra cứu đơn hàng — INUT Skin';
       if (payload.data) {
         Object.keys(payload.data).forEach(function (key) {
           if (/customer|phone|email|address|note|capability|public.?id|order.?id|order.?number|search.?term|idempotency|print.?asset|production|fit.?reference|artwork|account.?number|account.?holder|account.?name|transfer.?content|transfer.?context/i.test(key)) delete payload.data[key];

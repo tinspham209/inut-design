@@ -36,7 +36,7 @@ Một địa chỉ làm việc bài bản thường đi qua 4 bước rõ ràng:
 - Ưu tiên nơi cho kiểm tra bản thiết kế trước khi in với đơn custom theo yêu cầu.
 
 ## 4. Cách Nhận Báo Giá Phù Hợp Nhu Cầu
-Chi phí dán skin phụ thuộc vào dòng máy, phần bề mặt muốn dán (mặt nắp hay toàn bộ các mặt), lựa chọn bề mặt chất liệu (Matte, Glossy hay Texture) và việc bạn chọn mẫu có sẵn hay thiết kế riêng. Để nhận báo giá chính xác cho máy của mình, hãy nhắn model máy kèm ý tưởng cho INUT Design hoặc xem trước [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
+Chi phí dán skin phụ thuộc vào dòng máy, phần bề mặt muốn dán (mặt nắp hay toàn bộ các mặt), lựa chọn bề mặt chất liệu (Matte, Glossy hay Texture) và việc bạn chọn mẫu có sẵn hay thiết kế riêng. Để nhận báo giá chính xác cho máy của mình, hãy nhắn model máy kèm ý tưởng cho INUT Design hoặc xem trước [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Skin](/skin/skin-laptop).
 
 ## 5. Liên Hệ Tư Vấn & Đặt Lịch Dán Skin Laptop
 - Sdt/Zalo : [0327 124 321](tel:0327124321)

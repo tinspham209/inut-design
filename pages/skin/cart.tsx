@@ -60,7 +60,7 @@ function CartLine({
 			<Stack direction="row" gap={1.5} alignItems="flex-start">
 				<CreativaProductThumbnail image={image} name={item.productName} />
 				<Box sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-					<Typography  fontWeight={500} component={Link} href={`/creativa/skin-laptop/${item.productSlug}`}>
+					<Typography  fontWeight={500} component={Link} href={`/skin/skin-laptop/${item.productSlug}`}>
 							{item.productName}
 						</Typography>
 					<Typography variant="body2" color="text.secondary">
@@ -143,12 +143,12 @@ const Cart: NextPageWithLayout = () => {
 		useCreativaCartPage();
 	return (
 		<>
-			<CreativaSeo title="Giỏ hàng" path="/creativa/cart" noindex />
+			<CreativaSeo title="Giỏ hàng" path="/skin/cart" noindex />
 			<Container maxWidth="md" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs current="Giỏ hàng" />
 				<Stack gap={1.5}>
 					<Typography variant="h3" component="h1">
-						Giỏ hàng Creativa
+						Giỏ hàng INUT Skin
 					</Typography>
 					{!cart.hydrated && <Typography>Đang đọc giỏ hàng đã lưu…</Typography>}
 					{cart.error && (
@@ -165,7 +165,7 @@ const Cart: NextPageWithLayout = () => {
 											)
 												cart.discardInvalid();
 										} else if (
-											window.confirm("Chỉ xóa giỏ Creativa lỗi? Đơn hàng và lịch sử không bị xóa.")
+											window.confirm("Chỉ xóa giỏ INUT Skin lỗi? Đơn hàng và lịch sử không bị xóa.")
 										)
 											cart.resetCorrupt();
 									}}
@@ -220,7 +220,7 @@ const Cart: NextPageWithLayout = () => {
 									disabled={
 										loading || !!cart.error || !!error || (!!changed && reviewed !== quote.digest)
 									}
-								 component={Link} href="/creativa/checkout">
+								 component={Link} href="/skin/checkout">
 									Tiếp tục thanh toán
 								</Button>
 						</Stack>
@@ -228,10 +228,10 @@ const Cart: NextPageWithLayout = () => {
 					{loading && (
 						<Typography variant="body2">Đang kiểm tra giá và lựa chọn hiện tại…</Typography>
 					)}
-					<Button  sx={{ alignSelf: "flex-start" }} component={Link} href="/creativa/skin-laptop">
+					<Button  sx={{ alignSelf: "flex-start" }} component={Link} href="/skin/skin-laptop">
 							Tiếp tục xem thiết kế
 						</Button>
-					<Link href="/creativa/checkout">Khôi phục lần đặt hàng trước</Link>
+					<Link href="/skin/checkout">Khôi phục lần đặt hàng trước</Link>
 				</Stack>
 			</Container>
 		</>

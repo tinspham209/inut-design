@@ -151,7 +151,7 @@ function ProductContent(initial: Props) {
 		name: product.name,
 		image: product.images.map((image) => sanityImageUrl(image, "structured")),
 		description: description || `Skin MacBook ${product.name}.`,
-		brand: { "@type": "Brand", name: "INUT Creativa" },
+		brand: { "@type": "Brand", name: "INUT Skin" },
 		...(priceList.length > 0 &&
 			options.models.length > 0 && {
 				offers: {
@@ -160,7 +160,7 @@ function ProductContent(initial: Props) {
 					lowPrice: Math.min(...priceList),
 					highPrice: Math.max(...priceList),
 					offerCount: priceList.length,
-					url: `${SITE_URL}/creativa/skin-laptop/${product.slug.current}`,
+					url: `${SITE_URL}/skin/skin-laptop/${product.slug.current}`,
 				},
 			}),
 	}).replace(/</g, "\\u003c");
@@ -168,7 +168,7 @@ function ProductContent(initial: Props) {
 		<>
 			<CreativaSeo
 				title={product.name}
-				path={`/creativa/skin-laptop/${product.slug.current}`}
+				path={`/skin/skin-laptop/${product.slug.current}`}
 				image={product.images[0] ? sanityImageUrl(product.images[0], "seo") : undefined}
 				structured={structured}
 				description={description || `Chọn mẫu MacBook và phạm vi dán cho thiết kế ${product.name}.`}
@@ -176,8 +176,8 @@ function ProductContent(initial: Props) {
 			<Container maxWidth="xl" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs
 					ancestors={[
-						{ label: "Creativa", href: "/creativa" },
-						{ label: "Skin MacBook", href: "/creativa/skin-laptop" },
+						{ label: "INUT Skin", href: "/skin" },
+						{ label: "Skin MacBook", href: "/skin/skin-laptop" },
 					]}
 					current={product.name}
 				/>
@@ -473,7 +473,7 @@ function ProductContent(initial: Props) {
 												(t) => (
 													<Stack direction="row" gap={1} alignItems="center">
 														<Typography variant="body2">Đã thêm vào giỏ hàng.</Typography>
-														<Link href="/creativa/cart">
+														<Link href="/skin/cart">
 															<a
 																onClick={() => {
 																	toast.dismiss(t.id);
@@ -579,7 +579,7 @@ function ProductContent(initial: Props) {
 									)}
 								</Box>
 							)}
-							<Link href="/creativa/skin-laptop/huong-dan-su-dung">Hướng dẫn sử dụng</Link>
+							<Link href="/skin/skin-laptop/huong-dan-su-dung">Hướng dẫn sử dụng</Link>
 						</Stack>
 					</Grid>
 				</Grid>
@@ -594,14 +594,14 @@ function UnavailableProduct({ slug, initialError }: UnavailableProps) {
 		<>
 			<CreativaSeo
 				title="Sản phẩm tạm thời chưa sẵn sàng"
-				path={`/creativa/skin-laptop/${slug}`}
+				path={`/skin/skin-laptop/${slug}`}
 				noindex
 			/>
 			<Container maxWidth="md" sx={{ py: 2 }}>
 				<CreativaBreadcrumbs
 					ancestors={[
-						{ label: "Creativa", href: "/creativa" },
-						{ label: "Skin MacBook", href: "/creativa/skin-laptop" },
+						{ label: "INUT Skin", href: "/skin" },
+						{ label: "Skin MacBook", href: "/skin/skin-laptop" },
 					]}
 					current="Sản phẩm chưa sẵn sàng"
 				/>
@@ -617,7 +617,7 @@ function UnavailableProduct({ slug, initialError }: UnavailableProps) {
 					>
 						{retry.isMutating ? "Đang tải…" : "Thử lại"}
 					</Button>
-					<Link href="/creativa/skin-laptop">Về danh sách thiết kế</Link>
+					<Link href="/skin/skin-laptop">Về danh sách thiết kế</Link>
 				</Stack>
 			</Container>
 		</>

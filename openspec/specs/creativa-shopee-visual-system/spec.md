@@ -8,11 +8,11 @@ Defines a repeatable, reviewable visual system for producing INUT Creativa Shope
 
 ### Requirement: Product artwork remains source-faithful
 
-The production system SHALL use approved Creativa product images as the visual source of truth and SHALL preserve the pattern, palette, proportions, crop intent, and recognizable details of each design. Generative tools MUST provide backgrounds, lighting, staging, or layout support without redesigning the product artwork.
+The production system SHALL use approved INUT Skin product images as the visual source of truth and SHALL preserve the pattern, palette, proportions, crop intent, and recognizable details of each design. Generative tools MUST provide backgrounds, lighting, staging, or layout support without redesigning the product artwork.
 
 #### Scenario: Approved product image is available
 
-- **WHEN** a team member creates an asset from an approved Creativa design
+- **WHEN** a team member creates an asset from an approved INUT Skin design
 - **THEN** the output SHALL show the same artwork without added symbols, characters, logos, colors, or altered pattern layout
 
 #### Scenario: Generation changes the design
@@ -50,11 +50,11 @@ Generated imagery SHALL not be used as the source of Vietnamese copy, logos, bad
 
 ### Requirement: Shopee assets inherit the approved Creativa visual language
 
-Shopee imagery SHALL adapt the approved marketing grid's cream, muted blush, pale-sage, deep-brown, serif-italic editorial, pill-label, and print-card language while maintaining Shopee-specific product clarity. It SHALL not reproduce a competitor shop's colors, mascot, interface, logo, or layout verbatim.
+Shopee imagery SHALL adapt the approved INUT Skin marketing grid's cream, muted blush, pale-sage, deep-brown, serif-italic editorial, pill-label, and print-card language while maintaining Shopee-specific product clarity. It SHALL not reproduce a competitor shop's colors, mascot, interface, logo, or layout verbatim.
 
 #### Scenario: A storefront banner is designed
 
-- **WHEN** a new banner or category asset is based on the Creativa marketing reference
+- **WHEN** a new banner or category asset is based on the INUT Skin marketing reference
 - **THEN** the result SHALL use the approved color and typography direction while remaining visibly distinct from the referenced competitor shop
 
 #### Scenario: A competitor reference is introduced
@@ -83,7 +83,7 @@ Product names, supported MacBook models, coverage choices, application instructi
 #### Scenario: A model or coverage label is added
 
 - **WHEN** an asset displays supported models or coverage options
-- **THEN** the labels SHALL match the current approved Creativa catalog data
+- **THEN** the labels SHALL match the current approved INUT Skin catalog data
 
 #### Scenario: A claim has no approved source
 

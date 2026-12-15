@@ -1,6 +1,6 @@
-export const CREATIVA_GALLERY = "/creativa/gallery";
+export const CREATIVA_GALLERY = "/skin/gallery";
 
-const source = CREATIVA_GALLERY;
+const source = "/creativa/gallery";
 
 export type CreativaGalleryPhoto = {
 	id: string;

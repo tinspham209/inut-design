@@ -65,7 +65,7 @@ function assertBalancedHtml(text) {
 
 const message = formatNotification(orderFixture());
 for (const value of [
-	"ĐƠN HÀNG CREATIVA MỚI",
+	"ĐƠN HÀNG INUT SKIN MỚI",
 	"<b>Mã đơn hàng:</b> <code>Test_123</code>",
 	"24/10/2026",
 	"16:03",
@@ -77,7 +77,7 @@ for (const value of [
 	"Thành tiền: 280.000₫",
 	"Chuyển khoản ngân hàng",
 	"creativaOrder;creativa.order.test-123",
-	"creativa/order-tracking/Test_123",
+	"skin/order-tracking/Test_123",
 ]) {
 	assert.ok(message.includes(value), `Missing formatted value: ${value}`);
 }

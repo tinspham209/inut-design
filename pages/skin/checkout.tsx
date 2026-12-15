@@ -57,12 +57,12 @@ const Checkout: NextPageWithLayout = () => {
 	const interactionLocked = busy || !!attempt || !!accepted || corrupt;
 	return (
 		<>
-			<CreativaSeo title="Thanh toán" path="/creativa/checkout" noindex />
+			<CreativaSeo title="Thanh toán" path="/skin/checkout" noindex />
 			<Container maxWidth="lg" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs
 					ancestors={[
-						{ label: "Creativa", href: "/creativa" },
-						{ label: "Giỏ hàng", href: "/creativa/cart" },
+						{ label: "INUT Skin", href: "/skin" },
+						{ label: "Giỏ hàng", href: "/skin/cart" },
 					]}
 					current="Thanh toán"
 				/>
@@ -96,7 +96,7 @@ const Checkout: NextPageWithLayout = () => {
 							<Typography variant="body2" mb={1.5}>
 								Lỗi lưu trữ hoặc đo lường không làm hủy đơn đã tiếp nhận. Không đặt lại đơn này.
 							</Typography>
-							<Button  variant="contained" component={Link} href={`/creativa/order-tracking/${accepted.publicId}`}>
+							<Button  variant="contained" component={Link} href={`/skin/order-tracking/${accepted.publicId}`}>
 									Xem đơn và sao chép mã
 								</Button>
 							{attempt && (
@@ -122,7 +122,7 @@ const Checkout: NextPageWithLayout = () => {
 						) : (
 							<Alert severity="info">
 								Giỏ hàng chưa có sản phẩm.{" "}
-								<Link href="/creativa/skin-laptop">Khám phá thiết kế</Link>
+								<Link href="/skin/skin-laptop">Khám phá thiết kế</Link>
 							</Alert>
 						)
 					) : (
@@ -259,7 +259,7 @@ const Checkout: NextPageWithLayout = () => {
 										/>
 										{bankAvailable === false && (
 											<Alert severity="info">
-												Chuyển khoản cần đúng một tài khoản Creativa hợp lệ đang bật và được đặt làm
+												Chuyển khoản cần đúng một tài khoản INUT Skin hợp lệ đang bật và được đặt làm
 												tài khoản chính. Hiện chưa có thông tin sẵn sàng; bạn có thể chọn COD.
 											</Alert>
 										)}
@@ -356,8 +356,8 @@ const Checkout: NextPageWithLayout = () => {
 						</Box>
 					)}
 					<Stack direction="row" gap={1.5} flexWrap="wrap">
-						<Link href="/creativa/cart">Về giỏ hàng</Link>
-						<Link href="/creativa/order-tracking">Tra cứu đơn</Link>
+						<Link href="/skin/cart">Về giỏ hàng</Link>
+						<Link href="/skin/order-tracking">Tra cứu đơn</Link>
 						<Link
 							href="/contact"
 							onClick={() =>

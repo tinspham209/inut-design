@@ -485,10 +485,10 @@ export function CreativaHomepage({
 						Từng họa tiết đều có điều để kể.
 					</Typography>
 					<Typography sx={{ maxWidth: 500 }}>
-						Tụi mình tin một ô caro, vài đường kẻ hay nhành hoa cũng đủ tạo khác biệt. INUT Creativa
+						Tụi mình tin một ô caro, vài đường kẻ hay nhành hoa cũng đủ tạo khác biệt. INUT Skin
 						làm skin để bạn mang cái gu ấy đi khắp nơi.
 					</Typography>
-					<HomeLink name="outfit">Gặp INUT Creativa</HomeLink>
+					<HomeLink name="outfit">Gặp INUT Skin</HomeLink>
 				</Stack>
 			</Box>
 

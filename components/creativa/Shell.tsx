@@ -27,13 +27,13 @@ import { creativaSearchSchema } from "@/utils/creativa/forms";
 import { CreativaHomepageFooter } from "@/components/creativa/HomepageFooter";
 
 export const CREATIVA_NAV = [
-	{ label: "Skin MacBook", href: "/creativa/skin-laptop" },
-	{ label: "Thư viện", href: "/creativa/gallery" },
-	{ label: "Hướng dẫn", href: "/creativa/skin-laptop/huong-dan-su-dung" },
-	{ label: "Tra cứu đơn", href: "/creativa/order-tracking" },
+	{ label: "Skin MacBook", href: "/skin/skin-laptop" },
+	{ label: "Thư viện", href: "/skin/gallery" },
+	{ label: "Hướng dẫn", href: "/skin/skin-laptop/huong-dan-su-dung" },
+	{ label: "Tra cứu đơn", href: "/skin/order-tracking" },
 ];
 export const CREATIVA_FOOTER = [
-	{ label: "INUT Creativa", href: "/creativa" },
+	{ label: "INUT Skin", href: "/skin" },
 	...CREATIVA_NAV,
 	{ label: "INUT Design", href: "/" },
 ];
@@ -47,7 +47,7 @@ export function CreativaStoreHeader() {
 	});
 	const { ref, ...queryField } = form.register("query");
 	const router = useRouter();
-	const homepage = router.pathname === "/creativa";
+	const homepage = router.pathname === "/skin";
 	const navItems = CREATIVA_NAV;
 	const navigation = (href: string) => {
 		setOpen(false);
@@ -110,8 +110,8 @@ export function CreativaStoreHeader() {
 							whiteSpace: "nowrap",
 							flexShrink: 0,
 						}}
-					 component={Link} href="/creativa">
-						inut.creativa
+					 component={Link} href="/skin">
+						inut.skin
 					</Typography>
 				<Stack
 					direction="row"
@@ -125,7 +125,7 @@ export function CreativaStoreHeader() {
 						noValidate
 						onSubmit={form.handleSubmit(({ query }) => {
 							void router.push({
-								pathname: "/creativa/skin-laptop",
+								pathname: "/skin/skin-laptop",
 								query: query.trim() ? { q: query.trim() } : {},
 							});
 						})}
@@ -141,7 +141,7 @@ export function CreativaStoreHeader() {
 							inputProps={{ maxLength: 80 }}
 						/>
 					</Box>
-					<IconButton aria-label="Giỏ hàng Creativa" onClick={() => navigation("/creativa/cart")}>
+					<IconButton aria-label="Giỏ hàng INUT Skin" onClick={() => navigation("/skin/cart")}>
 						<Badge
 							badgeContent={hydrated ? items.reduce((sum, item) => sum + item.quantity, 0) : 0}
 							color="primary"
@@ -165,7 +165,7 @@ export function CreativaStoreHeader() {
 					>
 						<CloseIcon />
 					</IconButton>
-					<Typography fontWeight={800}>INUT Creativa</Typography>
+					<Typography fontWeight={800}>INUT Skin</Typography>
 					{navItems.map((item) => (
 						<Button key={item.label} onClick={() => navigation(item.href)}>
 							{item.label}
@@ -178,7 +178,7 @@ export function CreativaStoreHeader() {
 }
 
 export function CreativaStoreFooter() {
-	const homepage = useRouter().pathname === "/creativa";
+	const homepage = useRouter().pathname === "/skin";
 	if (homepage) return <CreativaHomepageFooter />;
 	return (
 		<Box
@@ -200,7 +200,7 @@ export function CreativaStoreFooter() {
 				>
 					<Box>
 						<Typography fontSize={20} fontWeight={800} color="primary.main">
-							inut.creativa
+							inut.skin
 						</Typography>
 						<Typography variant="body2">Một nhánh thương hiệu của INUT Design.</Typography>
 					</Box>

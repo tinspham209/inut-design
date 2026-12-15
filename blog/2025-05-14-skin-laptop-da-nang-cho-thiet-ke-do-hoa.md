@@ -42,7 +42,7 @@ Với người làm thiết kế đồ họa, laptop vừa là công cụ làm v
 - Hiệu ứng giả kim loại, vân nổi nhẹ hoặc cắt tỉa theo logo riêng tạo chiều sâu thẩm mỹ khi chụp ảnh góc làm việc
 
 #### Kết hợp đồng bộ với bàn phím MacBook:
-- Nếu dùng MacBook, bạn có thể kết hợp thêm [skin nút phím MacBook (MACNUT)](/san-pham/skin-nut-phim) cùng tông với skin mặt lưng trên Creativa
+- Nếu dùng MacBook, bạn có thể kết hợp thêm [skin nút phím MacBook (MACNUT)](/san-pham/skin-nut-phim) cùng tông với skin mặt lưng trên INUT Skin
 
 ### 3. Lưu Ý Khi Chọn & Bảo Quản Skin Cho Máy Làm Đồ Họa
 
@@ -60,7 +60,7 @@ INUT Design hỗ trợ in UV và cắt CNC skin theo từng model laptop và Mac
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
-- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
+- Skin MacBook: [danh mục skin MacBook INUT Skin](/skin/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)

@@ -15,12 +15,17 @@ Sitemap production SHALL chỉ liệt kê URL HTTPS canonical khác nhau, trả 
 - **AND** các URL chuyển hướng, query variants, 404, preview và non-canonical không được liệt kê; nếu có `lastmod` thì phải từ ngày cập nhật nội dung xác minh được
 
 #### Scenario: Discovery files omit operational pages
-- **WHEN** inventory chứa builder, cart, checkout, search, tracking hoặc route vận hành tương ứng của Creativa
+- **WHEN** inventory chứa builder, cart, checkout, search, tracking hoặc route vận hành tương ứng của INUT Skin dưới `/skin` hoặc prefix chuyển hướng cũ
 - **THEN** cả URL gốc và URL con thuộc các nhóm đó không có trong sitemap, trong khi response vẫn giữ các header bảo vệ hiện tại
 
 #### Scenario: Quote route has an indexable clean URL
 - **WHEN** người đọc mở `/contact/form` và một biến thể URL có query
 - **THEN** chỉ URL sạch có thể xuất hiện trong sitemap; biến thể query vẫn có `noindex` và canonical trỏ về URL sạch
+
+#### Scenario: INUT Skin URLs replace their legacy equivalents
+- **WHEN** bản release Skin sinh sitemap, metadata và liên kết discovery từ snapshot hiện hành
+- **THEN** URL HTTPS canonical của trang Skin đủ điều kiện index trùng với đích 200 cuối cùng, canonical tự trỏ, và đồng nhất với link nội bộ, breadcrumb, Open Graph và dữ liệu có cấu trúc liên quan
+- **AND** sitemap không có URL `/creativa`, URL alias, query hoặc trang Skin vận hành; các nhóm route canonical ngoài storefront giữ hành vi hiện tại
 
 ### Requirement: Public render dependencies are crawlable
 Chính sách robots production SHALL cho crawler tìm kiếm đọc ảnh public và CSS/JS thực sự dùng để hiểu trang indexable. Việc mở tài nguyên crawl SHALL NOT thay thế kiểm soát index hoặc quyền truy cập của trang vận hành.

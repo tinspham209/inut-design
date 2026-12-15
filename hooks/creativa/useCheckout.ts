@@ -214,7 +214,7 @@ export function useCreativaCheckout() {
 		if (warnings.length) patch({ warning: [...new Set(warnings)].join(" ") });
 		dispatchCreativaPurchase(result);
 		if (!warnings.length)
-			void router.push(`/creativa/order-tracking/${encodeURIComponent(result.order.publicId)}`);
+			void router.push(`/skin/order-tracking/${encodeURIComponent(result.order.publicId)}`);
 	}
 
 	async function resolve(current: CheckoutAttempt) {

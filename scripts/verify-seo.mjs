@@ -111,6 +111,11 @@ function assertSitemapXml(content) {
 		"https://inutdesign.com/san-pham/skin-laptop",
 		"https://inutdesign.com/san-pham/skin-nut-phim",
 		"https://inutdesign.com/services",
+		"https://inutdesign.com/skin",
+		"https://inutdesign.com/skin/gallery",
+		"https://inutdesign.com/skin/skin-laptop",
+		"https://inutdesign.com/skin/skin-laptop/huong-dan-su-dung",
+		"https://inutdesign.com/skin/skin-laptop/huong-dan-su-dung/cach-tu-dan-skin-macbook-tai-nha",
 	];
 	for (const url of expected) {
 		if (urls.includes(url)) {

@@ -239,10 +239,10 @@ const staticPageDocuments = (): SearchDocument[] => {
 			body: "Câu hỏi thường gặp về sản phẩm, dịch vụ, thanh toán và in ấn.",
 		},
 		{
-			url: "/creativa",
-			title: "inut.creativa",
+			url: "/skin",
+			title: "inut.skin",
 			description:
-				"Thương hiệu merchandise cho cộng đồng running, trail và trekking: khung kỷ niệm race, sticker, phụ kiện và quà tặng sự kiện.",
+				"Khám phá skin MacBook INUT Skin: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn.",
 		},
 	];
 

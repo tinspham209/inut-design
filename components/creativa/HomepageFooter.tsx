@@ -17,7 +17,7 @@ const linkGroups = [
 	{
 		heading: "Hỗ trợ & INUT",
 		items: [
-			{ label: "Tra cứu đơn hàng", href: "/creativa/order-tracking" },
+			{ label: "Tra cứu đơn hàng", href: "/skin/order-tracking" },
 			{ label: "Về INUT Design", href: "/" },
 		],
 	},
@@ -134,7 +134,7 @@ export function CreativaHomepageFooter() {
 			</Box>
 
 			<Typography
-				aria-label="INUT Creativa"
+				aria-label="INUT Skin"
 				sx={{
 					fontSize: { xs: "16.5vw", md: "clamp(112px, 15.5vw, 220px)" },
 					lineHeight: 0.95,
@@ -146,7 +146,7 @@ export function CreativaHomepageFooter() {
 					userSelect: "none",
 				}}
 			>
-				inut.creativa
+				inut.skin
 			</Typography>
 			<Stack
 				direction={{ xs: "column", sm: "row" }}
@@ -154,7 +154,7 @@ export function CreativaHomepageFooter() {
 				gap={0.5}
 				sx={{ borderTop: "1px solid rgba(32,19,12,.3)", py: 2 }}
 			>
-				<Typography variant="caption">INUT Creativa - Một dự án thuộc INUT Design.</Typography>
+				<Typography variant="caption">INUT Skin - Một dự án thuộc INUT Design.</Typography>
 				<Typography variant="caption">Một diện mạo mới. Một dấu ấn riêng.</Typography>
 			</Stack>
 		</Box>

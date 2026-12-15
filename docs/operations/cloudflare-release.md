@@ -48,7 +48,7 @@ Production web releases run exclusively from the local machine (`DEPLOYMENT_CHAN
 
 1. Run `pnpm release:local` to run lint, type-check, single-pass `build:vinext`, safe regressions, secret/Worker-graph/manifest/SEO-host gates, capture `artifacts/migration/release/release-manifest.json`, and execute `pnpm deploy:vinext --dry-run` (`cf deploy --prebuilt --dry-run`).
 2. Only after `pnpm release:local` exits `0` and owner approval is confirmed, run `pnpm deploy:vinext` to publish the verified prebuilt `.cloudflare/` bundle to production (`inutdesign-web`).
-3. Confirm `artifacts/migration/release/release-manifest.json` matches current `HEAD` and run read-only smoke checks across apex, `www`, `/search`, `/san-pham/lighters`, and `/creativa`.
+3. Confirm `artifacts/migration/release/release-manifest.json` matches current `HEAD` and run read-only smoke checks across apex, `www`, `/search`, `/san-pham/lighters`, `/skin` (`200`), and legacy `/creativa` / `/creatiave` (`301 -> /skin`).
 
 ## Immediate Hard Cutover
 

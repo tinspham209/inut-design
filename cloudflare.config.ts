@@ -37,6 +37,7 @@ export default defineConfig({
 				"!/branding/*.webp",
 				"!/creativa/*.avif",
 				"!/creativa/*.jpg",
+				"!/skin/*.avif",
 				"!/keychain/*.json",
 				"!/keychain/*.png",
 				"!/keychain/*.svg",

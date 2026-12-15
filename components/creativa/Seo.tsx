@@ -4,8 +4,8 @@ import { SITE_URL } from "@/utils/siteUrl";
 export function CreativaSeo({
 	title,
 	path,
-	description = "Khám phá các mẫu skin MacBook của INUT Creativa.",
-	image = "/creativa/og-image.avif",
+	description = "Khám phá các mẫu skin MacBook của INUT Skin.",
+	image = "/skin/og-image.avif",
 	noindex = false,
 	structured,
 }: {
@@ -19,13 +19,13 @@ export function CreativaSeo({
 	return (
 		<Seo
 			data={{
-				title: `${title} — INUT Creativa`,
+				title: `${title} — INUT Skin`,
 				description,
 				url: `${SITE_URL}${path}`,
 				canonical: `${SITE_URL}${path}`,
 				thumbnailUrl: image,
 				noindex,
-				siteName: "INUT Creativa",
+				siteName: "INUT Skin",
 				productStructuredData: structured,
 			}}
 		/>

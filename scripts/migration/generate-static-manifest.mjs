@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { mapSkinCutoverRoutePath } from "../../lib/seo-policy.mjs";
 
 const root = process.cwd();
 const outputPath = path.join(root, "artifacts/migration/runtime/static/manifest.json");
@@ -82,7 +83,9 @@ if (slugs.validation?.status !== "pass" || !Array.isArray(slugs.paths)) {
 }
 
 const expected = sorted([
-	...routes.routes.filter((route) => !route.path.includes("[")).map((route) => route.path),
+	...routes.routes
+		.filter((route) => !route.path.includes("["))
+		.map((route) => mapSkinCutoverRoutePath(route.path)),
 	...slugs.paths,
 ]);
 const missing = expected.filter((route) => !generated.includes(route));

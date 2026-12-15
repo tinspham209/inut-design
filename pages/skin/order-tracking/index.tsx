@@ -24,7 +24,7 @@ const TrackingSearch: NextPageWithLayout = () => {
 	const router = useRouter();
 	return (
 		<>
-			<CreativaSeo title="Tra cứu đơn hàng" path="/creativa/order-tracking" noindex />
+			<CreativaSeo title="Tra cứu đơn hàng" path="/skin/order-tracking" noindex />
 			<Container maxWidth="sm" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs current="Tra cứu đơn hàng" />
 				<Stack gap={1.5}>
@@ -43,7 +43,7 @@ const TrackingSearch: NextPageWithLayout = () => {
 								lookup_source: "manual",
 							});
 							void router.push({
-								pathname: `/creativa/order-tracking/${encodeURIComponent(id)}`,
+								pathname: `/skin/order-tracking/${encodeURIComponent(id)}`,
 								query: { source: "manual", entry: "creativa" },
 							});
 						})}

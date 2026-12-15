@@ -156,7 +156,7 @@ const families = [
 	},
 	{
 		family: "creativa",
-		routePrefix: "/creativa/skin-laptop",
+		routePrefix: current ? "/skin/skin-laptop" : "/creativa/skin-laptop",
 		source: "Sanity Creativa eligible published catalog",
 		slugs: sanity.creativa,
 	},

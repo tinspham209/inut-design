@@ -26,7 +26,7 @@ if (baseline.summary.nextLink.files !== 61) errors.push("Link baseline file coun
 if (legacyImages.length) errors.push(`Legacy Image props remain in ${legacyImages.length} file(s).`);
 if (legacyLinks.length) errors.push(`Legacy Link props remain in ${legacyLinks.length} file(s).`);
 for (const viewport of browser.viewports) {
-	for (const route of ["/builder/keychain", "/builder/lighters", "/creativa/skin-laptop/daisy-quilt-macbook-skin"]) {
+	for (const route of ["/builder/keychain", "/builder/lighters", "/skin/skin-laptop/daisy-quilt-macbook-skin"]) {
 		const page = viewport.pages.find((candidate) => candidate.route === route);
 		const surface = JSON.parse(page?.surface?.data?.result ?? "null");
 		const contextLoss = JSON.parse(page?.contextLoss?.data?.result ?? "null");
@@ -37,7 +37,7 @@ for (const viewport of browser.viewports) {
 		if (route.includes("/builder/") && !contextLoss?.supported) {
 			errors.push(`${viewport.name}: ${route} has no context-loss evidence.`);
 		}
-		if (route.startsWith("/creativa/skin-laptop/") && !surface?.carouselRegions) {
+		if (route.startsWith("/skin/skin-laptop/") && !surface?.carouselRegions) {
 			errors.push(`${viewport.name}: ${route} has no carousel region.`);
 		}
 	}

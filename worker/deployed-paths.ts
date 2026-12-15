@@ -1,4 +1,4 @@
-const families = ["/san-pham/lighters/", "/san-pham/skin-laptop/", "/san-pham/skin-nut-phim/", "/creativa/skin-laptop/"];
+const families = ["/san-pham/lighters/", "/san-pham/skin-laptop/", "/san-pham/skin-nut-phim/", "/skin/skin-laptop/"];
 
 export function isUndeployedProductPath(pathname: string, deployed: ReadonlySet<string> | null): boolean {
 	if (!deployed) return false;

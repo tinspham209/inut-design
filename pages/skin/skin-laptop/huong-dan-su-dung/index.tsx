@@ -13,23 +13,23 @@ const Guides: NextPageWithLayout = () => (
 		<CreativaSeo
 			title="Hướng dẫn sử dụng skin MacBook"
 			path={GUIDE_INDEX_PATH}
-			description="Hướng dẫn tự dán và sử dụng skin MacBook cùng INUT Creativa."
+			description="Hướng dẫn tự dán và sử dụng skin MacBook cùng INUT Skin."
 		/>
 		<Container maxWidth="md" sx={{ py: { xs: 2, md: 3 } }}>
 			<CreativaBreadcrumbs
 				ancestors={[
-					{ label: "Creativa", href: "/creativa" },
-					{ label: "Skin MacBook", href: "/creativa/skin-laptop" },
+					{ label: "INUT Skin", href: "/skin" },
+					{ label: "Skin MacBook", href: "/skin/skin-laptop" },
 				]}
 				current="Hướng dẫn sử dụng"
 			/>
 			<Stack gap={2} alignItems="flex-start" sx={{ mt: 3 }}>
-				<Typography variant="overline">INUT CREATIVA / HƯỚNG DẪN</Typography>
+				<Typography variant="overline">INUT SKIN / HƯỚNG DẪN</Typography>
 				<Typography variant="h3" component="h1" sx={{ fontSize: { xs: 32, md: 42 } }}>
 					Hướng dẫn sử dụng
 				</Typography>
 				<Typography color="text.secondary">
-					Cùng INUT Creativa chuẩn bị và tự dán skin MacBook tại nhà.
+					Cùng INUT Skin chuẩn bị và tự dán skin MacBook tại nhà.
 				</Typography>
 				<Box
 					component="article"

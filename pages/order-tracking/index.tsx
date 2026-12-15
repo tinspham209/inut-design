@@ -53,13 +53,13 @@ const OrderConfirmationSearch: NextPageWithLayout = () => {
 			const id = orderNumber.trim();
 			if (!CREATIVA_PUBLIC_ID.test(id)) {
 				setError(
-					"Mã Creativa gồm đúng 10 ký tự chữ, số, dấu _ hoặc -. Chữ hoa và chữ thường được phân biệt."
+					"Mã INUT Skin gồm đúng 10 ký tự chữ, số, dấu _ hoặc -. Chữ hoa và chữ thường được phân biệt."
 				);
 				return;
 			}
 			trackCreativa("order_tracking_search", { entry_point: "root", lookup_source: "manual" });
 			void router.push({
-				pathname: `/creativa/order-tracking/${encodeURIComponent(id)}`,
+				pathname: `/skin/order-tracking/${encodeURIComponent(id)}`,
 				query: { entry: "root", source: "manual" },
 			});
 			return;
@@ -114,7 +114,7 @@ const OrderConfirmationSearch: NextPageWithLayout = () => {
 									>
 										<MenuItem value="">-- Chọn loại đơn hàng --</MenuItem>
 										<MenuItem value="lighters">Đơn hàng Bật lửa</MenuItem>
-										<MenuItem value="skin-laptop">Skin Laptop — INUT Creativa</MenuItem>
+										<MenuItem value="skin-laptop">Skin Laptop — INUT Skin</MenuItem>
 										{/* Add more order types here as needed */}
 									</Select>
 								</FormControl>
@@ -126,7 +126,7 @@ const OrderConfirmationSearch: NextPageWithLayout = () => {
 									label="Mã đơn hàng"
 									placeholder={
 										orderType === "skin-laptop"
-											? "Mã Creativa 10 ký tự"
+											? "Mã INUT Skin 10 ký tự"
 											: "Ví dụ: LIGHTER-1234567890123"
 									}
 									value={orderNumber}
@@ -172,7 +172,7 @@ const OrderConfirmationSearch: NextPageWithLayout = () => {
 						💡 Lưu ý:
 					</Typography>
 					<Typography variant="body2" component="div">
-						• Mã Creativa gồm 10 ký tự, không có tiền tố. Mã bật lửa giữ định dạng LIGHTER.
+						• Mã INUT Skin gồm 10 ký tự, không có tiền tố. Mã bật lửa giữ định dạng LIGHTER.
 						<br />
 						• Mã đơn hàng được tạo ngay sau khi bạn đặt hàng thành công
 						<br />

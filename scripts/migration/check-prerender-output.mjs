@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const forbidden = /^\/(?:api|builder|cart|checkout|order-tracking|search)(?:\/|$)|^\/contact\/form(?:\/|$)|^\/creativa\/(?:cart|checkout|order-tracking)(?:\/|$)/;
+const forbidden = /^\/(?:api|builder|cart|checkout|order-tracking|search)(?:\/|$)|^\/contact\/form(?:\/|$)|^\/(?:skin|creativa)\/(?:cart|checkout|order-tracking)(?:\/|$)/;
 // Public prerender entries must not freeze an unavailable/noindex fallback into
 // the static cache while their URLs are still advertised by the sitemap.
 function assertIndexableHead(html, page, file) {

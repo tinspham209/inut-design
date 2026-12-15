@@ -41,15 +41,15 @@ try {
     save(path.join(cache, `${id}.pages`), { ...data, html: html(head) });
     if (checkPrerenderOutput(root) !== 1) throw new Error(`Indexable HTML fixture failed: ${head}`);
   }
-  next.page = '/creativa/skin-laptop/[slug]';
+  next.page = '/skin/skin-laptop/[slug]';
   next.query = { slug: 'macbook-air', secret: 'do-not-log' };
-  save(path.join(root, 'scripts/migration/prerender-route-inventory.json'), { publicPages: ['pages/index.tsx', 'pages/creativa/skin-laptop/[slug].tsx'] });
+  save(path.join(root, 'scripts/migration/prerender-route-inventory.json'), { publicPages: ['pages/index.tsx', 'pages/skin/skin-laptop/[slug].tsx'] });
   save(path.join(cache, `${id}.pages`), { ...data, html: html('<meta name="robots" content="noindex">') });
   try {
     checkPrerenderOutput(root);
     throw new Error('Dynamic noindex fixture was accepted');
   } catch (error) {
-    if (!error.message.includes('/creativa/skin-laptop/[slug] (slug: macbook-air)') || error.message.includes('do-not-log')) throw error;
+    if (!error.message.includes('/skin/skin-laptop/[slug] (slug: macbook-air)') || error.message.includes('do-not-log')) throw error;
   }
   next.query.slug = 'bad\nslug';
   save(path.join(cache, `${id}.pages`), { ...data, html: html('<meta name="robots" content="noindex">') });
@@ -62,10 +62,12 @@ try {
   next.page = '/';
   delete next.query;
   save(path.join(cache, `${id}.pages`), data);
-  manifest.routes[0].route = '/checkout/lighters';
-  save(path.join(root, 'dist/server/vinext-prerender.json'), manifest);
-  let rejected = false;
-  try { checkPrerenderOutput(root); } catch { rejected = true; }
-  if (!rejected) throw new Error('Prohibited route fixture was accepted');
+  for (const prohibitedRoute of ['/checkout/lighters', '/skin/cart', '/skin/checkout', '/skin/order-tracking']) {
+    manifest.routes[0].route = prohibitedRoute;
+    save(path.join(root, 'dist/server/vinext-prerender.json'), manifest);
+    let rejected = false;
+    try { checkPrerenderOutput(root); } catch { rejected = true; }
+    if (!rejected) throw new Error(`Prohibited route fixture was accepted: ${prohibitedRoute}`);
+  }
   console.log('Prerender output gate fixtures passed');
 } finally { rmSync(root, { recursive: true, force: true }); }

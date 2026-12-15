@@ -14,8 +14,12 @@ Cloudflare SHALL serve eligible public files, including discovery files (`/robot
 - **THEN** Cloudflare serves the file from Static Assets without invoking the application Worker
 
 #### Scenario: Static file shares a URL prefix with an application page
-- **WHEN** a client requests an HTML route or API route under a prefix that also contains public files, including `/creativa/`, `/services/`, or `/policies-terms/`
+- **WHEN** a client requests an HTML route or API route under a prefix that also contains public files, including the legacy storefront asset prefix `/creativa/`, `/services/`, or `/policies-terms/`
 - **THEN** the application route still reaches the Worker and retains its application behavior and response headers
+
+#### Scenario: Legacy asset or storefront path is requested
+- **WHEN** a client requests an existing public image or a moved storefront page under `/creativa`
+- **THEN** the existing image remains served by Static Assets at its published URL, while the page request reaches the application redirect to its Skin destination.
 
 ### Requirement: Static file caching is explicit
 Eligible static files SHALL receive explicit browser cache headers through the Static Assets response configuration.

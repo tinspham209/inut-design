@@ -225,12 +225,12 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 							</Stack>
 
 							<Stack flexDirection="row" alignItems={"center"} mt={2} gap={2}>
-								<MuiLink component={Link} href="/creativa/skin-laptop">
+								<MuiLink component={Link} href="/skin/skin-laptop">
 										<Button variant="contained" color="primary">
 											Đặt hàng
 										</Button>
 									</MuiLink>
-								<MuiLink href="/creativa/skin-laptop">
+								<MuiLink href="/skin/skin-laptop">
 									<Button
 										variant="outlined"
 										color="primary"
@@ -238,7 +238,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 											trackOrderButtonClick(product.name, "skin laptop");
 										}}
 									>
-										Chọn mẫu tại Creativa
+										Chọn mẫu tại INUT Skin
 									</Button>
 								</MuiLink>
 							</Stack>

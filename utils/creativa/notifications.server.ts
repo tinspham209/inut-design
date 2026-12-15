@@ -143,12 +143,12 @@ function notificationText(order: StoredOrder): string {
 	const sanityStudioUrl = `https://inut-design.sanity.studio/desk/creativaOrder;${encodeURIComponent(
 		order._id
 	)}`;
-	const orderTrackingUrl = `${SITE_URL}/creativa/order-tracking/${encodeURIComponent(
+	const orderTrackingUrl = `${SITE_URL}/skin/order-tracking/${encodeURIComponent(
 		order.publicId
 	)}`;
 
 	return [
-		`✨ <b>ĐƠN HÀNG CREATIVA MỚI</b>`,
+		`✨ <b>ĐƠN HÀNG INUT SKIN MỚI</b>`,
 		"━━━━━━━━━━━━━━━━━━",
 		`<b>Mã đơn hàng:</b> <code>${escapeTelegram(order.publicId)}</code>`,
 		`<b>Thời gian:</b> ${formatOrderDate(order.orderDate)}`,
@@ -247,7 +247,7 @@ export function formatNotificationParts(order: StoredOrder): NotificationPart[] 
 		const text =
 			chunks.length === 1
 				? body
-				: `✨ INUT Creativa — ${escapeTelegram(order.publicId)} [${index + 1}/${
+				: `✨ INUT Skin — ${escapeTelegram(order.publicId)} [${index + 1}/${
 						chunks.length
 				  }]\n${body}`;
 		return {

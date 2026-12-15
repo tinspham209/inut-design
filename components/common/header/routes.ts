@@ -72,12 +72,12 @@ export const ROUTE_LIST: RouteItem[] = [
 				},
 			},
 			{
-				label: "INUT Creativa",
-				path: "/creativa",
+				label: "INUT Skin",
+				path: "/skin",
 				meta: {
 					description:
-						"Khám phá skin MacBook INUT Creativa: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn.",
-					image_url: "/services/ca-nhan-hoa/thumbnail/creativa.avif",
+						"Khám phá skin MacBook INUT Skin: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn.",
+					image_url: "/services/ca-nhan-hoa/thumbnail/skin.avif",
 				},
 			},
 		],
@@ -475,8 +475,8 @@ export const ROUTE_LIST: RouteItem[] = [
 
 export const CREATIVA_ROUTE_LIST: RouteItem[] = [
 	{
-		label: "Creativa",
-		path: "/creativa",
+		label: "INUT Skin",
+		path: "/skin",
 	},
 	{
 		label: "Liên hệ",

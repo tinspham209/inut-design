@@ -246,12 +246,12 @@ const OrderDetail: NextPageWithLayout = () => {
 
 	return (
 		<>
-			<CreativaSeo title="Tra cứu đơn hàng" path="/creativa/order-tracking" noindex />
+			<CreativaSeo title="Tra cứu đơn hàng" path="/skin/order-tracking" noindex />
 			<Container maxWidth="md" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs
 					ancestors={[
-						{ label: "Creativa", href: "/creativa" },
-						{ label: "Tra cứu đơn", href: "/creativa/order-tracking" },
+						{ label: "INUT Skin", href: "/skin" },
+						{ label: "Tra cứu đơn", href: "/skin/order-tracking" },
 					]}
 					current="Thông tin đơn hàng"
 				/>
@@ -511,7 +511,7 @@ const OrderDetail: NextPageWithLayout = () => {
 											surface: "order_tracking",
 											cta_name: "continue_shopping",
 										});
-										void router.push("/creativa/skin-laptop");
+										void router.push("/skin/skin-laptop");
 									}}
 								>
 									Tiếp tục mua sắm
@@ -522,7 +522,7 @@ const OrderDetail: NextPageWithLayout = () => {
 									startIcon={<HomeOutlinedIcon />}
 									onClick={() => {
 										trackCreativa("cta_click", { surface: "order_tracking", cta_name: "home" });
-										void router.push("/creativa");
+										void router.push("/skin");
 									}}
 								>
 									Về trang chủ
@@ -583,7 +583,7 @@ const OrderDetail: NextPageWithLayout = () => {
 								</Stack>
 							</Box>
 							<Stack direction="row" gap={2} flexWrap="wrap" justifyContent="center">
-								<Link href="/creativa/order-tracking">
+								<Link href="/skin/order-tracking">
 									<a
 										onClick={() =>
 											trackCreativa("cta_click", {
@@ -595,7 +595,7 @@ const OrderDetail: NextPageWithLayout = () => {
 										Tra cứu mã khác
 									</a>
 								</Link>
-								<Link href="/creativa/skin-laptop/huong-dan-su-dung">
+								<Link href="/skin/skin-laptop/huong-dan-su-dung">
 									<a>Hướng dẫn sử dụng</a>
 								</Link>
 							</Stack>

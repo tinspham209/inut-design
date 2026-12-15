@@ -87,7 +87,7 @@ Khi trao đổi với INUT Design, bạn có thể hỏi về:
 - Chất lượng dịch vụ chuyên nghiệp
 - Địa điểm và thời gian thực hiện
 
-Bạn có thể xem [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
+Bạn có thể xem [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Skin](/skin/skin-laptop).
 
 ### Thông Tin Liên Hệ
 

@@ -86,7 +86,7 @@ INUT Design tự hào cung cấp dịch vụ dán skin laptop cao cấp dành ri
 - Đa dạng mẫu mã skin chuyên nghiệp, sang trọng
 - Dịch vụ thiết kế riêng theo yêu cầu
 
-Bạn có thể xem [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop).
+Bạn có thể xem [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop), [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize) và [danh mục skin MacBook INUT Skin](/skin/skin-laptop).
 
 ### Thông Tin Liên Hệ
 

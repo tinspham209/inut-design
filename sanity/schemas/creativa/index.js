@@ -4,7 +4,7 @@ import shippingFee from "../shippingFee";
 import StatusSelectWithGuide from "../../components/StatusSelectWithGuide";
 import { bankCodeOptions, bankNameOptions, bankShortNameOptions } from "./bankOptions";
 
-const title = (value) => `Creative - ${value}`;
+const title = (value) => `INUT Skin - ${value}`;
 const humanLabel = (value) =>
 	value
 		.replace(/([a-z0-9])([A-Z])/g, "$1 $2")
@@ -325,7 +325,7 @@ export const creativaBankSettings = {
 					!(_id in [$id,$draft]) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))])`,
 				{ id, draft: `drafts.${id}` }
 			);
-			return count === 0 || "Only one active primary Creativa bank account is allowed";
+			return count === 0 || "Only one active primary INUT Skin bank account is allowed";
 		}),
 };
 

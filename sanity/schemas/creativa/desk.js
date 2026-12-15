@@ -3,7 +3,7 @@ import S from "@sanity/desk-tool/structure-builder";
 const hidden = new Set(["creativaSalesSettings", "creativaCheckoutIntent", "creativaOrderLookup"]);
 const singleton = (schema, id, title) =>
 	S.listItem()
-		.title(`Creative - ${title}`)
+		.title(`INUT Skin - ${title}`)
 		.id(schema)
 		.child(S.document().schemaType(schema).documentId(id));
 

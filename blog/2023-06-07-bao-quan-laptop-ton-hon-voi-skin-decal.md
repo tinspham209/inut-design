@@ -38,7 +38,7 @@ Hãy khám phá ngay hôm nay và tận hưởng sự đổi mới và sự cá 
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
-- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
+- Skin MacBook: [danh mục skin MacBook INUT Skin](/skin/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)

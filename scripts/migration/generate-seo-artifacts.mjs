@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { selectPublicPaths } from "../../lib/seo-policy.mjs";
+import { mapSkinCutoverRoutePath, selectPublicPaths } from "../../lib/seo-policy.mjs";
 
 const root = process.cwd();
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://inutdesign.com").replace(/\/$/, "");
@@ -16,7 +16,9 @@ if (baseline.validation?.status !== "pass") {
 }
 
 const paths = [
-	...routes.routes.filter((route) => !route.path.includes("[")).map((route) => route.path),
+	...routes.routes
+		.filter((route) => !route.path.includes("["))
+		.map((route) => mapSkinCutoverRoutePath(route.path)),
 	...baseline.paths,
 ];
 const uniquePaths = selectPublicPaths(paths);

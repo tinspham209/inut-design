@@ -50,9 +50,9 @@ const SERVICE_PILLARS = [
 		icon: AutoAwesomeOutlined,
 	},
 	{
-		title: "Sản phẩm cá nhân hóa & INUT Creativa",
+		title: "Sản phẩm cá nhân hóa & INUT Skin",
 		description:
-			"Skin Laptop cắt CNC theo từng model máy, Skin Nút Phím (MACNUT), Skin Điện Thoại, Bật Lửa Custom và bộ sưu tập Skin MacBook tại INUT Creativa.",
+			"Skin Laptop cắt CNC theo từng model máy, Skin Nút Phím (MACNUT), Skin Điện Thoại, Bật Lửa Custom và bộ sưu tập Skin MacBook tại INUT Skin.",
 		href: "/services/ca-nhan-hoa",
 		cta: "Khám phá cá nhân hóa",
 		icon: LaptopMacOutlined,

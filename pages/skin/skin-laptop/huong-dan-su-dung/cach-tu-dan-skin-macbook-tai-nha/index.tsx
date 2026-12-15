@@ -32,7 +32,7 @@ const steps = [
 		image: "step-1.avif",
 		imageAlt: "MacBook, miếng skin và các dụng cụ chuẩn bị trên bàn",
 		paragraphs: [
-			"Trước khi dán, hãy mở hộp và kiểm tra các sản phẩm đi kèm. Bộ sản phẩm có thể gồm: skin MacBook theo đơn hàng; khăn lau; nhíp nhựa hỗ trợ dán sticker phím; card thông tin sản phẩm và hướng dẫn; sticker sheet INUT Creativa.",
+			"Trước khi dán, hãy mở hộp và kiểm tra các sản phẩm đi kèm. Bộ sản phẩm có thể gồm: skin MacBook theo đơn hàng; khăn lau; nhíp nhựa hỗ trợ dán sticker phím; card thông tin sản phẩm và hướng dẫn; sticker sheet INUT Skin.",
 			"Đối chiếu mã sản phẩm, model MacBook và các phần skin với vị trí tương ứng trên máy. Đặt MacBook trên mặt bàn sạch, phẳng, đủ ánh sáng. Rửa sạch và lau khô tay trước khi bắt đầu.",
 		],
 	},
@@ -131,7 +131,7 @@ const questions = [
 	{
 		question: "Nếu vẫn không tự dán được thì sao?",
 		answer:
-			"Bạn có thể liên hệ INUT Creativa, gửi hình ảnh tình trạng miếng skin và model MacBook để được hướng dẫn phù hợp.",
+			"Bạn có thể liên hệ INUT Skin, gửi hình ảnh tình trạng miếng skin và model MacBook để được hướng dẫn phù hợp.",
 	},
 ];
 
@@ -309,8 +309,8 @@ const Guide: NextPageWithLayout = () => (
 		<Container maxWidth="md" sx={{ py: { xs: 2, md: 3 } }}>
 			<CreativaBreadcrumbs
 				ancestors={[
-					{ label: "Creativa", href: "/creativa" },
-					{ label: "Skin MacBook", href: "/creativa/skin-laptop" },
+					{ label: "INUT Skin", href: "/skin" },
+					{ label: "Skin MacBook", href: "/skin/skin-laptop" },
 					{ label: "Hướng dẫn sử dụng", href: GUIDE_INDEX_PATH },
 				]}
 				current="Tự dán skin MacBook"
@@ -529,7 +529,7 @@ const Guide: NextPageWithLayout = () => (
 				>
 					<Stack spacing={2} alignItems="flex-start">
 						<Typography component="h2" variant="h5">
-							Cảm ơn bạn đã lựa chọn INUT Creativa!
+							Cảm ơn bạn đã lựa chọn INUT Skin!
 						</Typography>
 						<Typography>
 							Hy vọng chiếc MacBook cùng bộ skin mới sẽ mang đến thêm cảm hứng cho góc làm việc của

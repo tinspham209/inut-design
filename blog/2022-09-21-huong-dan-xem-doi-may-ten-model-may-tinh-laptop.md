@@ -35,7 +35,7 @@ Trên một số dòng máy, tem thông số hoặc dòng chữ in ở khu vực
 
 Trên MacBook, mở menu Apple  ở góc trên bên trái, chọn [**Giới thiệu về máy Mac này** (About This Mac)](https://support.apple.com/en-us/102767), rồi ghi lại tên kiểu máy. Nếu cửa sổ hiện cả kích thước, chip và năm, hãy ghi đủ các thông tin đó. Chỉ nhắn “MacBook Air” hoặc “máy M3” thì chưa đủ để chọn miếng dán, vì cùng dòng hoặc cùng chip có thể có nhiều kích thước.
 
-Ví dụ, nếu máy là **MacBook Air (13 inch, M3, 2024)**, khi mở mẫu [Daisy Quilt](https://inutdesign.com/creativa/skin-laptop/daisy-quilt-macbook-skin), tìm ô **Mẫu MacBook** rồi đối chiếu với lựa chọn **MacBook Air 13" (M2/M3/M4/M5)**. Tên trong danh sách có thể gộp vài đời máy. Trong ví dụ này, cả dòng Air, cỡ 13 inch và chip M3 đều khớp; nếu máy là Air 15 inch, đừng chọn dòng 13 inch chỉ vì thấy cùng chip.
+Ví dụ, nếu máy là **MacBook Air (13 inch, M3, 2024)**, khi mở mẫu [Daisy Quilt](https://inutdesign.com/skin/skin-laptop/daisy-quilt-macbook-skin), tìm ô **Mẫu MacBook** rồi đối chiếu với lựa chọn **MacBook Air 13" (M2/M3/M4/M5)**. Tên trong danh sách có thể gộp vài đời máy. Trong ví dụ này, cả dòng Air, cỡ 13 inch và chip M3 đều khớp; nếu máy là Air 15 inch, đừng chọn dòng 13 inch chỉ vì thấy cùng chip.
 
 Nếu tên trên máy không khớp với các lựa chọn, hãy gửi tên kiểu máy và phần muốn dán, chẳng hạn mặt lưng, để INUT kiểm tra trước khi đặt. Không cần gửi số sê-ri. Nếu gửi ảnh chụp cửa sổ thông tin, hãy che số sê-ri trước. Sau khi hai bên xác nhận được kiểu máy, bạn mới cần chọn họa tiết và phần dán.
 
@@ -43,7 +43,7 @@ Chúc các bạn tìm được đúng tên Model laptop của mình và sắm ch
 
 Tham khảo những mẫu có sẵn tại đây nha:
 - Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
-- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
+- Skin MacBook: [danh mục skin MacBook INUT Skin](/skin/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn :
 - Sdt/Zalo : [0327 124 321](tel:0327124321)

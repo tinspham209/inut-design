@@ -1,4 +1,4 @@
-export const HOME_CATALOG = "/creativa/skin-laptop";
+export const HOME_CATALOG = "/skin/skin-laptop";
 export const HOME_GUIDES = `${HOME_CATALOG}/huong-dan-su-dung`;
 export const MACBOOK_MODEL_GUIDE =
 	"/blog/huong-dan-xem-doi-may-ten-model-may-tinh-laptop#4-c%C3%A1ch-xem-%C4%91%C3%BAng-model-macbook-tr%C6%B0%E1%BB%9Bc-khi-%C4%91%E1%BA%B7t-skin";

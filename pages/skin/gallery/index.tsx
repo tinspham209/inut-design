@@ -22,11 +22,11 @@ const SkinGallery: NextPageWithLayout<Props> = ({ productIds }) => {
 			<CreativaSeo
 				title="Gallery skin MacBook"
 				path={CREATIVA_GALLERY}
-				description="Từ bàn làm việc buổi sáng, tách cà phê giờ nghỉ đến những chuyến đi mỗi ngày — ngắm nhìn skin MacBook INUT Creativa trong từng khoảnh khắc đời thường."
+				description="Từ bàn làm việc buổi sáng, tách cà phê giờ nghỉ đến những chuyến đi mỗi ngày — ngắm nhìn skin MacBook INUT Skin trong từng khoảnh khắc đời thường."
 				noindex={!photos.length}
 			/>
 			<Container maxWidth="xl" sx={{ py: { xs: 1.5, md: 2.5 }, px: { xs: 1.5, md: 3 } }}>
-				<CreativaBreadcrumbs ancestors={[{ href: "/creativa", label: "Creativa" }]} current="Gallery" />
+				<CreativaBreadcrumbs ancestors={[{ href: "/skin", label: "INUT Skin" }]} current="Gallery" />
 				<Box sx={{ mt: 0.5, mb: 1.5, maxWidth: 680 }}>
 					<Typography component="h1" sx={{ fontSize: { xs: 24, md: 32 }, fontWeight: 700, lineHeight: 1.15 }}>
 						MacBook theo bạn qua từng góc quen.

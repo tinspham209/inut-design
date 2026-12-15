@@ -56,7 +56,7 @@ INUT Design hỗ trợ thiết kế, in UV và cắt CNC skin theo từng model 
 Tham khảo những mẫu có sẵn tại đây nha:
 
 - Skin laptop: [mẫu skin laptop tại INUT Design](/san-pham/skin-laptop) hoặc [dịch vụ in skin laptop theo yêu cầu](/services/ca-nhan-hoa/skin-laptop-customize)
-- Skin MacBook: [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop)
+- Skin MacBook: [danh mục skin MacBook INUT Skin](/skin/skin-laptop)
 
 Liên hệ shop để được tư vấn chi tiết hơn:
 

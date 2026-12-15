@@ -29,8 +29,8 @@ const CreativaHome: NextPageWithLayout<Props> = ({ catalog, catalogError, styleS
 		</Head>
 		<CreativaSeo
 			title="Skin MacBook — Đổi skin. Bật cá tính."
-			path="/creativa"
-			description="Khám phá skin MacBook INUT Creativa: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn."
+			path="/skin"
+			description="Khám phá skin MacBook INUT Skin: chọn thiết kế hợp gu, đúng dòng máy và phạm vi dán dành cho bạn."
 		/>
 		<CreativaHomepage
 			catalog={catalog}

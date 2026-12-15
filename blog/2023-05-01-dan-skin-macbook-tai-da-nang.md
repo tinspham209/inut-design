@@ -21,7 +21,7 @@ Skin MacBook giúp tạo dấu ấn cá nhân và bảo vệ bề mặt vỏ má
 
 INUT Design thiết kế và cắt CNC skin cho các dòng MacBook Air, MacBook Pro và nhiều dòng laptop phổ biến (Dell, HP, Asus, Lenovo, Acer, MSI...):
 
-- Đa dạng họa tiết có sẵn tại INUT Creativa và nhận in hình ảnh, artwork theo yêu cầu riêng.
+- Đa dạng họa tiết có sẵn tại INUT Skin và nhận in hình ảnh, artwork theo yêu cầu riêng.
 - Sử dụng Decal 3M cao cấp có cấu trúc tản nhiệt và rãnh thoát khí, không để lại keo dư khi tháo đúng cách.
 - Tùy chọn bề mặt mờ (Matte) hạn chế vân tay, bóng (Glossy) hoặc hiệu ứng vân nổi (Texture).
 - File cắt CNC đối chiếu chuẩn xác theo đúng kích thước và đời máy MacBook; hỗ trợ tư vấn và chỉnh sửa thiết kế trước khi in.
@@ -32,11 +32,11 @@ Nhắn đúng tên kiểu máy, kích thước màn hình (hoặc đời chip) v
 
 Nếu bạn chủ yếu muốn đổi diện mạo khi gập máy hoặc đặt MacBook trên bàn, hãy bắt đầu từ **mặt lưng**. Đây là mặt ngoài của nắp máy, phía có logo Apple, không phải mặt kính hiển thị. Nếu chỉ muốn đổi họa tiết ở chỗ nhìn thấy nhiều nhất khi mang máy đi, bạn không cần chọn thêm các mặt khác.
 
-Ở danh mục Creativa, **Full 3 mặt** là cách gọi cho bộ gồm mặt lưng, mặt đáy và phần phím/kê tay. Bộ này không gồm miếng dán trên màn hình. Khi mở máy, nếu bạn muốn giữ nguyên phần phím và kê tay, hãy xem các tùy chọn riêng thay vì mặc định chọn Full. Với mẫu bạn thích, hãy mở trang chi tiết, chọn đúng model rồi đọc tên và mô tả phần dán trước khi đặt.
+Ở danh mục INUT Skin, **Full 3 mặt** là cách gọi cho bộ gồm mặt lưng, mặt đáy và phần phím/kê tay. Bộ này không gồm miếng dán trên màn hình. Khi mở máy, nếu bạn muốn giữ nguyên phần phím và kê tay, hãy xem các tùy chọn riêng thay vì mặc định chọn Full. Với mẫu bạn thích, hãy mở trang chi tiết, chọn đúng model rồi đọc tên và mô tả phần dán trước khi đặt.
 
-Ví dụ, nếu bạn dùng MacBook Air để đi học và chỉ muốn thay họa tiết phía logo Apple, chọn **mặt lưng**. Nếu cũng muốn phối cùng họa tiết ở mặt đáy và phần phím/kê tay, xem lựa chọn **Full 3 mặt** trên chính mẫu đó. Chốt theo phần bạn muốn dán, không theo số miếng nhìn thấy trong ảnh. Bạn có thể [xem các mẫu skin MacBook INUT Creativa](/creativa/skin-laptop) rồi chọn bề mặt trên trang mẫu.
+Ví dụ, nếu bạn dùng MacBook Air để đi học và chỉ muốn thay họa tiết phía logo Apple, chọn **mặt lưng**. Nếu cũng muốn phối cùng họa tiết ở mặt đáy và phần phím/kê tay, xem lựa chọn **Full 3 mặt** trên chính mẫu đó. Chốt theo phần bạn muốn dán, không theo số miếng nhìn thấy trong ảnh. Bạn có thể [xem các mẫu skin MacBook INUT Skin](/skin/skin-laptop) rồi chọn bề mặt trên trang mẫu.
 
-- [https://inutdesign.com/creativa/skin-laptop](/creativa/skin-laptop)
+- [https://inutdesign.com/skin/skin-laptop](/skin/skin-laptop)
 
 Tham khảo thêm:
 - Skin nút phím MacBook: [MACNUT skin nút phím MacBook](/san-pham/skin-nut-phim)

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { trackCreativa } from "@/utils/creativa/analytics";
 
 export function CreativaBreadcrumbs({
-	ancestors = [{ label: "Creativa", href: "/creativa" }],
+	ancestors = [{ label: "INUT Skin", href: "/skin" }],
 	current,
 }: {
 	ancestors?: Array<{ label: string; href: string }>;

@@ -34,7 +34,7 @@ const SkinCatalog: NextPageWithLayout<{
 	});
 	return (
 		<>
-			<CreativaSeo title="Skin MacBook" path="/creativa/skin-laptop" />
+			<CreativaSeo title="Skin MacBook" path="/skin/skin-laptop" />
 			<Container maxWidth="xl" sx={{ py: { xs: 2, md: 3 } }}>
 				<CreativaBreadcrumbs current="Skin MacBook" />
 				<Stack gap={1.5}>

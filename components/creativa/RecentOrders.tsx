@@ -57,7 +57,7 @@ export function RecentCreativaOrders({
 			{!compact && (
 				<>
 					<Typography variant="subtitle2" gutterBottom>
-						Đơn Creativa đã lưu trên trình duyệt này
+						Đơn INUT Skin đã lưu trên trình duyệt này
 					</Typography>
 					<Typography variant="caption" component="p" sx={{ mb: 1.5 }}>
 						Không đồng bộ giữa các thiết bị. Người dùng chung trình duyệt có thể xem các mã này.
@@ -82,7 +82,7 @@ export function RecentCreativaOrders({
 								lookup_source: "history",
 							});
 							void router.push({
-								pathname: `/creativa/order-tracking/${encodeURIComponent(id)}`,
+								pathname: `/skin/order-tracking/${encodeURIComponent(id)}`,
 								query: { source: "history", entry: entryPoint },
 							});
 						}}

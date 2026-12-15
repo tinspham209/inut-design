@@ -96,8 +96,18 @@ const nextConfig = {
 			},
 			{
 				source: "/creatiave",
-				destination: "/creativa",
-				permanent: true,
+				destination: "/skin",
+				statusCode: 301,
+			},
+			{
+				source: "/creativa",
+				destination: "/skin",
+				statusCode: 301,
+			},
+			{
+				source: "/creativa/:path+",
+				destination: "/skin/:path+",
+				statusCode: 301,
 			},
 		];
 	},

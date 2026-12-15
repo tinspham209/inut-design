@@ -99,7 +99,9 @@ curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/
 curl -fsS -o /dev/null -w '%{http_code}\n' https://www.inutdesign.com/
 curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/search
 curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/san-pham/lighters
-curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/creativa
+curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/skin
+curl -fsS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://inutdesign.com/creativa
+curl -fsS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://inutdesign.com/creatiave
 curl -fsS -o /dev/null -w '%{http_code}\n' https://inutdesign.com/sitemap.xml
 curl -fsS https://inutdesign.com/search-index.json | head -n 7
 ```
@@ -131,7 +133,7 @@ Report:
 
 - deployed commit and Cloudflare version;
 - whether `release:local` and deploy passed;
-- HTTP status for apex, `www`, search, lighter and Creativa;
+- HTTP status for apex, `www`, search, lighter, `/skin` (`200`) and legacy `/creativa*` (`301 -> /skin`);
 - any warning or pending manual action;
 - rollback instruction only when a failure requires it.
 

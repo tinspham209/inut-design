@@ -90,8 +90,8 @@ export const gtag = (...args: any[]): void => {
 			parameters.page_path = safeCreativaUrl(window.location.pathname);
 			parameters.page_location = safeCreativaUrl(window.location.href);
 			parameters.page_referrer = safeCreativaUrl(document.referrer || "");
-			if (/^\/creativa\/order-tracking\//.test(window.location.pathname)) {
-				parameters.page_title = "Tra cứu đơn hàng — INUT Creativa";
+			if (/^\/(?:skin|creativa)\/order-tracking\//.test(window.location.pathname)) {
+				parameters.page_title = "Tra cứu đơn hàng — INUT Skin";
 			}
 			args[2] = parameters;
 		} else if (args[0] === "event" && isKeychainPath(window.location.pathname)) {

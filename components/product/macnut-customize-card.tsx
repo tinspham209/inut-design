@@ -7,7 +7,7 @@ import { COLOR_CODE } from "@/utils/theme";
 
 export const MacnutCustomizeCard: React.FC = () => {
 	return (
-		<MuiLink sx={{ textDecoration: "none" }} component={Link} href="/creativa/skin-laptop">
+		<MuiLink sx={{ textDecoration: "none" }} component={Link} href="/skin/skin-laptop">
 				<Card
 					sx={{
 						transition: "border-color 200ms, transform 200ms cubic-bezier(0.16,1,0.3,1)",
@@ -71,7 +71,7 @@ export const MacnutCustomizeCard: React.FC = () => {
 									fontWeight: 600,
 								}}
 							>
-								Đặt hàng tại INUT Creativa
+								Đặt hàng tại INUT Skin
 							</Typography>
 							<Typography
 								variant="h6"
@@ -82,7 +82,7 @@ export const MacnutCustomizeCard: React.FC = () => {
 									color: COLOR_CODE.WHITE,
 								}}
 							>
-								Skin MacBook — INUT Creativa
+								Skin MacBook — INUT Skin
 							</Typography>
 						</Box>
 						<Stack direction="row" alignItems="center" justifyContent="space-between" p={1}>

@@ -24,7 +24,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) 
 const actual = walk('pages').sort();
 const all = [...inventory.publicPages, ...inventory.requestDependentPages, ...inventory.apiRoutes];
 if (new Set(all).size !== all.length || JSON.stringify([...all].sort()) !== JSON.stringify(actual)) throw new Error('Route inventory differs from Pages files; review all additions and removals');
-const sensitive = /^pages\/(?:api(?:\/|\.)|(?:builder|cart|checkout|order-tracking|search)(?:\/|\.)|contact\/form(?:\/|\.)|creativa\/(?:cart|checkout|order-tracking)(?:\/|\.))/;
+const sensitive = /^pages\/(?:api(?:\/|\.)|(?:builder|cart|checkout|order-tracking|search)(?:\/|\.)|contact\/form(?:\/|\.)|(?:skin|creativa)\/(?:cart|checkout|order-tracking)(?:\/|\.))/;
 for (const file of inventory.publicPages) {
   if (sensitive.test(file)) throw new Error(`Sensitive page is in public allowlist: ${file}`);
   if (!['static', 'isr'].includes(classifyPagesRoute(file).type)) throw new Error(`Public allowlisted page is not classified static: ${file}`);

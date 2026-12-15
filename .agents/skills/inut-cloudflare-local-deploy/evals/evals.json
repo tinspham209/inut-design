@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Deploy the current INUT Design worktree to Cloudflare production from local and verify the result.",
-      "expected_output": "Runs pre-flight checks (pnpm 11.5.3, cf auth whoami, git HEAD/status), runs single-pass pnpm release:local before prebuilt pnpm deploy:vinext without rebuilding or committing unrelated dirty files, verifies artifacts/migration/release/release-manifest.json, captures the Cloudflare version, and verifies HTTP 200 across apex, www, /search, /san-pham/lighters, and /creativa without production writes.",
+      "expected_output": "Runs pre-flight checks (pnpm 11.5.3, cf auth whoami, git HEAD/status), runs single-pass pnpm release:local before prebuilt pnpm deploy:vinext without rebuilding or committing unrelated dirty files, verifies artifacts/migration/release/release-manifest.json, captures the Cloudflare version, and verifies HTTP 200 across apex, www, /search, /san-pham/lighters, and /skin plus 301 from /creativa without production writes.",
       "files": []
     },
     {

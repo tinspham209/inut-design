@@ -56,9 +56,9 @@ https://cdn.hubs.vn/pv-blog/2020/05/dan-decal-laptop-phong-vu-1.jpg
 
 Dù thế nào thì dán decal laptop cũng có cả mặt lợi lẫn hại. Nhưng một khi đã lựa chọn cẩn thận và thật sự hiểu chiếc máy của mình, bạn hãy cứ tự tin đem laptop thân yêu đi tân trang. Hãy tạo ra một chiếc laptop mang đậm dấu ấn cá nhân của riêng mình theo cách mà bạn muốn!
 
-Nếu chỉ muốn đổi họa tiết mặt ngoài, xem [danh mục skin MacBook INUT Creativa](/creativa/skin-laptop) và chọn phần lưng phù hợp với máy.
+Nếu chỉ muốn đổi họa tiết mặt ngoài, xem [danh mục skin MacBook INUT Skin](/skin/skin-laptop) và chọn phần lưng phù hợp với máy.
 
-- [https://inutdesign.com/creativa/skin-laptop](/creativa/skin-laptop)
+- [https://inutdesign.com/skin/skin-laptop](/skin/skin-laptop)
 
 ### Thông Tin Liên Hệ
 - Sdt/Zalo : [0327 124 321](tel:0327124321)

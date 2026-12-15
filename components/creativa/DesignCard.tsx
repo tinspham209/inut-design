@@ -52,7 +52,7 @@ export function CreativaDesignCard({
 						]
 					)
 				}
-			 component={Link} href={`/creativa/skin-laptop/${product.slug.current}`}>
+			 component={Link} href={`/skin/skin-laptop/${product.slug.current}`}>
 				<Box
 					onMouseEnter={() => setHover(true)}
 					onMouseLeave={() => setHover(false)}

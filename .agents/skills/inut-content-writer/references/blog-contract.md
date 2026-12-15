@@ -41,7 +41,7 @@ customers to send their requirements instead.
   `NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED` is `"false"` — only solid
   white/black die-cut removal runs locally).
 - **Canonical live routes vs retired/wrong routes:**
-  - Skin MacBook: `/creativa/skin-laptop` (or `/creativa`). Do NOT point MacBook
+  - Skin MacBook: `/skin/skin-laptop` (or `/skin`). Do NOT point MacBook
     body skins to `/macnut` (which is keyboard-key skin `/san-pham/skin-nut-phim`).
   - Voucher: `/services/an-pham-tiep-thi/voucher-ve-moi-su-kien-the-tich-diem-to-roi`
     (NOT `/services/an-pham-su-kien/...`).

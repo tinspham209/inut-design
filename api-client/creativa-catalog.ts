@@ -51,7 +51,7 @@ function publicClient() {
 	const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 	const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
 	if (!projectId || !dataset)
-		throw new CreativaError("SERVICE_UNAVAILABLE", "Không thể tải dữ liệu Creativa.", 503);
+		throw new CreativaError("SERVICE_UNAVAILABLE", "Không thể tải dữ liệu INUT Skin.", 503);
 	return 	createClient({
 		projectId,
 		dataset,
@@ -77,7 +77,7 @@ export function validImage(value: unknown): value is CreativaImage {
 }
 
 export function commerceConfigurationError(): CreativaError {
-	return new CreativaError("CONFIGURATION_ERROR", "Cấu hình sản phẩm Creativa chưa hợp lệ.", 503);
+	return new CreativaError("CONFIGURATION_ERROR", "Cấu hình sản phẩm INUT Skin chưa hợp lệ.", 503);
 }
 
 export function configuredText(value: unknown): string {
@@ -345,7 +345,7 @@ export async function getCreativaCatalog(
 	if (!isRecord(grouped) || !Array.isArray(grouped.items)) throw commerceConfigurationError();
 	const options = parseOptions(grouped.models, grouped.coverages, grouped.bank);
 	if (!options.coverages.length)
-		throw new CreativaError("CONFIGURATION_ERROR", "Chưa có giá Creativa khả dụng.", 503);
+		throw new CreativaError("CONFIGURATION_ERROR", "Chưa có giá INUT Skin khả dụng.", 503);
 	const page = grouped.items.slice(0, 24).map((item) => parseCreativaProduct(item, true));
 	const last = page[page.length - 1];
 	return {

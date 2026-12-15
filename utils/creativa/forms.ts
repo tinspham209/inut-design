@@ -58,5 +58,5 @@ export const creativaReferenceSchema = yup.object({
 		.string()
 		.trim()
 		.required("Vui lòng nhập mã đơn hàng.")
-		.matches(CREATIVA_PUBLIC_ID, "Mã Creativa gồm đúng 10 ký tự chữ, số, dấu _ hoặc -."),
+		.matches(CREATIVA_PUBLIC_ID, "Mã INUT Skin gồm đúng 10 ký tự chữ, số, dấu _ hoặc -."),
 });
