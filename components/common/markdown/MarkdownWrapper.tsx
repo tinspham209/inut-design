@@ -11,7 +11,6 @@ const MarkdownWrapper: FC<Props> = ({ children }) => {
 			sx={{
 				"& img": {
 					maxWidth: "800px",
-					minWidth: "360px",
 					maxHeight: "400px",
 					width: "100%",
 					objectFit: "contain",
