@@ -35,11 +35,19 @@ A6 (105 × 148 mm) gọn hơn, phù hợp để tặng kèm đơn hàng, bỏ v�
 
 Đây là gợi ý bố cục, không phải quy tắc cứng. Số hình, kích thước artwork và mục đích sử dụng thực tế mới là căn cứ để chốt khổ.
 
+### Thử cả bộ trong túi trước khi chốt khổ
+
+Nếu đã chọn túi hoặc bao bì, hãy đo bề rộng ở miệng túi và chiều sâu sử dụng tới mép dán hoặc khóa. Đừng chỉ dựa vào kích thước ngoài: đường hàn, nếp gấp và phần chừa để đóng miệng có thể làm chỗ đựng nhỏ hơn.
+
+Ví dụ, túi có phần sử dụng 110 × 150 mm. So với tờ A6 (105 × 148 mm), trên giấy chỉ dư 5 mm theo chiều ngang và 2 mm theo chiều sâu. Đây là số minh họa, không có nghĩa là bộ nào cũng vừa. Hãy cho tờ sticker và card đi kèm vào đúng túi sẽ dùng, rồi thử đóng miệng mà không ép cong góc. Nếu khó lấy ra hoặc miệng không đóng được, đổi túi hoặc đổi khổ trước khi in cả lô.
+
 ## Trước khi gửi file
 
 Chuẩn bị file từng hình hoặc bản dàn trang, ghi rõ khổ A5/A6 mong muốn và đánh dấu những chi tiết không nên cắt sát. Sticker Sheet của INUT được giới thiệu với kỹ thuật Kisscut, tức đường cắt đi qua lớp decal còn tờ nền được giữ lại; thiết kế có thể sắp xếp nhiều hình trên cùng một tờ. Nếu chưa dàn trang, hãy gửi số lượng artwork và yêu cầu để trao đổi cách bố trí.
 
 Tham khảo [dịch vụ in Sticker Sheet khổ A5 và A6 tại INUT Design](/services/sticker/sticker-sheet) để xem thông tin sản phẩm và gửi bản thiết kế cần tư vấn.
+
+- [https://inutdesign.com/services/sticker/sticker-sheet](/services/sticker/sticker-sheet)
 
 ## Kết luận
 
