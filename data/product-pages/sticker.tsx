@@ -458,11 +458,24 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 			},
 		},
 	},
-	guides: [{ label: "So sánh sticker magnet và acrylic magnet", href: "/blog/sticker-magnet-hay-acrylic-magnet" }],
+	guides: [
+		{
+			label: "Acrylic Magnet (nam châm mica mặt bóng) — xem lựa chọn quà lưu niệm",
+			href: "/services/an-pham-luu-niem/acrylic-magnet",
+		},
+		{
+			label: "So sánh sticker magnet và acrylic magnet theo mục đích sử dụng",
+			href: "/blog/sticker-magnet-hay-acrylic-magnet",
+		},
+		{
+			label: "Chuẩn bị file in, cutline và quy trình duyệt in tại INUT Design",
+			href: "/blog/chuan-bi-file-in-va-quy-trinh-duyet-in-tai-inut-design",
+		},
+	],
 	hero: {
 		title: "Sticker Magnet",
 		description:
-			"Sticker Magnet nam châm dẻo in theo thiết kế, gắn không cần keo trên bề mặt phẳng có khả năng giữ nam châm. Nên thử ngay tại vị trí muốn gắn trước khi đặt in.",
+			"Sticker Magnet nam châm dẻo in theo thiết kế, gắn không cần keo trên bề mặt phẳng giữ được nam châm. Phù hợp trang trí, ghi chú hoặc quà tặng linh hoạt; gửi file để kiểm tra cutline và nhận báo giá theo số lượng.",
 		image: `/services/sticker/sticker-magnet/1.avif`,
 		chips: ["Hít không cần keo", "Tháo lắp tự do", "Cắt theo yêu cầu"],
 		ctaLabel: "Nhận báo giá nhanh",
@@ -486,11 +499,11 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 		description:
 			"Sticker Magnet là lớp decal in sắc nét gắn liền với tấm nam châm dẻo mỏng. Khi sử dụng, sản phẩm bám nhờ lực hút nam châm, không cần keo dán lên bề mặt.",
 		bullets: [
+			"Mục đích & chất liệu: nam châm dẻo mỏng gắn linh hoạt lên tủ lạnh, bảng từ hoặc thiết bị kim loại giữ từ tính — khác với Acrylic Magnet mặt mica bóng dày 3–5mm dùng cho quà lưu niệm hoặc merchandise cần chiều sâu.",
 			"Không phải bề mặt kim loại nào cũng giữ được nam châm. Xem hướng dẫn của hãng nếu gắn lên thiết bị, rồi kiểm tra đúng vị trí và xác nhận độ bám bằng mẫu Sticker Magnet thật trước khi đặt số lượng lớn.",
-			"Không dùng keo dán: gỡ ra sạch bong, không để lại vết bẩn hay làm trầy sơn bề mặt.",
-			"In UV kết hợp cán màng bảo vệ — màu sắc rực rỡ, chống nước, bền bỉ kể cả trong môi trường bếp hay xưởng sản xuất.",
-			"Cắt laser theo bất kỳ hình dáng nào: tròn, vuông, logo doanh nghiệp hay nhân vật minh họa phức tạp.",
-			"Tái sử dụng được nhiều lần — lực hút giữ ổn định dù tháo ra dán lại liên tục.",
+			"Chuẩn bị file & cutline: dùng file vector (AI, EPS, PDF) hoặc PNG nền trong từ 300 DPI trở lên, tách riêng layer cutline nếu tự vẽ và chừa khoảng an toàn cho chữ sát mép. Chưa có cutline có thể gửi file gốc để INUT hỗ trợ vẽ và gửi bản duyệt trước khi in.",
+			"Đặt làm & báo giá: gửi file hoặc ý tưởng kèm kích thước, hình dáng cắt, vị trí sử dụng và số lượng dự kiến qua nút Nhận báo giá nhanh (form yêu cầu hoặc Zalo) để nhận tư vấn quy cách và báo giá trong 15 phút.",
+			"Không dùng keo dán: gỡ ra sạch, không để lại vết keo trên bề mặt; in UV cán màng giúp giữ màu ổn định và tái sử dụng nhiều lần.",
 		],
 		highlights: [
 			{
@@ -544,6 +557,11 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 				description: "Lưu niệm độc đáo, in theo sự kiện hoặc thương hiệu.",
 				image: `/services/sticker/sticker-magnet/15.avif`,
 			},
+		],
+		specOptions: [
+			"Phân biệt vật liệu: chọn Sticker Magnet (nam châm dẻo) khi cần gọn nhẹ, dễ tháo đổi; xem Acrylic Magnet nếu cần mặt mica bóng làm quà lưu niệm hoặc merchandise.",
+			"Chuẩn bị file & đường cắt: ưu tiên AI, EPS, PDF hoặc PNG nền trong ≥ 300 DPI; tách layer cutline hoặc gửi file gốc để xưởng hỗ trợ vẽ đường cắt và duyệt trước khi in.",
+			"Bước yêu cầu báo giá: bấm Nhận báo giá nhanh, gửi file, kích thước, hình cắt và số lượng dự kiến để trao đổi quy cách.",
 		],
 	},
 	whyInut: {
@@ -629,7 +647,8 @@ export const STICKER_MAGNET_DATA: ProductPageData = {
 	},
 	contact: {
 		eyebrow: "Báo giá trong 15 phút",
-		description: "Gửi file + hình dáng mong muốn — INUT báo giá ngay, tư vấn đường cắt miễn phí.",
+		description:
+			"Gửi file thiết kế (AI, PDF hoặc PNG nền trong ≥ 300 DPI), kích thước, hình dáng cắt và số lượng — INUT tư vấn đường cắt và báo giá trong 15 phút.",
 		type: "sticker-magnet",
 		address: "K574/5 Ông Ích Khiêm, Phường Hải Châu, Thành phố Đà Nẵng",
 		persons: [

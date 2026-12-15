@@ -1,6 +1,7 @@
 ---
 slug: acrylic-magnet-la-gi-nam-cham-mica-luu-niem
 title: Acrylic Magnet Là Gì? Nam Châm Mica Cá Nhân Hóa Làm Quà Lưu Niệm
+description: "Acrylic magnet là gì? Tìm hiểu nam châm mica in UV mặt sau, cắt die cut làm quà lưu niệm, merchandise và lưu ý đặt in tại INUT Design."
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com

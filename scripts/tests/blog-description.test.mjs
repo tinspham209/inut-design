@@ -190,15 +190,23 @@ test("utils/posts preserves list excerpt vs clean detail description and Seo han
 			import("../../components/common/seo.tsx"),
 		]);
 
-	const detailPost = await getPostBySlug("acrylic-magnet-la-gi-nam-cham-mica-luu-niem");
+	const detailPost = await getPostBySlug("tai-sao-chon-inut-design-cho-nhu-cau-in-an-da-nang");
 	const listPosts = await getPostListSummary();
-	const listPost = listPosts.find((p) => p.slug === "acrylic-magnet-la-gi-nam-cham-mica-luu-niem");
+	const listPost = listPosts.find((p) => p.slug === "tai-sao-chon-inut-design-cho-nhu-cau-in-an-da-nang");
 
 	assert.ok(detailPost);
 	assert.ok(listPost);
 	assert.ok(!detailPost.description.includes("**"));
 	assert.ok(detailPost.description.length > 160);
-	assert.ok(listPost.description.includes("**Acrylic magnet**"));
+	assert.ok(listPost.description.includes("**INUT Design**"));
+
+	const conciseDetailPost = await getPostBySlug("acrylic-magnet-la-gi-nam-cham-mica-luu-niem");
+	const conciseListPost = listPosts.find((p) => p.slug === "acrylic-magnet-la-gi-nam-cham-mica-luu-niem");
+	assert.ok(conciseDetailPost);
+	assert.ok(conciseListPost);
+	assert.ok(!conciseDetailPost.description.includes("**"));
+	assert.ok(conciseDetailPost.description.length >= 130 && conciseDetailPost.description.length <= 155);
+	assert.ok(conciseListPost.description.includes("**Acrylic magnet**"));
 
 	const headElements = [];
 	const headManager = {

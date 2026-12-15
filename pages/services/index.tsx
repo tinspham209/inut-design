@@ -58,6 +58,7 @@ const ServicesIndexPage: NextPageWithLayout<Props> = ({ currentPath, currentRout
 					</Typography>
 					<Typography
 						variant="h6"
+						component="p"
 						sx={{ color: COLOR_CODE.TEXT_MUTED, maxWidth: 800, fontWeight: 400 }}
 					>
 						{currentRoute.meta?.description ||
@@ -69,7 +70,7 @@ const ServicesIndexPage: NextPageWithLayout<Props> = ({ currentPath, currentRout
 					<Grid container spacing={1.5}>
 						{cards.map((card) => (
 							<Grid item key={card.href} xs={12} sm={6} md={4}>
-								<ServiceCard {...card} />
+								<ServiceCard {...card} headingComponent="h2" />
 							</Grid>
 						))}
 					</Grid>

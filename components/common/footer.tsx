@@ -81,6 +81,7 @@ export function Footer() {
 					<Grid item xs={12} sm={6} md={3}>
 						<Typography
 							variant="subtitle2"
+							component="p"
 							sx={{
 								color: COLOR_CODE.PRIMARY,
 								fontWeight: 700,
@@ -112,6 +113,7 @@ export function Footer() {
 					<Grid item xs={12} sm={6} md={3}>
 						<Typography
 							variant="subtitle2"
+							component="p"
 							sx={{
 								color: COLOR_CODE.PRIMARY,
 								fontWeight: 700,
@@ -144,6 +146,7 @@ export function Footer() {
 						<Stack spacing={2}>
 							<Typography
 								variant="subtitle2"
+								component="p"
 								sx={{
 									color: COLOR_CODE.PRIMARY,
 									fontWeight: 700,
@@ -214,6 +217,7 @@ export function Footer() {
 						<Stack spacing={2}>
 							<Typography
 								variant="h5"
+								component="p"
 								sx={{ fontWeight: 800, letterSpacing: "-0.04em", color: COLOR_CODE.WHITE, mb: 0.5 }}
 							>
 								INUT{" "}
@@ -224,6 +228,7 @@ export function Footer() {
 
 							<Typography
 								variant="subtitle2"
+								component="p"
 								sx={{
 									color: COLOR_CODE.PRIMARY,
 									fontWeight: 700,

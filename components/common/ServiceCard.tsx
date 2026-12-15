@@ -18,6 +18,7 @@ export interface ServiceCardProps {
 	badge?: string | null;
 	image?: string | null;
 	compact?: boolean;
+	headingComponent?: "h2" | "h3";
 }
 
 /**
@@ -31,6 +32,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 	href,
 	badge,
 	compact = false,
+	headingComponent = "h3",
 }) => {
 	const handleCardClick = () => {
 		trackEvent("service_click", {
@@ -184,7 +186,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 					{/* Title */}
 					<Typography
 						variant="h6"
-						component="h3"
+						component={headingComponent}
 						fontWeight={700}
 						lineHeight={1.3}
 						sx={{

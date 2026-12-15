@@ -93,6 +93,7 @@ const ServiceDynamicPage: NextPageWithLayout<Props> = ({ currentPath, currentRou
 					</Typography>
 					<Typography
 						variant="h6"
+						component="p"
 						sx={{ color: COLOR_CODE.TEXT_MUTED, maxWidth: 800, fontWeight: 400 }}
 					>
 						{isStickerHub
@@ -118,6 +119,7 @@ const ServiceDynamicPage: NextPageWithLayout<Props> = ({ currentPath, currentRou
 							<Grid item key={card.href} xs={12} sm={6} md={3}>
 								<ServiceCard
 									{...card}
+									headingComponent={isStickerHub ? "h3" : "h2"}
 									description={
 										isStickerHub
 											? STICKER_CARD_DESCRIPTIONS[card.href] || card.description
