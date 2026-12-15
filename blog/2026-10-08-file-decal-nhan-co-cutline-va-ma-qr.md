@@ -35,7 +35,7 @@ Ví dụ: tem mẫu quét được khi nằm phẳng, nhưng bản trên vai cha
 
 Đây là cách thử QR mở link bằng điện thoại. Nếu mã dùng để thanh toán hoặc quét tại quầy, hãy kiểm riêng với thiết bị và quy trình thực tế. Tham khảo [hướng dẫn tạo mã QR của DENSO WAVE](https://www.qrcode.com/en/howto/generate.html) và [hướng dẫn GS1 về hình dạng bao bì, độ tương phản và độ bóng](https://ref.gs1.org/guidelines/2d-in-retail/1.1.0/).
 
-### Kiểm mãvạch bán lẻ trên bao bì đã đóng
+### Kiểm mã vạch bán lẻ trên bao bì đã đóng
 Nếu nhãn có mã vạch dạng sọc để bán tại quầy, đừng dùng kết quả quét QR mở link trên điện thoại để duyệt luôn mã bán lẻ. Giữ một bản tem mẫu nằm phẳng và dán một bản giống hệt lên sản phẩm đã đóng gói. Dùng máy quét của điểm bán, hoặc nhờ điểm bán đọc thử bằng thiết bị họ dùng hằng ngày.
 
 Khi duyệt file, giữ khoảng trống sạch ở hai đầu mã. Không đặt nét viền hoặc chữ vào đó, không bóp ngang hay cắt ngắn các vạch để vừa chỗ. Theo [hướng dẫn kiểm chất lượng mã vạch của GS1](https://support.gs1.org/support/solutions/articles/43000734141), cần kiểm độ tương phản giữa vạch và nền. Vạch đen trên nền trắng là lựa chọn dễ kiểm. Nếu tem trong để lộ màu bao bì phía sau, hãy rà độ tương phản trên mẫu đã dán, không chỉ trên bản thiết kế.
