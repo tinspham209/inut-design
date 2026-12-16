@@ -1,6 +1,6 @@
 ---
 slug: quy-trinh-in-menu-chuyen-nghiep-da-nang
-title: Quy Trình In Menu Chuyên Nghiệp Tại Đà Nẵng - Từ Thiết Kế Đến Thành Phẩm
+title: "Quy Trình In Menu Chuyên Nghiệp Tại Đà Nẵng - Từ Thiết Kế Đến Thành Phẩm"
 author: tinspham209
 author_title: INUT Design
 author_url: https://www.inutdesign.com
@@ -38,6 +38,14 @@ Bước đầu tiên là trao đổi rõ nhu cầu phục vụ, phong cách khô
 - **Vùng tràn lề (`bleed 3mm`) & vùng an toàn**: Giữ nội dung chữ, giá bán và viền khung tránh quá sát mép cắt hoặc vùng đóng gáy.
 - **Kiểm tra lỗi & duyệt in**: Rà soát kỹ chính tả, đơn giá, định lượng món và xác nhận duyệt lệnh in/mẫu in theo [chính sách duyệt in và sản xuất](/policies-terms/chinh-sach-duyet-in-va-san-xuat) trước khi sản xuất hàng loạt (lưu ý màu thực tế tương đồng khoảng `90–95%` so với màn hình).
 
+#### Duyệt đúng phiên bản khi menu đổi món hoặc giá
+
+Nếu chỉ đổi vài món, hãy mở bản PDF đang dùng và đánh dấu chính xác trang cần thay. Với menu in hai mặt, kiểm luôn mặt còn lại của cùng một tờ. Ví dụ, đổi giá ở trang 4 nhưng tờ ruột đó in trang 3 và 4 thì cần gửi đủ cả hai trang trong đúng thứ tự. Nếu số trang thay đổi hoặc menu đóng gáy không tháo được, hỏi xưởng trước khi đặt in lẻ.
+
+- **Chốt một file duy nhất:** Đặt tên có ngày hoặc số phiên bản, ví dụ `Menu-quay-16-12-v2.pdf`. Gửi kèm danh sách đã sửa: tên món, giá và trang. Không gửi nhiều bản cùng tên “final”.
+- **Đếm theo số tờ cần thay:** Nếu có 12 cuốn đang dùng và mỗi cuốn thay một tờ ruột, ghi 12 tờ thay, tách riêng số tờ dự phòng nếu cần. Đừng ghi “12 menu” nếu không đặt lại cả cuốn.
+- **Duyệt bản cuối cùng:** Người phụ trách quán so PDF với bảng giá đang áp dụng, kiểm đúng hai mặt, thứ tự trang và ngày bắt đầu dùng. Khi nhận hàng, lắp thử một tờ vào cuốn cũ rồi mới thay đồng loạt; thu lại bản cũ để tránh phục vụ nhầm giá.
+
 ### 4. In Ấn & Gia Công Hoàn Thiện
 
 Sau khi chốt duyệt in, sản phẩm được in đúng quy cách và gia công theo lựa chọn của đơn hàng:
@@ -55,6 +63,8 @@ Sau khi chốt duyệt in, sản phẩm được in đúng quy cách và gia cô
 ### 6. Đặt Thiết Kế & In Menu Tại Đà Nẵng
 
 Chi phí in menu phụ thuộc vào số lượng cuốn/tờ, kích thước, chất liệu giấy hoặc nhựa/gỗ/da và quy cách đóng gáy thực tế. Bạn có thể tham khảo thêm quy cách tại trang [dịch vụ Thiết kế & In Menu](/services/an-pham-fb/thiet-ke-in-menu), danh mục [ấn phẩm F&B](/services/an-pham-fb) hoặc gửi yêu cầu qua [form liên hệ](/contact/form) để nhận tư vấn và báo giá chi tiết.
+
+- [https://inutdesign.com/services/an-pham-fb/thiet-ke-in-menu](/services/an-pham-fb/thiet-ke-in-menu)
 
 ## Kết Luận
 
