@@ -91,7 +91,7 @@ Nếu đang dán MacBook, xem [cách căn và miết trong hướng dẫn INUT S
 
 ## Địa Chỉ Dán Skin Laptop Tại Đà Nẵng
 INUT Design nhận in UV, cắt CNC theo model máy và hỗ trợ dán trực tiếp tại Đà Nẵng:
-- Sử dụng Decal 3M có cấu trúc tản nhiệt và rãnh thoát khí dễ dán, không để lại keo dư khi tháo đúng cách
+- Nếu máy đang có sticker hoặc skin cũ, cho INUT biết trước khi chọn mẫu mới. Mép sticker có thể hằn lên lớp dán mới; nếu muốn giữ sticker, hãy chọn phần máy không bị che hoặc giữ nguyên mặt lưng thay vì dán đè.
 - Tư vấn chọn bề mặt hoàn thiện (nhám Matte, bóng Glossy hoặc vân nổi Texture) và phạm vi dán phù hợp nhu cầu
 - Kiểm tra file cắt theo đúng đời máy trước khi gia công
 
