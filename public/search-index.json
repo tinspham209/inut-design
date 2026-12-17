@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "681b1ad0fa115369edb8f6f659f85c7b9e6fc8422fefef7d238ab092a13c69b5",
-  "generatedAt": "2026-12-16T12:03:18.412Z",
-  "sourceCommit": "b2c8d2f0418d5885db218d07f665724694eca8d9",
-  "documentCount": 684,
-  "documentsHash": "681b1ad0fa115369edb8f6f659f85c7b9e6fc8422fefef7d238ab092a13c69b5",
+  "version": "7e45cde95a1597c496e329fe60575dfd5fbf632e85e7a79bb148ce18aaee2091",
+  "generatedAt": "2026-12-17T03:02:06.689Z",
+  "sourceCommit": "d878562b380b4cad1afed38ca9bc07dc4e4bc05a",
+  "documentCount": 685,
+  "documentsHash": "7e45cde95a1597c496e329fe60575dfd5fbf632e85e7a79bb148ce18aaee2091",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1188,6 +1188,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "bbf4645085f21cabb393eebdbb73fb7ba680714560b65bef4699f61913199db2",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:nam-cham-tu-lanh-giu-giay-va-anh",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Nam Châm Tủ Lạnh Có Giữ Được Giấy Và Ảnh Không? Cách Thử Trước Khi Đặt",
+      "url": "/blog/nam-cham-tu-lanh-giu-giay-va-anh",
+      "summary": "\nNam châm bám được vào cửa tủ lạnh chưa chắc giữ được ảnh hay postcard. Nếu bạn muốn đặt một bộ nam châm làm quà tặng kiêm giữ giấy, hãy thử mẫu thật với đúng vật cần giữ trước khi chốt số lượng.\n\n",
+      "keywords": "nam cham tu lanh co giu duoc giay va anh khong? cach thu truoc khi dat blog nam-cham-tu-lanh-giu-giay-va-anh nam cham bam duoc vao cua tu lanh chua chac giu duoc anh hay postcard. neu ban muon dat mot bo nam cham lam qua tang kiem giu giay, hay thu mau that voi dung vat can giu truoc khi chot so luong. nam cham bam duoc vao cua tu lanh chua chac giu duoc anh hay postcard. neu ban muon dat mot bo nam cham lam qua tang kiem giu giay, hay thu mau that voi dung vat can giu truoc khi chot so luong. bam duoc vao tu va giu duoc giay la hai viec khac nhau khi gan truc tiep, ban dang kiem tra nam cham co tu bam o vi tri do hay khong. khi dat giay hoac anh o giua, ban them mot lop ngan giua nam cham va be mat hut, dong thoi tang tai can giu. huong dan cua k&#x26;j magnetics giai thich vi sao khoang cach va ma sat deu co the anh huong den viec vat bi truot tren mat dung. to ghi chu mong va mot tam anh day vi vay khong nen duoc xem la cung mot bai thu. neu chua biet cua hay hong tu co giu nam cham khong, hay xem cach kiem tra dung be mat truoc khi dat . chi thu o cho nha san xuat thiet bi cho phep. neu khong hut o cho muon gan, hay doi vi tri hoac chon giai phap khong dung nam cham; dung doi sang mat mica roi mac dinh ket qua se khac. thu mau voi dung thu ban dinh giu thu mau thanh pham khi chua kep gi. neu mau tu truot, dung o day: vi tri do khong phu hop voi mau dang thu. giu nguyen mau va vi tri, them dung to giay, anh hoac postcard se dung. voi bo qua kem postcard, dung chinh tam o kho va chat lieu du dinh phat hanh. dat sao cho nam cham khong che phan anh, chu hoac ma can xem. quan sat xem mau hoac giay co tut khi tha tay va sau vai lan mo, dong cua tu nhu binh thuong. nhac mau thang ra khi thay giay, tranh keo truot. ghi rieng hai ket qua: tu bam va giu duoc vat. neu thu hai loai hoac hai kich thuoc, giu nguyen vi tri va to giay khi so sanh. vi du, neu mau giu duoc giay ghi chu nhung postcard di kem bi tuot, chi ghi nhan ket qua voi giay ghi chu. voi postcard, co the giu mau do lam nam cham trang tri va tang tam thiep rieng, hoac thu mot mau khac truoc khi dat ca lo. ghi muc dich su dung trong yeu cau dat in neu chi can trang tri, noi ro do la magnet trung bay. neu muon giu giay, ghi loai giay hoac anh, kich thuoc, so to can giu cung luc va vi tri du kien. dung chon theo ten vat lieu roi suy ra luc giu; bai so sanh sticker magnet va acrylic magnet giup chon hinh thuc, con thu mau moi tra loi duoc co giu dung to can dung hay khong. ban co the gui anh vi tri gan va thong tin vat can giu qua dich vu sticker magnet cua inut design de trao doi cach kiem truoc khi dat. https://inutdesign.com/services/sticker/sticker-magnet thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "f2e954ee7d05c030ed11763a55688e4ba36346723ede1722590e413a945b7d32",
       "sourcePrecedence": 20
     },
     {
