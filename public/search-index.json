@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "3aeb6014a1f573f44239c5fde3202ec2354e92e1c33d77c5b7f30e746dac2630",
-  "generatedAt": "2026-12-17T07:58:17.642Z",
-  "sourceCommit": "5b39ad2efc8bc3ff9bf3475d6762cd9176439a83",
-  "documentCount": 685,
-  "documentsHash": "3aeb6014a1f573f44239c5fde3202ec2354e92e1c33d77c5b7f30e746dac2630",
+  "version": "ae9bd6978f5651bac2b3519e337f52e2164ffade94d9e0ec506bb051fdf3bb15",
+  "generatedAt": "2026-12-17T11:58:52.483Z",
+  "sourceCommit": "04396a3f86fbf63a7a837b6b85749150d2c6ecb2",
+  "documentCount": 686,
+  "documentsHash": "ae9bd6978f5651bac2b3519e337f52e2164ffade94d9e0ec506bb051fdf3bb15",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1890,6 +1890,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "48721c1900e4988ecef05ac3f65bd5226a8d6963f2785d8c9a387131b464b0c3",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:tem-dan-ly-vat-thu-kich-thuoc",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Tem Dán Ly Miệng Rộng Đáy Nhỏ: Thử Kích Thước Trước Khi In",
+      "url": "/blog/tem-dan-ly-vat-thu-kich-thuoc",
+      "summary": "\nHai chiếc ly cùng dung tích chưa chắc dùng chung một tem. Nếu miệng ly rộng hơn đáy, một tem dài ôm quanh thân có thể nhìn xéo hoặc nhăn ở mép. Hãy thử mẫu giấy trên đúng chiếc ly để biết nên giữ logo nhỏ hay gửi xưởng kích thước làm đường cắt riêng.\n\n",
+      "keywords": "tem dan ly mieng rong day nho: thu kich thuoc truoc khi in blog tem-dan-ly-vat-thu-kich-thuoc hai chiec ly cung dung tich chua chac dung chung mot tem. neu mieng ly rong hon day, mot tem dai om quanh than co the nhin xeo hoac nhan o mep. hay thu mau giay tren dung chiec ly de biet nen giu logo nho hay gui xuong kich thuoc lam duong cat rieng. hai chiec ly cung dung tich chua chac dung chung mot tem. neu mieng ly rong hon day, mot tem dai om quanh than co the nhin xeo hoac nhan o mep. hay thu mau giay tren dung chiec ly de biet nen giu logo nho hay gui xuong kich thuoc lam duong cat rieng. nhin vao dai than ly se dan, khong chi nhin dung tich dat ly dung va ap mot cay thuoc thang doc than tai vi tri dinh dan. neu mat ly nghieng deu, phan than o mep tren cua tem co chu vi khac mep duoi. neu thuoc chi cham o mot vai diem, than co the con bo cong hoac go len. tranh de tem vat qua gan, mep gap hoac phan bo day khi chua thu. mot duong cat dang cung co the phu hop voi dai than vat deu, nhung khong tu giai quyet duoc phan than bo cong theo nhieu huong. huong dan cua onlinelabels minh hoa hai lua chon cho than vat: nhan nho dan mot vung hoac nhan co duong cat theo do vat khi can om rong. lua chon con tuy vao viec tem chi mang logo hay phai danh cho cho chu va ma. so hai ban giay tren cung chiec ly in hai ban giay dung ty le: mot mau logo nho o mat truoc va mot mau rong nhu bo cuc mong muon. cat theo vien du kien. danh dau tam cua hai ban de thu o cung vi tri. giu nhe moi ban len ly bang bang dinh giay, khong keo cang de ep phang. nhin ngang tam mat roi xoay ly. xem dong chu co nghieng khong va hai goc co bi gap hoac ho khong. neu mau nho nhin ngay ngan va chu van doc duoc, giu kich thuoc do. neu phai dung tem rong ma ban chu nhat khong ap duoc, danh dau mep tren va duoi cua vung dan. do chu vi tai hai vach bang thuoc day, do khoang cach giua chung doc theo mat ly va ghi tem chi om mot phan hay gan het vong. vi du, quan co hai ly 500 ml mua tu hai nha cung cap. mau giay rong vua ly thu nhat nhung bi xeo o ly thu hai. dung chot chung file chi vi cung dung tich. thu logo nho tren ca hai ly neu muon dung mot tem; neu phai giu ban rong, ghi so do va anh rieng cho tung mau ly. gui xuong nhung gi truoc khi duyet in? gui mau ly hoac anh chup thang va chup nghieng co thuoc, hai vach gioi han vung dan, kich thuoc logo mong muon va ma ly dang dung. neu ban do uong lanh, noi ro tem duoc dan truoc hay sau khi rot nuoc da. ban giay chi cho biet vi tri, kich thuoc va huong chu; can kiem mau decal that de danh gia do bam sau khi ly gap am. neu con phan van ve vat lieu, xem cach chon decal theo be mat bao bi . gui anh ly va ban giay da thu qua dich vu in decal nhan mac cua inut design de trao doi hinh cat va mau thu phu hop truoc khi chot in. https://inutdesign.com/services/an-pham-bao-bi/decal-nhan-mac thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9996a55975d1097001e7a5014c5f364a67b825f5f28ba15243216a68784dfb8a",
       "sourcePrecedence": 20
     },
     {
