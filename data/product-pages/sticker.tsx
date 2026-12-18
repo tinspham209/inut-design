@@ -998,12 +998,12 @@ export const STICKER_PACK_DATA: ProductPageData = {
 
 			{
 				name: "Pack card kẹp đầu",
-				description: "Đóng gói chuyên nghiệp, dễ trưng bày — phù hợp bán lẻ tại shop hoặc hội chợ.",
+				description: "Phù hợp khi bạn đặt pack trên mặt bàn hoặc trong khay, không cần treo móc.",
 				image: `/services/sticker/sticker-pack/IMG_4657.avif`,
 			},
 			{
 				name: "Pack card kẹp đầu đục lỗ",
-				description: "Đóng gói chuyên nghiệp, dễ trưng bày — phù hợp bán lẻ tại shop hoặc hội chợ.",
+				description: "Có lỗ ở đầu card để treo pack trên móc trưng bày tại shop hoặc hội chợ.",
 				image: `/services/sticker/sticker-pack/image_331.avif`,
 			},
 		],
