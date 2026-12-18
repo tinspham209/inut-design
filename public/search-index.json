@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "3aeb6014a1f573f44239c5fde3202ec2354e92e1c33d77c5b7f30e746dac2630",
-  "generatedAt": "2026-12-17T07:58:17.642Z",
-  "sourceCommit": "5b39ad2efc8bc3ff9bf3475d6762cd9176439a83",
-  "documentCount": 685,
-  "documentsHash": "3aeb6014a1f573f44239c5fde3202ec2354e92e1c33d77c5b7f30e746dac2630",
+  "version": "77b7fdef8041079afe47947c40ee4be6d4712d9bbc1c03b61b503c1fce29ad88",
+  "generatedAt": "2026-12-18T02:59:55.839Z",
+  "sourceCommit": "04396a3f86fbf63a7a837b6b85749150d2c6ecb2",
+  "documentCount": 686,
+  "documentsHash": "77b7fdef8041079afe47947c40ee4be6d4712d9bbc1c03b61b503c1fce29ad88",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1162,6 +1162,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "ffd82e90ce3e87ae15e7620397e035602b2674c0bbbbd2a8e48e77f715f990e8",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-ma-qr-cach-thu-quet",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Móc Khóa Mica In Mã QR: Cách Thử Quét Trước Khi Đặt",
+      "url": "/blog/moc-khoa-mica-ma-qr-cach-thu-quet",
+      "summary": "\nMã QR quét được trên màn hình chưa chắc dễ đọc khi in nhỏ lên móc khóa mica. Trước khi đặt cả lô, hãy thử mã ở đúng kích thước và kiểm lại trên mẫu mica thật để biết có cần tăng diện tích, đổi nền hay dời mã khỏi lỗ khoen.\n\n",
+      "keywords": "moc khoa mica in ma qr: cach thu quet truoc khi dat blog moc-khoa-mica-ma-qr-cach-thu-quet ma qr quet duoc tren man hinh chua chac de doc khi in nho len moc khoa mica. truoc khi dat ca lo, hay thu ma o dung kich thuoc va kiem lai tren mau mica that de biet co can tang dien tich, doi nen hay doi ma khoi lo khoen. ma qr quet duoc tren man hinh chua chac de doc khi in nho len moc khoa mica. truoc khi dat ca lo, hay thu ma o dung kich thuoc va kiem lai tren mau mica that de biet co can tang dien tich, doi nen hay doi ma khoi lo khoen. dat ma qr va khoang trong vao cung mot khung dung ma toi tren mot vung nen sang, dong nhat de de phan biet cac o ma. voi qr code thong thuong, denso wave huong dan chua khoang trong rong bon o nho quanh ca bon canh . tinh ca phan nay khi dat ma len artwork: khong de lo khoen, duong cat, chu hay hinh trang tri lan vao vung trong. neu phan mat sau co du cho, hay de mat truoc danh cho hinh chinh, mat sau danh cho ma va mot dong huong dan ngan. voi mica trong, thu xem ma truoc nen sang va nen toi. neu hoa van mat kia hoac nen phia sau lam chim cac o ma, hay hoi xuong ve cach tao nen dac duoi ca ma lan khoang trong . khong can lam duc toan bo phu kien chi vi mot vung qr can ro. xem cach chuan bi hai mat moc khoa neu ban chua chot chieu doc. thu tren giay truoc, duyet tren mica sau kiem tra link truoc. quet ma trong file va mo dung trang dich. voi menu, portfolio hoac lich su kien, thu khi chua dang nhap de chac nguoi nhan cung xem duoc. in nhap dung ty le. in hai phuong an tren giay o che do 100%, khong chon tu co cho vua trang. cung mot ma va cung mot hinh dang moc khoa, chi doi dien tich danh cho ma. quet ca hai bang camera dien thoai, roi kiem tra phuong an nao con du cho cho lo khoen va phan chu. kiem lai tren mau that neu qr la chuc nang chinh. hoi xuong ve mau truoc khi dat ca lo. thu tren nen sang, toi va duoi anh den gan voi noi se dung; neu co the, dung hai dien thoai khac nhau. kiem ca viec nhan ra ma va mo dung link. neu chi quet duoc o mot goc duoi anh den, chua nen chot mau: tang dien tich cho ma, doi nen hoac doi vi tri roi thu lai. vi du, voi moc khoa dan toi portfolio cua artist, phuong an dat ma canh khoen co the vua tren file nhung thieu cho cho ca vien trong. thu dua ma ra giua mat sau va doi dong “xem portfolio” xuong duoi vien. ban giay giup sang loc bo cuc; no khong mo phong duoc do xuyen nen hoac phan sang cua mica. huong dan in ma 2d cua gs1 giai thich vi sao nen thieu tuong phan va be mat phan chieu lam kho viec doc ma. gui gi de xuong kiem cung ban? gui file goc co ma, link dich, kich thuoc thanh pham va mat du kien dat ma. danh dau lo khoen, duong cat va vung can giu trong; ghi ro neu muon xuong xac nhan cach tao nen sang duoi qr. tham khao quy trinh chuan bi file va duyet in de biet buoc nao can chot tren ban duyet. neu ma can quet trong mot dieu kien cu the, chang han duoi den quay hoac khi cam tren tay, hay noi ro luc trao doi voi dich vu moc khoa mica cua inut design . https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "25e9e30b5a77d42ed8b8340f00db2dcd89102d9e17e13a395b465300eb52002a",
       "sourcePrecedence": 20
     },
     {
