@@ -24,6 +24,15 @@ Trang sản phẩm nêu giấy Couche, giấy Kraft, PP trong, PP trắng, PET b
 
 Trang dịch vụ đề cập keo thường, keo chịu nước và keo chịu nhiệt, cùng lựa chọn cán matte hoặc glossy và cắt die-cut theo contour. Hãy gửi mẫu bao bì hoặc ảnh bề mặt để trao đổi về độ cong, điều kiện dán và cách bảo quản. Nếu có hình dáng đặc biệt, chuẩn bị đường cutline rõ ràng theo hướng dẫn của đơn vị thiết kế.
 
+### Dán nhãn trước khi làm lạnh hay sau khi lấy chai ra?
+
+Nhãn chịu ẩm sau khi đã dán không đồng nghĩa với việc keo bám tốt ngay trên chai đang đọng nước. Trước khi đặt in, hãy ghi rõ nhãn được dán lúc chai khô hay lúc chai đã lạnh, và sau khi dán chai sẽ được giữ trong tủ mát hay trưng ở quầy.
+
+- **Dán khi chai còn khô, sau đó mới làm lạnh:** Nếu quy trình đóng gói cho phép, dán mẫu lên đúng loại chai khô và làm lạnh như thường lệ. Kiểm mép nhãn sau khi bảo quản và thêm một lần lúc lấy chai ra phục vụ.
+- **Phải dán sau khi chai đã lạnh:** Thử tại đúng bước đóng gói và ghi nhận mặt chai có đọng giọt nước không. Nếu có thể lau khô theo quy trình, kiểm xem nước có đọng lại trước khi kịp dán. Đừng dùng kết quả thử trên chai khô để duyệt luôn cách dán này.
+
+Ví dụ, quán có thể thử hai tem giống nhau trên hai chai cùng loại, ở cùng vị trí: một chai dán trước khi làm lạnh, một chai dán ở bước lấy ra khỏi tủ. Ghi trường hợp nào bị trượt lúc dán hoặc bật mép sau đó. Gửi ảnh và kết quả thử cho xưởng trước khi chốt vật liệu và keo.
+
 ## Kiểm tra thông tin nhãn
 
 Rà tên sản phẩm, logo, thông tin thành phần do đơn vị sản xuất cung cấp, mã QR, barcode hoặc số lô nếu cần. Quét thử QR và đọc barcode từ bản thử trước khi xác nhận. Nội dung ghi nhãn sản phẩm nên được chủ thương hiệu tự kiểm tra theo yêu cầu áp dụng cho hàng hóa của mình.
