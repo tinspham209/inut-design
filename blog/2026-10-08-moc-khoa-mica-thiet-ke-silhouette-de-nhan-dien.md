@@ -29,6 +29,14 @@ Với thiết kế có chữ, tránh đặt chữ sát đường cắt và kiể
 
 Khoen hoặc điểm treo cần được tính vào bố cục tổng thể. Chừa khoảng cách giữa điểm gắn và các chi tiết quan trọng; đừng để phần treo làm mất cân bằng hình hoặc che nội dung. Nếu chưa xác định vị trí, gửi bản phác cùng hình dáng mong muốn để trao đổi trước.
 
+### Treo thử bản giấy trước khi chốt vị trí khoen
+
+Một nhân vật có chiếc đuôi lớn lệch về một bên có thể trông thẳng trên màn hình nhưng xoay đi khi treo. Nếu chữ cần nằm ngang, hãy so sánh hai vị trí khoen trước khi chốt đường cắt. Nếu mục tiêu là để nhân vật nghiêng như đang chạy, dùng chính góc nghiêng đó làm tiêu chí duyệt.
+
+In hai bản cùng tỷ lệ thành phẩm, có cả đường cắt dự kiến và phần gắn khoen. Cắt theo đường bao, đánh dấu mỗi bản một điểm treo khác nhau rồi luồn chỉ qua dấu trên giấy. Giữ đầu chỉ và để hình tự dừng, không dùng tay nắn cho thẳng. So sánh đường chân chữ với mép ngang của tờ giấy nền. Chọn phương án nhìn đúng ý đồ, rồi ghi lên file điểm treo ưu tiên và chiều đọc mong muốn.
+
+Bản giấy chỉ giúp so sánh tư thế treo của hình. Nó không phản ánh đầy đủ độ dày mica, phụ kiện hay độ bền quanh lỗ. Nếu góc treo là yêu cầu quan trọng, hãy nhờ xưởng kiểm trên mẫu mica gắn đúng loại khoen trước khi chốt sản xuất.
+
 ## Kiểm tra ở tỷ lệ thành phẩm
 
 1. Thu nhỏ artwork đến kích thước dự kiến.
