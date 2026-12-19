@@ -30,7 +30,7 @@ Khi xem bản duyệt, so thử **Return, cụm phím cạnh thanh cách và Shi
 
 Chụp từ phía trên cho thấy toàn bộ bàn phím, không cắt mất mép trái, mép phải hay hàng dưới cùng. Kèm tên model và ghi rõ muốn dán cả bộ hay chỉ vài phím. Không cần gửi số sê-ri. Bạn có thể ghi: “MacBook Air 13 inch, M3, 2024. Em muốn dán từng nút. Nhờ đối chiếu Return và hàng phím dưới theo ảnh trước khi chọn khuôn.”
 
-Gửi model và ảnh bàn phím qua [dịch vụ skin nút phím theo yêu cầu của INUT Design](/services/ca-nhan-hoa/skin-nut-phim-customize) để trao đổi cấu hình phù hợp trước khi chốt in.
+Gửi model và nhu cầu qua [dịch vụ skin nút phím theo yêu cầu của INUT Design](/services/ca-nhan-hoa/skin-nut-phim-customize). Nếu cần xưởng xem ảnh bàn phím, hãy nhắn ảnh kèm model qua Zalo theo thông tin liên hệ trên form báo giá; form không có ô tải ảnh.
 
 - [https://inutdesign.com/services/ca-nhan-hoa/skin-nut-phim-customize](/services/ca-nhan-hoa/skin-nut-phim-customize)
 
