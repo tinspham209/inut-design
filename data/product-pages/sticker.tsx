@@ -18,7 +18,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	name: "Sticker Diecut",
 	category: "Sticker",
 	seo: {
-		title: "In Sticker Diecut theo yêu cầu tại Đà Nẵng - Cắt Rời Sắc Nét, Chống Nước | INUT Design",
+		title: "In Sticker Diecut tại Đà Nẵng - Cắt Rời Theo Yêu Cầu | INUT Design",
 		description:
 			"Sticker Diecut cắt rời theo đường viền thiết kế, phù hợp artwork và logo cần phát từng miếng. Xem cách chuẩn bị file, cutline và tư vấn chất liệu tại Đà Nẵng.",
 		url: "https://inutdesign.com/services/sticker/sticker-diecut",
@@ -46,6 +46,10 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	},
 	guides: [
 		{
+			label: "Sticker dán bình nước có rửa máy được không?",
+			href: "/blog/sticker-dan-binh-nuoc-co-rua-may-duoc-khong",
+		},
+		{
 			label: "Sticker có chữ nhỏ: chọn decal nhựa sữa hay hologram?",
 			href: "/blog/so-sanh-4-chat-lieu-sticker-theo-be-mat-dan",
 		},
@@ -57,7 +61,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	hero: {
 		title: "Sticker Diecut",
 		description:
-			"Sticker Diecut không chỉ là miếng dán — đó là cách thương hiệu và cá tính của bạn xuất hiện trên mọi thứ bạn chạm vào. Sticker Diecut cắt rời hoàn toàn theo đường viền thiết kế — sắc nét từng chi tiết, chống nước tuyệt đối, bóc ra là dán được ngay.",
+			"Sticker Diecut không chỉ là miếng dán — đó là cách thương hiệu và cá tính của bạn xuất hiện trên mọi thứ bạn chạm vào. Sticker Diecut cắt rời hoàn toàn theo đường viền thiết kế — sắc nét từng chi tiết, bóc ra là dán được ngay. Chọn chất liệu theo bề mặt dán và cách sử dụng.",
 		image: `/services/sticker/thumbnail/sticker-diecut.avif`,
 		chips: ["Cắt rời theo thiết kế", "Tư vấn cutline", "Nhiều lựa chọn decal"],
 		ctaLabel: "Nhận báo giá nhanh",
@@ -71,7 +75,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 			"Sticker Diecut không chỉ là miếng dán — đó là cách thương hiệu và cá tính của bạn xuất hiện trên mọi thứ bạn chạm vào.",
 		bullets: [
 			"Cắt rời hoàn toàn theo đường viền thiết kế — logo, nhân vật, icon hay artwork phức tạp đều xử lý được.",
-			"In UV kết hợp cán màng bảo vệ: màu sắc rực rỡ, chống nước, chống trầy và không bị phai dưới nắng.",
+			"In UV kết hợp cán màng bảo vệ giúp hạn chế thấm nước và trầy xước trong điều kiện sử dụng thông thường. Không mặc định dùng được máy rửa chén. Nếu cần ngâm nước, rửa máy hoặc dán ngoài trời, hãy trao đổi với INUT trước khi đặt.",
 			"Cutline chính xác đến từng milimet nhờ máy cắt kỹ thuật số — không răng cưa, không lệch đường viền.",
 			"Gửi kích thước, mục đích sử dụng và số lượng dự kiến để INUT tư vấn phương án in phù hợp.",
 			"Hỗ trợ vẽ cutline miễn phí và tư vấn chất liệu phù hợp nhất với mục đích sử dụng của bạn.",
@@ -86,7 +90,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 			{
 				title: "In UV + cán màng",
 				description:
-					"Lớp mực UV bão hòa màu kết hợp màng bảo vệ mờ hoặc bóng — bền bỉ dù dán ngoài trời.",
+					"Lớp mực UV kết hợp màng bảo vệ mờ hoặc bóng. Khả năng chịu nước, ma sát và nắng phụ thuộc vào chất liệu và điều kiện sử dụng.",
 				icon: <LocalPrintshopIcon fontSize="small" />,
 			},
 			{
@@ -106,7 +110,7 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 	types: {
 		eyebrow: "Chủng loại phổ biến",
 		title: "Dòng sticker Diecut",
-		description: "Đa dạng chất liệu và hoàn thiện, phù hợp mọi mục đích sử dụng.",
+		description: "Đa dạng chất liệu và hoàn thiện để tư vấn theo mục đích sử dụng.",
 		items: [
 			{
 				name: "Decal nhựa sữa",
@@ -183,7 +187,8 @@ export const STICKER_DIECUT_DATA: ProductPageData = {
 		},
 		commitment: {
 			title: "Cam kết chất lượng",
-			description: "Chống nước tuyệt đối, màu bền lâu, đường cắt gọn sắc — hoặc INUT làm lại.",
+			description:
+				"INUT xác nhận chất liệu, màu in và quy cách cắt trước khi sản xuất. Sản phẩm lỗi được hỗ trợ theo chính sách bảo hành và đổi trả của INUT.",
 			icon: <VerifiedIcon />,
 		},
 	},
