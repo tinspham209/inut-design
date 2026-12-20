@@ -47,6 +47,8 @@ Với những tín đồ của "bullet journal" hay muốn cá nhân hóa thiế
 #### Chủ Shop Làm Sealing Sticker & Thank You Sticker
 Các chủ shop kinh doanh online có thể tích hợp logo, tem niêm phong (sealing sticker) và lời cảm ơn (thank you sticker) trên cùng một tờ. Điều này giúp tối ưu chi phí in ấn và thuận tiện hơn trong quá trình đóng gói hàng hóa.
 
+Nếu tem gói quà có ô trống để ghi tên, hãy thử đúng loại bút bạn định dùng trên một mẫu có cùng chất liệu và lớp cán với lô định đặt. Viết vài tên mẫu, đợi bằng khoảng thời gian từ lúc ghi tên đến lúc đóng gói, rồi quệt nhẹ bằng giấy trắng. Nếu chữ lem hoặc khó đọc, hãy thử một loại bút hoặc bề mặt khác trước khi chốt. Nếu đã có sẵn danh sách người nhận, bạn cũng có thể cân nhắc in tên thay vì viết tay.
+
 #### Bộ Sưu Tập Nhân Vật & Nghệ Sĩ
 Các nghệ sĩ minh họa (illustrators) thường chọn sticker sheet để thể hiện trọn vẹn phong cách cá nhân thông qua một set hình dán đồng nhất về màu sắc và chủ đề.
 
