@@ -27,6 +27,14 @@ Khi phối nhiều chiếc, thay đổi kích thước hoặc khoảng cách đ�
 
 Vì pin sử dụng kim cài, hãy chọn vị trí có thể giữ phụ kiện phù hợp và tránh đâm kim vào vùng vải mỏng manh hoặc dễ hư hại. Với trang phục đặc biệt, thử vị trí kín đáo trước hoặc cân nhắc đặt pin trên phụ kiện riêng như túi. Luôn cài và tháo cẩn thận để tránh làm xước bề mặt xung quanh.
 
+### Thử pin trên đúng lớp vải trước khi đặt cả lô
+
+Bản in giấy giúp kiểm hình có vừa chỗ cài và chữ có dễ đọc. Nó không cho biết miếng mica thật có bị chúi, lớp vải có bị kéo nhăn hay kim có đóng được ở chỗ vải gấp nhiều lớp. Nếu bạn đặt pin cho túi tote, balo hoặc đồng phục, hãy xác định vị trí cài trước và trao đổi với xưởng về cách duyệt mẫu thật.
+
+Ví dụ, một shop muốn cài pin có chữ ở gần miệng túi tote. Hãy so hai vị trí trên chính mẫu túi: một vùng vải phẳng và một vùng gần đường may. Nếu đã có mẫu pin đúng quy cách, thử ở phần vải mẫu hoặc vùng khuất được phép thử; không cố ấn nếu kim khó đóng. Nhìn chính diện khi đeo túi, rồi thử mở túi và chỉnh quai như lúc sử dụng: mặt chữ có còn đúng chiều, vải có bị kéo và pin có vướng tay không?
+
+Nếu vùng gần đường may khó cài, ưu tiên thử lại ở vùng phẳng thay vì tự bẻ kim. Nếu cả hai chỗ đều làm pin chúi hoặc vướng, gửi ảnh vị trí, kích thước pin dự kiến và mô tả lớp vải cho xưởng để xác nhận phương án trước khi chốt số lượng. Kết quả của một mẫu chỉ áp dụng cho mẫu pin và vật liệu đã thử.
+
 ## Chọn artwork dễ nhận ra khi đeo
 
 - Giữ hình chính đủ lớn so với các chi tiết trang trí.
