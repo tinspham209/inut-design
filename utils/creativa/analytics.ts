@@ -4,6 +4,8 @@ import { getCurrentConsent } from "@/utils/consent";
 import { safeCreativaUrl } from "./privacy";
 export { isCreativaPath, safeCreativaUrl } from "./privacy";
 
+export const SKIN_STOREFRONT = "skin";
+
 type Value = string | number | boolean;
 type Parameters = Record<string, Value>;
 export type CreativaMeasurementItem = {
@@ -100,7 +102,7 @@ export function trackCreativa(
 	items?: CreativaMeasurementItem[]
 ) {
 	if (!creativaTrackingAllowed()) return;
-	const data: Parameters = { storefront: "creativa", currency: "VND" };
+	const data: Parameters = { storefront: SKIN_STOREFRONT, currency: "VND" };
 	for (const [key, value] of Object.entries(parameters)) {
 		if (
 			allowed.has(key) &&
@@ -157,7 +159,7 @@ export function trackCreativa(
 export function trackCreativaPage(url: string) {
 	if (!creativaTrackingAllowed()) return;
 	gtag("event", "page_view", {
-		storefront: "creativa",
+		storefront: SKIN_STOREFRONT,
 		page_path: safeCreativaUrl(url),
 		page_location: safeCreativaUrl(window.location.href),
 		page_referrer: safeCreativaUrl(document.referrer || "/"),

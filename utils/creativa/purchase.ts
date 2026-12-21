@@ -5,7 +5,7 @@ import type {
 	CreativaPurchaseEvent,
 } from "@/models/creativa";
 import { CreativaError } from "./contracts";
-import { creativaTrackingAllowed, safeCreativaUrl } from "./analytics";
+import { creativaTrackingAllowed, safeCreativaUrl, SKIN_STOREFRONT } from "./analytics";
 import { gtag } from "@/utils/analytics";
 import { trackUmamiEvent } from "@/utils/umamiAnalytics";
 
@@ -25,7 +25,7 @@ export function analyticsPayload(
 		throw new CreativaError("INVALID_ANALYTICS_EVENT", "Sự kiện không hợp lệ.", 400);
 	}
 	const base = {
-		storefront: "creativa",
+		storefront: SKIN_STOREFRONT,
 		currency: "VND",
 		order_state: "placed",
 		transaction_id: transactionId,
