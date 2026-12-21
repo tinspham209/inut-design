@@ -267,7 +267,7 @@ Umami primitives. Do not additionally call the legacy combined ecommerce helpers
 for the same Creativa action. Keep changes on `feat/creativa`; this feature's
 workflow does not authorize a push or merge to `main`.
 
-Common context is `storefront=creativa`, `currency=VND`, the journey surface and
+For INUT Skin, common context is `storefront=skin`, `currency=VND`, the journey surface and
 public catalog identifiers. Model/coverage identifiers belong to skin items.
 GA4 discovery/cart events include `items`; Umami receives bounded scalar context.
 `view_item` maps to Umami `product_view`, and `select_item` to `product_click`.

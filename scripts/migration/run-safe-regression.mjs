@@ -64,7 +64,8 @@ const pureChecks = [
 			"scripts/tests/lighter-order-contract.test.mjs",
 			"scripts/tests/lighter-notification.test.mjs",
 			"scripts/tests/quote-notification.test.mjs",
-			"scripts/tests/creativa-order-integrity.test.mjs"],
+			"scripts/tests/creativa-order-integrity.test.mjs",
+			"scripts/tests/creativa-analytics-storefront.test.mjs"],
 	},
 	{
 		name: "spx-regression",
