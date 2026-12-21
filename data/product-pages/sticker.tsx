@@ -980,7 +980,7 @@ export const STICKER_PACK_DATA: ProductPageData = {
 			{
 				title: "Tư vấn cơ cấu pack",
 				description:
-					"Không biết nên cho bao nhiêu mẫu? INUT tư vấn miễn phí để pack trông cân và bán chạy nhất.",
+					"Ví dụ: 6 mẫu khác nhau, mỗi mẫu 1 miếng là 6 miếng/pack. Nếu muốn lặp một mẫu, ghi rõ số miếng của từng mẫu để INUT xác nhận trước khi chốt.",
 				icon: <BoltIcon fontSize="small" />,
 			},
 		],
@@ -1096,7 +1096,7 @@ export const STICKER_PACK_DATA: ProductPageData = {
 	contact: {
 		eyebrow: "Báo giá trong 15 phút",
 		description:
-			"Gửi file + số lượng mẫu muốn trong pack — INUT báo giá ngay, tư vấn cơ cấu miễn phí.",
+			"Gửi file, số mẫu khác nhau, số miếng từng mẫu và số pack cần đặt để INUT tư vấn quy cách, báo giá.",
 		type: "sticker-pack",
 		address: "K574/5 Ông Ích Khiêm, Phường Hải Châu, Thành phố Đà Nẵng",
 		persons: [
