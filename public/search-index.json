@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "42d5ed950a14f86fe297b4f1c2f79f220f9820c0a33160b487c3e7eeb01a600a",
-  "generatedAt": "2026-12-20T14:16:37.647Z",
-  "sourceCommit": "9b79ea94a663b91ce75a292d96e4d6131c610c92",
-  "documentCount": 687,
-  "documentsHash": "42d5ed950a14f86fe297b4f1c2f79f220f9820c0a33160b487c3e7eeb01a600a",
+  "version": "ad21ca88c0be667ad038bd18d38cb833e9abaae253d0f46dc4d631459bce4f9a",
+  "generatedAt": "2026-12-21T03:03:47.442Z",
+  "sourceCommit": "bc8556bbb63362190339a56e501fa1642c1c7dbb",
+  "documentCount": 688,
+  "documentsHash": "ad21ca88c0be667ad038bd18d38cb833e9abaae253d0f46dc4d631459bce4f9a",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1591,6 +1591,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "422ff1ced4b8bffcdc933fc94a212093ebfc9dcb7afb6852537a4aca916d8624",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:skin-nut-phim-macbook-giu-den-nen",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Dán Skin Nút Phím MacBook Có Giữ Được Đèn Nền Không?",
+      "url": "/blog/skin-nut-phim-macbook-giu-den-nen",
+      "summary": "\nNếu thường làm việc trong phòng tối, hãy kiểm tra đèn nền bàn phím và cách thiết kế ký tự trước khi đặt skin từng nút MacBook. Chữ in dễ đọc ban ngày chưa chắc còn dễ nhìn khi chỉ bật đèn nền.\n\n",
+      "keywords": "dan skin nut phim macbook co giu duoc den nen khong? blog skin-nut-phim-macbook-giu-den-nen neu thuong lam viec trong phong toi, hay kiem tra den nen ban phim va cach thiet ke ky tu truoc khi dat skin tung nut macbook. chu in de doc ban ngay chua chac con de nhin khi chi bat den nen. neu thuong lam viec trong phong toi, hay kiem tra den nen ban phim va cach thiet ke ky tu truoc khi dat skin tung nut macbook. chu in de doc ban ngay chua chac con de nhin khi chi bat den nen. kiem tra den nen tren may truoc khi chon skin truoc het, xac nhan ban phim cua may co ho tro den nen. voi may co tinh nang nay, ban co the vao cai dat he thong, chon ban phim roi thay doi do sang ban phim theo huong dan cua apple . mot so may cung co phim hoac dieu khien rieng de dieu chinh. quan sat nhung ky tu von sang tren ban phim cua minh. neu may khong co den nen, skin khong the tao them tinh nang do. neu co den nhung khong bat duoc, nen kiem tra thiet bi truoc khi chon mau dan. ky tu in moi khac voi phan cat ho ky tu khi chon skin, co hai nhu cau can noi ro: neu ban chu yeu dung may noi du sang, co the uu tien mau sac va kieu chu cua artwork. neu can nhin thay ky tu duoc chieu sang tu phim goc, hay hoi kha nang gia cong cat ho dung vi tri chu tren mau do. vi du, ban muon doi kieu chu tren cac phim a, s, d de hop chu de thiet ke. chu moi co the khong trung vi tri ky tu duoc chieu sang cua phim goc. khi do can thong nhat phan nao giu ho va phan nao dung chu in. dung mac dinh chu in tren skin se tu phat sang hoac moi ky tu deu co the cat ho. hinh phim cung can khop voi may thuc te. neu chua biet ban phim thuoc bo cuc nao, xem cach kiem layout ban phim macbook truoc. xem mau voi den bat va tat neu viec doc chu trong phong toi la yeu cau quan trong, hay trao doi ve mau thuc te tuong ung voi thiet bi va quy cach muon dat. so sanh cung dieu kien anh sang va cung muc den nen, chu y cac ky tu thuong dung va nhung phim co chu nho. anh phoi canh tren man hinh chi giup xem bo cuc va mau; khong du de xac nhan muc anh sang di qua skin. khi moi co ban thiet ke, hay danh dau cac ky tu can de ho de xuong kiem kha nang gia cong truoc khi ban duyet. thong tin can gui khi dat in ghi model may, nhu cau dan tung nut, nhung ky tu can giu anh sang va moi truong su dung. chup ban phim that o cung goc khi bat va tat den nen neu may co ho tro; khong can gui so se-ri. neu mau khong dap ung cach doc chu mong muon, hay trao doi cach doi artwork truoc khi chot. ban co the gui model va nhu cau qua dich vu skin nut phim theo yeu cau cua inut design roi nhan anh ban phim qua zalo lien he de trao doi kha nang cat ho theo mau may. https://inutdesign.com/services/ca-nhan-hoa/skin-nut-phim-customize thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "8b029333580e9224e0563f6a3898b734258625f2316a2a684c287d6673c9e225",
       "sourcePrecedence": 20
     },
     {
