@@ -29,6 +29,7 @@ import dynamic from "next/dynamic";
 import ResponsiveCarousel from "@/components/common/ResponsiveCarousel";
 import styles from "./productItem.module.css";
 import { validateStaticSlugs } from "@/server/static-paths";
+import { getLegacySkinCopy } from "@/utils/legacy-skin-copy";
 
 const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
 import { StaticContentEachPage } from "@/models";
@@ -55,13 +56,16 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 	const isTablet = useMediaQuery(theme.breakpoints.down("md"));
 	const itemsPerPage = isMobile ? 1 : isTablet ? 3 : 5;
 
+	const designCopy = getLegacySkinCopy(product);
+	const displayName = designCopy?.name ?? product.name;
+	const designDescription = designCopy?.description;
 	const productStructuredData = React.useMemo(() => {
 		return JSON.stringify({
 			"@context": "https://schema.org/",
 			"@type": "Product",
-			name: product.name,
+			name: displayName,
 			image: product.image.slice(0, 1).map((img) => sanityImageUrl(img, "structured")),
-			description: `Skin laptop ${product.name} - Chất liệu cao cấp, bảo vệ máy, thiết kế tinh tế.`,
+			description: designDescription ?? `Skin laptop ${product.name} - Chất liệu cao cấp, bảo vệ máy, thiết kế tinh tế.`,
 			sku: `INUT-S-${product._id}`,
 			brand: { "@type": "Brand", name: "INUT Design" },
 			offers: {
@@ -72,7 +76,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 				url: `https://inutdesign.com/san-pham/skin-laptop/${product.slug.current}`,
 			},
 		});
-	}, [product]);
+	}, [product, displayName, designDescription]);
 
 	const chunkedProducts = React.useMemo(() => {
 		const chunks = [];
@@ -86,8 +90,8 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 		<Box component={"section"} sx={{ bgcolor: COLOR_CODE.INK, mt: "-16px", pt: "16px" }}>
 			<Seo
 				data={{
-					title: `${product.name} - Skin Laptop - INUT Design`,
-					description: `Skin laptop ${product.name}. Chất liệu cao cấp, in hình theo yêu cầu. Giá tốt tại Đà Nẵng.`,
+					title: `${displayName} - Skin Laptop - INUT Design`,
+					description: designDescription ?? `Skin laptop ${product.name}. Chất liệu cao cấp, in hình theo yêu cầu. Giá tốt tại Đà Nẵng.`,
 					url: `https://inutdesign.com/san-pham/skin-laptop/${product.slug.current}`,
 					thumbnailUrl: sanityImageUrl(product.image[0], "thumbnail"),
 					productStructuredData: productStructuredData,
@@ -95,7 +99,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 						{ name: "Trang chủ", item: "/" },
 						{ name: "Sản phẩm", item: "/san-pham" },
 						{ name: "Skin Laptop", item: "/san-pham/skin-laptop" },
-						{ name: product.name, item: `/san-pham/skin-laptop/${product.slug.current}` },
+						{ name: displayName, item: `/san-pham/skin-laptop/${product.slug.current}` },
 					],
 				}}
 			/>
@@ -127,7 +131,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 						<MuiLink sx={{ color: COLOR_CODE.TEXT_SOFT, "&:hover": { color: COLOR_CODE.WHITE } }} component={Link} href={`/san-pham/skin-laptop#${product.slug.current}`}>
 								Sản phẩm
 							</MuiLink>
-						<Typography sx={{ color: COLOR_CODE.TEXT_MUTED }}>{product.name}</Typography>
+						<Typography sx={{ color: COLOR_CODE.TEXT_MUTED }}>{displayName}</Typography>
 					</Breadcrumbs>
 
 					<Grid
@@ -163,7 +167,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 											sizes="(min-width: 900px) 50vw, 100vw"
 											priority={idx === 0}
 											unoptimized
-											alt="product-image"
+											alt={designCopy ? `${displayName} – ảnh ${idx + 1}` : "product-image"}
 											className={styles.productImage}
 											style={{ objectFit: "cover" }}
 										/>
@@ -213,7 +217,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 								}}
 								sx={{ color: COLOR_CODE.WHITE }}
 							>
-								{product.name}
+								{displayName}
 							</Typography>
 							<Stack flexDirection={"row"} alignItems={"center"} my={2}>
 								<Typography variant="body1" fontWeight={"bold"} sx={{ color: COLOR_CODE.WHITE }}>
@@ -251,7 +255,7 @@ const ProductDetail = ({ product, products, staticContent }: Props) => {
 								</Box>
 								<Typography variant="body1" mt={1} sx={{ color: COLOR_CODE.WHITE }}>
 									<strong>Mô tả thêm</strong>:{" "}
-									<span style={{ color: COLOR_CODE.TEXT_MUTED }}>{product.details}</span>
+									<span style={{ color: COLOR_CODE.TEXT_MUTED }}>{designDescription ?? product.details}</span>
 								</Typography>
 							</Box>
 						</Grid>
