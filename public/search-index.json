@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "922322c80f6b5cd29493ebe0fc6632b793b4a553b3d920493c6e9291a5d061b9",
-  "generatedAt": "2026-12-21T07:01:35.091Z",
-  "sourceCommit": "1abe34914e891d73b292f0598947601b94c30fcf",
-  "documentCount": 688,
-  "documentsHash": "922322c80f6b5cd29493ebe0fc6632b793b4a553b3d920493c6e9291a5d061b9",
+  "version": "97f4e95f013057bce7d8f140cc793318e4f64760fa48f8400831ad582e227d2a",
+  "generatedAt": "2026-12-21T08:02:34.764Z",
+  "sourceCommit": "2672955b27a232e6e952299540af156768bea3df",
+  "documentCount": 689,
+  "documentsHash": "97f4e95f013057bce7d8f140cc793318e4f64760fa48f8400831ad582e227d2a",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1656,6 +1656,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "073fa7235fa05f9b1d97844b5f2c530af245f2d3095e76cb252bac1e91c66fcc",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-op-dien-thoai-silicone",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Ốp Điện Thoại Silicone Có Bám Không? Cách Thử Trước Khi In",
+      "url": "/blog/sticker-dan-op-dien-thoai-silicone",
+      "summary": "\nSticker dán được lên một chiếc ốp điện thoại chưa chắc sẽ bám tốt trên chiếc ốp khác. Nếu bạn dùng ốp silicone mềm, hãy kiểm tra độ tương thích của lớp keo với đúng mặt ngoài của ốp trước khi quyết định in cả bộ sticker.\n\n",
+      "keywords": "sticker dan op dien thoai silicone co bam khong? cach thu truoc khi in blog sticker-dan-op-dien-thoai-silicone sticker dan duoc len mot chiec op dien thoai chua chac se bam tot tren chiec op khac. neu ban dung op silicone mem, hay kiem tra do tuong thich cua lop keo voi dung mat ngoai cua op truoc khi quyet dinh in ca bo sticker. sticker dan duoc len mot chiec op dien thoai chua chac se bam tot tren chiec op khac. neu ban dung op silicone mem, hay kiem tra do tuong thich cua lop keo voi dung mat ngoai cua op truoc khi quyet dinh in ca bo sticker. vi sao sticker de bong khoi mot so op silicone? be mat silicone thuong co nang luong be mat thap, khien nhieu loai keo kho tao tiep xuc tot. tai lieu ve keo dan cua 3m giai thich rang cac cong thuc keo khac nhau co kha nang bam len vat lieu khac nhau; rieng silicone co the can cong thuc phu hop. dieu nay khong co nghia moi sticker deu bong tren silicone hoac moi op cung deu dan tot. mot chiec op ghi tpu, pc hay silicone co the con duoc phu them lop hoan thien khac. hay xac dinh vat lieu mat ngoai thuc te, khong suy doan chi tu mau sac, do trong hay do mem cua op. chon vi tri va cach thu theo chiec op ban dung op silicone mem: hoi xuong ve do tuong thich lop keo voi be mat cu the. neu chua co can cu, chua nen dat hang loat. op cung hoac co lop phu: kiem tra vung phang dinh dan. khong mac dinh be mat bong hoac nham se bam tot chi dua vao ve ngoai. vung bo cong, canh thuong xuyen co tui: thu thu nho hinh hoac chuyen vao vung phang hon. chua camera, nut bam va cac phan chuc nang; khong dan len vung ma nha san xuat yeu cau de trong. neu can chon hieu ung hinh in, xem cach chon bon chat lieu sticker theo be mat . nen trong, nen sua va hieu ung anh kim khong tu chung minh kha nang bam cua keo. thu mot mau truoc khi in ca bo vi du, artist muon ban mot bo hinh dan op dien thoai co ba nhan vat. thay vi duyet chi bang anh phoi canh, hay chon mot mau decal cung quy cach du kien va mot chiec op du phong cung vat lieu, lop phu. xac nhan huong dan ve sinh cua nha san xuat op. de be mat sach, kho, khong dung dung moi hoac keo bo sung tuy tien. dan mau dung vung se su dung, ghi lai tinh trang mep sticker ngay sau dan va sau khoang thoi gian thu phu hop voi cach dung. quan sat khi cam nam va dat op vao tui nhu binh thuong. neu mep nhac, truot hoac nhan, ngung dung phuong an do va trao doi lai vat lieu hoac vi tri voi xuong. ket qua thu chi co gia tri cho mau va be mat da kiem tra, khong phai cam ket ve tuoi tho hay kha nang boc sach. neu khong muon dan len op hien tai, co the doi sang vat dung phu hop khac thay vi co dung keo manh hon. ghi gi khi gui yeu cau in sticker? trong phan ghi chu bao gia, mo ta loai op (hoac ghi chua ro), vung dan, kich thuoc tung hinh, so mau va so luong du kien. vi du: “op silicone mem, mat ngoai mo, dan vung phang giua nap lung, hinh rong 3 cm; can hoi quy cach va kha nang thu mau truoc khi dat.” neu chua biet vat lieu, hoi nha ban op hoac gui thong tin san pham khi trao doi voi inut. xem dich vu sticker diecut tai inut design de mo ta be mat can dan va nhan tu van quy cach phu hop. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, phuong hai chau, da nang",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "ecbde5cd83eafda449e5cac75fe14647c7b50fe5c6fc532a243f4ae153b14975",
       "sourcePrecedence": 20
     },
     {
