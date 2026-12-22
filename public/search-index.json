@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "07bd205dcebd1a76445e8f64742ffff6a4be6bd0908dd13f543726eb928a2799",
-  "generatedAt": "2026-12-22T03:48:58.910Z",
-  "sourceCommit": "f8f23b57383b582fce96bd05834f908ecb449aca",
-  "documentCount": 691,
-  "documentsHash": "07bd205dcebd1a76445e8f64742ffff6a4be6bd0908dd13f543726eb928a2799",
+  "version": "3ce4bab0294e391c3b8d89c42b214ade2653729e9219351a1dd94777bab23a70",
+  "generatedAt": "2026-12-22T08:03:43.215Z",
+  "sourceCommit": "d3e83fd8d55088fd753f151527196888277d6324",
+  "documentCount": 692,
+  "documentsHash": "3ce4bab0294e391c3b8d89c42b214ade2653729e9219351a1dd94777bab23a70",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1123,6 +1123,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "355c1e2b2a33617a86cc4cc0d4afa018bb143be64534907cc99900c96f8b55fa",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-bi-xuoc-mang-bao-ve",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Móc Khóa Mica Mới Bị Xước? Kiểm Tra Màng Bảo Vệ Trước Khi Xử Lý",
+      "url": "/blog/moc-khoa-mica-bi-xuoc-mang-bao-ve",
+      "summary": "\nMóc khóa mica vừa nhận đã xuất hiện vết xước hoặc nhìn hơi đục? Đừng vội kết luận sản phẩm lỗi, cũng đừng cố cạy lớp bề mặt. Một số mẫu có màng bảo vệ tháo được khi sử dụng; những mẫu khác không có lớp này. Kiểm tra đúng quy cách và lưu bằng chứng trước khi xử lý sẽ giúp cả người mua lẫn artist bán merchandise tránh nhầm lẫn.\n\n",
+      "keywords": "moc khoa mica moi bi xuoc? kiem tra mang bao ve truoc khi xu ly blog moc-khoa-mica-bi-xuoc-mang-bao-ve moc khoa mica vua nhan da xuat hien vet xuoc hoac nhin hoi duc? dung voi ket luan san pham loi, cung dung co cay lop be mat. mot so mau co mang bao ve thao duoc khi su dung; nhung mau khac khong co lop nay. kiem tra dung quy cach va luu bang chung truoc khi xu ly se giup ca nguoi mua lan artist ban merchandise tranh nham lan. moc khoa mica vua nhan da xuat hien vet xuoc hoac nhin hoi duc? dung voi ket luan san pham loi, cung dung co cay lop be mat. mot so mau co mang bao ve thao duoc khi su dung; nhung mau khac khong co lop nay. kiem tra dung quy cach va luu bang chung truoc khi xu ly se giup ca nguoi mua lan artist ban merchandise tranh nham lan. phan biet mang tam thoi voi be mat thanh pham mang bao ve la mot lop phu tam thoi, co the duoc dung tren mot so san pham acrylic de han che tray xuoc khi van chuyen. chang han, huong dan cua sticker mule xac nhan cac charm acrylic cua hang co mang bao ve o mat truoc. mot so mau moc khoa tai viet nam cung co ghi chu boc mang trong mo ta san pham. dieu nay khong co nghia moi moc khoa mica deu co mang, hay moi vet xuoc deu nam tren mang. dung nham mang tam voi lop in, lop hoan thien trang tri hoac lop mica trong bao ve hinh anh. neu chua biet mat nao co mang thao duoc, hay hoi nguoi ban hoac xuong ve chinh mau ban nhan truoc khi boc bat cu thu gi. kiem tra theo ba buoc khi vua mo hang dat san pham tren nen sach, quan sat duoi anh sang du ro tu vai goc. chup anh hai mat, canh va vi tri vet xuoc hoac vung duc; luu ma mau va tinh trang khi mo goi. doi chieu voi quy cach da duyet hoac huong dan di kem. neu co xac nhan day la mang thao duoc, tim mep mang va lam theo huong dan cua dung san pham. khong dung dao, kim, hoa chat hay nhiet de thu cay mot lop chua xac dinh. neu chua xac nhan co mang, khong tim thay mep ro rang, hoac vung xuoc van con sau khi thao dung huong dan, dung lai. giu san pham chua su dung cung anh/video de trao doi voi don vi cung cap. dung co danh bong de lam bien mat dau vet truoc khi duoc tu van. voi don dat in tai inut, hay kiem hang va gui phan hoi kem hinh anh hoac video theo chinh sach duyet in va san xuat trong vong 03 ngay ke tu luc nhan. dieu kien xu ly duoc doi chieu theo quy cach da duyet va chinh sach bao hanh, doi tra . neu la artist chuan bi ban ca mot lo moc khoa truoc khi dat so luong, hay thong nhat voi xuong: san pham se duoc giao co hay khong co mang tam, mat nao co mang, ai chiu trach nhiem thao mang va huong dan khach the nao. khi lam nhieu thiet ke, ghi quyet dinh do theo ma mau ben canh bang artwork, phu kien va so luong . vi du, neu mau da duyet co mang o mat truoc va artist muon giu mang khi giao cho nguoi mua, mot cau tren the co the la: “mat truoc co mang bao ve thao duoc. boc theo huong dan truoc khi su dung.” neu mau khong co mang hoac chua xac nhan, khong in cau nay len the. kiem tra tren mot mau that da thong nhat voi xuong truoc khi dong goi ca lo; anh chup va ban duyet tren man hinh khong chung minh mot lop vat lieu co the thao. khi chuan bi lam merchandise, hay gui artwork, ma mau, so luong va yeu cau ve tinh trang be mat luc giao qua dich vu moc khoa mica cua inut design de trao doi quy cach truoc khi san xuat. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9bca381e80923009defab1aa444d20983ad5d59dc4391dec299d288de85835ec",
       "sourcePrecedence": 20
     },
     {
