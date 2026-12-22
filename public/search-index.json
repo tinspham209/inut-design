@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "3ce4bab0294e391c3b8d89c42b214ade2653729e9219351a1dd94777bab23a70",
-  "generatedAt": "2026-12-22T08:03:43.215Z",
-  "sourceCommit": "d3e83fd8d55088fd753f151527196888277d6324",
-  "documentCount": 692,
-  "documentsHash": "3ce4bab0294e391c3b8d89c42b214ade2653729e9219351a1dd94777bab23a70",
+  "version": "43c8d2e5e63d862ec667efd8ae8299039fd53098ca7ec26939dfa7f632d09a20",
+  "generatedAt": "2026-12-22T12:07:36.587Z",
+  "sourceCommit": "a0d6f25b962f354031fabf1d60ec93a0fba47ee3",
+  "documentCount": 693,
+  "documentsHash": "43c8d2e5e63d862ec667efd8ae8299039fd53098ca7ec26939dfa7f632d09a20",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1695,6 +1695,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "ecbde5cd83eafda449e5cac75fe14647c7b50fe5c6fc532a243f4ae153b14975",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-tui-vai-canvas",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Túi Vải Canvas Có Bám Không? Chọn Cách Gắn Nhận Diện",
+      "url": "/blog/sticker-dan-tui-vai-canvas",
+      "summary": "\nBạn muốn gắn logo hoặc tên người nhận lên túi canvas đựng quà, nhưng không muốn làm hỏng chiếc túi khi bóc nhãn? Hãy phân biệt nhu cầu nhận diện trong lúc bàn giao với nhu cầu trang trí túi lâu dài. Hai mục đích này có thể cần hai cách làm khác nhau.\n\n",
+      "keywords": "sticker dan tui vai canvas co bam khong? chon cach gan nhan dien blog sticker-dan-tui-vai-canvas ban muon gan logo hoac ten nguoi nhan len tui canvas dung qua, nhung khong muon lam hong chiec tui khi boc nhan? hay phan biet nhu cau nhan dien trong luc ban giao voi nhu cau trang tri tui lau dai. hai muc dich nay co the can hai cach lam khac nhau. ban muon gan logo hoac ten nguoi nhan len tui canvas dung qua, nhung khong muon lam hong chiec tui khi boc nhan? hay phan biet nhu cau nhan dien trong luc ban giao voi nhu cau trang tri tui lau dai. hai muc dich nay co the can hai cach lam khac nhau. sticker thong thuong khong phai nhan chuyen dung cho vai tui canvas co ket cau det va thuong thay doi hinh dang khi xach hoac gap. mep sticker co the bi nhac len o vi tri vai go, duong may hoac nep gap. huong dan su dung cua discount sticker printing cung phan biet viec dung sticker cua ho tam thoi tren vai voi viec su dung tren be mat nhan; khong coi do la loai dung duoc qua giat. khong nen lay do bam tren hop giay lam bang chung cho do bam tren tui vai. neu can trang tri tui de su dung lau dai, hay tim giai phap danh rieng cho chat lieu vai, thay vi tu them keo hoac gia nhiet sticker thong thuong. chon theo thoi diem can nhin thay hinh chi can nhan dien khi tang: dan sticker len the treo hoac dai giay co san tren tui. khi thao bao goi, nguoi nhan khong phai boc sticker truc tiep khoi than tui. muon nguoi nhan giu hinh dan: de sticker roi trong tui, kem huong dan chon be mat dan phu hop. doc them cach chon chat lieu sticker theo be mat . muon artwork tiep tuc xuat hien tren tui: can nhac pin mica tren tui va trang phuc neu vi tri phu hop voi kim cai, hoac moc khoa co the gan vao diem treo thich hop. khong cai kim len vung vai de hu hai. thu cach dong goi truoc khi dat in vi du minh hoa: mot shop chuan bi cac tui qua canvas co ten nguoi nhan. hay lam thu mot tui voi dai giay dan sticker ten va mot tui co the treo, bang kich thuoc du kien. cho du qua vao tui, xep va nhac bang quai nhu luc giao. kiem tra ten co con nhin thay, dai hay the co roi hoac truot sang tui khac khong. neu van can dan truc tiep, hoi ve keo phu hop va thu tren mau vai du phong dung quy cach; kiem mep sau thao tac su dung du kien va dau de lai khi thao. neu nhac mep hoac anh huong vai, dung phuong an do. day la phep thu cho tinh huong ban giao, khong chung minh sticker chiu giat hoac dung lau dai. voi nhan tren giay, kiem them nep gap va vung dan theo huong dan dung sticker diecut tren bao bi . gui thong tin nao cho xuong? ghi ro mau tui, so bo qua, kich thuoc hinh, thoi diem can nhan dien va viec nguoi nhan co phai thao nhan khoi tui hay khong. vi du: “tui canvas dung lai, ten in tren sticker dan dai giay, can phan biet tung bo luc giao, khong dan truc tiep len vai.” tham khao dich vu sticker diecut tai inut design de gui artwork va mo ta be mat dan truoc khi chon quy cach. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, phuong hai chau, da nang",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9f19ee8abe297f194d0852f4492479e17be700aa4aebf1dafcee4cd788ce6869",
       "sourcePrecedence": 20
     },
     {
