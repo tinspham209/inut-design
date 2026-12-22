@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "5a28eb4c91ae4b27c1ec02b5f8c31edde46051ed4312beb6856d6dfc32b0aaf0",
-  "generatedAt": "2026-12-21T17:07:40.024Z",
-  "sourceCommit": "ce003f797f582914356ed6dcee64a3cdb8c446d9",
-  "documentCount": 690,
-  "documentsHash": "5a28eb4c91ae4b27c1ec02b5f8c31edde46051ed4312beb6856d6dfc32b0aaf0",
+  "version": "07bd205dcebd1a76445e8f64742ffff6a4be6bd0908dd13f543726eb928a2799",
+  "generatedAt": "2026-12-22T03:09:40.881Z",
+  "sourceCommit": "504c7bf12d5656ded2c48ab74cb12cc83cee9bef",
+  "documentCount": 691,
+  "documentsHash": "07bd205dcebd1a76445e8f64742ffff6a4be6bd0908dd13f543726eb928a2799",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1279,6 +1279,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "a957d7f7bcdffc8179e8c6c5c44c408b629f455566d708467174ab1ea92df598",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:pin-mica-thu-the-gan-pin-truoc-khi-in",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Thẻ Gắn Pin Mica: Cách Thử Với Pin Thật Trước Khi In",
+      "url": "/blog/pin-mica-thu-the-gan-pin-truoc-khi-in",
+      "summary": "\nBạn đã chọn xong mẫu pin mica để bán tại chợ phiên. Nhưng khi gắn mẫu lên thẻ giấy, pin che mất tên bộ sưu tập, còn mặt sau lại cấn vào túi. Hãy thử một thẻ hoàn chỉnh với pin thật trước khi in cả lô. Đây là cách để chốt thẻ theo chiếc pin và cách trưng bày, thay vì chỉ căn trên file thiết kế.\n\n",
+      "keywords": "the gan pin mica: cach thu voi pin that truoc khi in blog pin-mica-thu-the-gan-pin-truoc-khi-in ban da chon xong mau pin mica de ban tai cho phien. nhung khi gan mau len the giay, pin che mat ten bo suu tap, con mat sau lai can vao tui. hay thu mot the hoan chinh voi pin that truoc khi in ca lo. day la cach de chot the theo chiec pin va cach trung bay, thay vi chi can tren file thiet ke. ban da chon xong mau pin mica de ban tai cho phien. nhung khi gan mau len the giay, pin che mat ten bo suu tap, con mat sau lai can vao tui. hay thu mot the hoan chinh voi pin that truoc khi in ca lo. day la cach de chot the theo chiec pin va cach trung bay, thay vi chi can tren file thiet ke. xac dinh cach trung bay truoc khi dat pin len the neu dat tren khay, uu tien de khach nhin thay hinh pin va doc ten mau tu phia ho dung. neu treo len moc, thu voi dung moc du dinh dung; de rieng vung treo tren the va kiem tra khi treo, san pham co che ten hoac nghieng qua muc khong. lo treo the khong phai vi tri kim giu pin. neu the di vao tui, thu voi dung tui va kiem tra co cho vao, lay ra de khong. lam mot the mau o kich thuoc that in nhap the o ty le 100%, kiem lai kich thuoc bang thuoc roi cat theo bien. chua cho cho ten bo suu tap, ten artist va thong tin can doc. dung chiec pin that voi dung kieu kim cai se dung. dat pin len the va danh dau vung bi che o mat truoc. lat the de danh dau noi kim di qua va cho can de thao tac o mat sau. dung lay tam hinh in lam diem gan theo mac dinh. gan thu tren mot the dung loai giay hoac bia du dinh in. kiem mat truoc con doc ro khong, mat sau co can khong, va kim co dong/mo de khi thao pin ra khong. neu bia cong, rach quanh cho gan hoac can tui, thu lai voi vi tri gan, bia hoac tui khac truoc khi duyet. chang han, mot pin hinh meo co duoi vuon sang phai nhin can tren file nhung khi gan lai che ten artist o goc duoi. hay dich vi tri gan hoac chuyen dong ten ra khoi vung pin, roi thu lai voi the that. neu dung mot the cho nhieu thiet ke, thu them mau rong nhat va mau co phan nho dai nhat. mot mau vua khong co nghia ca bo se vua. gui gi de chot quy cach? ghi lai kich thuoc the, cach trung bay (khay hoac treo), kich thuoc tui neu co, ma mau pin, cung anh mat truoc va sau cua mau da lap. danh dau rieng vi tri treo the va vi tri gan pin. neu chua co pin that, ban van co the kiem bo cuc bang hinh in dung ty le, nhung hay de buoc xac nhan vi tri kim, do can va cach dong goi den khi co mau. xem dich vu pin cai ao mica cua inut design va gui hinh mau, so luong theo thiet ke va cach ban muon trung bay de trao doi quy cach. https://inutdesign.com/services/an-pham-luu-niem/pin-cai-ao-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "de9c8442c80dcc71f35a17ccafaceca486a154bdc5526c34e6588c25dd5d6842",
       "sourcePrecedence": 20
     },
     {
