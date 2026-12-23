@@ -69,6 +69,7 @@ const policySections = [
 		content: (
 			<Box component="ul" sx={{ mt: 0, mb: 0, pl: 2.5 }}>
 				<li>Được tư vấn miễn phí về sản phẩm và dịch vụ.</li>
+				<li>Được miễn phí vận chuyển cho đơn hàng từ 500.000₫ trở lên.</li>
 				<li>Nhận sản phẩm đúng với thông tin đã đặt hàng và xác nhận.</li>
 				<li>Được hỗ trợ đổi trả trong trường hợp sản phẩm bị lỗi kỹ thuật từ INUT Design.</li>
 				<li>Thông tin cá nhân được bảo vệ theo Chính sách bảo mật thông tin.</li>
