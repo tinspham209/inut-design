@@ -45,14 +45,14 @@ Nếu bạn đang phân vân riêng giữa nền đục và nền trong cho artw
 
 ### 4. Dán lên mũ bảo hiểm và vật dụng mang theo ngoài trời
 
-- **Nên ưu tiên:** **Decal nhựa sữa** hoặc **Decal Chrome / Hologram** kích thước nhỏ đến trung bình, chia nhỏ cụm hình thay vì dán một mảng lớn lên bề mặt cong sâu của mũ.
-- **Mẹo dán bền:** Lau sạch bụi và dầu trên vỏ mũ trước khi dán, miết từ tâm ra mép để tránh đọng bọt khí ở phần bo cong.
+- **Mũ bảo hiểm:** Trước khi chọn sticker, hãy kiểm tra hướng dẫn của nhà sản xuất đúng mẫu mũ. [Royal Helmet](https://royalhelmet.com.vn/tin-tuc/trang-tri-mu-bao-hiem-cute-de-thuong) lưu ý chỉ dùng vật liệu được hãng cho phép; [hướng dẫn Bell SRT](https://www.bellhelmets.com/on/demandware.static/-/Sites-bellhelmets-Library/default/dw48e251f2/manuals/Bell-Helmets-2018-SRT-Series-Instruction-Manual-PS100474-INT.pdf#page=12) cấm tự trang trí bằng decal, sticker hoặc băng dính. Nếu hãng không cho phép hoặc chưa xác nhận loại sticker tương thích, không dán lên mũ. Độ bám và kích thước miếng dán không chứng minh mũ vẫn an toàn.
+- **Vật dụng ngoài trời thông thường:** Với bề mặt không phải thiết bị bảo hộ, chọn chất liệu theo vật liệu nền, độ cong và mức tiếp xúc nắng mưa. Nếu mặt cong, ướm mẫu giấy để kiểm kích thước trước; độ bám phải kiểm bằng vật liệu thật phù hợp, không mặc định chống nước hay chịu nắng lâu dài.
 
 ## Chọn đúng kiểu thành phẩm: Die-cut, Sheet A5/A6, Pack hay Magnet?
 
 Ngoài chất liệu decal, cách cắt và đóng gói quyết định trải nghiệm bóc dán và chi phí cho mục đích sử dụng của bạn:
 
-1. **Sticker Die-cut:** Cắt rời hoàn toàn theo đường viền từng hình — phù hợp khi bạn cần phát lẻ từng miếng tại sự kiện, tặng kèm đơn hàng hoặc dán rời lên laptop, mũ bảo hiểm. Bạn có thể đọc thêm bài [phân biệt Sticker Diecut và Kisscut](/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut) nếu chưa rõ cách cắt.
+1. **Sticker Die-cut:** Cắt rời hoàn toàn theo đường viền từng hình — phù hợp khi bạn cần phát lẻ từng miếng tại sự kiện, tặng kèm đơn hàng hoặc dán rời lên laptop. Bạn có thể đọc thêm bài [phân biệt Sticker Diecut và Kisscut](/blog/sticker-diecut-la-gi-phan-biet-diecut-kisscut) nếu chưa rõ cách cắt.
 2. **[Sticker Sheet khổ A5 và A6](/services/sticker/sticker-sheet):** Gom nhiều hình nhỏ theo cùng một chủ đề lên một tờ đế (khổ A5 `148×210 mm` hoặc A6 `105×148 mm`), cắt Kisscut giữ nguyên lớp nền để bóc từng hình lẻ không rách. Rất hợp cho planner, sổ tay hoặc merch nhiều icon nhỏ; xem thêm [cách chọn khổ Sticker Sheet A5 hay A6](/blog/chon-kho-sticker-sheet-a5-a6).
 3. **[Sticker Pack đóng gói sẵn](/services/sticker/sticker-pack):** Tập hợp từ 4 đến 12+ mẫu Die-cut cùng concept vào một bộ hoàn chỉnh (có thể kèm card kẹp đầu hoặc card đục lỗ treo kệ) — thuận tiện cho artist bán merch hoặc thương hiệu làm quà tặng trọn bộ.
 4. **[Sticker Magnet nam châm dẻo](/services/sticker/sticker-magnet):** Lớp decal in gắn lên tấm nam châm dẻo, không dùng keo nên tháo lắp linh hoạt nhiều lần trên tủ lạnh, bảng từ hoặc vỏ thiết bị phẳng có khả năng giữ nam châm. Lưu ý không phải bề mặt kim loại nào cũng hút được nam châm; hãy tham khảo [hướng dẫn kiểm tra bề mặt kim loại trước khi đặt Sticker Magnet](/blog/sticker-magnet-kiem-tra-be-mat-kim-loai).
