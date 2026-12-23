@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "5b66f3075e37ba8cab9594b59937b641cc214ce68b1b171a0a3c95164e5b472e",
-  "generatedAt": "2026-12-23T03:03:01.775Z",
-  "sourceCommit": "a22745642f562cc1899b4e403062da28e40c9e9d",
-  "documentCount": 693,
-  "documentsHash": "5b66f3075e37ba8cab9594b59937b641cc214ce68b1b171a0a3c95164e5b472e",
+  "version": "a09dccbe1038149f4ae88baa3481b884ed56b42496331bffa0555efa120ed451",
+  "generatedAt": "2026-12-23T08:02:48.646Z",
+  "sourceCommit": "20f88e446cadbe2a848f20c7620824e3131800c0",
+  "documentCount": 694,
+  "documentsHash": "a09dccbe1038149f4ae88baa3481b884ed56b42496331bffa0555efa120ed451",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1669,6 +1669,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "7d503759d435a00fbeed6a01a31e6715703afbaec7660ffff7e668681fc503bd",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-binh-giu-nhiet-son-nham",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Bình Giữ Nhiệt Sơn Nhám Có Bám Không? Cách Thử Mẫu",
+      "url": "/blog/sticker-dan-binh-giu-nhiet-son-nham",
+      "summary": "\nCùng một mẫu sticker có thể bám tốt trên bình giữ nhiệt trơn nhưng nhấc góc trên một chiếc bình có bề mặt sần. Trước khi đặt in tên hoặc logo cho cả lô bình, hãy thử độ bám trên đúng lớp phủ bên ngoài, tách riêng bước này khỏi việc kiểm khả năng chịu nước.\n\n",
+      "keywords": "sticker dan binh giu nhiet son nham co bam khong? cach thu mau blog sticker-dan-binh-giu-nhiet-son-nham cung mot mau sticker co the bam tot tren binh giu nhiet tron nhung nhac goc tren mot chiec binh co be mat san. truoc khi dat in ten hoac logo cho ca lo binh, hay thu do bam tren dung lop phu ben ngoai, tach rieng buoc nay khoi viec kiem kha nang chiu nuoc. cung mot mau sticker co the bam tot tren binh giu nhiet tron nhung nhac goc tren mot chiec binh co be mat san. truoc khi dat in ten hoac logo cho ca lo binh, hay thu do bam tren dung lop phu ben ngoai, tach rieng buoc nay khoi viec kiem kha nang chiu nuoc. kiem lop phu o dung vi tri dan du than binh deu lam bang inox, lop keo co the tiep xuc voi son hoac lop phu thay vi kim loai. be mat mo nhin bang mat chua chac san khi cham tay. theo tai lieu ve lua chon keo cua avery dennison , ket cau be mat anh huong den dien tich tiep xuc cua keo. khi keo khong tiep xuc du voi cac vung lom giua nhung diem go, do bam co the giam. khong vi the ma ket luan moi binh son nham deu khong dan duoc; phai kiem dung lop phu va sticker. thu tren binh that truoc khi dem rua chon binh du phong cung ma, mau va kieu phu voi lo can dan. xem huong dan cua hang ve viec trang tri va lam sach; neu khong cho phep dan, dung phuong an do. ve sinh than ngoai theo huong dan cua binh, doi kho. dung sticker mau dung vat lieu, keo, lop can va kich thuoc du kien. tranh mieng binh va vung tiep xuc do uong. neu binh co mot vung nhan phu hop de doi chung, thu cung mau sticker va cach miet tren hai vung tuong duong ve do cong. chup anh mep ngay sau khi dan. sau thoi gian on dinh theo tu van cua xuong, khi binh van kho va chua rua, kiem lai mep co nhac, phong hoac dich vi tri khong. doc ket qua truoc khi dat so luong hai vung deu giu on: co the tiep tuc kiem cach dung thuc te, chua phai bang chung ben lau. rieng vung nham co mep bong: thu vi tri nhan phu hop, hoac trao doi voi xuong ve quy cach keo. neu doi sang hinh nho hon, kiem lai mau moi; hinh nho bam duoc chua chung minh hinh lon se bam. ca hai vung deu co loi: kiem lai su phu hop cua sticker va thao tac chuan bi, chua nen dat ca lo. dung cha nham, gia nhiet hoac them keo len binh de ep sticker bam khi chua xac nhan tinh tuong thich. sau khi sang loc do bam ban dau, kiem rieng cach ve sinh binh co sticker . gui xuong thong tin nao? vi du, shop muon dan logo len 50 binh son nham: gui anh can lop phu, ma binh, kich thuoc logo, vi tri dan, mau sticker da thu, moc thoi gian kiem va ket qua (giu on hay nhac mep). noi ro binh se duoc ve sinh nhu the nao. neu chua thu, ghi ro de thong nhat mau thu thay vi chot theo mau binh tren man hinh. gui anh binh va artwork qua dich vu sticker diecut tai inut design de trao doi quy cach phu hop truoc khi dat. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, phuong hai chau, da nang",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "7f03812bd3e20b6f4231cb4d3a96be6cafa6005d5c0a5c2b5f96e1b6b2dbd977",
       "sourcePrecedence": 20
     },
     {
