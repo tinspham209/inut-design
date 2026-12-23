@@ -13,13 +13,17 @@ import {
 	MenuItem,
 	Select,
 	Stack,
+	TextField,
 	Typography,
 } from "@mui/material";
+import { getExportFaceLabel, getExportScopeLabel } from "./image/inputSelection";
 import type { PngScale, PngScope } from "./render/renderPng";
 
 type Props = {
 	open: boolean;
 	busy: boolean;
+	activeView?: "front" | "back";
+	exportedFace?: "front" | "back" | null;
 	error?: string | null;
 	link?: string | null;
 	onClose: () => void;
@@ -31,6 +35,8 @@ type Props = {
 export function ExportDialog({
 	open,
 	busy,
+	activeView = "front",
+	exportedFace = null,
 	error,
 	link,
 	onClose,
@@ -43,6 +49,13 @@ export function ExportDialog({
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 	const [previewLoading, setPreviewLoading] = useState(false);
 	const [previewError, setPreviewError] = useState<string | null>(null);
+	const [copyState, setCopyState] = useState<"idle" | "copied" | "fallback">("idle");
+
+	const activeFaceLabel = getExportFaceLabel(activeView);
+
+	useEffect(() => {
+		setCopyState("idle");
+	}, [link, open]);
 
 	useEffect(() => {
 		if (!open) {
@@ -76,6 +89,24 @@ export function ExportDialog({
 		};
 	}, [open, renderPreview, scope]);
 
+	const handleCopyLink = async () => {
+		if (!link) return;
+		const clipboard = typeof navigator !== "undefined" ? navigator.clipboard : undefined;
+		if (!clipboard || typeof clipboard.writeText !== "function") {
+			setCopyState("fallback");
+			return;
+		}
+		try {
+			await clipboard.writeText(link);
+			setCopyState("copied");
+		} catch {
+			setCopyState("fallback");
+		}
+	};
+
+	const showManualCopyField = Boolean(link && copyState === "fallback");
+	const faceConfirmed = Boolean(link && exportedFace === activeView);
+
 	return (
 		<Dialog
 			open={open}
@@ -83,12 +114,38 @@ export function ExportDialog({
 			fullWidth
 			maxWidth="sm"
 			PaperProps={{
-				sx: { bgcolor: "#191a20", color: "#fff", border: "1px solid #34353d", borderRadius: 2 },
+				sx: {
+					bgcolor: "#191a20",
+					color: "#fff",
+					border: "1px solid #34353d",
+					borderRadius: 2,
+					"& button": { textTransform: "none" },
+				},
 			}}
 		>
 			<DialogTitle>Xuất ảnh giới thiệu</DialogTitle>
 			<DialogContent>
 				<Stack spacing={1.5} sx={{ pt: 1 }}>
+					<Stack
+						direction="row"
+						spacing={1}
+						alignItems="center"
+						justifyContent="space-between"
+						sx={{
+							px: 1.25,
+							py: 0.75,
+							borderRadius: 1.25,
+							bgcolor: "#22232a",
+							border: "1px solid #34353d",
+						}}
+					>
+						<Typography variant="body2" fontWeight={600}>
+							Mặt đang xuất: {activeFaceLabel}
+						</Typography>
+						<Typography variant="caption" color="grey.400">
+							{scale}× · {getExportScopeLabel(scope)}
+						</Typography>
+					</Stack>
 					<FormControl fullWidth sx={darkFormControlSx}>
 						<InputLabel id="png-scope">Phạm vi</InputLabel>
 						<Select
@@ -98,8 +155,8 @@ export function ExportDialog({
 							onChange={(event) => setScope(event.target.value as PngScope)}
 							MenuProps={{ PaperProps: { sx: { bgcolor: "#202127", color: "#fff" } } }}
 						>
-							<MenuItem value="full-keychain">Móc khóa đầy đủ</MenuItem>
-							<MenuItem value="charm-only">Chỉ mặt móc</MenuItem>
+							<MenuItem value="full-keychain">{getExportScopeLabel("full-keychain")}</MenuItem>
+							<MenuItem value="charm-only">{getExportScopeLabel("charm-only")}</MenuItem>
 						</Select>
 					</FormControl>
 					<Box
@@ -129,7 +186,11 @@ export function ExportDialog({
 							<Box
 								component="img"
 								src={previewUrl}
-								alt={scope === "full-keychain" ? "Xem trước móc khóa đầy đủ" : "Xem trước mặt móc"}
+								alt={
+									scope === "full-keychain"
+										? `Xem trước ${activeFaceLabel} kèm khoen`
+										: `Xem trước ${activeFaceLabel} chỉ miếng mica`
+								}
 								sx={{ display: "block", width: "100%", height: "100%", objectFit: "contain" }}
 							/>
 						) : (
@@ -153,32 +214,64 @@ export function ExportDialog({
 							<MenuItem value={3}>3× · 300 px/cm</MenuItem>
 						</Select>
 					</FormControl>
+					<Stack spacing={0.5} sx={{ px: 0.25 }}>
+						<Typography variant="caption" color="grey.300">
+							Khi bấm Xuất PNG, INUT lưu ảnh đang dùng và cấu hình để tạo liên kết xem lại. Người có
+							liên kết có thể xem mẫu này.
+						</Typography>
+						<Typography variant="caption" color="grey.500">
+							Ảnh mô phỏng để trao đổi với INUT, chưa phải file cắt/in sản xuất.
+						</Typography>
+					</Stack>
 					{error && <Alert severity="error">{error}</Alert>}
 					{link && (
 						<Alert
 							severity="success"
 							action={
-								<Button onClick={() => void navigator.clipboard?.writeText(link)}>Sao chép</Button>
+								<Button
+									onClick={() => void handleCopyLink()}
+									sx={{ minHeight: 44, minWidth: 44 }}
+								>
+									{copyState === "copied" ? "Đã chép" : "Sao chép"}
+								</Button>
 							}
 						>
-							Đã lưu snapshot.{" "}
+							{faceConfirmed
+								? `Đã xuất PNG (${activeFaceLabel}) và lưu snapshot. `
+								: `Đã lưu snapshot (chưa tải lại PNG cho ${activeFaceLabel}). `}
 							<a href={link} target="_blank" rel="noreferrer">
 								Mở liên kết
 							</a>
 						</Alert>
 					)}
+					{showManualCopyField && link && (
+						<TextField
+							fullWidth
+							size="small"
+							label="Sao chép liên kết thủ công"
+							value={link}
+							inputProps={{ readOnly: true, "aria-label": "Liên kết chia sẻ để sao chép thủ công" }}
+							onFocus={(event) => event.target.select()}
+							onClick={(event) => (event.target as HTMLInputElement).select?.()}
+							sx={darkFormControlSx}
+						/>
+					)}
 				</Stack>
 			</DialogContent>
-			<DialogActions>
-				<Button size="small" onClick={onClose} disabled={busy}>
+			<DialogActions sx={{ px: 3, pb: 2 }}>
+				<Button onClick={onClose} disabled={busy} sx={{ minHeight: 44, minWidth: 44 }}>
 					Đóng
 				</Button>
 				<Button
-					size="small"
 					variant="contained"
 					onClick={() => onExport(scope, scale)}
 					disabled={busy || !canExport || previewLoading || Boolean(previewError)}
-					sx={{ bgcolor: "#f47a28", "&:hover": { bgcolor: "#ff8a36" } }}
+					sx={{
+						minHeight: 44,
+						minWidth: 44,
+						bgcolor: "#f47a28",
+						"&:hover": { bgcolor: "#ff8a36" },
+					}}
 				>
 					{busy ? "Đang xuất…" : "Xuất PNG"}
 				</Button>

@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Button, Stack, Typography } from "@mui/material";
 import type { ImageFace, AcrylicId, BackMode } from "../types";
+import { extractSingleImageFile } from "../image/inputSelection";
 import { BackImageStatus } from "./BackImageEditor";
 
 type Props = {
@@ -10,6 +12,7 @@ type Props = {
 	frameAspect: number;
 	onModeChange: (mode: Exclude<BackMode, "material">) => void;
 	onUpload: (file?: File) => void;
+	onMultipleFiles?: (message: string) => void;
 	onDiscard: () => void;
 };
 
@@ -21,8 +24,10 @@ export function BackControls({
 	frameAspect,
 	onModeChange,
 	onUpload,
+	onMultipleFiles,
 	onDiscard,
 }: Props) {
+	const [dragOver, setDragOver] = useState(false);
 	const clear = acrylicId === "clear";
 	const modes: Array<{ id: Exclude<BackMode, "material">; label: string; detail: string }> = [
 		{ id: "through-acrylic", label: "Xuyên mica", detail: "Giữ màu vật liệu" },
@@ -30,6 +35,18 @@ export function BackControls({
 		{ id: "mirror-front", label: "In hai mặt", detail: "Dùng ảnh mặt trước" },
 		{ id: "custom", label: "Ảnh riêng", detail: hasCustomImage ? "Đã có ảnh" : "Tải ảnh để chọn" },
 	];
+
+	const handleSelection = (files?: FileList | null, items?: DataTransferItemList | null) => {
+		const result = extractSingleImageFile({ files, items });
+		if (result.status === "multiple") {
+			onMultipleFiles?.(result.message);
+			return;
+		}
+		if (result.status === "single") {
+			onUpload(result.file);
+		}
+	};
+
 	return (
 		<Stack spacing={{ xs: 1.25, md: 0.35 }}>
 			<Stack direction="row" flexWrap="wrap" gap={{ xs: 0.5, md: 0.35 }}>
@@ -70,7 +87,27 @@ export function BackControls({
 				))}
 			</Stack>
 			{backMode === "custom" && (
-				<>
+				<Stack
+					spacing={0.5}
+					onDragOver={(event) => {
+						if (!clear) return;
+						event.preventDefault();
+						setDragOver(true);
+					}}
+					onDragLeave={() => setDragOver(false)}
+					onDrop={(event) => {
+						if (!clear) return;
+						event.preventDefault();
+						setDragOver(false);
+						handleSelection(event.dataTransfer?.files, event.dataTransfer?.items);
+					}}
+					sx={{
+						p: 0.5,
+						borderRadius: 1,
+						border: dragOver ? "1px dashed #f47a28" : "1px solid transparent",
+						bgcolor: dragOver ? "#2a221d" : "transparent",
+					}}
+				>
 					<Button
 						component="label"
 						variant="outlined"
@@ -80,17 +117,18 @@ export function BackControls({
 						{hasCustomImage ? "Thay ảnh mặt sau" : "＋ Tải ảnh mặt sau"}
 						<input
 							hidden
+							multiple
 							aria-label="Tải ảnh mặt sau"
 							type="file"
 							accept="image/png,image/jpeg,image/webp"
 							onChange={(event) => {
-								onUpload(event.target.files?.[0]);
+								handleSelection(event.target.files);
 								event.target.value = "";
 							}}
 						/>
 					</Button>
 					<BackImageStatus face={face} frameAspect={frameAspect} onDiscard={onDiscard} />
-				</>
+				</Stack>
 			)}
 		</Stack>
 	);

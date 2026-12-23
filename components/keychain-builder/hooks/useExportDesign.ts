@@ -73,6 +73,37 @@ export function createSessionExportManager(): SessionExportManager {
 	return { snapshots, seedSnapshot, exportDesign };
 }
 
+export type ExportDesignOutcome = { status: "completed"; url: string } | { status: "stale" };
+
+/** Create a revision-safe async export coordinator that ignores superseded responses and errors. */
+export function createRevisionExportGuard() {
+	let latestRevision = 0;
+	let activeExportId = 0;
+
+	return {
+		syncRevision(nextRevision: number) {
+			if (nextRevision !== latestRevision) {
+				latestRevision = nextRevision;
+				activeExportId += 1;
+				return true;
+			}
+			return false;
+		},
+		start() {
+			const requestId = ++activeExportId;
+			const startedRevision = latestRevision;
+			return {
+				requestId,
+				startedRevision,
+				isCurrent: () =>
+					requestId === activeExportId && startedRevision === latestRevision,
+			};
+		},
+		getLatestRevision: () => latestRevision,
+		getActiveExportId: () => activeExportId,
+	};
+}
+
 export function useExportDesign(configRevision?: number) {
 	const [status, setStatus] = useState<"idle" | "pending" | "error" | "success">("idle");
 	const [error, setError] = useState<string | null>(null);
@@ -82,12 +113,18 @@ export function useExportDesign(configRevision?: number) {
 		managerRef.current = createSessionExportManager();
 	}
 	const manager = managerRef.current;
+	const guardRef = useRef<ReturnType<typeof createRevisionExportGuard> | null>(null);
+	if (!guardRef.current) {
+		guardRef.current = createRevisionExportGuard();
+	}
+	const guard = guardRef.current;
 
 	useEffect(() => {
+		guard.syncRevision(configRevision ?? 0);
 		setLink(null);
 		setError(null);
-		setStatus((current) => (current === "pending" ? current : "idle"));
-	}, [configRevision]);
+		setStatus("idle");
+	}, [configRevision, guard]);
 
 	const seedSnapshot = useCallback(
 		(id: string, config: KeychainConfig) => {
@@ -101,7 +138,9 @@ export function useExportDesign(configRevision?: number) {
 			config: KeychainConfig,
 			render: () => Promise<Blob>,
 			resolveConfig: (draft: KeychainConfig) => Promise<KeychainConfig>
-		) => {
+		): Promise<ExportDesignOutcome> => {
+			const token = guard.start();
+
 			setStatus("pending");
 			setError(null);
 			try {
@@ -110,6 +149,7 @@ export function useExportDesign(configRevision?: number) {
 					render,
 					resolveConfig,
 					onDownload: (png, saved) => {
+						if (!token.isCurrent()) return;
 						const objectUrl = URL.createObjectURL(png);
 						const anchor = document.createElement("a");
 						anchor.href = objectUrl;
@@ -118,10 +158,12 @@ export function useExportDesign(configRevision?: number) {
 						window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30_000);
 					},
 				});
+				if (!token.isCurrent()) return { status: "stale" };
 				setLink(new URL(snapshot.url, window.location.origin).toString());
 				setStatus("success");
-				return snapshot.url;
+				return { status: "completed", url: snapshot.url };
 			} catch (reason) {
+				if (!token.isCurrent()) return { status: "stale" };
 				setStatus("error");
 				setError(
 					reason instanceof Error ? reason.message : "Không thể xuất thiết kế. Vui lòng thử lại."
@@ -129,7 +171,7 @@ export function useExportDesign(configRevision?: number) {
 				throw reason;
 			}
 		},
-		[manager]
+		[guard, manager]
 	);
 
 	return { exportDesign, seedSnapshot, status, error, link };

@@ -18,6 +18,9 @@ type Props = {
 	frameOverride?: FrameSvgData;
 	geometryStatus?: DieCutStatus;
 	geometryError?: string;
+	isDemoSample?: boolean;
+	onPickFrontImage?: () => void;
+	onTrySample?: () => void;
 };
 const demoImages = new Map<string, Promise<HTMLImageElement>>();
 function loadDemoImage(src: string) {
@@ -42,6 +45,9 @@ export function Preview2D({
 	frameOverride,
 	geometryStatus,
 	geometryError,
+	isDemoSample = false,
+	onPickFrontImage,
+	onTrySample,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
@@ -335,7 +341,7 @@ export function Preview2D({
 					}}
 				>
 					{config.shape.type === "die-cut" && !frameOverride ? (
-						<Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"}>
+						<Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"} sx={{ px: 2, textAlign: "center" }}>
 							{geometryError ||
 								(geometryStatus === "processing"
 									? "Đang tạo đường cắt…"
@@ -393,6 +399,113 @@ export function Preview2D({
 								}}
 							/>
 						</Box>
+					)}
+					{isDemoSample && (
+						<Stack
+							direction="row"
+							spacing={0.75}
+							alignItems="center"
+							role="status"
+							sx={{
+								position: "absolute",
+								bottom: 8,
+								left: "50%",
+								transform: "translateX(-50%)",
+								maxWidth: "calc(100% - 16px)",
+								pl: 1.25,
+								pr: onPickFrontImage ? 0.5 : 1.25,
+								py: 0.35,
+								borderRadius: 999,
+								bgcolor: "rgba(16, 17, 22, 0.88)",
+								border: "1px solid #f47a28",
+								whiteSpace: "nowrap",
+							}}
+						>
+							<Typography variant="caption" sx={{ color: "#ffbe8c", fontSize: 11, fontWeight: 600 }}>
+								<Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+									Ảnh mẫu cục bộ
+								</Box>
+								<Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+									Ảnh mẫu cục bộ · Chỉ xem trước
+								</Box>
+							</Typography>
+							{onPickFrontImage && (
+								<Button
+									size="small"
+									onClick={onPickFrontImage}
+									sx={{
+										minHeight: { xs: 44, md: 24 },
+										minWidth: { xs: 44, md: "auto" },
+										px: 1,
+										py: 0,
+										borderRadius: 999,
+										bgcolor: "#f47a28",
+										color: "#fff",
+										fontSize: 10,
+										fontWeight: 700,
+										textTransform: "none",
+										"&:hover": { bgcolor: "#ff8a36" },
+									}}
+								>
+									Đổi ảnh của bạn
+								</Button>
+							)}
+						</Stack>
+					)}
+					{!config.front.url && (onPickFrontImage || onTrySample) && (
+						<Stack
+							spacing={0.75}
+							alignItems="center"
+							sx={{
+								position: "absolute",
+								left: 12,
+								right: 12,
+								bottom: 12,
+								p: 1.25,
+								borderRadius: 2,
+								bgcolor: "rgba(16, 17, 22, 0.9)",
+								border: "1px solid #34353d",
+								backdropFilter: "blur(6px)",
+							}}
+						>
+							<Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="center" sx={{ width: "100%" }}>
+								{onPickFrontImage && (
+									<Button
+										variant="contained"
+										onClick={onPickFrontImage}
+										sx={{
+											minHeight: 44,
+											px: 2,
+											bgcolor: "#f47a28",
+											color: "#fff",
+											fontWeight: 700,
+											"&:hover": { bgcolor: "#ff8a36" },
+										}}
+									>
+										Chọn ảnh của bạn
+									</Button>
+								)}
+								{onTrySample && (
+									<Button
+										variant="outlined"
+										onClick={onTrySample}
+										sx={{
+											minHeight: 44,
+											px: 2,
+											borderColor: "#5c5d66",
+											color: "#f2f2f5",
+											fontWeight: 600,
+											"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+										}}
+									>
+										Thử mẫu
+									</Button>
+								)}
+							</Stack>
+							<Typography variant="caption" color="grey.400" textAlign="center" sx={{ fontSize: 11 }}>
+								Ảnh mẫu cục bộ chỉ để xem trước, không lưu lên máy chủ.
+							</Typography>
+						</Stack>
 					)}
 				</Box>
 			</Stack>

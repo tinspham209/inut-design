@@ -42,3 +42,14 @@ test("GA and Umami emit one sanitized action without duplicating automatic page 
 	globalThis.window.gtag = undefined; globalThis.window.umami = undefined;
 	assert.doesNotThrow(() => trackKeychainAction("keychain_export", { scale: 1 }));
 });
+
+test("demo sample activation and stale export discards do not emit real-artwork funnel events", async () => {
+	const { readFile } = await import("node:fs/promises");
+	const path = await import("node:path");
+	const builder = await readFile(path.resolve("components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const trySampleBlock = builder.slice(builder.indexOf("const onTrySample"), builder.indexOf("const onRing"));
+	assert.doesNotMatch(trySampleBlock, /trackKeychainAction\(/, "onTrySample emits zero analytics events");
+	assert.doesNotMatch(trySampleBlock, /mediaStore\.register/, "onTrySample never registers in LocalMediaStore");
+	const onExportBlock = builder.slice(builder.indexOf("const onExport ="), builder.indexOf("const renderFrontContent"));
+	assert.match(onExportBlock, /if \(outcome\.status === "completed"\)\s*\{[\s\S]*?setLastExportedFace\(session\.view\);[\s\S]*?trackKeychainAction\("keychain_export"/, "stale export never emits keychain_export success or false face confirmation");
+});

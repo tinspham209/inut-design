@@ -618,3 +618,58 @@ test("manual snapshot deletion does not remove an image referenced by another sn
 	const repository = { readDirect: async (id) => documents.get(id) || null, createIfAbsent: async () => undefined };
 	assert.equal((await readSnapshotById("11111111-1111-4111-8111-111111111111", repository)).status, 404);
 });
+
+test("revision export guard discards late responses/errors from revision A and keeps retries safe for revision B", async () => {
+	ensureSanityEnv();
+	const { createRevisionExportGuard } = await import("../../components/keychain-builder/hooks/useExportDesign.ts");
+	const guard = createRevisionExportGuard();
+	const events = [];
+	const downloads = [];
+
+	guard.syncRevision(1);
+	const tokenA = guard.start();
+
+	let resolveA;
+	const pendingA = new Promise((resolve) => {
+		resolveA = resolve;
+	});
+	const runA = pendingA.then((url) => {
+		if (!tokenA.isCurrent()) {
+			events.push("stale-a");
+			return { status: "stale" };
+		}
+		downloads.push(url);
+		events.push("completed-a");
+		return { status: "completed", url };
+	});
+
+	const changed = guard.syncRevision(2);
+	assert.equal(changed, true);
+	assert.equal(tokenA.isCurrent(), false);
+
+	const tokenB = guard.start();
+	assert.equal(tokenB.isCurrent(), true);
+	downloads.push("/builder/keychain?design=rev-b");
+	events.push("completed-b");
+
+	resolveA("/builder/keychain?design=rev-a");
+	const outcomeA = await runA;
+	assert.deepEqual(outcomeA, { status: "stale" });
+	assert.deepEqual(downloads, ["/builder/keychain?design=rev-b"]);
+	assert.deepEqual(events, ["completed-b", "stale-a"]);
+
+	guard.syncRevision(3);
+	assert.equal(tokenB.isCurrent(), false);
+	const tokenC = guard.start();
+	let rejectB;
+	const pendingBError = new Promise((_, reject) => {
+		rejectB = reject;
+	});
+	const runBError = pendingBError.catch((err) => {
+		if (!tokenB.isCurrent()) return { status: "stale" };
+		throw err;
+	});
+	rejectB(new Error("late failure"));
+	assert.deepEqual(await runBError, { status: "stale" });
+	assert.equal(tokenC.isCurrent(), true);
+});

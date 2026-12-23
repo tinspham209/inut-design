@@ -62,7 +62,7 @@ export function BackImageStatus({ face, frameAspect, onDiscard }: Props) {
 				</Typography>
 			)}
 			{hasImage && (
-				<Button color="warning" onClick={onDiscard} sx={{ alignSelf: "flex-start", minHeight: 40 }}>
+				<Button color="warning" onClick={onDiscard} sx={{ alignSelf: "flex-start", minHeight: { xs: 44, md: 34 } }}>
 					Xóa ảnh mặt sau
 				</Button>
 			)}

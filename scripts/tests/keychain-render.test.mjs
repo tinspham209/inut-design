@@ -74,7 +74,7 @@ test("tainted canvas access fails with an explicit CORS error and 3D textures sh
 	globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ({ drawImage() {}, getImageData() { throw new Error("SecurityError"); } }) }) };
 	assert.throws(() => extractImageAlpha({ width: 10, height: 10 }, 2048), /CORS/);
 	const source = await readFile(path.join(root, "components/keychain-builder/render/render3dTexture.ts"), "utf8");
-	assert.match(source, /renderKeychain2d\(canvas, frame, config, image, side\)/);
+	assert.match(source, /renderKeychain2d\(canvas, frame, config, image, side, undefined, undefined, \{ isTexture: true \}\)/);
 });
 
 test("both previews have no automatic motion and 3D renders only on demand", async () => {
@@ -181,7 +181,7 @@ test("custom back uses the shared 2D toolbar and exposes deferred-upload status 
 	assert.match(removeBg, /hasProcessed &&[\s\S]*Dùng ảnh gốc[\s\S]*Dùng ảnh đã tách/);
 	assert.doesNotMatch(removeBg, /status === "uploading"|Đang lưu bản đã tách nền/);
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
-	assert.match(builder, /hasImage=\{Boolean\(config\.front\.url\)\}/);
+	assert.match(builder, /hasImage=\{Boolean\(config\.front\.url\) && !isDemoSample\}/);
 	assert.match(builder, /hasProcessed=\{Boolean\(config\.front\.processedUrl\)\}/);
 	assert.doesNotMatch(builder, /ảnh Sanity đã tải xong/);
 	const before = { ...initialKeychainConfig, front: { url: "front", transform: { ...initialKeychainConfig.front.transform } }, backCustom: { url: "back", transform: { ...initialKeychainConfig.front.transform } } };
@@ -200,4 +200,120 @@ test("3D mesh UVs use the SVG viewBox instead of the cut-path bounds", async () 
 	assert.ok(Math.abs(v - (1 - 10 / viewBox.height)) < 1e-9);
 	const meshSource = await readFile(path.join(root, "components/keychain-builder/preview/KeychainMesh.tsx"), "utf8");
 	assert.ok(meshSource.includes("geometry.translate(-(minX + viewWidth / 2)"));
+});
+
+test("empty stage offers own-image selection and isolated local demo sample", async () => {
+	const preview2d = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
+	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	assert.match(preview2d, /Chọn ảnh của bạn/);
+	assert.match(preview2d, /Thử mẫu/);
+	assert.match(preview2d, /Ảnh mẫu cục bộ/);
+	assert.match(preview2d, /Đổi ảnh của bạn/);
+	assert.match(preview3d, /Ảnh mẫu cục bộ/);
+	assert.match(preview3d, /Đổi ảnh của bạn/);
+	assert.match(builder, /DEMO_SAMPLE_URL/);
+	assert.match(builder, /if \(isDemoSample \|\| sourceUrl === DEMO_SAMPLE_URL\)/);
+	assert.match(builder, /setIsDemoSample\(false\)/);
+	const samplePath = path.join(root, "public/keychain/samples/inut-demo-sample.png");
+	const stat = await import("node:fs/promises").then((fs) => fs.stat(samplePath));
+	assert.ok(stat.size > 0 && stat.size < 300 * 1024, `expected sample PNG < 300 KB, got ${stat.size}`);
+});
+
+test("desktop prioritizes front image above shape, mobile uses Bottom Sheet without fixed sticky footer, and 3D handles webglcontextlost", async () => {
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const frontIdx = builder.indexOf('title="01" label="Ảnh mặt trước"');
+	const shapeIdx = builder.indexOf('title="02" label="Hình dáng & móc"');
+	assert.ok(frontIdx > 0 && shapeIdx > frontIdx, "desktop puts 01 Ảnh mặt trước before 02 Hình dáng & móc");
+	assert.doesNotMatch(builder, /position: "fixed"/, "no fixed mobile sticky footer");
+	assert.match(builder, /anchor="bottom"/);
+	assert.match(builder, /maxHeight: "48vh"/);
+	assert.match(builder, /rgba\(0, 0, 0, 0\.28\)/);
+	assert.match(builder, /launcherRefs\.current\[targetGroup\]\?\.focus\(\)/);
+	assert.match(builder, /shortLabel: "Ảnh"/);
+	assert.match(builder, /shortLabel: "Dáng & móc"/);
+	assert.match(builder, /shortLabel: "Mặt sau"/);
+	assert.match(builder, /shortLabel: "Chất liệu"/);
+	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+	assert.match(preview3d, /addEventListener\("webglcontextlost", handleContextLost\)/);
+	assert.match(preview3d, /removeEventListener\("webglcontextlost", handleContextLost\)/);
+	assert.match(preview3d, /event\.preventDefault\(\)/);
+});
+
+test("input upload, back controls, and export dialog expose drop/paste guidance, disclosure, and manual copy fallback", async () => {
+	const upload = await readFile(path.join(root, "components/keychain-builder/controls/ImageUpload.tsx"), "utf8");
+	const back = await readFile(path.join(root, "components/keychain-builder/controls/BackControls.tsx"), "utf8");
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const dialog = await readFile(path.join(root, "components/keychain-builder/ExportDialog.tsx"), "utf8");
+	assert.match(upload, /onDrop=/);
+	assert.match(upload, /multiple/);
+	assert.match(upload, /guidanceText/);
+	assert.match(back, /onDrop=/);
+	assert.match(back, /multiple/);
+	assert.match(builder, /addEventListener\("paste", onPaste\)/);
+	assert.match(builder, /resolvePasteTargetFace/);
+	assert.match(builder, /handleExportButtonClick/);
+	assert.match(builder, /outcome\.status === "completed"/);
+	assert.match(dialog, /Mặt đang xuất: \{activeFaceLabel\}/);
+	assert.match(dialog, /getExportScopeLabel\("full-keychain"\)/);
+	assert.match(dialog, /getExportScopeLabel\("charm-only"\)/);
+	assert.match(dialog, /INUT lưu ảnh đang dùng và cấu hình để tạo liên kết xem lại/);
+	assert.match(dialog, /chưa phải file cắt\/in sản xuất/);
+	assert.match(dialog, /Sao chép liên kết thủ công/);
+	assert.match(dialog, /readOnly: true/);
+});
+
+test("die-cut 2D render preserves 1:1 uncropped front imageBoundsMm and covers custom back art", async () => {
+	const { renderKeychain2d } = await import("../../components/keychain-builder/render/render2d.ts");
+	const drawCalls = [];
+	globalThis.Path2D = class { constructor(value) { this.value = value; } };
+	const makeCanvas = () => ({
+		width: 400,
+		height: 400,
+		clientWidth: 400,
+		dataset: {},
+		getContext: () => ({
+			clearRect() {},
+			save() {},
+			restore() {},
+			translate() {},
+			rotate() {},
+			scale() {},
+			fill() {},
+			clip() {},
+			stroke() {},
+			beginPath() {},
+			arc() {},
+			drawImage(img, dx, dy, dw, dh) { drawCalls.push({ img, dx, dy, dw, dh }); },
+		}),
+	});
+	const frame = {
+		viewBox: [0, 0, 50, 50],
+		cutPath: "M 0 0 L 50 0 L 50 50 Z",
+		printPath: "M 0 0 L 50 0 L 50 50 Z",
+		hole: { cx: 25, cy: 5, radiusMm: 2 },
+		source: "",
+		artBoundsMm: { x: 10, y: 12, width: 30, height: 30 },
+		imageBoundsMm: { x: 2, y: 7, width: 40, height: 40 },
+	};
+	const config = {
+		...initialKeychainConfig,
+		shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+		backMode: "custom",
+		printSides: 2,
+	};
+	// 1. Front uses exact imageBoundsMm relative to artBounds center (25, 27)
+	await renderKeychain2d(makeCanvas(), frame, config, { width: 640, height: 640 }, "front");
+	assert.equal(drawCalls.length, 1);
+	assert.equal(drawCalls[0].dx, 2 - 25);
+	assert.equal(drawCalls[0].dy, 7 - 27);
+	assert.equal(drawCalls[0].dw, 40);
+	assert.equal(drawCalls[0].dh, 40);
+
+	// 2. Custom back ignores front's imageBoundsMm and uses cover (Math.max) over artBoundsMm
+	drawCalls.length = 0;
+	await renderKeychain2d(makeCanvas(), frame, config, { width: 200, height: 100 }, "back");
+	assert.equal(drawCalls.length, 1);
+	assert.equal(drawCalls[0].dw, 60);
+	assert.equal(drawCalls[0].dh, 30);
 });

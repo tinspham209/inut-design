@@ -4,6 +4,7 @@ import {
 } from "@/api-client/keychain";
 import type { ImageFace, KeychainConfig } from "../types";
 import { getExportImageIssue } from "./exportReadiness";
+import type { ImageAlphaKind } from "./inputSelection";
 import { evictCachedSanityImage, loadSanityImage } from "./loadSanityImage";
 
 const MAX_LOCAL_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -106,12 +107,50 @@ export function createLocalMediaStore(): LocalMediaStore {
 	return { entries, has, get, register, upload, revoke, clear };
 }
 
+/** Classify whether a decoded image contains meaningful alpha transparency without a second decode pass. */
+export function classifyDecodedImageAlpha(
+	fileType: string,
+	image: DecodedImageLike,
+	width: number,
+	height: number,
+	createCanvas?: () => HTMLCanvasElement | null
+): ImageAlphaKind | undefined {
+	if (fileType === "image/jpeg") return "opaque";
+	const factory =
+		createCanvas ||
+		(typeof document !== "undefined" ? () => document.createElement("canvas") : undefined);
+	if (!factory) return undefined;
+	try {
+		const canvas = factory();
+		if (!canvas) return undefined;
+		const scale = Math.min(1, 64 / Math.max(width, height));
+		const sampleWidth = Math.max(1, Math.round(width * scale));
+		const sampleHeight = Math.max(1, Math.round(height * scale));
+		canvas.width = sampleWidth;
+		canvas.height = sampleHeight;
+		const ctx = canvas.getContext("2d");
+		if (!ctx || typeof ctx.drawImage !== "function" || typeof ctx.getImageData !== "function") {
+			return undefined;
+		}
+		ctx.clearRect?.(0, 0, sampleWidth, sampleHeight);
+		ctx.drawImage(image as CanvasImageSource, 0, 0, sampleWidth, sampleHeight);
+		const pixels = ctx.getImageData(0, 0, sampleWidth, sampleHeight).data;
+		for (let i = 3; i < pixels.length; i += 4) {
+			if (pixels[i] < 250) return "transparent";
+		}
+		return "opaque";
+	} catch {
+		return undefined;
+	}
+}
+
 /** Validate format, file size, pixel ceiling, and canvas-safe decoding before committing a local preview. */
 export async function validateAndRegisterLocalImage(
 	file: File,
 	store: LocalMediaStore,
-	decodeImage: LocalImageDecoder = loadSanityImage
-): Promise<{ url: string; width: number; height: number }> {
+	decodeImage: LocalImageDecoder = loadSanityImage,
+	createCanvas?: () => HTMLCanvasElement | null
+): Promise<{ url: string; width: number; height: number; alphaKind?: ImageAlphaKind }> {
 	if (!ACCEPTED_LOCAL_IMAGE_MIME.test(file.type)) {
 		throw new Error("Chỉ hỗ trợ ảnh PNG, JPEG hoặc WebP.");
 	}
@@ -133,7 +172,8 @@ export async function validateAndRegisterLocalImage(
 		if (width * height > MAX_LOCAL_IMAGE_PIXELS) {
 			throw new Error("Ảnh thiết kế có độ phân giải quá lớn (tối đa 40 MP).");
 		}
-		return { url, width, height };
+		const alphaKind = classifyDecodedImageAlpha(file.type, image, width, height, createCanvas);
+		return { url, width, height, alphaKind };
 	} catch (error) {
 		store.revoke(url);
 		throw error;

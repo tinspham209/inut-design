@@ -1,38 +1,76 @@
+import { useState } from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
+import { extractSingleImageFile } from "../image/inputSelection";
 
 type Props = {
 	hasImage: boolean;
 	imageUrl?: string | null;
+	isDemoSample?: boolean;
+	guidanceText?: string | null;
 	onSelect: (file: File) => void;
+	onMultipleFiles?: (message: string) => void;
 	onRemove: () => void;
 };
 
-export function ImageUpload({ hasImage, imageUrl, onSelect, onRemove }: Props) {
+export function ImageUpload({
+	hasImage,
+	imageUrl,
+	isDemoSample = false,
+	guidanceText,
+	onSelect,
+	onMultipleFiles,
+	onRemove,
+}: Props) {
+	const [dragOver, setDragOver] = useState(false);
+
+	const handleSelection = (files?: FileList | null, items?: DataTransferItemList | null) => {
+		const result = extractSingleImageFile({ files, items });
+		if (result.status === "multiple") {
+			onMultipleFiles?.(result.message);
+			return;
+		}
+		if (result.status === "single") {
+			onSelect(result.file);
+		}
+	};
+
 	return (
-		<Stack spacing={{ xs: 1.25, md: 0.5 }}>
+		<Stack spacing={{ xs: 1, md: 0.5 }}>
 			<Stack
 				direction="row"
 				spacing={{ xs: 0.75, md: 0.5 }}
 				alignItems="center"
+				onDragOver={(event) => {
+					event.preventDefault();
+					setDragOver(true);
+				}}
+				onDragLeave={() => setDragOver(false)}
+				onDrop={(event) => {
+					event.preventDefault();
+					setDragOver(false);
+					handleSelection(event.dataTransfer?.files, event.dataTransfer?.items);
+				}}
 				sx={{
 					p: { xs: 0.75, md: 0.5 },
-					border: "1px solid #34353d",
+					border: "1px solid",
+					borderColor: dragOver ? "#f47a28" : "#34353d",
 					borderRadius: 1.5,
-					bgcolor: "#202127",
+					bgcolor: dragOver ? "#2a221d" : "#202127",
 					minWidth: 0,
+					transition: "border-color 120ms ease, background-color 120ms ease",
 				}}
 			>
 				{imageUrl ? (
 					<Box
 						component="img"
 						src={imageUrl}
-						alt="Ảnh mặt trước đã chọn"
+						alt={isDemoSample ? "Ảnh mẫu cục bộ mặt trước" : "Ảnh mặt trước đã chọn"}
 						sx={{
 							width: { xs: 38, md: 32 },
 							height: { xs: 38, md: 32 },
 							flex: "0 0 auto",
 							borderRadius: 1,
-							objectFit: "cover",
+							objectFit: "contain",
 							bgcolor: "#15161a",
 						}}
 					/>
@@ -55,7 +93,7 @@ export function ImageUpload({ hasImage, imageUrl, onSelect, onRemove }: Props) {
 				)}
 				<Box sx={{ flex: 1, minWidth: 0, overflow: "hidden" }}>
 					<Typography variant="body2" fontWeight={600} noWrap sx={{ fontSize: { md: 11 } }}>
-						{hasImage ? "Ảnh thiết kế" : "Chưa có ảnh"}
+						{isDemoSample ? "Ảnh mẫu cục bộ" : hasImage ? "Ảnh thiết kế" : "Chưa có ảnh"}
 					</Typography>
 					<Typography
 						variant="caption"
@@ -63,14 +101,16 @@ export function ImageUpload({ hasImage, imageUrl, onSelect, onRemove }: Props) {
 						noWrap
 						sx={{ display: "block", fontSize: { md: 9 } }}
 					>
-						PNG, JPG, WebP · tối đa 10 MB
+						{isDemoSample
+							? "Chỉ xem trước · chưa thể xuất"
+							: "PNG, JPG, WebP · kéo thả hoặc dán"}
 					</Typography>
 				</Box>
 				<Button
 					component="label"
 					variant="outlined"
-					aria-label={hasImage ? "Thay ảnh mặt trước" : "Tải ảnh mặt trước"}
-					title={hasImage ? "Thay ảnh" : "Tải ảnh"}
+					aria-label={hasImage && !isDemoSample ? "Thay ảnh mặt trước" : "Tải ảnh mặt trước"}
+					title={hasImage && !isDemoSample ? "Thay ảnh" : "Tải ảnh"}
 					sx={{
 						minWidth: { xs: 44, md: 32 },
 						width: { xs: 44, md: 32 },
@@ -85,12 +125,12 @@ export function ImageUpload({ hasImage, imageUrl, onSelect, onRemove }: Props) {
 					↑
 					<input
 						hidden
+						multiple
 						type="file"
 						accept="image/png,image/jpeg,image/webp"
 						onChange={(event) => {
-							const file = event.target.files?.[0];
+							handleSelection(event.target.files);
 							event.target.value = "";
-							if (file) onSelect(file);
 						}}
 					/>
 				</Button>
@@ -113,6 +153,15 @@ export function ImageUpload({ hasImage, imageUrl, onSelect, onRemove }: Props) {
 					</Button>
 				)}
 			</Stack>
+			{guidanceText && (
+				<Typography
+					variant="caption"
+					role="status"
+					sx={{ color: "#b7bac6", fontSize: { xs: 11, md: 10 }, lineHeight: 1.35 }}
+				>
+					{guidanceText}
+				</Typography>
+			)}
 		</Stack>
 	);
 }

@@ -82,6 +82,46 @@ test("config validation rejects unsupported acrylic/back combinations and bad tr
 	assert.equal(validateKeychainConfig({ ...clearTwoSide, printSides: 2, backMode: "custom" }), true);
 });
 
+test("die-cut geometry produces smooth quadratic Bezier curves and resolution-independent borderMm", () => {
+	const makeCircle = (size) => {
+		const alpha = new Uint8Array(size * size);
+		const r = size * 0.36;
+		const c = (size - 1) / 2;
+		for (let y = 0; y < size; y += 1) {
+			for (let x = 0; x < size; x += 1) {
+				if (Math.hypot(x - c, y - c) <= r) alpha[y * size + x] = 1;
+			}
+		}
+		return { width: size, height: size, alpha };
+	};
+	const small = createDieCutGeometry(makeCircle(64), 5, 1.0, 20);
+	const large = createDieCutGeometry(makeCircle(256), 5, 1.0, 20);
+	assert.match(small.outerPath, / Q /, "outer contour uses smooth quadratic Bezier segments");
+	assert.match(large.outerPath, / Q /, "outer contour uses smooth quadratic Bezier segments");
+	assert.equal(small.borderMm, 2);
+	assert.equal(large.borderMm, 2);
+	assert.ok(small.artBoundsMm && large.artBoundsMm, "returns artBoundsMm for exact inset rendering");
+	assert.ok(Math.abs(small.artBoundsMm.width - large.artBoundsMm.width) < 0.8, "border width stays consistent across image resolutions");
+	assert.ok(small.imageBoundsMm && large.imageBoundsMm, "returns imageBoundsMm for uncropped transparent PNG alignment");
+	// Verify asymmetric transparent margins map the tight opaque sub-rectangle 1:1 onto artBoundsMm
+	const padded = { width: 120, height: 100, alpha: new Uint8Array(120 * 100) };
+	for (let y = 10; y < 70; y += 1) {
+		for (let x = 30; x < 90; x += 1) {
+			padded.alpha[y * 120 + x] = 1;
+		}
+	}
+	const paddedGeo = createDieCutGeometry(padded, 5, 1.0, 20);
+	assert.ok(paddedGeo.artBoundsMm && paddedGeo.imageBoundsMm);
+	const mappedLeft = paddedGeo.imageBoundsMm.x + (30 / 120) * paddedGeo.imageBoundsMm.width;
+	const mappedTop = paddedGeo.imageBoundsMm.y + (10 / 100) * paddedGeo.imageBoundsMm.height;
+	const mappedWidth = (60 / 120) * paddedGeo.imageBoundsMm.width;
+	const mappedHeight = (60 / 100) * paddedGeo.imageBoundsMm.height;
+	assert.ok(Math.abs(mappedLeft - paddedGeo.artBoundsMm.x) < 1e-6);
+	assert.ok(Math.abs(mappedTop - paddedGeo.artBoundsMm.y) < 1e-6);
+	assert.ok(Math.abs(mappedWidth - paddedGeo.artBoundsMm.width) < 1e-6);
+	assert.ok(Math.abs(mappedHeight - paddedGeo.artBoundsMm.height) < 1e-6);
+});
+
 test("worker results publish only for the latest geometry revision", () => {
 	assert.equal(isLatestGeometryRevision(8, 8), true);
 	assert.equal(isLatestGeometryRevision(7, 8), false);

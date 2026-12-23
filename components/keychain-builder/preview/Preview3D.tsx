@@ -30,14 +30,16 @@ function CameraSide({ view }: { view: "front" | "back" }) {
 	return null;
 }
 
-export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverride, geometryStatus, geometryError }: { config: KeychainConfig; view: "front" | "back"; dispatch: (action: KeychainAction) => void; onBack: () => void; onNotify?: (message: string) => void; frameOverride?: FrameSvgData; geometryStatus?: DieCutStatus; geometryError?: string }) {
+export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverride, geometryStatus, geometryError, isDemoSample = false, onPickFrontImage }: { config: KeychainConfig; view: "front" | "back"; dispatch: (action: KeychainAction) => void; onBack: () => void; onNotify?: (message: string) => void; frameOverride?: FrameSvgData; geometryStatus?: DieCutStatus; geometryError?: string; isDemoSample?: boolean; onPickFrontImage?: () => void }) {
 	const [frame, setFrame] = useState<FrameSvgData | null>(null);
 	const [textures, setTextures] = useState<[CanvasTexture, CanvasTexture] | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fullScreen, setFullScreen] = useState(false);
 	const controls = useRef<ControlsApi | null>(null);
+	const contextLostCleanupRef = useRef<(() => void) | null>(null);
 	const frameId = config.shape.type === "frame" ? config.shape.frameId : "heart";
 	const source = FRAMES.find((item) => item.id === frameId)?.src;
+	useEffect(() => () => { contextLostCleanupRef.current?.(); contextLostCleanupRef.current = null; }, []);
 	useEffect(() => { if (error) onNotify?.(error); }, [error, onNotify]);
 	useEffect(() => {
 		let active = true;
@@ -90,8 +92,20 @@ export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverr
 		<Stack direction={{ xs: "column", md: "row" }} spacing={0.5} alignItems="stretch" sx={{ minHeight: 0, flex: 1, minWidth: 0 }}>
 			<PreviewToolbar artworkLabel={artworkLabel} fullScreen={fullScreen} onArtworkRotate={updateArtworkRotation} onArtworkFlip={updateArtworkFlip} onArtworkZoomOut={zoomArtworkOut} onArtworkZoomIn={zoomArtworkIn} onArtworkReset={resetArtwork} onViewZoomOut={() => updateCamera(1.1)} onViewZoomIn={() => updateCamera(0.9)} onViewReset={resetCamera} onFullScreenToggle={() => setFullScreen((value) => !value)} />
 			<Box sx={{ flex: 1, minWidth: 0, minHeight: 0, position: "relative", overflow: "hidden", border: "1px solid #2d2e35", borderRadius: 1.5, bgcolor: "#17181e", backgroundImage: "linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px)", backgroundSize: "24px 24px" }}>
-				{error ? <Stack spacing={1} role="alert" sx={{ position: "absolute", inset: 0, display: "grid", alignContent: "center", justifyItems: "center", p: 2 }}><Typography color="error.light" textAlign="center">{error}</Typography><Button onClick={onBack} sx={{ color: "#f47a28" }}>Quay lại 2D</Button></Stack> : config.shape.type === "die-cut" && !frameOverride ? <Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"}>{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}</Typography> : !frame || !textures ? <Typography role="status" color={geometryStatus === "error" ? "warning.main" : "grey.300"} sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>{geometryError || "Đang dựng bản xem trước 3D…"}</Typography> : <SceneBoundary onError={onError}>
-					<Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 165], fov: 44 }} style={{ width: "100%", height: "100%" }} onCreated={({ gl }) => { if (!gl.getContext()) onError("WebGL không khả dụng."); }}>
+				{error ? <Stack spacing={1} role="alert" sx={{ position: "absolute", inset: 0, zIndex: 2, display: "grid", alignContent: "center", justifyItems: "center", p: 2, bgcolor: "#17181e" }}><Typography color="error.light" textAlign="center">{error}</Typography><Button onClick={onBack} sx={{ minHeight: 44, color: "#f47a28", position: "relative", zIndex: 1 }}>Quay lại 2D</Button></Stack> : config.shape.type === "die-cut" && !frameOverride ? <Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"}>{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}</Typography> : !frame || !textures ? <Typography role="status" color={geometryStatus === "error" ? "warning.main" : "grey.300"} sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>{geometryError || "Đang dựng bản xem trước 3D…"}</Typography> : <SceneBoundary onError={onError}>
+					<Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 165], fov: 44 }} style={{ width: "100%", height: "100%" }} onCreated={({ gl }) => {
+						if (!gl.getContext()) { onError("WebGL không khả dụng."); return; }
+						const canvasElement = gl.domElement;
+						contextLostCleanupRef.current?.();
+						const handleContextLost = (event: Event) => {
+							event.preventDefault();
+							onError("Kết nối đồ họa 3D bị gián đoạn. Quay lại 2D để tiếp tục.");
+						};
+						canvasElement.addEventListener("webglcontextlost", handleContextLost);
+						contextLostCleanupRef.current = () => {
+							canvasElement.removeEventListener("webglcontextlost", handleContextLost);
+						};
+					}}>
 						<CameraSide view={view} />
 						<ambientLight intensity={1.2} /><directionalLight position={[30, 40, 60]} intensity={2} />
 						<group position={[0, 0, 0]}>
@@ -101,6 +115,59 @@ export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverr
 						<OrbitControls ref={(instance) => { controls.current = instance ? instance as unknown as ControlsApi : null; }} makeDefault enableDamping={false} enablePan={false} minDistance={70} maxDistance={280} />
 					</Canvas>
 				</SceneBoundary>}
+				{isDemoSample && (
+					<Stack
+						direction="row"
+						spacing={0.75}
+						alignItems="center"
+						role="status"
+						sx={{
+							position: "absolute",
+							bottom: 8,
+							left: "50%",
+							transform: "translateX(-50%)",
+							maxWidth: "calc(100% - 16px)",
+							zIndex: 2,
+							pl: 1.25,
+							pr: onPickFrontImage ? 0.5 : 1.25,
+							py: 0.35,
+							borderRadius: 999,
+							bgcolor: "rgba(16, 17, 22, 0.88)",
+							border: "1px solid #f47a28",
+							whiteSpace: "nowrap",
+						}}
+					>
+						<Typography variant="caption" sx={{ color: "#ffbe8c", fontSize: 11, fontWeight: 600 }}>
+							<Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+								Ảnh mẫu cục bộ
+							</Box>
+							<Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+								Ảnh mẫu cục bộ · Chỉ xem trước
+							</Box>
+						</Typography>
+						{onPickFrontImage && (
+							<Button
+								size="small"
+								onClick={onPickFrontImage}
+								sx={{
+									minHeight: { xs: 44, md: 24 },
+									minWidth: { xs: 44, md: "auto" },
+									px: 1,
+									py: 0,
+									borderRadius: 999,
+									bgcolor: "#f47a28",
+									color: "#fff",
+									fontSize: 10,
+									fontWeight: 700,
+									textTransform: "none",
+									"&:hover": { bgcolor: "#ff8a36" },
+								}}
+							>
+								Đổi ảnh của bạn
+							</Button>
+						)}
+					</Stack>
+				)}
 			</Box>
 		</Stack>
 	</Stack>;

@@ -30,6 +30,7 @@ export async function renderKeychain2d(
 	canvas: HTMLCanvasElement, frame: FrameSvgData, config: KeychainConfig,
 	image?: CanvasImageSource, side: RenderSide = "front", ring?: CanvasImageSource,
 	connectors?: ConnectorAssets,
+	options?: { isTexture?: boolean },
 ) {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) throw new Error("Thiết bị không hỗ trợ Canvas 2D");
@@ -41,10 +42,11 @@ export async function renderKeychain2d(
 	const ringWidthUnits = source ? getScaledRingWidth(sourceWidth, sourceHeight, leadPerWidth) : 0;
 	const connectorLead = source ? ringWidthUnits * leadPerWidth
 		: frame.hole.cy - minY;
-	const bodyBelowHole = source ? minY + sourceHeight - frame.hole.cy : sourceHeight;
+	const bodyBelowHole = minY + sourceHeight - frame.hole.cy;
 	const sceneUnits = Math.max(1, connectorLead + bodyBelowHole);
 	const inset = Math.min(24, canvas.width * 0.06, canvas.height * 0.06);
-	const pxPerUnit = Math.max(0.01, Math.min((canvas.width - inset * 2) / sourceWidth, (canvas.height - inset * 2) / sceneUnits));
+	const effectiveInset = options?.isTexture ? 0 : inset;
+	const pxPerUnit = Math.max(0.01, Math.min((canvas.width - effectiveInset * 2) / sourceWidth, (canvas.height - effectiveInset * 2) / sceneUnits));
 	const bufferScale = canvas.width / Math.max(1, canvas.clientWidth || canvas.width);
 	canvas.dataset.frameMaxSize = String(pxPerUnit * Math.max(sourceWidth, sourceHeight) / bufferScale);
 	const sceneHeight = sceneUnits * pxPerUnit;
@@ -110,21 +112,57 @@ export async function renderKeychain2d(
 		ctx.scale(1 / printScale, 1 / printScale);
 		ctx.translate(-printCenterX, -printCenterY);
 		if (renderImage) {
-			const face = side === "back" && config.backMode === "custom" ? config.backCustom : config.front;
+			const isCustomBack = side === "back" && config.backMode === "custom";
+			const face = isCustomBack ? config.backCustom : config.front;
 			const transform = face?.transform || config.front.transform;
 			const art = renderImage as CanvasImageSource & { width: number; height: number };
+			const artBounds = config.shape.type === "die-cut" ? frame.artBoundsMm : undefined;
+			const imageBounds =
+				config.shape.type === "die-cut" && !isCustomBack ? frame.imageBoundsMm : undefined;
 			const dieCutBodyTop = minY + frame.hole.cy;
 			const dieCutBodyHeight = Math.max(1, minY + sourceHeight - dieCutBodyTop);
-			const centerX = minX + sourceWidth / 2 + transform.xMm / mmPerUnit;
-			const centerY = (config.shape.type === "die-cut" ? dieCutBodyTop + dieCutBodyHeight / 2 : minY + sourceHeight / 2) + transform.yMm / mmPerUnit;
+			const baseCenterX = artBounds ? artBounds.x + artBounds.width / 2 : minX + sourceWidth / 2;
+			const baseCenterY = artBounds
+				? artBounds.y + artBounds.height / 2
+				: config.shape.type === "die-cut"
+					? dieCutBodyTop + dieCutBodyHeight / 2
+					: minY + sourceHeight / 2;
+			const centerX = baseCenterX + transform.xMm / mmPerUnit;
+			const centerY = baseCenterY + transform.yMm / mmPerUnit;
 			ctx.translate(centerX, centerY);
 			ctx.rotate((transform.rotation * Math.PI) / 180);
 			ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
-			const fit = config.shape.type === "die-cut"
-				? Math.max(sourceWidth / art.width, dieCutBodyHeight / art.height)
-				: Math.max(sourceWidth * 0.72 / art.width, sourceHeight * 0.72 / art.height);
-			ctx.drawImage(art, -art.width * fit / 2, -art.height * fit / 2, art.width * fit, art.height * fit);
+			if (imageBounds) {
+				ctx.drawImage(
+					art,
+					imageBounds.x - baseCenterX,
+					imageBounds.y - baseCenterY,
+					imageBounds.width,
+					imageBounds.height
+				);
+			} else {
+				const fit = isCustomBack && config.shape.type === "die-cut"
+					? Math.max(
+							(artBounds ? artBounds.width : sourceWidth) / art.width,
+							(artBounds ? artBounds.height : dieCutBodyHeight) / art.height
+						)
+					: artBounds
+						? Math.min(artBounds.width / art.width, artBounds.height / art.height)
+						: config.shape.type === "die-cut"
+							? Math.max(sourceWidth / art.width, dieCutBodyHeight / art.height)
+							: Math.max(sourceWidth * 0.72 / art.width, sourceHeight * 0.72 / art.height);
+				ctx.drawImage(art, -art.width * fit / 2, -art.height * fit / 2, art.width * fit, art.height * fit);
+			}
 		}
+		ctx.restore();
+	}
+	if (config.shape.type === "die-cut" && config.acrylicId === "clear" && !options?.isTexture) {
+		ctx.save();
+		ctx.strokeStyle = "rgba(225, 242, 255, 0.36)";
+		ctx.lineWidth = Math.max(0.25, 1.2 / pxPerUnit);
+		ctx.lineJoin = "round";
+		ctx.lineCap = "round";
+		ctx.stroke(print);
 		ctx.restore();
 	}
 	ctx.globalCompositeOperation = "destination-out";
