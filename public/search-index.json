@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "a09dccbe1038149f4ae88baa3481b884ed56b42496331bffa0555efa120ed451",
-  "generatedAt": "2026-12-23T08:02:48.646Z",
-  "sourceCommit": "20f88e446cadbe2a848f20c7620824e3131800c0",
-  "documentCount": 694,
-  "documentsHash": "a09dccbe1038149f4ae88baa3481b884ed56b42496331bffa0555efa120ed451",
+  "version": "91a7202fe599a91fff71eec6f18663163e2064ca2a6a73e42bfa80def04053d4",
+  "generatedAt": "2026-12-23T12:03:24.564Z",
+  "sourceCommit": "42b00daff629d811ab4cd1de65b3892f1110c9de",
+  "documentCount": 695,
+  "documentsHash": "91a7202fe599a91fff71eec6f18663163e2064ca2a6a73e42bfa80def04053d4",
   "fieldAllowList": [
     "id",
     "kind",
@@ -798,6 +798,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "ee16ffc7ad99b8509fcfd2fbda65040b55207800ab48b3d185404c8a3a5002f9",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:dan-skin-macbook-co-lap-op-cung-duoc-khong",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Dán Skin MacBook Có Lắp Ốp Cứng Được Không? Cách Kiểm Tra Trước Khi Chọn",
+      "url": "/blog/dan-skin-macbook-co-lap-op-cung-duoc-khong",
+      "summary": "\nNếu đã có ốp cứng trong suốt và muốn thêm họa tiết skin cho MacBook, hãy kiểm tra khả năng lắp đồng thời trước khi đặt. Cùng đúng đời máy chưa chắc hai phụ kiện đã vừa nhau khi dùng chung.\n\n",
+      "keywords": "dan skin macbook co lap op cung duoc khong? cach kiem tra truoc khi chon blog dan-skin-macbook-co-lap-op-cung-duoc-khong neu da co op cung trong suot va muon them hoa tiet skin cho macbook, hay kiem tra kha nang lap dong thoi truoc khi dat. cung dung doi may chua chac hai phu kien da vua nhau khi dung chung. neu da co op cung trong suot va muon them hoa tiet skin cho macbook, hay kiem tra kha nang lap dong thoi truoc khi dat. cung dung doi may chua chac hai phu kien da vua nhau khi dung chung. dung model may chua du de ket luan vua op skin la mieng dan len be mat may; op cung thuong om quanh cac canh bang ngam. khi them mot lop skin, vung tiep xuc giua op va vo may co the thay doi. do vua con phu thuoc vao kieu ngam, vung skin che phu va chat lieu cua ca hai san pham. vi du, incase liet ke model tuong thich va cach lap tung goc cho mot dong op cu the. trong khi do, kaseme gioi thieu mot bo op dung cung skin cua chinh hang . do la thong tin cho tung san pham, khong phai xac nhan moi op deu vua voi moi skin. xem ba vung tiep xuc truoc khi dat skin mat nap: quan sat ngam om canh va goc nap. neu ngam cham vung du dinh dan, danh dau vi tri de trao doi ve pham vi skin. mat day: kiem tra kieu ngam cua nua op duoi, cac lo khoet va chan de. khong tu che khe thong gio, vi tri cong hay phan ban le. khoang dong mo may: doi chieu huong dan cua nha san xuat op. khong them lop vat lieu nam giua man hinh va ban phim chi de phoi cung op ngoai. apple luu y khoang ho giua man hinh va phan than may rat nho va khuyen thao cac loai nap che camera, ke tay hoac ban phim truoc khi dong man hinh. luu y nay khong chung minh mot mieng skin ben ngoai tuong thich voi op; can xem rieng tung phu kien. khi nao nen dung thay vi co lap? neu da xac nhan voi nha cung cap rang bo phu kien co the dung chung, hay lam theo huong dan lap cua dung loai op. quan sat canh co ngam ma khong dung them luc de ep khit. dung neu ngam khong vao dung vi tri, op bi venh, day mep skin len hoac can tro dong mo may. khong cat skin tren may, mai ngam hay chem vat lieu de bu khoang ho. neu chua co mau that de doi chieu, nen chot mot phuong an su dung truoc: chi dan skin ngoai, hoac dung op phu hop voi model may. skin khong thay the lop chong soc khi may bi roi. neu chi muon lam moi hoa tiet, co the can nhac mang may trong tui phu hop thay vi them op khong ro kha nang tuong thich. gui thong tin nao khi chon mau? vi du, ban dung macbook air 13 inch va co op trong hai manh: gui ten model chinh xac, ten hoac ma op, anh ngam quanh canh nap va day, cung cac mat du dinh dan. ban khong can cung cap so se-ri. neu chua biet cach can mieng dan, xem huong dan tu dan skin macbook de kiem quy cach truoc khi boc de. chon hoa tiet trong danh muc skin macbook cua inut skin va trao doi ve op dang dung truoc khi chot quy cach. khong mac dinh mot mau skin da duoc thu voi moi loai op. https://inutdesign.com/skin/skin-laptop thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "5a534f43cb03fb10a260aea47b261eb316fe98fc04175578b19dc9219ed26f45",
       "sourcePrecedence": 20
     },
     {
