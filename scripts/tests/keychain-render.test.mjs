@@ -10,6 +10,7 @@ import { extractImageAlpha } from "../../components/keychain-builder/geometry/im
 import { getImageCropPercent } from "../../components/keychain-builder/controls/BackImageEditor.tsx";
 import { mapCenteredGeometryToFrameUv } from "../../components/keychain-builder/geometry/frameUv.ts";
 import { splitExtrudeMaterialGroups } from "../../components/keychain-builder/geometry/extrudeMaterialGroups.ts";
+import { KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED, resolveKeychainAcrylicMaterials } from "../../components/keychain-builder/preview/KeychainMesh.tsx";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -125,7 +126,7 @@ test("3D keeps both physical face textures attached and uses the 2D face only fo
 	assert.doesNotMatch(source, /view === "(?:front|back)"/);
 	assert.match(source, /attach="material-2" color=\{acrylicColor\}/);
 	const preview = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
-	assert.match(preview, /<CameraSide view=\{view\} \/>/);
+	assert.match(preview, /<CameraSide view=\{view\} distance=\{cameraDistance\} \/>/);
 	assert.doesNotMatch(preview, /Mặt trước|Mặt sau|type: "set-view"/);
 	assert.match(preview, /get3dBackRenderSource\(config, frontUrl, customBackUrl\)/);
 });
@@ -316,4 +317,104 @@ test("die-cut 2D render preserves 1:1 uncropped front imageBoundsMm and covers c
 	assert.equal(drawCalls.length, 1);
 	assert.equal(drawCalls[0].dw, 60);
 	assert.equal(drawCalls[0].dh, 30);
+});
+
+test("KeychainMesh enhanced mode keeps caps color-stable, upgrades acrylic edges to PBR, guards cap overlay, and disposes geometry", async () => {
+	assert.equal(KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED, true);
+
+	// Legacy mode preserves unlit behavior with zero PBR tuning and no specular overlay
+	const legacyClear = resolveKeychainAcrylicMaterials("clear", false);
+	assert.equal(legacyClear.acrylicColor, "#e1f4ff");
+	assert.equal(legacyClear.capOpacity, 0.85);
+	assert.equal(legacyClear.side.transparent, true);
+	assert.ok(Math.abs(legacyClear.side.opacity - 0.85 * 0.28) < 1e-9);
+	assert.equal(legacyClear.side.roughness, undefined);
+	assert.equal(legacyClear.side.clearcoat, undefined);
+	assert.equal(legacyClear.side.ior, undefined);
+	assert.equal(legacyClear.capOverlay, null);
+
+	const legacyOpaque = resolveKeychainAcrylicMaterials("red", false);
+	assert.equal(legacyOpaque.acrylicColor, "red");
+	assert.equal(legacyOpaque.capOpacity, 1);
+	assert.equal(legacyOpaque.side.transparent, false);
+	assert.equal(legacyOpaque.side.opacity, 1);
+	assert.equal(legacyOpaque.capOverlay, null);
+
+	// Enhanced mode tunes PBR PMMA acrylic edges and guarded specular cap overlay
+	const enhancedClear = resolveKeychainAcrylicMaterials("clear", true);
+	assert.equal(enhancedClear.clearAcrylic, true);
+	assert.equal(enhancedClear.acrylicColor, "#e1f4ff");
+	assert.equal(enhancedClear.side.transparent, true);
+	assert.ok(enhancedClear.side.opacity >= 0.42 && enhancedClear.side.opacity <= 0.5);
+	assert.equal(enhancedClear.side.depthWrite, true);
+	assert.equal(enhancedClear.side.roughness, 0.12);
+	assert.equal(enhancedClear.side.metalness, 0);
+	assert.equal(enhancedClear.side.clearcoat, 1);
+	assert.equal(enhancedClear.side.clearcoatRoughness, 0.08);
+	assert.equal(enhancedClear.side.ior, 1.49);
+	assert.ok(enhancedClear.capOverlay);
+	assert.equal(enhancedClear.capOverlay.color, "#ffffff");
+	assert.equal(enhancedClear.capOverlay.transparent, true);
+	assert.ok(enhancedClear.capOverlay.opacity >= 0.08 && enhancedClear.capOverlay.opacity <= 0.14);
+	assert.equal(enhancedClear.capOverlay.roughness, 0.06);
+	assert.equal(enhancedClear.capOverlay.clearcoat, 1);
+	assert.equal(enhancedClear.capOverlay.depthWrite, false);
+	assert.equal(enhancedClear.capOverlay.polygonOffset, true);
+	assert.equal(enhancedClear.capOverlay.polygonOffsetFactor, -1);
+	assert.equal(enhancedClear.capOverlay.polygonOffsetUnits, -1);
+
+	for (const opaqueId of ["red", "white", "black"]) {
+		const enhancedOpaque = resolveKeychainAcrylicMaterials(opaqueId, true);
+		assert.equal(enhancedOpaque.clearAcrylic, false);
+		assert.equal(enhancedOpaque.acrylicColor, opaqueId);
+		assert.equal(enhancedOpaque.side.transparent, false);
+		assert.equal(enhancedOpaque.side.opacity, 1);
+		assert.equal(enhancedOpaque.side.ior, 1.49);
+		assert.equal(enhancedOpaque.side.clearcoat, 1);
+		assert.ok(enhancedOpaque.capOverlay);
+		assert.ok(enhancedOpaque.capOverlay.opacity >= 0.08 && enhancedOpaque.capOverlay.opacity <= 0.14);
+		assert.equal(enhancedOpaque.capOverlay.depthWrite, false);
+		assert.equal(enhancedOpaque.capOverlay.polygonOffset, true);
+	}
+
+	// Disabling overlay cleanly removes cap overlay while keeping PBR side edges active
+	const withoutOverlay = resolveKeychainAcrylicMaterials("clear", true, false);
+	assert.equal(withoutOverlay.capOverlay, null);
+	assert.equal(withoutOverlay.side.clearcoat, 1);
+	assert.equal(withoutOverlay.side.ior, 1.49);
+
+	// Component wiring checks: default legacy mode, toneMapped={!enhanced} on caps,
+	// PBR/legacy branch on material-2, hidden side group on overlay, and geometry disposal
+	const meshSource = await readFile(path.join(root, "components/keychain-builder/preview/KeychainMesh.tsx"), "utf8");
+	assert.match(meshSource, /enhanced = false/);
+	assert.match(meshSource, /enableCapSpecularOverlay = KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED/);
+	assert.match(meshSource, /attach="material-0" map=\{backTexture\}[\s\S]*?toneMapped=\{!enhanced\}/);
+	assert.match(meshSource, /attach="material-1" map=\{frontTexture\}[\s\S]*?toneMapped=\{!enhanced\}/);
+	assert.match(meshSource, /enhanced \? \([\s\S]*?<meshPhysicalMaterial attach="material-2"/);
+	assert.match(meshSource, /: \([\s\S]*?<meshBasicMaterial attach="material-2"/);
+	assert.match(meshSource, /\{capOverlay && \([\s\S]*?<mesh geometry=\{geometry\}[\s\S]*?renderOrder=\{1\}/);
+	assert.match(meshSource, /<meshBasicMaterial attach="material-2" visible=\{false\} \/>/);
+	assert.match(meshSource, /useEffect\(\(\) => \(\) => \{\s*geometry\.dispose\(\);\s*\}, \[geometry\]\)/);
+});
+
+test("Preview3D wires enhanced PBR environment, ACES tone mapping, 3D hardware, and legacy rollback cleanly", async () => {
+	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+	assert.match(preview3d, /import \{ Preview3DEnvironment, type Preview3DEnvironmentStatus \} from "\.\/Preview3DEnvironment"/);
+	assert.match(preview3d, /import \{ HardwareModel3D \} from "\.\/HardwareModel3D"/);
+	assert.match(preview3d, /import \{ getDefaultCameraDistance, isEnhanced3dPreviewEnabled \} from "\.\/hardware3d"/);
+	assert.match(preview3d, /isEnhanced3dPreviewEnabled\(\{ NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED: process\.env\.NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED \}\)/);
+	assert.match(preview3d, /function WebglContextGuard/);
+	assert.match(preview3d, /dieCutPending/);
+	assert.match(preview3d, /thicknessMm=\{config\.material\.thicknessMm\}/);
+	assert.match(preview3d, /toneMapping:\s*ACESFilmicToneMapping,\s*toneMappingExposure:\s*1\.0/);
+	assert.match(preview3d, /const envReady = enhanced3d && envStatus === "ready";/);
+	assert.match(preview3d, /\{enhanced3d && <Preview3DEnvironment onStatusChange=\{handleEnvStatusChange\} \/>\}/);
+	assert.match(preview3d, /<KeychainMesh[^>]*enhanced=\{enhanced3d\}/);
+	assert.match(preview3d, /enhanced3d \? \(\s*<HardwareModel3D[^>]*envReady=\{envReady\}[^>]*\/>\s*\) : \(\s*<RingPlane[^>]*\/>\s*\)/);
+	assert.match(preview3d, /<Canvas frameloop="demand" dpr=\{\[1, 1\.5\]\}[^>]*gl=\{canvasGl\}/);
+	assert.match(preview3d, /<SceneBoundary onError=\{onError\}>/);
+	assert.match(preview3d, /<CameraSide view=\{view\} distance=\{cameraDistance\} \/>/);
+	assert.match(preview3d, /<PreviewToolbar/);
+	assert.match(preview3d, /Ảnh mẫu cục bộ/);
+	assert.doesNotMatch(preview3d, /trackKeychainAction|legacy3d/);
 });

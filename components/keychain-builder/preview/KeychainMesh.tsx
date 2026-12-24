@@ -1,6 +1,6 @@
 /* eslint-disable react/no-unknown-property */
-import { useMemo } from "react";
-import { ExtrudeGeometry, Float32BufferAttribute, Path, Shape, type CanvasTexture } from "three";
+import { useEffect, useMemo } from "react";
+import { DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, type CanvasTexture } from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader";
 import { splitExtrudeMaterialGroups } from "../geometry/extrudeMaterialGroups";
 import { mapCenteredGeometryToFrameUv } from "../geometry/frameUv";
@@ -8,14 +8,123 @@ import { is3dBackOpaque } from "../render/renderModel";
 import type { FrameSvgData } from "../geometry/frameSvg";
 import type { KeychainConfig } from "../types";
 
-type Props = { frame: FrameSvgData; config: KeychainConfig; frontTexture: CanvasTexture; backTexture: CanvasTexture };
+/**
+ * Toggle guard for the subtle specular clearcoat cap overlay in enhanced 3D mode.
+ * Set to `false` if oblique QA on clear/opaque or die-cut fixtures reveals z-fighting.
+ */
+export const KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED = true;
 
-export function KeychainMesh({ frame, config, frontTexture, backTexture }: Props) {
-	const clearAcrylic = config.acrylicId === "clear";
+export type KeychainAcrylicMaterialConfig = {
+	readonly clearAcrylic: boolean;
+	readonly acrylicColor: string;
+	readonly capOpacity: number;
+	readonly side: {
+		readonly color: string;
+		readonly transparent: boolean;
+		readonly opacity: number;
+		readonly depthWrite: true;
+		readonly roughness?: number;
+		readonly metalness?: number;
+		readonly clearcoat?: number;
+		readonly clearcoatRoughness?: number;
+		readonly ior?: number;
+		readonly envMapIntensity?: number;
+	};
+	readonly capOverlay: {
+		readonly color: string;
+		readonly transparent: true;
+		readonly opacity: number;
+		readonly roughness: number;
+		readonly metalness: number;
+		readonly clearcoat: number;
+		readonly clearcoatRoughness: number;
+		readonly ior: number;
+		readonly envMapIntensity: number;
+		readonly depthWrite: false;
+		readonly polygonOffset: true;
+		readonly polygonOffsetFactor: number;
+		readonly polygonOffsetUnits: number;
+	} | null;
+};
+
+export function resolveKeychainAcrylicMaterials(
+	acrylicId: KeychainConfig["acrylicId"],
+	enhanced: boolean,
+	enableCapSpecularOverlay: boolean = KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED,
+): KeychainAcrylicMaterialConfig {
+	const clearAcrylic = acrylicId === "clear";
+	const acrylicColor = clearAcrylic ? "#e1f4ff" : acrylicId;
+	const capOpacity = clearAcrylic ? 0.85 : 1;
+	if (!enhanced) {
+		return {
+			clearAcrylic,
+			acrylicColor,
+			capOpacity,
+			side: {
+				color: acrylicColor,
+				transparent: clearAcrylic,
+				opacity: clearAcrylic ? capOpacity * 0.28 : 1,
+				depthWrite: true,
+			},
+			capOverlay: null,
+		};
+	}
+	return {
+		clearAcrylic,
+		acrylicColor,
+		capOpacity,
+		side: {
+			color: acrylicColor,
+			transparent: clearAcrylic,
+			opacity: clearAcrylic ? 0.46 : 1,
+			depthWrite: true,
+			roughness: 0.12,
+			metalness: 0.0,
+			clearcoat: 1.0,
+			clearcoatRoughness: 0.08,
+			ior: 1.49,
+			envMapIntensity: clearAcrylic ? 1.35 : 1.0,
+		},
+		capOverlay: enableCapSpecularOverlay
+			? {
+					color: "#ffffff",
+					transparent: true,
+					opacity: clearAcrylic ? 0.1 : 0.08,
+					roughness: 0.06,
+					metalness: 0.0,
+					clearcoat: 1.0,
+					clearcoatRoughness: 0.06,
+					ior: 1.49,
+					envMapIntensity: 1.2,
+					depthWrite: false,
+					polygonOffset: true,
+					polygonOffsetFactor: -1,
+					polygonOffsetUnits: -1,
+				}
+			: null,
+	};
+}
+
+type Props = {
+	frame: FrameSvgData;
+	config: KeychainConfig;
+	frontTexture: CanvasTexture;
+	backTexture: CanvasTexture;
+	enhanced?: boolean;
+	enableCapSpecularOverlay?: boolean;
+};
+
+export function KeychainMesh({
+	frame,
+	config,
+	frontTexture,
+	backTexture,
+	enhanced = false,
+	enableCapSpecularOverlay = KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED,
+}: Props) {
+	const materials = resolveKeychainAcrylicMaterials(config.acrylicId, enhanced, enableCapSpecularOverlay);
+	const { clearAcrylic, acrylicColor, capOpacity: opacity, side, capOverlay } = materials;
 	const opaqueBack = is3dBackOpaque(config);
-	const acrylicColor = clearAcrylic ? "#e1f4ff" : config.acrylicId;
-	const opacity = clearAcrylic ? 0.85 : 1;
-	const sideOpacity = clearAcrylic ? opacity * 0.28 : 1;
 	const geometry = useMemo(() => {
 		const cutPath = new SVGLoader()
 			.parse(frame.source)
@@ -50,9 +159,25 @@ export function KeychainMesh({ frame, config, frontTexture, backTexture }: Props
 		geometry.computeVertexNormals();
 		return geometry;
 	}, [frame, config.sizeCm, config.material.thicknessMm]);
-	return <mesh geometry={geometry} rotation={[0, 0, 0]}>
-		<meshBasicMaterial attach="material-0" map={backTexture} color="white" transparent={!opaqueBack} opacity={opaqueBack ? 1 : opacity} depthWrite side={2} />
-		<meshBasicMaterial attach="material-1" map={frontTexture} color="white" transparent={clearAcrylic} opacity={opacity} depthWrite side={2} />
-		<meshBasicMaterial attach="material-2" color={acrylicColor} transparent={clearAcrylic} opacity={sideOpacity} depthWrite side={2} />
-	</mesh>;
+	useEffect(() => () => {
+		geometry.dispose();
+	}, [geometry]);
+	return <group>
+		<mesh geometry={geometry} rotation={[0, 0, 0]}>
+			<meshBasicMaterial attach="material-0" map={backTexture} color="white" transparent={!opaqueBack} opacity={opaqueBack ? 1 : opacity} depthWrite side={DoubleSide} toneMapped={!enhanced} />
+			<meshBasicMaterial attach="material-1" map={frontTexture} color="white" transparent={clearAcrylic} opacity={opacity} depthWrite side={DoubleSide} toneMapped={!enhanced} />
+			{enhanced ? (
+				<meshPhysicalMaterial attach="material-2" color={acrylicColor} transparent={side.transparent} opacity={side.opacity} depthWrite={side.depthWrite} side={DoubleSide} roughness={side.roughness} metalness={side.metalness} clearcoat={side.clearcoat} clearcoatRoughness={side.clearcoatRoughness} ior={side.ior} envMapIntensity={side.envMapIntensity} />
+			) : (
+				<meshBasicMaterial attach="material-2" color={acrylicColor} transparent={side.transparent} opacity={side.opacity} depthWrite={side.depthWrite} side={DoubleSide} />
+			)}
+		</mesh>
+		{capOverlay && (
+			<mesh geometry={geometry} rotation={[0, 0, 0]} renderOrder={1}>
+				<meshPhysicalMaterial attach="material-0" {...capOverlay} side={DoubleSide} />
+				<meshPhysicalMaterial attach="material-1" {...capOverlay} side={DoubleSide} />
+				<meshBasicMaterial attach="material-2" visible={false} />
+			</mesh>
+		)}
+	</group>;
 }

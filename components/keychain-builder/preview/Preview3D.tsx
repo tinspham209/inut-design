@@ -1,9 +1,9 @@
 /* eslint-disable react/no-unknown-property */
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { Vector3, type CanvasTexture, type PerspectiveCamera } from "three";
+import { ACESFilmicToneMapping, Vector3, type CanvasTexture, type PerspectiveCamera } from "three";
 import { FRAMES } from "@/data/keychain/catalog";
 import type { KeychainAction, KeychainConfig } from "../types";
 import { loadFrameSvg, type FrameSvgData } from "../geometry/frameSvg";
@@ -15,6 +15,9 @@ import type { DieCutStatus } from "../hooks/useDieCutGeometry";
 import { KeychainMesh } from "./KeychainMesh";
 import { RingPlane } from "./RingPlane";
 import { PreviewToolbar } from "./PreviewToolbar";
+import { Preview3DEnvironment, type Preview3DEnvironmentStatus } from "./Preview3DEnvironment";
+import { HardwareModel3D } from "./HardwareModel3D";
+import { getDefaultCameraDistance, isEnhanced3dPreviewEnabled } from "./hardware3d";
 
 class SceneBoundary extends Component<{ onError: (error: string) => void; children: ReactNode }, { failed: boolean }> {
 	state = { failed: false };
@@ -24,9 +27,29 @@ class SceneBoundary extends Component<{ onError: (error: string) => void; childr
 }
 
 type ControlsApi = { reset: () => void; update: () => void; object: PerspectiveCamera; target: Vector3 };
-function CameraSide({ view }: { view: "front" | "back" }) {
+function CameraSide({ view, distance = 165 }: { view: "front" | "back"; distance?: number }) {
 	const { camera, invalidate } = useThree();
-	useEffect(() => { camera.position.set(0, 0, view === "front" ? 165 : -165); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); invalidate(); }, [camera, invalidate, view]);
+	useEffect(() => { camera.position.set(0, 0, view === "front" ? distance : -distance); camera.up.set(0, 1, 0); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); invalidate(); }, [camera, distance, invalidate, view]);
+	return null;
+}
+function WebglContextGuard({ onContextLost }: { onContextLost: (message: string) => void }) {
+	const { gl } = useThree();
+	const callbackRef = useRef(onContextLost);
+	useEffect(() => { callbackRef.current = onContextLost; }, [onContextLost]);
+	useEffect(() => {
+		const canvasElement = gl.domElement;
+		let active = true;
+		const handleContextLost = (event: Event) => {
+			event.preventDefault();
+			if (!active) return;
+			callbackRef.current("Kết nối đồ họa 3D bị gián đoạn. Quay lại 2D để tiếp tục.");
+		};
+		canvasElement.addEventListener("webglcontextlost", handleContextLost);
+		return () => {
+			active = false;
+			canvasElement.removeEventListener("webglcontextlost", handleContextLost);
+		};
+	}, [gl]);
 	return null;
 }
 
@@ -35,15 +58,35 @@ export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverr
 	const [textures, setTextures] = useState<[CanvasTexture, CanvasTexture] | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [fullScreen, setFullScreen] = useState(false);
+	const [envStatus, setEnvStatus] = useState<Preview3DEnvironmentStatus>("loading");
+	const enhanced3d = useMemo(
+		() => isEnhanced3dPreviewEnabled({ NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED: process.env.NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED }),
+		[],
+	);
+	const envReady = enhanced3d && envStatus === "ready";
+	const handleEnvStatusChange = useCallback((status: Preview3DEnvironmentStatus) => {
+		setEnvStatus(status);
+	}, []);
+	const canvasGl = useMemo(
+		() => (enhanced3d ? { toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.0 } : undefined),
+		[enhanced3d],
+	);
 	const controls = useRef<ControlsApi | null>(null);
-	const contextLostCleanupRef = useRef<(() => void) | null>(null);
 	const frameId = config.shape.type === "frame" ? config.shape.frameId : "heart";
 	const source = FRAMES.find((item) => item.id === frameId)?.src;
-	useEffect(() => () => { contextLostCleanupRef.current?.(); contextLostCleanupRef.current = null; }, []);
+	const cameraDistance = useMemo(
+		() => (frame && enhanced3d ? getDefaultCameraDistance(frame, config.sizeCm, config.material.thicknessMm) : 165),
+		[config.material.thicknessMm, config.sizeCm, enhanced3d, frame],
+	);
+	const maxCameraDistance = Math.max(280, Math.ceil(cameraDistance * 1.7));
+	const dieCutPending = config.shape.type === "die-cut" && !frameOverride;
 	useEffect(() => { if (error) onNotify?.(error); }, [error, onNotify]);
 	useEffect(() => {
 		let active = true;
-		if (config.shape.type === "die-cut") { setFrame(frameOverride || null); return; }
+		if (config.shape.type === "die-cut") {
+			if (frameOverride) { setFrame(frameOverride); setError(null); }
+			return;
+		}
 		if (!source) { setError("Không tìm thấy khung 3D."); return; }
 		void loadFrameSvg(source).then((value) => { if (active) { setFrame(value); setError(null); } }).catch((reason) => { if (active) setError(reason instanceof Error ? reason.message : "Không tải được hình học"); });
 		return () => { active = false; };
@@ -66,13 +109,13 @@ export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverr
 		return () => { active = false; created.forEach((texture) => texture.dispose()); };
 	}, [frame, config]);
 	const updateCamera = (factor: number) => { const api = controls.current; if (!api) return; api.object.position.multiplyScalar(factor); api.update(); };
-	const resetCamera = () => { const api = controls.current; if (!api) return; api.reset(); api.update(); };
+	const resetCamera = () => { const api = controls.current; if (!api) return; api.reset(); api.object.position.set(0, 0, view === "front" ? cameraDistance : -cameraDistance); api.object.up.set(0, 1, 0); api.target.set(0, 0, 0); api.update(); };
 	const updateArtwork = (transformUpdate: (transform: KeychainConfig["front"]["transform"]) => KeychainConfig["front"]["transform"]) => {
 		const face = get3dEditableFace(view, config.backMode);
 		const value = face === "backCustom" ? config.backCustom : config.front;
 		if (value) dispatch({ type: "set-face", face, value: { ...value, transform: transformUpdate(value.transform) } });
 	};
-	const onError = (message: string) => setError(message || "Thiết bị không hỗ trợ WebGL");
+	const onError = useCallback((message: string) => setError(message || "Thiết bị không hỗ trợ WebGL"), []);
 	const artworkLabel = get3dEditableFace(view, config.backMode) === "backCustom" ? "ảnh mặt sau" : "ảnh in";
 	const updateArtworkRotation = () => updateArtwork((transform) => ({ ...transform, rotation: (transform.rotation + 90) % 360 }));
 	const updateArtworkFlip = () => updateArtwork((transform) => ({ ...transform, flipX: !transform.flipX }));
@@ -92,28 +135,33 @@ export function Preview3D({ config, view, dispatch, onBack, onNotify, frameOverr
 		<Stack direction={{ xs: "column", md: "row" }} spacing={0.5} alignItems="stretch" sx={{ minHeight: 0, flex: 1, minWidth: 0 }}>
 			<PreviewToolbar artworkLabel={artworkLabel} fullScreen={fullScreen} onArtworkRotate={updateArtworkRotation} onArtworkFlip={updateArtworkFlip} onArtworkZoomOut={zoomArtworkOut} onArtworkZoomIn={zoomArtworkIn} onArtworkReset={resetArtwork} onViewZoomOut={() => updateCamera(1.1)} onViewZoomIn={() => updateCamera(0.9)} onViewReset={resetCamera} onFullScreenToggle={() => setFullScreen((value) => !value)} />
 			<Box sx={{ flex: 1, minWidth: 0, minHeight: 0, position: "relative", overflow: "hidden", border: "1px solid #2d2e35", borderRadius: 1.5, bgcolor: "#17181e", backgroundImage: "linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px)", backgroundSize: "24px 24px" }}>
-				{error ? <Stack spacing={1} role="alert" sx={{ position: "absolute", inset: 0, zIndex: 2, display: "grid", alignContent: "center", justifyItems: "center", p: 2, bgcolor: "#17181e" }}><Typography color="error.light" textAlign="center">{error}</Typography><Button onClick={onBack} sx={{ minHeight: 44, color: "#f47a28", position: "relative", zIndex: 1 }}>Quay lại 2D</Button></Stack> : config.shape.type === "die-cut" && !frameOverride ? <Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"}>{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}</Typography> : !frame || !textures ? <Typography role="status" color={geometryStatus === "error" ? "warning.main" : "grey.300"} sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>{geometryError || "Đang dựng bản xem trước 3D…"}</Typography> : <SceneBoundary onError={onError}>
-					<Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 165], fov: 44 }} style={{ width: "100%", height: "100%" }} onCreated={({ gl }) => {
-						if (!gl.getContext()) { onError("WebGL không khả dụng."); return; }
-						const canvasElement = gl.domElement;
-						contextLostCleanupRef.current?.();
-						const handleContextLost = (event: Event) => {
-							event.preventDefault();
-							onError("Kết nối đồ họa 3D bị gián đoạn. Quay lại 2D để tiếp tục.");
-						};
-						canvasElement.addEventListener("webglcontextlost", handleContextLost);
-						contextLostCleanupRef.current = () => {
-							canvasElement.removeEventListener("webglcontextlost", handleContextLost);
-						};
+				{error ? <Stack spacing={1} role="alert" sx={{ position: "absolute", inset: 0, zIndex: 2, display: "grid", alignContent: "center", justifyItems: "center", p: 2, bgcolor: "#17181e" }}><Typography color="error.light" textAlign="center">{error}</Typography><Button onClick={onBack} sx={{ minHeight: 44, color: "#f47a28", position: "relative", zIndex: 1 }}>Quay lại 2D</Button></Stack> : (!frame || !textures) && dieCutPending ? <Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"} sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", p: 2, textAlign: "center" }}>{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}</Typography> : !frame || !textures ? <Typography role="status" color={geometryStatus === "error" ? "warning.main" : "grey.300"} sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>{geometryError || "Đang dựng bản xem trước 3D…"}</Typography> : <SceneBoundary onError={onError}>
+					<Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, cameraDistance], fov: 44 }} gl={canvasGl} style={{ width: "100%", height: "100%" }} onCreated={({ gl }) => {
+						if (!gl.getContext()) { onError("WebGL không khả dụng."); }
 					}}>
-						<CameraSide view={view} />
-						<ambientLight intensity={1.2} /><directionalLight position={[30, 40, 60]} intensity={2} />
-						<group position={[0, 0, 0]}>
-							<KeychainMesh frame={frame} config={config} frontTexture={textures[0]} backTexture={textures[1]} />
-							<RingPlane ringId={config.ringId} sizeCm={config.sizeCm} frame={frame} />
-						</group>
-						<OrbitControls ref={(instance) => { controls.current = instance ? instance as unknown as ControlsApi : null; }} makeDefault enableDamping={false} enablePan={false} minDistance={70} maxDistance={280} />
+						<WebglContextGuard onContextLost={onError} />
+						<CameraSide view={view} distance={cameraDistance} />
+						{enhanced3d && <Preview3DEnvironment onStatusChange={handleEnvStatusChange} />}
+						<ambientLight intensity={enhanced3d && !envReady ? 1.5 : 1.2} />
+						<directionalLight position={[30, 40, 60]} intensity={enhanced3d && !envReady ? 2.4 : 2} />
+						{enhanced3d && !envReady && <directionalLight position={[-30, -20, -50]} intensity={1.1} />}
+						{!dieCutPending && (
+							<group position={[0, 0, 0]}>
+								<KeychainMesh frame={frame} config={config} frontTexture={textures[0]} backTexture={textures[1]} enhanced={enhanced3d} />
+								{enhanced3d ? (
+									<HardwareModel3D ringId={config.ringId} sizeCm={config.sizeCm} frame={frame} thicknessMm={config.material.thicknessMm} envReady={envReady} />
+								) : (
+									<RingPlane ringId={config.ringId} sizeCm={config.sizeCm} frame={frame} />
+								)}
+							</group>
+						)}
+						<OrbitControls ref={(instance) => { controls.current = instance ? instance as unknown as ControlsApi : null; }} makeDefault enableDamping={false} enablePan={false} minDistance={70} maxDistance={maxCameraDistance} />
 					</Canvas>
+					{dieCutPending && (
+						<Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"} sx={{ position: "absolute", inset: 0, zIndex: 1, display: "grid", placeItems: "center", p: 2, textAlign: "center", bgcolor: "rgba(23, 24, 30, 0.86)" }}>
+							{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}
+						</Typography>
+					)}
 				</SceneBoundary>}
 				{isDemoSample && (
 					<Stack

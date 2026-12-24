@@ -38,6 +38,8 @@ export default defineConfig({
 				"!/creativa/*.avif",
 				"!/creativa/*.jpg",
 				"!/skin/*.avif",
+				"!/keychain/*.glb",
+				"!/keychain/*.hdr",
 				"!/keychain/*.json",
 				"!/keychain/*.png",
 				"!/keychain/*.svg",
@@ -65,6 +67,9 @@ export default defineConfig({
 			),
 			NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED: bindings.text(
 				process.env.NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED || "false"
+			),
+			NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED: bindings.text(
+				process.env.NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED || "true"
 			),
 
 			NEXT_PUBLIC_ENABLE_UMAMI: bindings.text(process.env.NEXT_PUBLIC_ENABLE_UMAMI || "true"),
