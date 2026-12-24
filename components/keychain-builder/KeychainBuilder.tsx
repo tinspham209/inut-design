@@ -13,7 +13,8 @@ import {
 import { useRouter } from "next/router";
 import { FRAMES } from "@/data/keychain/catalog";
 import { Preview2D } from "@/components/keychain-builder/preview/Preview2D";
-import { Preview3DLoading } from "@/components/keychain-builder/preview/Preview3DLoading";
+import { Preview3DLoading, StageBackdropContext } from "@/components/keychain-builder/preview/Preview3DLoading";
+import type { StageBackdropId } from "@/components/keychain-builder/preview/stageView";
 import { useKeychainState } from "@/components/keychain-builder/hooks/useKeychainState";
 import { BackControls } from "@/components/keychain-builder/controls/BackControls";
 import { OpaqueAcrylicDialog } from "@/components/keychain-builder/controls/OpaqueAcrylicDialog";
@@ -98,6 +99,7 @@ export function KeychainBuilder() {
 	const lastLauncherRef = useRef<MobileSheetGroup | null>(null);
 	const restoreFocusOnExitRef = useRef(false);
 	const [activeSheet, setActiveSheet] = useState<MobileSheetGroup | null>(null);
+	const [stageBackdrop, setStageBackdrop] = useState<StageBackdropId>("dark");
 	const [stageDragOver, setStageDragOver] = useState(false);
 	const [isDemoSample, setIsDemoSample] = useState(false);
 	const [frontAlphaKind, setFrontAlphaKind] = useState<ImageAlphaKind | undefined>(undefined);
@@ -845,6 +847,8 @@ export function KeychainBuilder() {
 								<Preview2D
 									config={config}
 									view={session.view}
+									backdrop={stageBackdrop}
+									onBackdropChange={setStageBackdrop}
 									frameOverride={frameOverride}
 									geometryStatus={dieCut.status}
 									geometryError={dieCut.error}
@@ -863,21 +867,25 @@ export function KeychainBuilder() {
 									}}
 								/>
 							) : (
-								<LazyPreview3D
-									config={config}
-									view={session.view}
-									dispatch={dispatchAction}
-									onNotify={notifyPreviewError}
-									frameOverride={frameOverride}
-									geometryStatus={dieCut.status}
-									geometryError={dieCut.error}
-									isDemoSample={isDemoSample}
-									onPickFrontImage={triggerFrontPicker}
-									onBack={() => {
-										dispatch({ type: "set-preview", preview: "2d" });
-										trackKeychainAction("keychain_view_change", { mode: "2d" });
-									}}
-								/>
+								<StageBackdropContext.Provider value={stageBackdrop}>
+									<LazyPreview3D
+										config={config}
+										view={session.view}
+										backdrop={stageBackdrop}
+										onBackdropChange={setStageBackdrop}
+										dispatch={dispatchAction}
+										onNotify={notifyPreviewError}
+										frameOverride={frameOverride}
+										geometryStatus={dieCut.status}
+										geometryError={dieCut.error}
+										isDemoSample={isDemoSample}
+										onPickFrontImage={triggerFrontPicker}
+										onBack={() => {
+											dispatch({ type: "set-preview", preview: "2d" });
+											trackKeychainAction("keychain_view_change", { mode: "2d" });
+										}}
+									/>
+								</StageBackdropContext.Provider>
 							)}
 						</Paper>
 

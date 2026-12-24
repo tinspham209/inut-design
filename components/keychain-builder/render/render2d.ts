@@ -1,5 +1,6 @@
 import type { FrameSvgData } from "../geometry/frameSvg";
 import type { KeychainConfig } from "../types";
+import { get3dBackTextureOrientation, type BackTextureOrientation } from "../preview/stageView";
 
 export type RenderSide = "front" | "back";
 export type ConnectorAssets = {
@@ -30,7 +31,7 @@ export async function renderKeychain2d(
 	canvas: HTMLCanvasElement, frame: FrameSvgData, config: KeychainConfig,
 	image?: CanvasImageSource, side: RenderSide = "front", ring?: CanvasImageSource,
 	connectors?: ConnectorAssets,
-	options?: { isTexture?: boolean },
+	options?: { isTexture?: boolean; backOrientation?: BackTextureOrientation },
 ) {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) throw new Error("Thiết bị không hỗ trợ Canvas 2D");
@@ -89,12 +90,23 @@ export async function renderKeychain2d(
 	ctx.fill(cut);
 	let renderImage = image;
 	let mirror = false;
+	const backTextureOrientation =
+		side === "back" && options?.isTexture
+			? options.backOrientation ??
+				get3dBackTextureOrientation(config.acrylicId === "clear" ? config.backMode : "material")
+			: null;
 	if (side === "back") {
 		if (config.backMode === "white") { ctx.fillStyle = "#fff"; ctx.fill(cut); }
 		if (config.backMode === "material") { ctx.fillStyle = acrylicColor; ctx.fill(cut); }
-		if (config.backMode === "through-acrylic" || config.backMode === "mirror-front") mirror = true;
+		if (config.backMode === "through-acrylic" || config.backMode === "mirror-front") {
+			mirror = backTextureOrientation !== "match-front-unmirrored";
+		}
 		if (config.backMode === "custom") renderImage = image;
 		if (config.backMode === "material") renderImage = undefined;
+	}
+	if (backTextureOrientation === "solid-fill") {
+		mirror = false;
+		if (config.acrylicId !== "clear") renderImage = undefined;
 	}
 	const canRenderImage = side === "front" || config.backMode === "through-acrylic" || config.backMode === "mirror-front" || config.backMode === "custom";
 	if (canRenderImage && renderImage) {
@@ -127,11 +139,19 @@ export async function renderKeychain2d(
 				: config.shape.type === "die-cut"
 					? dieCutBodyTop + dieCutBodyHeight / 2
 					: minY + sourceHeight / 2;
-			const centerX = baseCenterX + transform.xMm / mmPerUnit;
-			const centerY = baseCenterY + transform.yMm / mmPerUnit;
-			ctx.translate(centerX, centerY);
-			ctx.rotate((transform.rotation * Math.PI) / 180);
-			ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
+			if (backTextureOrientation === "mirror-before-transform") {
+				ctx.translate(baseCenterX, baseCenterY);
+				ctx.scale(-1, 1);
+				ctx.translate(transform.xMm / mmPerUnit, transform.yMm / mmPerUnit);
+				ctx.rotate((transform.rotation * Math.PI) / 180);
+				ctx.scale(transform.scale * (transform.flipX ? -1 : 1), transform.scale);
+			} else {
+				const centerX = baseCenterX + transform.xMm / mmPerUnit;
+				const centerY = baseCenterY + transform.yMm / mmPerUnit;
+				ctx.translate(centerX, centerY);
+				ctx.rotate((transform.rotation * Math.PI) / 180);
+				ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
+			}
 			if (imageBounds) {
 				ctx.drawImage(
 					art,

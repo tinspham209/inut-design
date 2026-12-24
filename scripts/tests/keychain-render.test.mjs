@@ -75,7 +75,7 @@ test("tainted canvas access fails with an explicit CORS error and 3D textures sh
 	globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ({ drawImage() {}, getImageData() { throw new Error("SecurityError"); } }) }) };
 	assert.throws(() => extractImageAlpha({ width: 10, height: 10 }, 2048), /CORS/);
 	const source = await readFile(path.join(root, "components/keychain-builder/render/render3dTexture.ts"), "utf8");
-	assert.match(source, /renderKeychain2d\(canvas, frame, config, image, side, undefined, undefined, \{ isTexture: true \}\)/);
+	assert.match(source, /renderKeychain2d\(canvas, frame, config, image, side, undefined, undefined, \{[\s\S]*?isTexture: true,[\s\S]*?backOrientation/);
 });
 
 test("both previews have no automatic motion and 3D renders only on demand", async () => {
@@ -126,8 +126,10 @@ test("3D keeps both physical face textures attached and uses the 2D face only fo
 	assert.doesNotMatch(source, /view === "(?:front|back)"/);
 	assert.match(source, /attach="material-2" color=\{acrylicColor\}/);
 	const preview = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
-	assert.match(preview, /<CameraSide view=\{view\} distance=\{cameraDistance\} \/>/);
-	assert.doesNotMatch(preview, /Mặt trước|Mặt sau|type: "set-view"/);
+	assert.match(preview, /<CameraRig[\s\S]*?preset=\{cameraPreset\}[\s\S]*?distance=\{cameraDistance\}/);
+	assert.doesNotMatch(preview, /type: "set-view"/);
+	assert.match(preview, /aria-label="Góc nhìn 3D"/);
+	assert.match(preview, /aria-label="Nền sân khấu"|PreviewBackdropControl/);
 	assert.match(preview, /get3dBackRenderSource\(config, frontUrl, customBackUrl\)/);
 });
 
@@ -149,19 +151,23 @@ test("both previews share the same 3D-baseline toolbar and mobile preview height
 	for (const label of ["Thu nhỏ góc nhìn", "Phóng to góc nhìn", "Đặt lại góc nhìn", "Xoay ${artworkLabel} 90°", "Lật ${artworkLabel}", "Thu nhỏ ${artworkLabel}", "Phóng to ${artworkLabel}", "Đặt lại ${artworkLabel}"]) assert.ok(toolbar.includes(label), `missing shared toolbar control: ${label}`);
 	const orderedLabels = ["Thu nhỏ góc nhìn", "Phóng to góc nhìn", "Đặt lại góc nhìn", "Toàn màn hình", "Xoay ${artworkLabel} 90°", "Lật ${artworkLabel}", "Thu nhỏ ${artworkLabel}", "Phóng to ${artworkLabel}", "Đặt lại ${artworkLabel}"];
 	assert.deepEqual(orderedLabels.map((label) => toolbar.indexOf(label)), [...orderedLabels].map((label) => toolbar.indexOf(label)).sort((a, b) => a - b));
-	assert.match(toolbar, /gridTemplateColumns: \{ xs: "repeat\(5, 32px\)", md: "32px" \}/);
-	assert.match(toolbar, /height: 32,\s*minHeight: 32/);
+	assert.match(toolbar, /aria-label="Điều khiển góc nhìn"/);
+	assert.match(toolbar, /aria-label=\{`Căn chỉnh \$\{artworkLabel\}`\}/);
+	assert.match(toolbar, /width: \{ xs: 44, md: 32 \}/);
+	assert.match(toolbar, /minHeight: \{ xs: 44, md: 32 \}/);
+	assert.match(toolbar, /overflowX: \{ xs: "auto", md: "visible" \}/);
 	assert.match(toolbar, /"& > svg": \{ fontSize: 20 \}/);
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
 	const loading = await readFile(path.join(root, "components/keychain-builder/preview/Preview3DLoading.tsx"), "utf8");
 	assert.match(builder, /minHeight: \{ xs: "60vh", md: 0 \}/);
 	assert.match(builder, /height: \{ xs: "60vh", md: "100%" \}/);
 	assert.match(builder, /loading: \(\) => <Preview3DLoading \/>/);
+	assert.match(builder, /StageBackdropContext\.Provider value=\{stageBackdrop\}/);
 	assert.match(loading, /<PreviewToolbar[\s\S]*?disabled/);
 	assert.match(preview2d, /className="keychain-preview-header"/);
 	assert.match(preview3d, /className="keychain-preview-header"/);
-	assert.match(preview2d, /height: 32,\s*minHeight: 32/);
-	assert.match(preview3d, /height: 32, minHeight: 32/);
+	assert.match(preview2d, /height: \{ xs: 44, md: 34 \}/);
+	assert.match(preview3d, /height: \{ xs: 44, md: 34 \}/);
 });
 
 test("custom back uses the shared 2D toolbar and exposes deferred-upload status & removal controls", async () => {
@@ -377,6 +383,18 @@ test("KeychainMesh enhanced mode keeps caps color-stable, upgrades acrylic edges
 		assert.equal(enhancedOpaque.capOverlay.polygonOffset, true);
 	}
 
+	// Enhanced mode dual-sided clear acrylic suppresses opposite-face bleed-through while keeping borders transparent
+	for (const dualMode of ["custom", "mirror-front"]) {
+		const dualClear = resolveKeychainAcrylicMaterials("clear", true, true, dualMode);
+		assert.equal(dualClear.clearAcrylic, true);
+		assert.equal(dualClear.capOpacity, 1);
+		assert.equal(dualClear.side.transparent, true);
+		const legacyDual = resolveKeychainAcrylicMaterials("clear", false, true, dualMode);
+		assert.equal(legacyDual.capOpacity, 0.85, `legacy ${dualMode} preserves capOpacity 0.85`);
+	}
+	assert.equal(resolveKeychainAcrylicMaterials("clear", true, true, "through-acrylic").capOpacity, 0.85);
+	assert.equal(resolveKeychainAcrylicMaterials("clear", true, true, "white").capOpacity, 0.85);
+
 	// Disabling overlay cleanly removes cap overlay while keeping PBR side edges active
 	const withoutOverlay = resolveKeychainAcrylicMaterials("clear", true, false);
 	assert.equal(withoutOverlay.capOverlay, null);
@@ -411,10 +429,13 @@ test("Preview3D wires enhanced PBR environment, ACES tone mapping, 3D hardware, 
 	assert.match(preview3d, /\{enhanced3d && <Preview3DEnvironment onStatusChange=\{handleEnvStatusChange\} \/>\}/);
 	assert.match(preview3d, /<KeychainMesh[^>]*enhanced=\{enhanced3d\}/);
 	assert.match(preview3d, /enhanced3d \? \(\s*<HardwareModel3D[^>]*envReady=\{envReady\}[^>]*\/>\s*\) : \(\s*<RingPlane[^>]*\/>\s*\)/);
-	assert.match(preview3d, /<Canvas frameloop="demand" dpr=\{\[1, 1\.5\]\}[^>]*gl=\{canvasGl\}/);
+	assert.match(preview3d, /<Canvas[\s\S]*?frameloop="demand"[\s\S]*?dpr=\{\[1, 1\.5\]\}[\s\S]*?gl=\{canvasGl\}/);
 	assert.match(preview3d, /<SceneBoundary onError=\{onError\}>/);
-	assert.match(preview3d, /<CameraSide view=\{view\} distance=\{cameraDistance\} \/>/);
+	assert.match(preview3d, /<CameraRig[\s\S]*?preset=\{cameraPreset\}[\s\S]*?distance=\{cameraDistance\}/);
+	assert.match(preview3d, /programmaticMoveRef/);
+	assert.match(preview3d, /Kéo để xoay mô hình/);
 	assert.match(preview3d, /<PreviewToolbar/);
+	assert.match(preview3d, /<PreviewBackdropControl/);
 	assert.match(preview3d, /Ảnh mẫu cục bộ/);
 	assert.doesNotMatch(preview3d, /trackKeychainAction|legacy3d/);
 });

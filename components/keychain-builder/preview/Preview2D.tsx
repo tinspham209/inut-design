@@ -8,10 +8,14 @@ import { renderKeychain2d, type ConnectorAssets } from "../render/render2d";
 import type { DieCutStatus } from "../hooks/useDieCutGeometry";
 import { getFaceImageUrl } from "../image/imageFace";
 import { PreviewToolbar } from "./PreviewToolbar";
+import { PreviewBackdropControl } from "./PreviewBackdropControl";
+import { getStageBackdropPalette, type StageBackdropId } from "./stageView";
 
 type Props = {
 	config: KeychainConfig;
 	view: "front" | "back";
+	backdrop?: StageBackdropId;
+	onBackdropChange?: (backdrop: StageBackdropId) => void;
 	dispatch: (action: KeychainAction) => void;
 	on3D?: () => void;
 	onNotify?: (message: string) => void;
@@ -39,6 +43,8 @@ function loadDemoImage(src: string) {
 export function Preview2D({
 	config,
 	view,
+	backdrop = "dark",
+	onBackdropChange,
 	dispatch,
 	on3D,
 	onNotify,
@@ -200,7 +206,9 @@ export function Preview2D({
 		if (value)
 			dispatch({ type: "set-face", face, value: { ...value, transform: update(value.transform) } });
 	};
-	const artworkLabel = view === "back" && config.backMode === "custom" ? "ảnh mặt sau" : "ảnh in";
+	const palette = getStageBackdropPalette(backdrop);
+	const artworkLabel =
+		view === "back" && config.backMode === "custom" ? "ảnh mặt sau" : "ảnh mặt trước";
 	const updateArtworkRotation = () => updateTransform((transform) => ({ ...transform, rotation: (transform.rotation + 90) % 360 }));
 	const updateArtworkFlip = () => updateTransform((transform) => ({ ...transform, flipX: !transform.flipX }));
 	const zoomArtworkOut = () => updateTransform((transform) => ({ ...transform, scale: Math.max(0.25, transform.scale / 1.1) }));
@@ -235,58 +243,99 @@ export function Preview2D({
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: 32,
-					minHeight: 32,
-					maxHeight: 32,
-					flex: "0 0 32px",
+					height: { xs: 44, md: 34 },
+					minHeight: { xs: 44, md: 34 },
+					flex: { xs: "0 0 44px", md: "0 0 34px" },
 					minWidth: 0,
-					overflow: "hidden",
-					"&& .MuiButton-root": { height: 28, minHeight: 28, maxHeight: 28, minWidth: 32, px: 0.5, py: 0, flexShrink: 0 },
+					overflowX: "auto",
+					overflowY: "hidden",
+					scrollbarWidth: "none",
+					"&::-webkit-scrollbar": { display: "none" },
+					"&& .MuiButton-root": {
+						height: { xs: 44, md: 28 },
+						minHeight: { xs: 44, md: 28 },
+						minWidth: { xs: 44, md: 32 },
+						py: 0,
+						flexShrink: 0,
+					},
 				}}
 			>
-				<Stack
-					direction="row"
-					spacing={0.25}
-					sx={{
-						flex: { xs: "1 1 auto", md: "0 0 auto" },
-						minWidth: 0,
-						maxWidth: "100%",
-						p: 0,
-						bgcolor: "#22232a",
-						border: "1px solid #36373e",
-						borderRadius: 1.25,
-					}}
-				>
-					{(["front", "back"] as const).map((face) => (
-						<Button
-							key={face}
-							size="small"
-							aria-pressed={view === face}
-							variant={view === face ? "contained" : "text"}
-							onClick={() => dispatch({ type: "set-view", view: face })}
+				<Box sx={{ position: "relative", flex: "1 1 auto", minWidth: 0, display: "flex", alignItems: "center" }}>
+					<Stack
+						direction="row"
+						spacing={0.5}
+						alignItems="center"
+						flexWrap="nowrap"
+						sx={{
+							flex: "1 1 auto",
+							minWidth: 0,
+							pr: { xs: 2, md: 0 },
+							justifyContent: { xs: "flex-start", md: "space-between" },
+							overflowX: "auto",
+							overflowY: "hidden",
+							scrollbarWidth: "none",
+							"&::-webkit-scrollbar": { display: "none" },
+						}}
+					>
+						<Stack
+							role="group"
+							aria-label="Chọn mặt xem"
+							direction="row"
+							spacing={0.25}
+							flexShrink={0}
 							sx={{
-								flex: { xs: 1, md: "0 0 auto" },
-								minWidth: 0,
-								px: { xs: 0.5, md: 1 },
-								fontSize: { xs: 11, md: 13 },
-								whiteSpace: "nowrap",
-								lineHeight: 1,
-								borderRadius: "12px",
-								bgcolor: view === face ? "#f47a28" : "transparent",
-								color: "white",
-								"&:hover": { bgcolor: view === face ? "#ff8a36" : "#303139" },
+								p: 0,
+								bgcolor: "#22232a",
+								border: "1px solid #36373e",
+								borderRadius: 1.25,
 							}}
 						>
-							{face === "front" ? "Mặt trước" : "Mặt sau"}
-						</Button>
-					))}
-				</Stack>
-				<Stack direction="row" spacing={0.25} flexShrink={0}>
+							{(["front", "back"] as const).map((face) => (
+								<Button
+									key={face}
+									size="small"
+									aria-pressed={view === face}
+									variant={view === face ? "contained" : "text"}
+									onClick={() => dispatch({ type: "set-view", view: face })}
+									sx={{
+										minWidth: { xs: 44, md: 0 },
+										px: { xs: 1, md: 1 },
+										fontSize: { xs: 12, md: 12 },
+										whiteSpace: "nowrap",
+										lineHeight: 1,
+										borderRadius: "9px",
+										bgcolor: view === face ? "#f47a28" : "transparent",
+										color: "white",
+										"&:hover": { bgcolor: view === face ? "#ff8a36" : "#303139" },
+									}}
+								>
+									{face === "front" ? "Mặt trước" : "Mặt sau"}
+								</Button>
+							))}
+						</Stack>
+						<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
+						<Box sx={{ display: { xs: "none", md: "block" }, flexShrink: 0, width: 0 }} />
+					</Stack>
+					<Box
+						aria-hidden="true"
+						sx={{
+							display: { xs: "block", md: "none" },
+							position: "absolute",
+							top: 0,
+							right: 0,
+							bottom: 0,
+							width: 20,
+							pointerEvents: "none",
+							background: "linear-gradient(to left, #191a20 15%, rgba(25, 26, 32, 0))",
+						}}
+					/>
+				</Box>
+				<Stack role="group" aria-label="Chế độ xem" direction="row" spacing={0.25} flexShrink={0}>
 					<Button
 						size="small"
 						variant="outlined"
 						aria-current="true"
-						sx={{ color: "#c5c6ce", borderColor: "#45464e", borderRadius: "10px" }}
+						sx={{ color: "#c5c6ce", borderColor: "#45464e", borderRadius: "10px", px: { xs: 1, md: 0.75 } }}
 					>
 						2D
 					</Button>
@@ -295,7 +344,7 @@ export function Preview2D({
 							size="small"
 							onClick={on3D}
 							aria-label="Xem 3D"
-							sx={{ color: "#c5c6ce", borderRadius: "10px" }}
+							sx={{ color: "#c5c6ce", borderRadius: "10px", px: { xs: 1, md: 0.75 } }}
 						>
 							3D
 						</Button>
@@ -323,6 +372,7 @@ export function Preview2D({
 				/>
 				<Box
 					ref={stageRef}
+					data-stage-backdrop={palette.id}
 					sx={{
 						display: "grid",
 						flex: 1,
@@ -332,16 +382,22 @@ export function Preview2D({
 						height: "100%",
 						overflow: "hidden",
 						position: "relative",
-						border: "1px solid #2d2e35",
+						border: `1px solid ${palette.borderColor}`,
 						borderRadius: 1.5,
-						bgcolor: "#17181e",
-						backgroundImage:
-							"linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px)",
+						bgcolor: palette.surfaceBg,
+						backgroundImage: `linear-gradient(${palette.gridColor} 1px, transparent 1px), linear-gradient(90deg, ${palette.gridColor} 1px, transparent 1px)`,
 						backgroundSize: "24px 24px",
 					}}
 				>
 					{config.shape.type === "die-cut" && !frameOverride ? (
-						<Typography role="status" color={geometryStatus === "error" ? "error" : "grey.300"} sx={{ px: 2, textAlign: "center" }}>
+						<Typography
+							role="status"
+							sx={{
+								px: 2,
+								textAlign: "center",
+								color: geometryStatus === "error" ? palette.errorText : palette.statusText,
+							}}
+						>
 							{geometryError ||
 								(geometryStatus === "processing"
 									? "Đang tạo đường cắt…"
@@ -353,8 +409,11 @@ export function Preview2D({
 								position: "relative",
 								width: "100%",
 								height: "100%",
+								minWidth: 0,
+								minHeight: 0,
 								maxWidth: { xs: 520, md: 440 },
 								mx: "auto",
+								overflow: "hidden",
 							}}
 						>
 							<canvas
@@ -386,6 +445,8 @@ export function Preview2D({
 									if (event.key === "ArrowDown") updatePan(0, step);
 								}}
 								style={{
+									position: "absolute",
+									inset: 0,
 									width: "100%",
 									height: "100%",
 									maxHeight: "100%",

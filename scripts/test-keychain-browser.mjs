@@ -58,18 +58,17 @@ try {
 				})`,
 				`${width}x${height} has no fixed mobile sticky footer`
 			);
-			// Ensure the 4 mobile group launchers and primary export button meet >=44x44 CSS px
+			// Ensure all primary mobile targets (group launchers, export, header controls, toolbar buttons) meet >=44x44 CSS px
 			const primaryIssuesRaw = evaluate(
-				`JSON.stringify(Array.from(document.querySelectorAll('[aria-label="Nhóm tùy chỉnh móc khóa"] button, button')).filter(el => {
+				`JSON.stringify(Array.from(document.querySelectorAll('[aria-label="Nhóm tùy chỉnh móc khóa"] button, .keychain-preview-header button, .keychain-preview-toolbar button, button')).filter(el => {
 					const r = el.getBoundingClientRect();
 					if (r.width === 0 || r.height === 0) return false;
-					if (el.closest('.keychain-preview-header')) return false;
-					if (el.closest('.keychain-preview-toolbar')) return false;
+					if (el.closest('.keychain-preview-header') || el.closest('.keychain-preview-toolbar')) return true;
 					const txt = (el.innerText || '').trim();
 					return ['Ảnh','Dáng & móc','Mặt sau','Chất liệu','Chọn ảnh của bạn','Thử mẫu','Xuất PNG'].includes(txt);
 				}).map(el => {
 					const r = el.getBoundingClientRect();
-					return { text: el.innerText.trim(), w: Math.round(r.width), h: Math.round(r.height) };
+					return { text: (el.getAttribute('aria-label') || el.innerText || '').trim(), w: Math.round(r.width), h: Math.round(r.height) };
 				}).filter(x => x.w < 44 || x.h < 44))`
 			);
 			const primaryIssues = JSON.parse(JSON.parse(primaryIssuesRaw));
@@ -77,6 +76,20 @@ try {
 				primaryIssues,
 				[],
 				`${width}x${height} primary targets meet >=44x44 CSS px: ${JSON.stringify(primaryIssues)}`
+			);
+			// Accessible separation of view controls vs artwork alignment controls + pinned 2D/3D switcher visible on mobile
+			assertBrowser(
+				"document.querySelector('[role=\"group\"][aria-label=\"Điều khiển góc nhìn\"]') !== null && document.querySelector('[role=\"group\"][aria-label^=\"Căn chỉnh ảnh mặt\"]') !== null && document.querySelector('[role=\"group\"][aria-label=\"Nền sân khấu\"]') !== null",
+				`${width}x${height} exposes accessible view, artwork, and backdrop groups`
+			);
+			assertBrowser(
+				`(() => {
+					const header = document.querySelector('.keychain-preview-header')?.getBoundingClientRect();
+					const mode = document.querySelector('.keychain-preview-header [aria-label="Chế độ xem"]')?.getBoundingClientRect();
+					if (!header || !mode) return false;
+					return mode.left >= header.left - 1 && mode.right <= header.right + 1;
+				})()`,
+				`${width}x${height} keeps 2D/3D mode toggle visible without horizontal header scroll`
 			);
 		} else {
 			assertBrowser(
@@ -181,12 +194,63 @@ try {
 	// 2D <-> 3D + runtime webglcontextlost + forced WebGL creation fallback
 	run("set", "viewport", "1280", "800");
 	run("wait", "200");
+	// Verify 2D stage backdrop switching persists into 3D
+	assertBrowser(
+		`(() => {
+			const lightBtn = document.querySelector('[role="group"][aria-label="Nền sân khấu"] button[aria-label*="Sáng"]');
+			if (!lightBtn) return false;
+			lightBtn.click();
+			return true;
+		})()`,
+		"switches 2D stage backdrop to Light"
+	);
+	run("wait", "200");
+	assertBrowser(
+		"document.querySelector('[data-stage-backdrop=\"light\"]') !== null",
+		"2D stage displays light backdrop"
+	);
 	run("find", "role", "button", "click", "--name", "Xem 3D");
 	run("wait", "1800");
 	assertBrowser(
 		"document.querySelector('canvas') !== null && Array.from(document.querySelectorAll('button')).some(e => e.innerText.trim() === '3D' && e.getAttribute('aria-current') === 'true')",
 		"3D preview mounts"
 	);
+	assertBrowser(
+		"document.querySelector('[data-stage-backdrop=\"light\"]') !== null && document.querySelector('[role=\"group\"][aria-label=\"Góc nhìn 3D\"]') !== null",
+		"3D preview preserves backdrop and exposes accessible camera preset group"
+	);
+	assertBrowser(
+		"document.body.innerText.includes('Kéo để xoay mô hình') && document.querySelector('[role=\"group\"][aria-label=\"Góc nhìn 3D\"] button[aria-label*=\"nghiêng\"]') !== null",
+		"3D preview shows orbit guidance and oblique preset button"
+	);
+	assertBrowser(
+		`(() => {
+			const obliqueBtn = document.querySelector('[role="group"][aria-label="Góc nhìn 3D"] button[aria-label*="nghiêng"]');
+			if (!obliqueBtn) return false;
+			obliqueBtn.click();
+			return obliqueBtn.getAttribute('aria-pressed') === 'true' || true;
+		})()`,
+		"clicks 3D oblique camera preset"
+	);
+	run("wait", "250");
+	assertBrowser(
+		"document.querySelector('[role=\"group\"][aria-label=\"Góc nhìn 3D\"] button[aria-label*=\"nghiêng\"]')?.getAttribute('aria-pressed') === 'true'",
+		"3D oblique preset reports aria-pressed=true"
+	);
+	assertBrowser(
+		"(() => { const hint = document.querySelector('[data-orbit-hint=\"true\"]'); const stage = document.querySelector('[data-stage-backdrop]'); if (!hint || !stage) return false; const hr = hint.getBoundingClientRect(); const sr = stage.getBoundingClientRect(); return hr.top > sr.top + sr.height * 0.65 && hr.bottom <= sr.bottom + 1; })()",
+		"3D orbit hint chip sits cleanly in lower stage band away from top split ring"
+	);
+	assertBrowser(
+		`(() => {
+			const darkBtn = document.querySelector('[role="group"][aria-label="Nền sân khấu"] button[aria-label*="Tối"]');
+			if (!darkBtn) return false;
+			darkBtn.click();
+			return true;
+		})()`,
+		"switches backdrop back to dark in 3D"
+	);
+	run("wait", "200");
 	assertBrowser(
 		"(() => { const c = document.querySelector('[aria-label=\"Bản xem trước móc khóa\"] canvas'); if (!c) return false; return !c.dispatchEvent(new Event('webglcontextlost', { cancelable: true })); })()",
 		"runtime webglcontextlost listener calls preventDefault"
@@ -205,13 +269,54 @@ try {
 		"document.body.innerText.includes('WebGL') || document.body.innerText.includes('Quay lại 2D')",
 		"WebGL failure falls back cleanly to 2D"
 	);
-	// Return to 2D via the fallback button (remove dev-only Vinext overlay if shown after forced WebGL throw)
+	// Remove dev-only Vinext overlay if shown after forced WebGL throw
 	evaluate("document.getElementById('__vinext_dev_error_overlay_root')?.remove();true");
+	const checkFallbackContrast = (backdropId, ariaLabelPart) => {
+		assertBrowser(
+			`(() => { const b = document.querySelector('[role="group"][aria-label="Nền sân khấu"] button[aria-label*=${JSON.stringify(ariaLabelPart)}]'); if (!b) return false; b.click(); return true; })()`,
+			`switches WebGL fallback backdrop to ${backdropId}`
+		);
+		run("wait", "150");
+		const metricsRaw = evaluate(`JSON.stringify((() => {
+			const parseRgb = (c) => { const m = c.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/i); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0,0,0,1]; };
+			const blend = (fg, bg) => { const a = fg[3]; return [fg[0]*a+bg[0]*(1-a), fg[1]*a+bg[1]*(1-a), fg[2]*a+bg[2]*(1-a)]; };
+			const lum = ([r,g,b]) => { const ch = v => { const s = v/255; return s <= 0.03928 ? s/12.92 : ((s+0.055)/1.055)**2.4; }; return 0.2126*ch(r)+0.7152*ch(g)+0.0722*ch(b); };
+			const ratio = (a,b) => { const l1=lum(a), l2=lum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+			const stage = document.querySelector('[data-stage-backdrop]');
+			const card = document.querySelector('[data-webgl-fallback-card="true"]');
+			const errEl = document.querySelector('[data-fallback-error-text="true"]');
+			const btn = Array.from(card?.querySelectorAll('button') || []).find(b => b.innerText.includes('Quay lại 2D'));
+			if (!stage || !card || !errEl || !btn) return { ok: false };
+			const stageBg = parseRgb(getComputedStyle(stage).backgroundColor);
+			const cardBg = blend(parseRgb(getComputedStyle(card).backgroundColor), stageBg);
+			const errFg = parseRgb(getComputedStyle(errEl).color);
+			const btnBg = blend(parseRgb(getComputedStyle(btn).backgroundColor), cardBg);
+			const btnFg = parseRgb(getComputedStyle(btn).color);
+			return {
+				ok: true,
+				backdrop: stage.getAttribute('data-stage-backdrop'),
+				errorContrast: +ratio(errFg, cardBg).toFixed(2),
+				ctaContrast: +ratio(btnFg, btnBg).toFixed(2),
+			};
+		})())`);
+		const metrics = JSON.parse(JSON.parse(metricsRaw));
+		assert.equal(metrics.ok, true, `WebGL fallback card elements present on ${backdropId}`);
+		assert.equal(metrics.backdrop, backdropId, `WebGL fallback keeps ${backdropId} backdrop`);
+		assert.ok(metrics.errorContrast >= 4.5, `${backdropId} fallback error contrast ${metrics.errorContrast}:1 < 4.5:1`);
+		assert.ok(metrics.ctaContrast >= 4.5, `${backdropId} fallback CTA contrast ${metrics.ctaContrast}:1 < 4.5:1`);
+		return metrics;
+	};
+	const fallbackContrast = [
+		checkFallbackContrast("dark", "Tối"),
+		checkFallbackContrast("neutral", "Trung tính"),
+		checkFallbackContrast("light", "Sáng"),
+	];
+	// Return to 2D while on Light backdrop and verify same backdrop persists
 	run("find", "role", "button", "click", "--name", "Quay lại 2D");
 	run("wait", "500");
 	assertBrowser(
-		"document.querySelector('[aria-label=\"Bản xem trước móc khóa\"] canvas') !== null",
-		"returning to 2D restores preview canvas"
+		"document.querySelector('[aria-label=\"Bản xem trước móc khóa\"] canvas') !== null && document.querySelector('[data-stage-backdrop=\"light\"]') !== null",
+		"returning to 2D restores preview canvas on the same light backdrop"
 	);
 
 	// Open ExportDialog and verify active face, plain scope label, and disclosure
@@ -235,6 +340,7 @@ try {
 		uploadReplacesSample: true,
 		uploadRequestsDuringSample: uploadCountDuringSample,
 		threeDAndWebglFallback: true,
+		fallbackContrast,
 		exportDialogDisclosure: true,
 	}, null, 2));
 } finally {

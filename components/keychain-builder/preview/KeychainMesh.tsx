@@ -51,10 +51,13 @@ export function resolveKeychainAcrylicMaterials(
 	acrylicId: KeychainConfig["acrylicId"],
 	enhanced: boolean,
 	enableCapSpecularOverlay: boolean = KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED,
+	backMode: KeychainConfig["backMode"] = "through-acrylic",
 ): KeychainAcrylicMaterialConfig {
 	const clearAcrylic = acrylicId === "clear";
 	const acrylicColor = clearAcrylic ? "#e1f4ff" : acrylicId;
-	const capOpacity = clearAcrylic ? 0.85 : 1;
+	const isDualSidedPrintedClear =
+		enhanced && clearAcrylic && (backMode === "custom" || backMode === "mirror-front");
+	const capOpacity = !clearAcrylic || isDualSidedPrintedClear ? 1 : 0.85;
 	if (!enhanced) {
 		return {
 			clearAcrylic,
@@ -122,7 +125,12 @@ export function KeychainMesh({
 	enhanced = false,
 	enableCapSpecularOverlay = KEYCHAIN_CAP_SPECULAR_OVERLAY_ENABLED,
 }: Props) {
-	const materials = resolveKeychainAcrylicMaterials(config.acrylicId, enhanced, enableCapSpecularOverlay);
+	const materials = resolveKeychainAcrylicMaterials(
+		config.acrylicId,
+		enhanced,
+		enableCapSpecularOverlay,
+		config.backMode,
+	);
 	const { clearAcrylic, acrylicColor, capOpacity: opacity, side, capOverlay } = materials;
 	const opaqueBack = is3dBackOpaque(config);
 	const geometry = useMemo(() => {
