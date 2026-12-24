@@ -1,4 +1,5 @@
 import { Box, Button, Chip, Divider, Stack, Typography } from "@mui/material";
+import type { ProductionRolloutGateResult } from "@/data/keychain/workshopRollout";
 import { getVariantLabel, type VariantSlotId } from "../image/variantComparison";
 import type { EffectiveSourceDpiReport } from "./dimensions";
 import type { TechnicalOverlayLayers } from "./overlay2d";
@@ -16,6 +17,7 @@ type Props = {
 	onClose?: () => void;
 	compact?: boolean;
 	pilotModeEnabled?: boolean;
+	rolloutGate?: ProductionRolloutGateResult;
 	onOpenPilotExport?: () => void;
 };
 
@@ -168,6 +170,7 @@ export function TechnicalInspectionPanel({
 	onClose,
 	compact = false,
 	pilotModeEnabled = false,
+	rolloutGate,
 	onOpenPilotExport,
 }: Props) {
 	const { profile, loading, error, dimensions, frontDpi, backDpi, whiteMaskBundle, preflight } = inspection;
@@ -285,6 +288,23 @@ export function TechnicalInspectionPanel({
 								Đóng gói cục bộ SVG mm phẳng + PNG/mask 300 DPI + proof + manifest SHA-256 (chưa
 								duyệt xưởng B01–B13).
 							</Typography>
+							{rolloutGate && (
+								<Typography
+									variant="caption"
+									data-pilot-rollout-status={rolloutGate.state}
+									sx={{
+										display: "block",
+										mt: 0.35,
+										color: rolloutGate.misconfiguredEnvFallback ? "#ffb4ae" : "#ffe0a3",
+										fontSize: 10.5,
+										fontWeight: 700,
+										lineHeight: 1.3,
+									}}
+								>
+									{rolloutGate.verifiedBlockerCount}/{rolloutGate.totalBlockerCount} B01–B13 ·{" "}
+									{rolloutGate.stateLabelVi} · Chế độ: {rolloutGate.effectiveMode}
+								</Typography>
+							)}
 						</Box>
 						<Button
 							size="small"

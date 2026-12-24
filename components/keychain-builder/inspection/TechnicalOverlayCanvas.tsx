@@ -22,6 +22,7 @@ type Props = {
 	layers: TechnicalOverlayLayers;
 	whiteMask?: ComputedWhiteMaskBundle | null;
 	isDemoSample?: boolean;
+	hasEmptyOverlay?: boolean;
 };
 
 /**
@@ -40,6 +41,7 @@ export function TechnicalOverlayCanvas({
 	layers,
 	whiteMask,
 	isDemoSample = false,
+	hasEmptyOverlay = false,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -91,7 +93,11 @@ export function TechnicalOverlayCanvas({
 					data-tech-orientation-chip="true"
 					sx={{
 						position: "absolute",
-						bottom: isDemoSample ? { xs: 68, md: 42 } : 8,
+						bottom: hasEmptyOverlay
+							? { xs: 140, md: 112 }
+							: isDemoSample
+								? { xs: 68, md: 42 }
+								: 8,
 						left: "50%",
 						transform: "translateX(-50%)",
 						maxWidth: "calc(100% - 16px)",

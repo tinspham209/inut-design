@@ -12,6 +12,10 @@ import {
 } from "@mui/material";
 import { useRouter } from "next/router";
 import { FRAMES } from "@/data/keychain/catalog";
+import {
+	DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
+	evaluateProductionRolloutGate,
+} from "@/data/keychain/workshopRollout";
 import { Preview2D } from "@/components/keychain-builder/preview/Preview2D";
 import { Preview3DLoading, StageBackdropContext } from "@/components/keychain-builder/preview/Preview3DLoading";
 import type { StageBackdropId } from "@/components/keychain-builder/preview/stageView";
@@ -255,6 +259,17 @@ export function KeychainBuilder() {
 	const designId = router.query.design;
 	const { status: loadStatus, error: loadError, load } = useLoadDesign(designId);
 	const isLoadingDesign = typeof designId === "string" && loadStatus !== "loaded";
+	const rolloutGate = useMemo(
+		() =>
+			evaluateProductionRolloutGate({
+				profile: DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
+				env: {
+					NEXT_PUBLIC_KEYCHAIN_PRODUCTION_ROLLOUT_MODE:
+						process.env.NEXT_PUBLIC_KEYCHAIN_PRODUCTION_ROLLOUT_MODE,
+				},
+			}),
+		[]
+	);
 	const [pilotModeEnabled, setPilotModeEnabled] = useState(false);
 	const [pilotDialogOpen, setPilotDialogOpen] = useState(false);
 	const [pilotDialogMounted, setPilotDialogMounted] = useState(false);
@@ -262,12 +277,12 @@ export function KeychainBuilder() {
 		if (typeof window === "undefined") return;
 		const queryPilot = router.isReady ? router.query.pilot : undefined;
 		const searchPilot = new URLSearchParams(window.location.search).get("pilot");
-		const enabled = queryPilot === "1" || searchPilot === "1";
+		const enabled = rolloutGate.pilotUiAllowed && (queryPilot === "1" || searchPilot === "1");
 		setPilotModeEnabled(enabled);
 		if (!enabled) {
 			setPilotDialogOpen(false);
 		}
-	}, [router.isReady, router.query.pilot]);
+	}, [rolloutGate.pilotUiAllowed, router.isReady, router.query.pilot]);
 	const [pendingAcrylic, setPendingAcrylic] = useState<Exclude<
 		typeof config.acrylicId,
 		"clear"
@@ -1112,6 +1127,7 @@ export function KeychainBuilder() {
 					whiteMask: resolved.whiteMask,
 					preflight: resolved.preflight,
 					profile: resolved.profile,
+					rolloutGate,
 					createdAt: new Date(),
 				},
 				signal: params.signal,
@@ -1127,6 +1143,7 @@ export function KeychainBuilder() {
 			dieCutSourceError,
 			dieCutSourceStatus,
 			resolvePilotInputs,
+			rolloutGate,
 			session.view,
 		]
 	);
@@ -1539,6 +1556,7 @@ export function KeychainBuilder() {
 									onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
 									onClose={handleDisableInspection}
 									pilotModeEnabled={pilotModeEnabled}
+									rolloutGate={rolloutGate}
 									onOpenPilotExport={handleOpenPilotExport}
 								/>
 							</Paper>
@@ -1895,6 +1913,7 @@ export function KeychainBuilder() {
 							activePreview={session.preview}
 							onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
 							pilotModeEnabled={pilotModeEnabled}
+							rolloutGate={rolloutGate}
 							onOpenPilotExport={handleOpenPilotExport}
 						/>
 					</Box>
@@ -1944,6 +1963,12 @@ export function KeychainBuilder() {
 						activeVariantId={variantState.activeId}
 						hasTwoVariants={twoVariantsActive}
 						onClose={handleClosePilotExport}
+						rolloutGate={rolloutGate}
+						whiteMaskFrontMode={
+							session.config.acrylicId === "clear" && session.config.backMode === "white"
+								? "solid-fill-backing-draft"
+								: "artwork-alpha"
+						}
 						evaluateEligibility={evaluatePilotEligibility}
 						buildPackage={buildPilotPackageAction}
 					/>

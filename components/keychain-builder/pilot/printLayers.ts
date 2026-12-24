@@ -450,22 +450,20 @@ export async function renderPilotPrintLayers(options: {
 				);
 			}
 
-			// Step 1: Silhouette eligibility mask only for solid-fill white backing.
-			let eligibleAreaMask: Uint8Array | undefined;
-			if (maskMode === "solid-fill-backing-draft") {
-				ctx.clearRect(0, 0, pixelWidth, pixelHeight);
-				ctx.save();
-				ctx.scale(scaleX, scaleY);
-				ctx.translate(-minX, -minY);
-				ctx.fillStyle = "#ffffff";
-				ctx.fill(new Path2D(frame.cutPath));
-				ctx.restore();
-				const silRgba = ctx.getImageData(0, 0, pixelWidth, pixelHeight).data;
-				eligibleAreaMask = new Uint8Array(pixelWidth * pixelHeight);
-				for (let i = 0; i < eligibleAreaMask.length; i += 1) {
-					if ((silRgba[i * 4 + 3] ?? 0) >= profile.silhouetteAlphaThreshold) {
-						eligibleAreaMask[i] = 1;
-					}
+			// Step 1: Silhouette eligibility mask (cut silhouette minus hole) for both white-backing
+			// and artwork-alpha so coveragePercent aligns 100% with Phase 4 whiteMask.ts.
+			ctx.clearRect(0, 0, pixelWidth, pixelHeight);
+			ctx.save();
+			ctx.scale(scaleX, scaleY);
+			ctx.translate(-minX, -minY);
+			ctx.fillStyle = "#ffffff";
+			ctx.fill(new Path2D(frame.cutPath));
+			ctx.restore();
+			const silRgba = ctx.getImageData(0, 0, pixelWidth, pixelHeight).data;
+			const eligibleAreaMask = new Uint8Array(pixelWidth * pixelHeight);
+			for (let i = 0; i < eligibleAreaMask.length; i += 1) {
+				if ((silRgba[i * 4 + 3] ?? 0) >= profile.silhouetteAlphaThreshold) {
+					eligibleAreaMask[i] = 1;
 				}
 			}
 

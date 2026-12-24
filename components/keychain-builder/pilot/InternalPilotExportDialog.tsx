@@ -13,6 +13,12 @@ import {
 	Stack,
 	Typography,
 } from "@mui/material";
+import {
+	DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
+	evaluateProductionRolloutGate,
+	groupWorkshopBlockers,
+	type ProductionRolloutGateResult,
+} from "@/data/keychain/workshopRollout";
 import { getVariantLabel, type VariantSlotId } from "../image/variantComparison";
 import type {
 	PilotBuildResult,
@@ -53,12 +59,23 @@ const FILE_ROLE_DESC: Record<string, string> = {
 	"cut/cutline.svg": "Vector đường cắt phẳng (mm, Ø4 mm riêng, nét đen 0.1 mm chờ B08)",
 	"print/front.png": "Lớp màu mặt trước 300 DPI (chỉ artwork, có pHYs, trừ lỗ)",
 	"print/back.png": "Lớp màu mặt sau 300 DPI (chỉ khi in 2 mặt, chờ chốt B07)",
-	"print/white-mask.png": "Mask mực trắng mặt trước (#ffffff trên nền trong suốt, chờ B06)",
+	"print/white-mask.png":
+		"Mask mực trắng mặt trước (#ffffff đặc trên nền trong suốt, ngưỡng alpha 16, trừ lỗ Ø4 mm, chờ B06)",
 	"print/white-mask-back.png": "Mask mực trắng mặt sau riêng (chờ chốt B06)",
 	"preview/proof.png": "Bản duyệt khách 1600×1080 (chỉ tham khảo trực quan)",
 	"manifest.json": "Schema v1, trạng thái INTERNAL_DRAFT_ONLY, preflight & SHA-256",
 	"readme.txt": "Hướng dẫn kiểm tra tiếng Việt & danh mục B01–B13",
 };
+
+function getFileRoleDesc(
+	path: string,
+	whiteMaskFrontMode?: "artwork-alpha" | "solid-fill-backing-draft",
+): string {
+	if (path === "print/white-mask.png" && whiteMaskFrontMode === "solid-fill-backing-draft") {
+		return "Mask mực trắng phủ kín toàn bộ biên cắt trừ lỗ Ø4 mm (chế độ mặt sau phủ trắng — chờ B06)";
+	}
+	return FILE_ROLE_DESC[path] ?? "File gói pilot nội bộ";
+}
 
 export type InternalPilotExportDialogProps = {
 	open: boolean;
@@ -67,6 +84,8 @@ export type InternalPilotExportDialogProps = {
 	activeVariantId: VariantSlotId;
 	hasTwoVariants: boolean;
 	onClose: () => void;
+	rolloutGate?: ProductionRolloutGateResult;
+	whiteMaskFrontMode?: "artwork-alpha" | "solid-fill-backing-draft";
 	evaluateEligibility: () => Promise<PilotEligibilityResult>;
 	buildPackage: (params: {
 		guard: PilotRevisionGuard;
@@ -95,9 +114,16 @@ export function InternalPilotExportDialog({
 	activeVariantId,
 	hasTwoVariants,
 	onClose,
+	rolloutGate,
+	whiteMaskFrontMode,
 	evaluateEligibility,
 	buildPackage,
 }: InternalPilotExportDialogProps) {
+	const [gateDetailsExpanded, setGateDetailsExpanded] = useState(false);
+	const effectiveRolloutGate =
+		rolloutGate ??
+		evaluateProductionRolloutGate({ profile: DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT });
+	const blockerGroups = groupWorkshopBlockers(effectiveRolloutGate.blockers);
 	const [eligibility, setEligibility] = useState<PilotEligibilityResult | null>(null);
 	const [eligibilityLoading, setEligibilityLoading] = useState(false);
 	const [eligibilityError, setEligibilityError] = useState<string | null>(null);
@@ -397,6 +423,157 @@ export function InternalPilotExportDialog({
 						máy sản xuất hàng loạt). Tạo 100% cục bộ trên trình duyệt, không tải lên máy chủ.
 					</Alert>
 
+					{/* Two-tier Progressive Disclosure Fail-Closed Rollout Gate Status */}
+					<Box
+						data-pilot-rollout-gate={effectiveRolloutGate.state}
+						sx={{
+							p: 1,
+							borderRadius: 1.5,
+							bgcolor: effectiveRolloutGate.misconfiguredEnvFallback ? p.blockBg : p.cardBg,
+							border: `1px solid ${effectiveRolloutGate.misconfiguredEnvFallback ? p.blockBorder : p.warnBorder}`,
+						}}
+					>
+						<Stack
+							direction={{ xs: "column", sm: "row" }}
+							spacing={0.75}
+							alignItems={{ xs: "stretch", sm: "center" }}
+							justifyContent="space-between"
+						>
+							<Box sx={{ minWidth: 0 }}>
+								<Typography
+									variant="caption"
+									sx={{
+										display: "block",
+										color: effectiveRolloutGate.misconfiguredEnvFallback
+											? p.blockText
+											: p.warnText,
+										fontWeight: 800,
+										fontSize: 11.5,
+									}}
+								>
+									Cổng phát hành (fail-closed): {effectiveRolloutGate.stateLabelVi}
+								</Typography>
+								<Typography
+									variant="caption"
+									sx={{ display: "block", color: p.textSecondary, fontSize: 10.5, mt: 0.2 }}
+								>
+									{effectiveRolloutGate.verifiedBlockerCount}/
+									{effectiveRolloutGate.totalBlockerCount} B01–B13 · Env:{" "}
+									{effectiveRolloutGate.configuredMode} → Hiệu lực:{" "}
+									{effectiveRolloutGate.effectiveMode} · Xuất đại trà:{" "}
+									{effectiveRolloutGate.productionExportAllowed ? "ĐÃ MỞ" : "ĐANG KHÓA"}
+								</Typography>
+							</Box>
+							<Button
+								size="small"
+								variant="outlined"
+								data-pilot-rollout-toggle="true"
+								aria-expanded={gateDetailsExpanded}
+								onClick={() => setGateDetailsExpanded((prev) => !prev)}
+								sx={{
+									minHeight: 44,
+									minWidth: 44,
+									px: 1.25,
+									textTransform: "none",
+									borderColor: effectiveRolloutGate.misconfiguredEnvFallback
+										? p.blockBorder
+										: p.warnBorder,
+									color: p.textPrimary,
+									fontWeight: 700,
+									flexShrink: 0,
+								}}
+							>
+								{gateDetailsExpanded ? "Thu gọn B01–B13" : "Xem 4 nhóm B01–B13"}
+							</Button>
+						</Stack>
+
+						{effectiveRolloutGate.misconfiguredEnvFallback && (
+							<Typography
+								variant="caption"
+								sx={{ display: "block", color: p.blockText, fontSize: 10.5, mt: 0.6 }}
+							>
+								{effectiveRolloutGate.summaryVi}
+							</Typography>
+						)}
+
+						{gateDetailsExpanded && (
+							<Box
+								data-pilot-rollout-details="true"
+								sx={{
+									mt: 0.9,
+									pt: 0.9,
+									borderTop: "1px solid #2e303a",
+									display: "grid",
+									gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+									gap: 0.75,
+								}}
+							>
+								{blockerGroups.map((group) => (
+									<Box
+										key={group.id}
+										sx={{
+											p: 0.75,
+											borderRadius: 1,
+											bgcolor: "rgba(0,0,0,0.22)",
+											border: "1px solid #2e303a",
+										}}
+									>
+										<Typography
+											variant="caption"
+											sx={{
+												display: "block",
+												color: p.warnText,
+												fontWeight: 700,
+												fontSize: 11,
+												mb: 0.3,
+											}}
+										>
+											{group.labelVi} ({group.items.filter((i) => i.status === "verified").length}/
+											{group.items.length})
+										</Typography>
+										<Stack spacing={0.2}>
+											{group.items.map((item) => (
+												<Typography
+													key={item.id}
+													variant="caption"
+													sx={{ color: p.textSecondary, fontSize: 10.5, lineHeight: 1.3 }}
+												>
+													<Box
+														component="span"
+														sx={{
+															color: item.status === "verified" ? p.successText : p.textPrimary,
+															fontFamily: "monospace",
+															fontWeight: 700,
+														}}
+													>
+														{item.id}
+													</Box>{" "}
+													[{item.status === "verified" ? "Đã xác nhận" : "Chờ xưởng"}]:{" "}
+													{item.titleVi}
+												</Typography>
+											))}
+										</Stack>
+									</Box>
+								))}
+								<Typography
+									variant="caption"
+									sx={{
+										gridColumn: "1 / -1",
+										color: p.textSecondary,
+										fontSize: 10.5,
+									}}
+								>
+									Thiết bị di động vật lý chờ kiểm chứng:{" "}
+									<strong style={{ color: p.textPrimary }}>
+										{effectiveRolloutGate.pendingPhysicalDevices.length > 0
+											? effectiveRolloutGate.pendingPhysicalDevices.join(", ")
+											: "Không còn mục chờ"}
+									</strong>
+								</Typography>
+							</Box>
+						)}
+					</Box>
+
 					<Box
 						sx={{
 							p: 1,
@@ -537,7 +714,7 @@ export function InternalPilotExportDialog({
 											{path}
 										</Box>
 										{" — "}
-										{FILE_ROLE_DESC[path] ?? "File gói pilot nội bộ"}
+										{getFileRoleDesc(path, whiteMaskFrontMode)}
 									</Typography>
 								))}
 							</Stack>
@@ -662,12 +839,14 @@ export function InternalPilotExportDialog({
 
 			<DialogActions
 				sx={{
-					px: 3,
+					px: { xs: 2, sm: 3 },
 					pb: 2,
 					pt: 1,
 					gap: 1,
-					flexWrap: "wrap",
-					justifyContent: "flex-end",
+					flexDirection: { xs: "column-reverse", sm: "row" },
+					alignItems: { xs: "stretch", sm: "center" },
+					justifyContent: { xs: "stretch", sm: "flex-end" },
+					"& > :not(style) ~ :not(style)": { ml: 0 },
 				}}
 			>
 				{isBuilding ? (

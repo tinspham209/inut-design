@@ -2,6 +2,12 @@ import type {
 	KeychainWorkshopProfile,
 	WorkshopBlockerId,
 } from "@/data/keychain/workshopProfiles";
+import type {
+	ProductionRolloutEffectiveMode,
+	ProductionRolloutGateResult,
+	ProductionRolloutMode,
+	ProductionRolloutState,
+} from "@/data/keychain/workshopRollout";
 import type { FrameSvgData } from "../geometry/frameSvg";
 import type { DieCutStatus } from "../hooks/useDieCutGeometry";
 import type { ImageAlphaKind } from "../image/inputSelection";
@@ -109,6 +115,17 @@ export type PilotWhiteMaskStats = {
 	holeArtCollision: boolean;
 	holeCollisionPixelCount: number;
 	noteVi: string;
+};
+
+export type PilotRolloutGateSummary = {
+	state: ProductionRolloutState;
+	configuredMode: ProductionRolloutMode;
+	effectiveMode: ProductionRolloutEffectiveMode;
+	misconfiguredEnvFallback: boolean;
+	verifiedBlockerCount: number;
+	totalBlockerCount: number;
+	productionExportAllowed: boolean;
+	pendingPhysicalDevices: readonly string[];
 };
 
 export type PilotManifestV1 = {
@@ -226,6 +243,7 @@ export type PilotManifestV1 = {
 			infos: PilotEligibilityIssue[];
 		};
 	};
+	rolloutGate?: PilotRolloutGateSummary;
 	files: PilotManifestFileEntry[];
 };
 
@@ -256,6 +274,7 @@ export type PilotFrozenSnapshot = {
 	whiteMask: WhiteMaskAnalysisResult | null;
 	preflight: TechnicalPreflightReport | null;
 	profile: KeychainWorkshopProfile;
+	rolloutGate?: ProductionRolloutGateResult;
 	createdAt?: Date;
 };
 

@@ -497,6 +497,7 @@ export function Preview2D({
 									layers={technicalOverlay.layers}
 									whiteMask={technicalOverlay.whiteMask}
 									isDemoSample={isDemoSample}
+									hasEmptyOverlay={Boolean(!config.front.url && (onPickFrontImage || onTrySample))}
 								/>
 							)}
 						</Box>

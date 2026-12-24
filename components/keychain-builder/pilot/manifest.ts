@@ -1,4 +1,8 @@
 import { DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT } from "@/data/keychain/workshopProfiles";
+import {
+	DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
+	evaluateProductionRolloutGate,
+} from "@/data/keychain/workshopRollout";
 import { buildLocalProofReference } from "../render/proofMetadata";
 import { resolvePilotEffectiveBackMode } from "./eligibility";
 import {
@@ -130,6 +134,10 @@ export function buildPilotManifestV1(params: {
 				cutBorderPx: Math.max(0, Math.min(80, config.cutBorderPx ?? 20)),
 				noteVi: "Thông số viền cắt nháp — chờ chốt B03.",
 		  };
+
+	const rolloutGate =
+		snapshot.rolloutGate ??
+		evaluateProductionRolloutGate({ profile: DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT });
 
 	return {
 		schemaVersion: PILOT_MANIFEST_SCHEMA_VERSION,
@@ -264,6 +272,16 @@ export function buildPilotManifestV1(params: {
 				infos: eligibility.infos,
 			},
 		},
+		rolloutGate: {
+			state: rolloutGate.state,
+			configuredMode: rolloutGate.configuredMode,
+			effectiveMode: rolloutGate.effectiveMode,
+			misconfiguredEnvFallback: rolloutGate.misconfiguredEnvFallback,
+			verifiedBlockerCount: rolloutGate.verifiedBlockerCount,
+			totalBlockerCount: rolloutGate.totalBlockerCount,
+			productionExportAllowed: false,
+			pendingPhysicalDevices: [...rolloutGate.pendingPhysicalDevices],
+		},
 		files: sortedFiles,
 	};
 }
@@ -282,6 +300,7 @@ export function buildPilotReadmeVi(params: {
 	pixelHeight: number;
 	outputDpi: number;
 	effectiveBackMode: PilotManifestV1["faces"]["effectiveBackMode"];
+	whiteMaskFrontMode?: PilotWhiteMaskStats["mode"];
 	frontDpiLabel: string;
 	backDpiLabel?: string;
 	warnings: PilotEligibilityResult["warnings"];
@@ -309,7 +328,10 @@ export function buildPilotReadmeVi(params: {
 		"cut/cutline.svg": "Vector đường cắt phẳng đơn vị mm (nét đen 0.1 mm nháp, chưa bù kerf — chờ B08)",
 		"print/front.png": "Lớp màu in mặt trước (không nền mica, không khoen, không viền cắt, trừ lỗ Ø4 mm)",
 		"print/back.png": "Lớp màu in mặt sau (chỉ có với mirror-front hoặc custom — kiểm tra chiều lật B07)",
-		"print/white-mask.png": "Mask mực trắng mặt trước (#ffffff đặc trên nền trong suốt, ngưỡng alpha 16, trừ lỗ Ø4 mm)",
+		"print/white-mask.png":
+			params.whiteMaskFrontMode === "solid-fill-backing-draft"
+				? "Mask mực trắng phủ kín toàn bộ biên cắt trừ lỗ Ø4 mm (chế độ mặt sau phủ trắng — chờ B06)"
+				: "Mask mực trắng mặt trước (#ffffff đặc trên nền trong suốt, ngưỡng alpha 16, trừ lỗ Ø4 mm)",
 		"print/white-mask-back.png": "Mask mực trắng mặt sau ảnh riêng (#ffffff đặc trên nền trong suốt — chờ B06)",
 		"preview/proof.png": "Ảnh đối chiếu khách 1600×1080 (chỉ tham khảo trực quan, KHÔNG dùng làm lớp in RIP)",
 		"manifest.json": "Dữ liệu máy đọc schema v1, báo cáo preflight Phase 4 và SHA-256 của các file ngoài manifest",

@@ -119,7 +119,12 @@ export async function verifyPilotZipArchive(
 	let manifest: PilotManifestV1 | null = null;
 	try {
 		manifestText = utf8Decoder.decode(manifestEntry.bytes);
-		manifest = JSON.parse(manifestText) as PilotManifestV1;
+		const parsed: unknown = JSON.parse(manifestText);
+		if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+			record("manifest-json", false, "manifest.json phải là đối tượng JSON.");
+			return { ok: false, errors, checks, entryPaths, manifest: null };
+		}
+		manifest = parsed as PilotManifestV1;
 		record("manifest-json", true, "manifest.json phân tích UTF-8 JSON thành công.");
 	} catch (reason) {
 		record(
@@ -150,6 +155,55 @@ export async function verifyPilotZipArchive(
 			: "Thiếu/sai schemaVersion, format, releaseStatus, approval, operatorReviewRequired hoặc B01–B13.",
 	);
 
+	// Validate additive rolloutGate consistency when present (schemaVersion 1 backward-compatible).
+	if (manifest.rolloutGate !== undefined) {
+		const rg: unknown = manifest.rolloutGate;
+		const isRgObject = typeof rg === "object" && rg !== null && !Array.isArray(rg);
+		if (!isRgObject) {
+			record(
+				"manifest-rollout-gate",
+				false,
+				"Khối rolloutGate không hợp lệ (phải là đối tượng JSON, không được là null hoặc mảng).",
+			);
+		} else {
+			const rgRec = rg as Record<string, unknown>;
+			const stateOk = typeof rgRec.state === "string" && rgRec.state.trim().length > 0;
+			const verifiedCount = rgRec.verifiedBlockerCount;
+			const totalCount = rgRec.totalBlockerCount;
+			const countsValid =
+				typeof verifiedCount === "number" &&
+				Number.isInteger(verifiedCount) &&
+				typeof totalCount === "number" &&
+				Number.isInteger(totalCount) &&
+				totalCount === requiredBlockers.length &&
+				verifiedCount >= 0 &&
+				verifiedCount <= totalCount;
+			const prodFlagValid = typeof rgRec.productionExportAllowed === "boolean";
+			const isDraftApproval = manifest.approval === PILOT_APPROVAL_STATUS;
+			const isDraftRelease = manifest.releaseStatus === PILOT_RELEASE_STATUS;
+			const isUnapproved =
+				isDraftApproval ||
+				isDraftRelease ||
+				!countsValid ||
+				(verifiedCount as number) < (totalCount as number);
+			const approvalConsistencyOk =
+				countsValid &&
+				prodFlagValid &&
+				(!isUnapproved ||
+					(rgRec.productionExportAllowed === false &&
+						rgRec.state !== "APPROVED_PROFILE_ACTIVE")) &&
+				(!isDraftApproval || (verifiedCount as number) < (totalCount as number));
+			const rolloutValid = stateOk && countsValid && prodFlagValid && approvalConsistencyOk;
+			record(
+				"manifest-rollout-gate",
+				rolloutValid,
+				rolloutValid
+					? `Khối rolloutGate hợp lệ (${String(rgRec.state)}, ${String(verifiedCount)}/${String(totalCount)}, productionExportAllowed=${String(rgRec.productionExportAllowed)}).`
+					: "Khối rolloutGate không hợp lệ hoặc mâu thuẫn với trạng thái INTERNAL_DRAFT_ONLY/unapproved-draft.",
+			);
+		}
+	}
+
 	const manifestForbidden = findForbiddenPilotText(manifestText);
 	record(
 		"manifest-forbidden",
@@ -159,21 +213,57 @@ export async function verifyPilotZipArchive(
 			: manifestForbidden.join(" "),
 	);
 
-	// Verify manifest.files[] matches non-manifest archive entries, exact bytes & SHA-256 (no self-hash).
+	// Verify manifest.files[] matches non-manifest archive entries, no duplicates, exact bytes & SHA-256 (no self-hash).
 	const nonManifestEntries = entries.filter((e) => e.path !== "manifest.json");
 	const manifestFiles = Array.isArray(manifest.files) ? manifest.files : [];
-	const hasSelfHash = manifestFiles.some((f) => f.path === "manifest.json");
-	const fileCountMatch = manifestFiles.length === nonManifestEntries.length && !hasSelfHash;
+	let hasInvalidManifestEntry = false;
+	let hasSelfHash = false;
+	const seenManifestPaths = new Set<string>();
+	const duplicateManifestPaths: string[] = [];
+	for (const f of manifestFiles) {
+		if (!f || typeof f !== "object" || Array.isArray(f) || typeof f.path !== "string" || f.path.trim() === "") {
+			hasInvalidManifestEntry = true;
+			continue;
+		}
+		if (f.path === "manifest.json") {
+			hasSelfHash = true;
+		}
+		if (seenManifestPaths.has(f.path)) {
+			duplicateManifestPaths.push(f.path);
+		} else {
+			seenManifestPaths.add(f.path);
+		}
+	}
+	const hasDuplicatePaths = duplicateManifestPaths.length > 0;
+	const fileCountMatch =
+		!hasInvalidManifestEntry &&
+		manifestFiles.length === nonManifestEntries.length &&
+		!hasSelfHash &&
+		!hasDuplicatePaths;
 	record(
 		"manifest-files-coverage",
 		fileCountMatch,
 		fileCountMatch
-			? `manifest.files[] liệt kê đúng ${manifestFiles.length} file ngoài manifest (không tự hash).`
-			: "manifest.files[] thiếu/thừa file hoặc có tự hash vòng tròn manifest.json.",
+			? `manifest.files[] liệt kê đúng ${manifestFiles.length} file ngoài manifest (không trùng lặp, không tự hash).`
+			: hasInvalidManifestEntry
+				? "manifest.files[] chứa mục null hoặc sai cấu trúc (thiếu path hợp lệ)."
+				: hasDuplicatePaths
+					? `manifest.files[] chứa đường dẫn trùng lặp: ${duplicateManifestPaths.join(", ")}.`
+					: "manifest.files[] thiếu/thừa file hoặc có tự hash vòng tròn manifest.json.",
 	);
 
 	let hashMismatchDetail = "";
 	for (const listed of manifestFiles) {
+		if (
+			!listed ||
+			typeof listed !== "object" ||
+			Array.isArray(listed) ||
+			typeof listed.path !== "string" ||
+			listed.path.trim() === ""
+		) {
+			hashMismatchDetail = "manifest.files[] chứa mục null hoặc thiếu path hợp lệ.";
+			break;
+		}
 		const actual = entryMap.get(listed.path);
 		if (!actual) {
 			hashMismatchDetail = `Thiếu file đã liệt kê trong manifest: ${listed.path}`;
@@ -424,6 +514,7 @@ export async function buildPilotPackage(options: {
 		pixelHeight: printLayers.pixelHeight,
 		outputDpi: printLayers.outputDpi,
 		effectiveBackMode: proof.metadata.effectiveBackMode,
+		whiteMaskFrontMode: printLayers.whiteMaskFrontStats.mode,
 		frontDpiLabel,
 		backDpiLabel,
 		warnings: eligibility.warnings,
