@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "723abc8d1806ddfbe2e5805f366d45c5de1fefceec46a16cdff23c24603fddcf",
-  "generatedAt": "2026-12-24T02:59:18.506Z",
-  "sourceCommit": "8e2345b2cc2f6aad5c64dea31aae3bb88097605e",
-  "documentCount": 696,
-  "documentsHash": "723abc8d1806ddfbe2e5805f366d45c5de1fefceec46a16cdff23c24603fddcf",
+  "version": "5f2d044014a882a113f65ab80253fba38f854fa24226ae60fb04a5774a0f58ea",
+  "generatedAt": "2026-12-24T08:07:35.205Z",
+  "sourceCommit": "5ab4b6cbfda4ccef0ab25fd5c795d53f36efeef7",
+  "documentCount": 697,
+  "documentsHash": "5f2d044014a882a113f65ab80253fba38f854fa24226ae60fb04a5774a0f58ea",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1838,6 +1838,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "6064aac25c5f50d62195d85d0492a0eb9f0a4372923cef7589ee123999d7f362",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-diecut-vien-trang-hay-khong-vien",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Diecut Nên Có Viền Trắng Hay Không Viền? Cách Duyệt File Trước Khi In",
+      "url": "/blog/sticker-diecut-vien-trang-hay-khong-vien",
+      "summary": "\nCùng một hình minh họa, thêm viền trắng có thể giúp sticker nổi bật trên nền tối, còn cắt sát màu in tạo cảm giác liền mạch hơn khi phối nhiều hình. Trước khi đặt in, hãy phân biệt viền nhìn thấy trên thành phẩm với đường cắt và phần màu tràn ra ngoài đường cắt.\n\n",
+      "keywords": "sticker diecut nen co vien trang hay khong vien? cach duyet file truoc khi in blog sticker-diecut-vien-trang-hay-khong-vien cung mot hinh minh hoa, them vien trang co the giup sticker noi bat tren nen toi, con cat sat mau in tao cam giac lien mach hon khi phoi nhieu hinh. truoc khi dat in, hay phan biet vien nhin thay tren thanh pham voi duong cat va phan mau tran ra ngoai duong cat. cung mot hinh minh hoa, them vien trang co the giup sticker noi bat tren nen toi, con cat sat mau in tao cam giac lien mach hon khi phoi nhieu hinh. truoc khi dat in, hay phan biet vien nhin thay tren thanh pham voi duong cat va phan mau tran ra ngoai duong cat. vien trang khong phai la lop de giay sticker diecut la sticker duoc cat roi theo hinh dang mong muon. ban van co the yeu cau phien ban co vien trang, vien cung tong mau artwork hoac de nghi in mau den sat mep cat. cach in va cat cu the can duoc xac nhan theo file va chat lieu. kieu cat roi khong tu quyet dinh phai co hay khong co vien; xem them cach phan biet diecut va kisscut neu ban con phan van ve quy cach thanh pham. co bon phan nen xem rieng khi duyet file: vien thanh pham: dai mau hoac vat lieu co chu dich o quanh hinh, van nhin thay sau khi boc sticker. cutline: duong xuong dung de xac dinh bien dang cat, khong phai net trang tri can in. bleed (tran le): keo dai mau nen hoac phan hinh o mep ra phia ngoai cutline, de giam kha nang lo nen ngoai y muon neu vi tri cat xe dich nhe. vung an toan: phan ben trong duong cat, noi nen dat chu, logo va chi tiet khong duoc mat. adobe huong dan chuan bi sticker de in cung phan biet bon khai niem nay va khuyen xac nhan thong so voi don vi in. khong lay muc tran le danh cho an pham giay ap dung mac dinh cho sticker. khi nao nen giu vien, khi nao nen chon khong vien? vien trang: thu khi hinh nho co mau gan vung se dan hoac muon tach nhan vat khoi mot nen nhieu hoa tiet. vien mau: thu mot mau phu hop bang mau bo suu tap neu vien trang qua noi so voi cac hinh khac. khong vien nhin thay: can nhac khi artwork co mau phu sat mep hoac khi muon ghep nhieu sticker thanh mot mang lien mach. voi chu va chi tiet quan trong gan mep, hay dieu chinh bo cuc truoc de khong phu thuoc vao duong cat sat net. tren decal trong, vung khong in co the van nhin xuyen qua duoc; tren decal nhua sua, vung khong in co mau cua vat lieu. vien trong suot khong giong viec khoet bo vat lieu. neu thiet ke can phan giua hinh rong, xem cach xu ly khoang rong cua sticker . mot vi du duyet cung kich thuoc thanh pham gia su ban dinh in sticker hinh qua cam mau cam voi mot dong chu nho, chieu ngang thanh pham mong muon la 50 mm. day chi la kich thuoc minh hoa de so sanh thiet ke, khong phai quy cach bat buoc. tao hai ban xem o cung chieu ngang thanh pham: ban a co vien trang co chu dich; ban b keo mau cam den mep cat va co phan tran le theo yeu cau cua xuong. o ban a, kiem tra phan hinh qua cam va chu sau khi danh cho cho vien. o ban b, khong phong to ca chu de lap tran le; giu chu trong vung an toan va chi mo rong nen ra ngoai cutline. in ban xem thu dung ty le tren giay hoac xem o kich thuoc that de so do de doc. ban in giay khong xac nhan mau, keo hoac dung sai gia cong cua sticker that. neu hai phuong an van kho phan biet, hay dat canh anh nen du kien su dung, chang han hop mau kem hoac tui dung tron toi mau. chon ban phu hop muc dich thay vi mac dinh vien trang hay khong vien luon dep hon. gui ghi chu gi cung file dat in? gui artwork goc va kich thuoc thanh pham mong muon, ghi ro kich thuoc nay co tinh ca vien hay khong. danh dau ban co vien hoac khong vien; neu co vien, ghi mau mong muon. neu in mau toi mep, hoi xuong ve vung tran le phu hop. duyet bien dang cat, khoang an toan, vung trong suot neu co, va kiem chu o kich thuoc that. yeu cau xuong xac nhan kha nang gia cong truoc khi chot mau. khong tu lay mot con so dung sai hoac chieu rong vien tu template khac de ap dung cho moi thiet ke. ban co the gui hai ban artwork va kich thuoc du kien qua dich vu in sticker diecut tai inut design de trao doi ve mau vien, cutline va chat lieu truoc khi duyet in. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "c5d3b10fc2df9df9d624dad486259129a9dd49ce35939c05c5bf4853e275f145",
       "sourcePrecedence": 20
     },
     {
