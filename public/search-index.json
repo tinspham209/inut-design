@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "91a7202fe599a91fff71eec6f18663163e2064ca2a6a73e42bfa80def04053d4",
-  "generatedAt": "2026-12-23T12:03:24.564Z",
-  "sourceCommit": "42b00daff629d811ab4cd1de65b3892f1110c9de",
-  "documentCount": 695,
-  "documentsHash": "91a7202fe599a91fff71eec6f18663163e2064ca2a6a73e42bfa80def04053d4",
+  "version": "723abc8d1806ddfbe2e5805f366d45c5de1fefceec46a16cdff23c24603fddcf",
+  "generatedAt": "2026-12-24T02:59:18.506Z",
+  "sourceCommit": "8e2345b2cc2f6aad5c64dea31aae3bb88097605e",
+  "documentCount": 696,
+  "documentsHash": "723abc8d1806ddfbe2e5805f366d45c5de1fefceec46a16cdff23c24603fddcf",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1708,6 +1708,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "073fa7235fa05f9b1d97844b5f2c530af245f2d3095e76cb252bac1e91c66fcc",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-laptop-co-de-lai-keo-khong",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Laptop Có Để Lại Keo Không? Cách Kiểm Tra Trước Khi Đặt In",
+      "url": "/blog/sticker-dan-laptop-co-de-lai-keo-khong",
+      "summary": "\nMuốn trang trí nắp laptop bằng vài sticker nhưng còn lo vết keo khi đổi mẫu? Khả năng tháo gỡ không chỉ phụ thuộc vào hình dạng sticker mà còn vào loại keo, bề mặt máy và thời gian sử dụng. Hãy xác nhận những điều này trước khi đặt in.\n\n",
+      "keywords": "sticker dan laptop co de lai keo khong? cach kiem tra truoc khi dat in blog sticker-dan-laptop-co-de-lai-keo-khong muon trang tri nap laptop bang vai sticker nhung con lo vet keo khi doi mau? kha nang thao go khong chi phu thuoc vao hinh dang sticker ma con vao loai keo, be mat may va thoi gian su dung. hay xac nhan nhung dieu nay truoc khi dat in. muon trang tri nap laptop bang vai sticker nhung con lo vet keo khi doi mau? kha nang thao go khong chi phu thuoc vao hinh dang sticker ma con vao loai keo, be mat may va thoi gian su dung. hay xac nhan nhung dieu nay truoc khi dat in. boc khoi to de va go khoi vo may la hai chuyen khac nhau sticker diecut cat roi theo hinh artwork, con sticker sheet giu nhieu hinh tren cung mot to de. du chon kieu nao, viec boc hinh ra khoi to de de dang chua chung minh hinh dan se go sach khoi laptop sau nhieu thang. theo tai lieu ky thuat cua avery dennison ve keo co kha nang thao go , kha nang nay can duoc danh gia theo be mat va dieu kien su dung. mot loai keo thao sach tren vat lieu nay van co the de lai can tren vat lieu khac. lua chon nhua sua, nhua trong hay can bong cung khong tu xac nhan kha nang thao go. ba thong tin nen xac nhan truoc khi chon be mat: ten model may, vat lieu va lop hoan thien neu biet. neu vo da troc, xuoc hoac duoc phu lai, khong mac dinh keo se phu hop. vi tri: uu tien xem mat ngoai nap may; tranh khe thong gio, ban le, cong ket noi va cac vung phai de trong theo huong dan cua hang. thoi gian: neu du dinh doi mau sau vai tuan hoac dung den khi ban lai may, noi ro muc dich do. hoi ve kha nang thao cua dung loai decal, tren dung be mat va trong khoang thoi gian du kien. vi du, ban muon dat ba sticker logo tren mat lung laptop va co the doi may sau mot nam. hay gui mau may, anh mat lung (khong can so se-ri), vi tri va thoi gian su dung du kien. dung lay viec sticker cua mot hang khac go sach lam bao dam cho don moi. thu mau truoc khi dan len may neu nha cung cap co mau thu phu hop, hay yeu cau mau cung vat lieu, keo va lop can voi don dat, roi thu tren mot vat mau roi co lop hoan thien tuong duong, duoc phep dung de thu. ghi lai trang thai be mat truoc khi dan, thoi gian thu va trang thai sau khi thao theo huong dan cua nha cung cap. mot phep thu ngan chi giup sang loc phan ung ban dau, khong bao dam ket qua sau nhieu thang. neu chua co be mat tuong duong hoac khong xac dinh duoc cach thao phu hop, dung dung laptop lam vat thu. co the xem them cach can sticker truoc khi boc de thong nhat vi tri khi da xac nhan chat lieu. neu da co dau keo hoac khong chac chan neu can ve sinh vo macbook, huong dan cua apple yeu cau tat may, rut nguon va tranh chat mai mon, dung moi hoac phun chat long truc tiep len may. day la huong dan ve sinh, khong phai phuong phap thao sticker. khong dung dao cao, nhiet hay hoa chat tuy y; neu sticker kho go, hoi nha cung cap hoac don vi ho tro thiet bi truoc khi tiep tuc. neu can giu nguyen be mat may ma chua xac nhan duoc tinh tuong thich, hay can nhac khong dan truc tiep. trang tri so tay hoac phu kien co be mat phu hop cung la mot lua chon. khi can in hinh rieng, xem dich vu sticker diecut tai inut design va gui thong tin ve vi tri, be mat, thoi gian du kien de trao doi phuong an chat lieu truoc khi dat. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "adc088020997a0f674765cbb3f081fc5f020c60c6f050567a02aba975561e7f8",
       "sourcePrecedence": 20
     },
     {
