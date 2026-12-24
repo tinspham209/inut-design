@@ -1,10 +1,32 @@
 # Keychain Builder release record
 
 > **Dated evidence record.** This file preserves the keychain feature's
-> implementation history. Production now runs on Next 15.5.29 + Vinext
+> implementation history. Production runs on Next 15.5.29 + Vinext
 > 1.4.6/Cloudflare; the Next 12 and old server-normalization statements below
 > describe historical checkpoints, not the current runtime. Current Worker
 > uploads are browser-prepared and Worker-validated without native `sharp`.
+
+## Phase 1–6 Milestone Checkpoint — `READY_FOR_PHYSICAL_FACTORY_SIGN_OFF` (2026-12-24)
+
+- **Scope delivered on `main` (`f149999`..`5ab4b6c`, 8 archived OpenSpec changes):**
+  - **Phase 1 (`improve-keychain-first-preview`):** Guest-first empty-state entry (`"Chọn ảnh của bạn"` / local `"Thử mẫu"`), unified picker/drop/paste validation, transparent vs opaque guidance, desktop panel reorder (`01` front art first), mobile `60vh` preview + Bottom Sheet (`<= 48vh`, no fixed sticky footer, `>= 44×44` px primary targets), runtime `webglcontextlost` 2D fallback, smooth SDF/Bézier die-cut contour, and revision-safe async export (`useExportDesign`).
+  - **Phase 2A-V (`improve-keychain-3d-visual-fidelity`):** Self-hosted lazy 3D PBR metallic hardware (`xbox360-{splitring,jumpring,link}-web.glb`, MIT) + indoor HDRI (`hotel_room_1k.hdr`, CC0-1.0, `1,714,670 B` total, `0 B` on initial 2D entry), PBR acrylic edges with sRGB color-stable artwork, `?legacy3d=1` / `NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED=false` rollback, and full provenance in [keychain-3d-asset-provenance.md](keychain-3d-asset-provenance.md).
+  - **Phase 2A-I (`improve-keychain-3d-view-and-interaction`):** Visualization-only 3D camera presets (`Trước` / `Nghiêng` / `Sau` + reset), shared 2D/3D stage backdrops (`Dark` / `Neutral` / `Light`, WCAG AA `>= 4.5:1`), separated view vs face-labeled artwork alignment controls, and 3D rear-face orientation fix across all 5 `backMode`s (eliminating dual-sided bleed-through while keeping 2D & 6 showcase PNGs invariant).
+  - **Phase 2B (`add-keychain-variant-comparison-and-optional-chain`):** Session-only A/B variant comparison (`Phương án A` / `Phương án B`) with reference-safe blob lifecycle, static 2D side-by-side modal (`0` extra WebGL canvases), active-variant-only export, and static procedural instanced 3D ball-chain for `ring-06` (`0 B` new binaries, `0` idle rAF, zero physics loop).
+  - **Phase 3 (`add-keychain-dual-face-customer-proof`):** Local-only offscreen 2D `1600×1080` dual-face customer proof sheet (`0` WebGL, `0` uploads, `0` snapshot writes) with truthful B02-pending size labeling, illustrative ring notes, and non-intrusive simulation disclaimer.
+  - **Phase 4 (`add-keychain-technical-inspection-draft`):** Opt-in `"Kỹ thuật (nháp)"` panel backed by `DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT` (`unapproved-draft`), mm/DPI metrics, alpha-accurate draft white-mask analyzer, isolated 2D overlays, and non-blocking 12-code technical preflight.
+  - **Phase 5 (`add-keychain-internal-workshop-pilot-export`):** Internal-only `?pilot=1` local-only `INTERNAL_DRAFT_ONLY` ZIP exporter (zero-dep STORE ZIP + SHA-256, flat mm `cut/cutline.svg`, origin-registered 300 DPI `print/*.png` & `white-mask*.png`, reused proof, schema v1 `manifest.json`, Vietnamese `readme.txt`) with programmatic round-trip ZIP self-verification (`verifyPilotZipArchive`).
+  - **Phase 6 (`prepare-keychain-production-rollout-gate`):** Five-layer fail-closed `B01–B13` rollout gate (`data/keychain/workshopRollout.ts`), single-variable kill-switch (`NEXT_PUBLIC_KEYCHAIN_PRODUCTION_ROLLOUT_MODE`: `off | internal-pilot | approved-profile`), repeatable 5-case synthetic workshop test-pack generator (`scripts/generate-keychain-workshop-test-pack.mjs`), and physical factory runbook ([keychain-workshop-signoff-checklist.md](keychain-workshop-signoff-checklist.md)).
+- **Automated & simulated verification (local macOS + desktop Chromium):**
+  - `node --import ./scripts/register-typescript-loader.mjs --test scripts/tests/keychain-*.test.mjs`: `110/110` pass (`0` fail).
+  - `pnpm test:unit`: `39/39` pass; `pnpm exec tsc --noEmit`: `0` errors; `pnpm lint`: `0` errors; `node scripts/migration/check-asset-routing.mjs`: OK (`26` rules, `668` public files); `openspec validate --specs --strict`: `19/19` passed; `pnpm build:vinext`: exit `0`.
+  - Frozen invariants preserved (`0` diff on `package.json`, `store/`, `api-client/`, `data/keychain/catalog.ts`, `utils/keychainAnalytics.ts`, `components/keychain-builder/types.ts`, `components/keychain-builder/render/renderPng.ts`).
+  - Desktop Chromium responsive emulation (`360×800`, `390×844`, `768×1024`, `1024×768`, `1440×900`) and real browser ZIP download (`unzip -t` + `verifyPilotZipArchive`) passed.
+- **Explicit `PENDING` physical & human gates (NOT completed by simulated QA):**
+  - **Physical factory sign-off (`B01–B13`):** `0/13` verified (`approval: "unapproved-draft"`, `productionExportAllowed: false`). Requires real UV RIP import, laser cutter vector import, caliper measurement, ring fitting, and Operator + Owner sign-off per [keychain-workshop-signoff-checklist.md](keychain-workshop-signoff-checklist.md).
+  - **Physical mobile devices:** `iOS Safari` and `Android Chrome` remain `PENDING` real-device QA (HDRI 4G load, WebGL memory, touch orbit, mobile ZIP/proof download).
+  - **Human UX baseline/trials:** Qualitative first-time artist & sales trials (Brief v2 §16.1) remain `PENDING`.
+  - **ML background removal (`T091`):** `NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED` remains `false`.
 
 ## Acrylic material controls simplified (2026-11-21)
 

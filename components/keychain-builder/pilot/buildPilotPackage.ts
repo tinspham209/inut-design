@@ -179,6 +179,26 @@ export async function verifyPilotZipArchive(
 				verifiedCount >= 0 &&
 				verifiedCount <= totalCount;
 			const prodFlagValid = typeof rgRec.productionExportAllowed === "boolean";
+			const configuredModeValid =
+				rgRec.configuredMode === undefined ||
+				rgRec.configuredMode === "off" ||
+				rgRec.configuredMode === "internal-pilot" ||
+				rgRec.configuredMode === "approved-profile";
+			const effectiveModeValid =
+				rgRec.effectiveMode === undefined ||
+				rgRec.effectiveMode === "off" ||
+				rgRec.effectiveMode === "internal-pilot" ||
+				rgRec.effectiveMode === "internal-pilot-locked" ||
+				rgRec.effectiveMode === "approved-profile";
+			const misconfiguredFlagValid =
+				rgRec.misconfiguredEnvFallback === undefined ||
+				typeof rgRec.misconfiguredEnvFallback === "boolean";
+			const pendingDevicesValid =
+				rgRec.pendingPhysicalDevices === undefined ||
+				(Array.isArray(rgRec.pendingPhysicalDevices) &&
+					rgRec.pendingPhysicalDevices.every(
+						(item) => typeof item === "string" && item.trim().length > 0,
+					));
 			const isDraftApproval = manifest.approval === PILOT_APPROVAL_STATUS;
 			const isDraftRelease = manifest.releaseStatus === PILOT_RELEASE_STATUS;
 			const isUnapproved =
@@ -193,7 +213,15 @@ export async function verifyPilotZipArchive(
 					(rgRec.productionExportAllowed === false &&
 						rgRec.state !== "APPROVED_PROFILE_ACTIVE")) &&
 				(!isDraftApproval || (verifiedCount as number) < (totalCount as number));
-			const rolloutValid = stateOk && countsValid && prodFlagValid && approvalConsistencyOk;
+			const rolloutValid =
+				stateOk &&
+				countsValid &&
+				prodFlagValid &&
+				configuredModeValid &&
+				effectiveModeValid &&
+				misconfiguredFlagValid &&
+				pendingDevicesValid &&
+				approvalConsistencyOk;
 			record(
 				"manifest-rollout-gate",
 				rolloutValid,

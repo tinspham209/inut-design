@@ -12,6 +12,7 @@ import {
 } from "@mui/material";
 import { useRouter } from "next/router";
 import { FRAMES } from "@/data/keychain/catalog";
+import { DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT } from "@/data/keychain/workshopProfiles";
 import {
 	DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
 	evaluateProductionRolloutGate,
@@ -45,6 +46,11 @@ import { ShapeControls } from "@/components/keychain-builder/controls/ShapeContr
 import { RemoveBackground } from "@/components/keychain-builder/controls/RemoveBackground";
 import { VariantCompareBar } from "@/components/keychain-builder/controls/VariantCompareBar";
 import { VariantCompareDialog } from "@/components/keychain-builder/controls/VariantCompareDialog";
+import {
+	computeEffectiveSourceDpi,
+	computePhysicalDimensions,
+} from "@/components/keychain-builder/inspection/dimensions";
+import { evaluateTechnicalPreflight } from "@/components/keychain-builder/inspection/preflight";
 import {
 	DEFAULT_TECHNICAL_OVERLAY_LAYERS,
 	type TechnicalOverlayLayers,
@@ -982,15 +988,6 @@ export function KeychainBuilder() {
 				: Promise.resolve(undefined),
 		]);
 
-		const { computeEffectiveSourceDpi, computePhysicalDimensions } = await import(
-			"@/components/keychain-builder/inspection/dimensions"
-		);
-		const { evaluateTechnicalPreflight } = await import(
-			"@/components/keychain-builder/inspection/preflight"
-		);
-		const { DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT } = await import(
-			"@/data/keychain/workshopProfiles"
-		);
 		const profile = DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT;
 		const dimensions = frame ? computePhysicalDimensions(frame, latestConfig, profile) : null;
 		const frontDpi =

@@ -288,12 +288,71 @@ const utf8 = new TextEncoder();
 const generatedAtIso = "2026-12-24T00:00:00.000Z";
 const summaryItems = [];
 
+function parseCutPolygonMm(cutPath, viewBox, widthMm, heightMm) {
+	const [vbX, vbY, vbW, vbH] = viewBox;
+	const scaleX = vbW > 0 ? widthMm / vbW : 1;
+	const scaleY = vbH > 0 ? heightMm / vbH : 1;
+	const tokens = cutPath.match(/[MLHVZmlhvz]|-?\d*\.?\d+/g) ?? [];
+	const pts = [];
+	let i = 0;
+	let cmd = "";
+	let cx = 0;
+	let cy = 0;
+	const pushPoint = (x, y) => {
+		pts.push([(x - vbX) * scaleX, (y - vbY) * scaleY]);
+	};
+	while (i < tokens.length) {
+		const t = tokens[i];
+		if (/^[MLHVZmlhvz]$/.test(t)) {
+			cmd = t;
+			i += 1;
+			if (cmd === "Z" || cmd === "z") continue;
+		}
+		if (cmd === "M" || cmd === "L") {
+			cx = Number(tokens[i]);
+			cy = Number(tokens[i + 1]);
+			i += 2;
+			pushPoint(cx, cy);
+		} else if (cmd === "H") {
+			cx = Number(tokens[i]);
+			i += 1;
+			pushPoint(cx, cy);
+		} else if (cmd === "V") {
+			cy = Number(tokens[i]);
+			i += 1;
+			pushPoint(cx, cy);
+		} else {
+			break;
+		}
+	}
+	return pts;
+}
+
+function isPointInPolygon(px, py, polygon) {
+	if (polygon.length < 3) return true;
+	let inside = false;
+	for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+		const [xi, yi] = polygon[i];
+		const [xj, yj] = polygon[j];
+		const intersect =
+			yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi;
+		if (intersect) inside = !inside;
+	}
+	return inside;
+}
+
 for (const tc of CASES) {
 	const cutline = buildCutlineSvg(tc.frame, tc.config.sizeCm);
 	const outputDpi = DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT.printTargetDpi;
 	const pxW = Math.round((cutline.widthMm * outputDpi) / 25.4);
 	const pxH = Math.round((cutline.heightMm * outputDpi) / 25.4);
 	const [ar, ag, ab] = tc.accent;
+	const cutPolygonMm = parseCutPolygonMm(
+		tc.frame.cutPath,
+		tc.frame.viewBox,
+		cutline.widthMm,
+		cutline.heightMm,
+	);
 
 	const frontPng = makeSyntheticPng(pxW, pxH, (x, y, w, h) => {
 		const inside = x > w * 0.2 && x < w * 0.8 && y > h * 0.25 && y < h * 0.8;
@@ -313,6 +372,9 @@ for (const tc of CASES) {
 	let opaqueWhitePixelCount = 0;
 	let semiTransparentPixelCount = 0;
 	const whiteMaskFrontPng = makeSyntheticPng(pxW, pxH, (x, y, w, h) => {
+		const xMm = ((x + 0.5) / w) * cutline.widthMm;
+		const yMm = ((y + 0.5) / h) * cutline.heightMm;
+		if (!isPointInPolygon(xMm, yMm, cutPolygonMm)) return [0, 0, 0, 0];
 		const dx = x + 0.5 - holeCxPx;
 		const dy = y + 0.5 - holeCyPx;
 		const inHole = dx * dx + dy * dy <= holeRadiusSq;

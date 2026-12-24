@@ -595,6 +595,29 @@ test("2.1 readme branches on whiteMaskFrontMode, artwork-alpha uses eligibleArea
 	const contradictingVerify = await verifyPilotZipArchive(contradictingZip);
 	assert.equal(contradictingVerify.ok, false);
 	assert.ok(contradictingVerify.errors.some((e) => e.includes("manifest-rollout-gate")));
+
+	// Tamper 8: auxiliary rolloutGate fields with invalid types/values must fail closed
+	const badAuxCases = [
+		{ configuredMode: "invalid-mode" },
+		{ effectiveMode: "bypass-mode" },
+		{ misconfiguredEnvFallback: "yes" },
+		{ pendingPhysicalDevices: "iOS Safari" },
+		{ pendingPhysicalDevices: ["iOS Safari", ""] },
+		{ pendingPhysicalDevices: [123] },
+	];
+	for (const patch of badAuxCases) {
+		const badAuxManifest = {
+			...baseManifest,
+			rolloutGate: { ...baseManifest.rolloutGate, ...patch },
+		};
+		const badAuxZip = createStoreZip([
+			...payload.map((p) => ({ path: p.path, bytes: p.bytes })),
+			{ path: "manifest.json", bytes: new TextEncoder().encode(JSON.stringify(badAuxManifest, null, 2)) },
+		]);
+		const badAuxVerify = await verifyPilotZipArchive(badAuxZip);
+		assert.equal(badAuxVerify.ok, false, `Expected failure for auxiliary patch ${JSON.stringify(patch)}`);
+		assert.ok(badAuxVerify.errors.some((e) => e.includes("manifest-rollout-gate")));
+	}
 });
 
 test("3.1 KeychainBuilder wires static env mode, TechnicalInspectionPanel stays compact, and Pilot dialog palette meets WCAG AA", () => {
