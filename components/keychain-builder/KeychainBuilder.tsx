@@ -88,12 +88,23 @@ import {
 } from "@/components/keychain-builder/image/inputSelection";
 import { removeSolidBackground } from "@/components/keychain-builder/image/removeSolidBackground";
 import type { KeychainAction, KeychainConfig } from "@/components/keychain-builder/types";
+import type {
+	PilotBuildStage,
+	PilotRevisionGuard,
+} from "@/components/keychain-builder/pilot/types";
 import dynamic from "next/dynamic";
 
 const LazyPreview3D = dynamic(
 	() =>
 		import("@/components/keychain-builder/preview/Preview3D").then((module) => module.Preview3D),
 	{ ssr: false, loading: () => <Preview3DLoading /> }
+);
+const LazyInternalPilotExportDialog = dynamic(
+	() =>
+		import("@/components/keychain-builder/pilot/InternalPilotExportDialog").then(
+			(module) => module.InternalPilotExportDialog
+		),
+	{ ssr: false }
 );
 const defaultImageTransform = { xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false };
 
@@ -244,6 +255,19 @@ export function KeychainBuilder() {
 	const designId = router.query.design;
 	const { status: loadStatus, error: loadError, load } = useLoadDesign(designId);
 	const isLoadingDesign = typeof designId === "string" && loadStatus !== "loaded";
+	const [pilotModeEnabled, setPilotModeEnabled] = useState(false);
+	const [pilotDialogOpen, setPilotDialogOpen] = useState(false);
+	const [pilotDialogMounted, setPilotDialogMounted] = useState(false);
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		const queryPilot = router.isReady ? router.query.pilot : undefined;
+		const searchPilot = new URLSearchParams(window.location.search).get("pilot");
+		const enabled = queryPilot === "1" || searchPilot === "1";
+		setPilotModeEnabled(enabled);
+		if (!enabled) {
+			setPilotDialogOpen(false);
+		}
+	}, [router.isReady, router.query.pilot]);
 	const [pendingAcrylic, setPendingAcrylic] = useState<Exclude<
 		typeof config.acrylicId,
 		"clear"
@@ -313,7 +337,17 @@ export function KeychainBuilder() {
 	const handleDisableInspection = useCallback(() => {
 		restoreInspectionFocusRef.current = true;
 		setInspectionSheetOpen(false);
+		setPilotDialogOpen(false);
 		setInspectionEnabled(false);
+	}, []);
+	const handleOpenPilotExport = useCallback(() => {
+		if (!pilotModeEnabled) return;
+		setInspectionSheetOpen(false);
+		setPilotDialogMounted(true);
+		setPilotDialogOpen(true);
+	}, [pilotModeEnabled]);
+	const handleClosePilotExport = useCallback(() => {
+		setPilotDialogOpen(false);
 	}, []);
 	const [exportOpen, setExportOpen] = useState(false);
 	const [proofOpen, setProofOpen] = useState(false);
@@ -339,6 +373,7 @@ export function KeychainBuilder() {
 				dieCutFrameCacheRef.current.clear();
 				setCompareOpen(false);
 				setProofOpen(false);
+				setPilotDialogOpen(false);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
@@ -532,6 +567,7 @@ export function KeychainBuilder() {
 				dieCutFrameCacheRef.current.clear();
 				setCompareOpen(false);
 				setProofOpen(false);
+				setPilotDialogOpen(false);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
@@ -742,7 +778,8 @@ export function KeychainBuilder() {
 				view: session.view,
 				backMode: configRef.current.backMode,
 				isEditable: isEditableTarget(event.target),
-				modalOpen: exportOpen || proofOpen || compareOpen || Boolean(pendingAcrylic),
+				modalOpen:
+					exportOpen || proofOpen || compareOpen || pilotDialogOpen || Boolean(pendingAcrylic),
 			});
 			if (!target) return;
 			const extracted = extractSingleImageFile({
@@ -759,7 +796,7 @@ export function KeychainBuilder() {
 		};
 		window.addEventListener("paste", onPaste);
 		return () => window.removeEventListener("paste", onPaste);
-	}, [compareOpen, exportOpen, notify, pendingAcrylic, proofOpen, selectLocalFaceImage, session.view]);
+	}, [compareOpen, exportOpen, notify, pendingAcrylic, pilotDialogOpen, proofOpen, selectLocalFaceImage, session.view]);
 	const removeBackImage = () => {
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("backCustom");
@@ -887,6 +924,212 @@ export function KeychainBuilder() {
 		if (isDemoSampleRef.current) return;
 		trackKeychainAction("keychain_export", { variant: "customer-proof", result });
 	}, []);
+	const resolvePilotInputs = useCallback(async () => {
+		const latestConfig = configRef.current;
+		const selectedFrameId =
+			latestConfig.shape.type === "frame" ? latestConfig.shape.frameId : undefined;
+		const frameRecord = selectedFrameId
+			? FRAMES.find((item) => item.id === selectedFrameId)
+			: undefined;
+		const frame: FrameSvgData | null =
+			latestConfig.shape.type === "die-cut"
+				? dieCutReady
+					? frameOverride ?? null
+					: null
+				: frameRecord
+					? await loadFrameSvg(frameRecord.src).catch(() => null)
+					: null;
+
+		const frontUrl = getFaceImageUrl(latestConfig.front);
+		const needsCustomBack =
+			latestConfig.acrylicId === "clear" && latestConfig.backMode === "custom";
+		const backUrl = needsCustomBack ? getFaceImageUrl(latestConfig.backCustom) : undefined;
+		let decodeError: string | null = null;
+		const [frontImage, backImage] = await Promise.all([
+			frontUrl
+				? loadSanityImage(frontUrl).catch((reason) => {
+						decodeError =
+							reason instanceof Error
+								? reason.message
+								: "Không giải mã được ảnh mặt trước.";
+						return undefined;
+				  })
+				: Promise.resolve(undefined),
+			backUrl
+				? loadSanityImage(backUrl).catch((reason) => {
+						decodeError =
+							decodeError ||
+							(reason instanceof Error
+								? reason.message
+								: "Không giải mã được ảnh mặt sau riêng.");
+						return undefined;
+				  })
+				: Promise.resolve(undefined),
+		]);
+
+		const { computeEffectiveSourceDpi, computePhysicalDimensions } = await import(
+			"@/components/keychain-builder/inspection/dimensions"
+		);
+		const { evaluateTechnicalPreflight } = await import(
+			"@/components/keychain-builder/inspection/preflight"
+		);
+		const { DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT } = await import(
+			"@/data/keychain/workshopProfiles"
+		);
+		const profile = DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT;
+		const dimensions = frame ? computePhysicalDimensions(frame, latestConfig, profile) : null;
+		const frontDpi =
+			frame && frontImage && (frontImage.naturalWidth || frontImage.width) > 0
+				? computeEffectiveSourceDpi(
+						frame,
+						latestConfig,
+						{
+							width: frontImage.naturalWidth || frontImage.width,
+							height: frontImage.naturalHeight || frontImage.height,
+						},
+						"front",
+						profile
+				  )
+				: null;
+		const backDpi =
+			frame && needsCustomBack && backImage && (backImage.naturalWidth || backImage.width) > 0
+				? computeEffectiveSourceDpi(
+						frame,
+						latestConfig,
+						{
+							width: backImage.naturalWidth || backImage.width,
+							height: backImage.naturalHeight || backImage.height,
+						},
+						"backCustom",
+						profile
+				  )
+				: null;
+		const preflightMatchesCurrent =
+			technicalInspection.preflight?.designRevision === session.revisions.config &&
+			technicalInspection.preflight?.geometryRevision === session.revisions.geometry &&
+			technicalInspection.preflight?.activeVariantId === variantStateRef.current.activeId;
+		const whiteMask = preflightMatchesCurrent
+			? technicalInspection.whiteMaskBundle?.analysis ?? null
+			: null;
+		const preflight = evaluateTechnicalPreflight({
+			config: latestConfig,
+			profile,
+			designRevision: session.revisions.config,
+			geometryRevision: session.revisions.geometry,
+			activeVariantId: variantStateRef.current.activeId,
+			activeView: session.view,
+			isDemoSample: isDemoSampleRef.current,
+			frontAlphaKind: frontAlphaKindRef.current,
+			frame,
+			dieCutStatus: dieCut.status,
+			dieCutReady,
+			dieCutSourceStatus,
+			dieCutError: dieCutSourceError || dieCut.error,
+			dimensions,
+			frontDpi,
+			backDpi,
+			whiteMask,
+		});
+
+		return {
+			config: cloneKeychainConfig(latestConfig),
+			frame,
+			frontImage,
+			backImage,
+			dimensions,
+			frontDpi,
+			backDpi,
+			whiteMask,
+			preflight,
+			profile,
+			decodeError,
+		};
+	}, [
+		dieCut.error,
+		dieCut.status,
+		dieCutReady,
+		dieCutSourceError,
+		dieCutSourceStatus,
+		frameOverride,
+		session.revisions.config,
+		session.revisions.geometry,
+		session.view,
+		technicalInspection.preflight,
+		technicalInspection.whiteMaskBundle,
+	]);
+	const evaluatePilotEligibility = useCallback(async () => {
+		const [resolved, eligibilityMod] = await Promise.all([
+			resolvePilotInputs(),
+			import("@/components/keychain-builder/pilot/eligibility"),
+		]);
+		return eligibilityMod.evaluatePilotExportEligibility({
+			config: resolved.config,
+			profile: resolved.profile,
+			isDemoSample: isDemoSampleRef.current,
+			frame: resolved.frame,
+			dieCutStatus: dieCut.status,
+			dieCutReady,
+			dieCutSourceStatus,
+			dieCutError: dieCutSourceError || dieCut.error,
+			frontDpi: resolved.frontDpi,
+			backDpi: resolved.backDpi,
+			whiteMask: resolved.whiteMask,
+			preflight: resolved.preflight,
+			dimensions: resolved.dimensions,
+			decodeError: resolved.decodeError,
+			frontAlphaKind: frontAlphaKindRef.current,
+		});
+	}, [dieCut.error, dieCut.status, dieCutReady, dieCutSourceError, dieCutSourceStatus, resolvePilotInputs]);
+	const buildPilotPackageAction = useCallback(
+		async (params: {
+			guard: PilotRevisionGuard;
+			signal: AbortSignal;
+			isCurrent: () => boolean;
+			onProgress: (stage: PilotBuildStage, labelVi: string) => void;
+		}) => {
+			const [resolved, builderMod] = await Promise.all([
+				resolvePilotInputs(),
+				import("@/components/keychain-builder/pilot/buildPilotPackage"),
+			]);
+			return builderMod.buildPilotPackage({
+				snapshot: {
+					guard: params.guard,
+					config: resolved.config,
+					frame: resolved.frame,
+					frontImage: resolved.frontImage,
+					backImage: resolved.backImage,
+					activeVariantLabel,
+					activeView: session.view,
+					isDemoSample: isDemoSampleRef.current,
+					frontAlphaKind: frontAlphaKindRef.current,
+					dieCutStatus: dieCut.status,
+					dieCutReady,
+					dieCutSourceStatus,
+					dieCutError: dieCutSourceError || dieCut.error,
+					dimensions: resolved.dimensions,
+					frontDpi: resolved.frontDpi,
+					backDpi: resolved.backDpi,
+					whiteMask: resolved.whiteMask,
+					preflight: resolved.preflight,
+					profile: resolved.profile,
+					createdAt: new Date(),
+				},
+				signal: params.signal,
+				isCurrent: params.isCurrent,
+				onProgress: params.onProgress,
+			});
+		},
+		[
+			activeVariantLabel,
+			dieCut.error,
+			dieCut.status,
+			dieCutReady,
+			dieCutSourceError,
+			dieCutSourceStatus,
+			resolvePilotInputs,
+			session.view,
+		]
+	);
 	const renderVariantComparePreview = useCallback(
 		async (slot: KeychainVariantSlot) => {
 			const slotConfig = slot.config;
@@ -1141,6 +1384,7 @@ export function KeychainBuilder() {
 						inspectionEnabled={inspectionEnabled}
 						inspectionButtonRef={inspectionButtonRef}
 						onToggleInspection={handleToggleInspection}
+						pilotModeEnabled={pilotModeEnabled}
 						onCreateB={handleCreateVariantB}
 						onSelect={handleSwitchVariant}
 						onOpenCompare={handleOpenCompare}
@@ -1294,6 +1538,8 @@ export function KeychainBuilder() {
 									activePreview={session.preview}
 									onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
 									onClose={handleDisableInspection}
+									pilotModeEnabled={pilotModeEnabled}
+									onOpenPilotExport={handleOpenPilotExport}
 								/>
 							</Paper>
 						)}
@@ -1648,6 +1894,8 @@ export function KeychainBuilder() {
 							hasTwoVariants={twoVariantsActive}
 							activePreview={session.preview}
 							onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
+							pilotModeEnabled={pilotModeEnabled}
+							onOpenPilotExport={handleOpenPilotExport}
 						/>
 					</Box>
 				</Drawer>
@@ -1688,6 +1936,18 @@ export function KeychainBuilder() {
 					renderProof={renderCustomerProof}
 					onDownloadComplete={handleProofDownloadComplete}
 				/>
+				{pilotModeEnabled && pilotDialogMounted && (
+					<LazyInternalPilotExportDialog
+						open={pilotDialogOpen}
+						designRevision={session.revisions.config}
+						geometryRevision={session.revisions.geometry}
+						activeVariantId={variantState.activeId}
+						hasTwoVariants={twoVariantsActive}
+						onClose={handleClosePilotExport}
+						evaluateEligibility={evaluatePilotEligibility}
+						buildPackage={buildPilotPackageAction}
+					/>
+				)}
 				{compareSnapshot.slots.B && (
 					<VariantCompareDialog
 						open={compareOpen}

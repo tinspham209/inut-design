@@ -45,6 +45,10 @@ try {
 			`${width}x${height} renders the preview region`
 		);
 		assertBrowser(
+			"document.querySelector('[data-pilot-toggle-badge=\"true\"]') === null && document.querySelector('[data-pilot-panel-entry=\"true\"]') === null && document.querySelector('[data-pilot-export-dialog=\"true\"]') === null",
+			`${width}x${height} hides all internal pilot export UI on default customer route`
+		);
+		assertBrowser(
 			"document.body.innerText.includes('Chọn ảnh của bạn') && document.body.innerText.includes('Thử mẫu')",
 			`${width}x${height} shows empty-stage primary actions`
 		);

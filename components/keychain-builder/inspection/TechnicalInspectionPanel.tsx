@@ -15,6 +15,8 @@ type Props = {
 	onSwitchTo2d?: () => void;
 	onClose?: () => void;
 	compact?: boolean;
+	pilotModeEnabled?: boolean;
+	onOpenPilotExport?: () => void;
 };
 
 const LAYER_ITEMS: Array<{
@@ -165,6 +167,8 @@ export function TechnicalInspectionPanel({
 	onSwitchTo2d,
 	onClose,
 	compact = false,
+	pilotModeEnabled = false,
+	onOpenPilotExport,
 }: Props) {
 	const { profile, loading, error, dimensions, frontDpi, backDpi, whiteMaskBundle, preflight } = inspection;
 	const variantLabel = getVariantLabel(activeVariantId);
@@ -249,6 +253,60 @@ export function TechnicalInspectionPanel({
 					</Button>
 				)}
 			</Stack>
+
+			{/* Internal-only pilot export entry — strictly hidden unless ?pilot=1 */}
+			{pilotModeEnabled && onOpenPilotExport && (
+				<Box
+					data-pilot-panel-entry="true"
+					sx={{
+						p: 0.9,
+						borderRadius: 1.5,
+						bgcolor: "#2b1d12",
+						border: "1px solid #c2410c",
+					}}
+				>
+					<Stack
+						direction={{ xs: "column", sm: "row" }}
+						spacing={0.75}
+						alignItems={{ xs: "stretch", sm: "center" }}
+						justifyContent="space-between"
+					>
+						<Box sx={{ minWidth: 0 }}>
+							<Typography
+								variant="caption"
+								sx={{ display: "block", color: "#ffedd5", fontWeight: 800, fontSize: 11.5 }}
+							>
+								Xuất gói Pilot nội bộ (INTERNAL_DRAFT_ONLY)
+							</Typography>
+							<Typography
+								variant="caption"
+								sx={{ display: "block", color: "#fed7aa", fontSize: 10.5, lineHeight: 1.35 }}
+							>
+								Đóng gói cục bộ SVG mm phẳng + PNG/mask 300 DPI + proof + manifest SHA-256 (chưa
+								duyệt xưởng B01–B13).
+							</Typography>
+						</Box>
+						<Button
+							size="small"
+							data-pilot-open-dialog="true"
+							variant="contained"
+							onClick={onOpenPilotExport}
+							sx={{
+								minHeight: { xs: 44, md: 34 },
+								px: 1.25,
+								bgcolor: "#f47a28",
+								color: "#111217",
+								fontWeight: 800,
+								whiteSpace: "nowrap",
+								flexShrink: 0,
+								"&:hover": { bgcolor: "#ff8a36" },
+							}}
+						>
+							Mở xuất gói pilot (ZIP nháp)
+						</Button>
+					</Stack>
+				</Box>
+			)}
 
 			{/* 3D notice with one-click switch to 2D overlays */}
 			{activePreview === "3d" && onSwitchTo2d && (

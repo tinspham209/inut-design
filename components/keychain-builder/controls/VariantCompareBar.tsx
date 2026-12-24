@@ -10,6 +10,7 @@ type Props = {
 	inspectionEnabled?: boolean;
 	inspectionButtonRef?: RefObject<HTMLButtonElement | null>;
 	onToggleInspection?: () => void;
+	pilotModeEnabled?: boolean;
 	onCreateB: () => void;
 	onSelect: (id: VariantSlotId) => void;
 	onOpenCompare: () => void;
@@ -24,6 +25,7 @@ export function VariantCompareBar({
 	inspectionEnabled = false,
 	inspectionButtonRef,
 	onToggleInspection,
+	pilotModeEnabled = false,
 	onCreateB,
 	onSelect,
 	onOpenCompare,
@@ -168,7 +170,11 @@ export function VariantCompareBar({
 								size="small"
 								data-tech-inspection-toggle="true"
 								aria-pressed={inspectionEnabled}
-								aria-label="Bật hoặc tắt kiểm tra kỹ thuật nháp"
+								aria-label={
+									pilotModeEnabled
+										? "Bật hoặc tắt kiểm tra kỹ thuật nháp (Chế độ Pilot nội bộ)"
+										: "Bật hoặc tắt kiểm tra kỹ thuật nháp"
+								}
 								variant="outlined"
 								onClick={onToggleInspection}
 								sx={{
@@ -187,6 +193,25 @@ export function VariantCompareBar({
 								}}
 							>
 								Kỹ thuật (nháp)
+								{pilotModeEnabled && (
+									<Box
+										component="span"
+										data-pilot-toggle-badge="true"
+										sx={{
+											ml: 0.5,
+											px: 0.5,
+											py: 0.05,
+											borderRadius: 0.75,
+											bgcolor: "#f47a28",
+											color: "#111217",
+											fontSize: 9.5,
+											fontWeight: 800,
+											lineHeight: 1.2,
+										}}
+									>
+										Pilot
+									</Box>
+								)}
 							</Button>
 						)}
 					</Stack>
@@ -221,7 +246,11 @@ export function VariantCompareBar({
 							size="small"
 							data-tech-inspection-toggle="true"
 							aria-pressed={inspectionEnabled}
-							aria-label="Bật hoặc tắt kiểm tra kỹ thuật nháp"
+							aria-label={
+								pilotModeEnabled
+									? "Bật hoặc tắt kiểm tra kỹ thuật nháp (Chế độ Pilot nội bộ)"
+									: "Bật hoặc tắt kiểm tra kỹ thuật nháp"
+							}
 							variant="outlined"
 							onClick={onToggleInspection}
 							sx={{
@@ -240,6 +269,25 @@ export function VariantCompareBar({
 							}}
 						>
 							Kỹ thuật (nháp)
+							{pilotModeEnabled && (
+								<Box
+									component="span"
+									data-pilot-toggle-badge="true"
+									sx={{
+										ml: 0.5,
+										px: 0.5,
+										py: 0.05,
+										borderRadius: 0.75,
+										bgcolor: "#f47a28",
+										color: "#111217",
+										fontSize: 9.5,
+										fontWeight: 800,
+										lineHeight: 1.2,
+									}}
+								>
+									Pilot
+								</Box>
+							)}
 						</Button>
 					)}
 				</Stack>
