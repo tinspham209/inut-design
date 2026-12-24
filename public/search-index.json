@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "5f2d044014a882a113f65ab80253fba38f854fa24226ae60fb04a5774a0f58ea",
-  "generatedAt": "2026-12-24T08:07:35.205Z",
-  "sourceCommit": "5ab4b6cbfda4ccef0ab25fd5c795d53f36efeef7",
-  "documentCount": 697,
-  "documentsHash": "5f2d044014a882a113f65ab80253fba38f854fa24226ae60fb04a5774a0f58ea",
+  "version": "b4cc9af1848260d83163d828b45b728576b3e28ef3837736c947518f00ef72f0",
+  "generatedAt": "2026-12-24T12:02:35.811Z",
+  "sourceCommit": "f49d1ae46191f74d83a6385affff9bad322ae961",
+  "documentCount": 698,
+  "documentsHash": "b4cc9af1848260d83163d828b45b728576b3e28ef3837736c947518f00ef72f0",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1851,6 +1851,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "c5d3b10fc2df9df9d624dad486259129a9dd49ce35939c05c5bf4853e275f145",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-hologram-chon-vung-bat-sang",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Hologram: Chọn Vùng Bắt Sáng Và Vùng Giữ Màu Artwork Trước Khi In",
+      "url": "/blog/sticker-hologram-chon-vung-bat-sang",
+      "summary": "\nKhi làm Sticker Hologram (sticker 7 màu) từ artwork riêng, bạn không nhất thiết muốn cả hình cùng lấp lánh. Nếu cần chữ dễ đọc, màu nhân vật rõ ràng và chỉ một số chi tiết bắt sáng, hãy mô tả từng vùng ngay từ lúc gửi file đặt in.\n\n",
+      "keywords": "sticker hologram: chon vung bat sang va vung giu mau artwork truoc khi in blog sticker-hologram-chon-vung-bat-sang khi lam sticker hologram (sticker 7 mau) tu artwork rieng, ban khong nhat thiet muon ca hinh cung lap lanh. neu can chu de doc, mau nhan vat ro rang va chi mot so chi tiet bat sang, hay mo ta tung vung ngay tu luc gui file dat in. khi lam sticker hologram (sticker 7 mau) tu artwork rieng, ban khong nhat thiet muon ca hinh cung lap lanh. neu can chu de doc, mau nhan vat ro rang va chi mot so chi tiet bat sang, hay mo ta tung vung ngay tu luc gui file dat in. vung nao cua sticker nen bat sang? decal hologram co nen phan chieu thay doi sac mau khi goc nhin hoac anh sang thay doi. do la hieu ung cua vat lieu, khong phai mot dai mau cau vong co dinh trong file thiet ke. neu chi to gradient cau vong tren man hinh, ban chua mo ta duoc phan nao cua decal that se hien hieu ung. truoc khi chon vat lieu, hay xac dinh phan nao can nguoi xem nhan ra dau tien. neu do la ten thuong hieu, guong mat nhan vat hoac mot cau chu ngan, uu tien bo cuc de doc. phan ngoi sao, nen trang tri hoac vien co the la diem nhan de thu hieu ung. neu muc tieu la mau artwork dong deu hon thay vi bat sang, hay so voi decal nhua sua trong bai chon bon chat lieu sticker . phan biet mau in voi vung lo hieu ung vat lieu trong ky thuat in tren decal hologram, nen phan chieu co the lam thay doi cach nhin mau in. mot phuong an duoc mot so don vi in su dung la lop muc trang lot ben duoi mau: khi vat lieu va he muc ho tro, lop lot giup giam anh huong cua nen phan chieu o vung can mau ro hon. tai lieu huong dan cua stickergiant minh hoa cach phan vung mau va hieu ung. tuy nhien, khong phai quy trinh nao cung co lop lot trang chon vung. chang han, huong dan sticker hologram cua fourthwall giai thich rang san pham sticker sheet hologram cua ho khong in muc trang. vi vay, hay xac nhan cach xu ly file theo chat lieu va quy trinh cua xuong ban chon, khong mac dinh cai dat opacity hoac cach dat ten layer cua mot don vi se ap dung cho don khac. co ba y do nen phan biet: vung can giu mau ro: ghi chu phan chu, mau nhan dien hoac khuon mat muon han che hieu ung nen. vung muon lo anh cau vong: danh dau phan nen, vien hoac hoa tiet can nhin thay hieu ung vat lieu. vung muon vua co mau vua bat sang: mo ta mau mong muon va yeu cau xem mau neu xuong co phuong an phu hop. vung khong in tren decal hologram co the lo nen hologram, khong dong nghia nhin xuyen duoc vat dan ben duoi hay tao lo cat. neu muon khoet bo mot vung, hay ghi rieng tren ban chi dan khoang rong va cutline . vi du: mot sticker hinh meo voi ba vung gia su ban thiet ke mot hinh meo deo kinh, co chu ten bo suu tap, cac ngoi sao trang tri va nen xanh. giu cung kich thuoc thanh pham, roi danh dau ba vung tren mot ban sao artwork: chu ten bo suu tap va mat meo: nhom can de nhan dien. cac ngoi sao: nhom muon nhin thay anh cau vong. nen xanh: nhom muon co mau nhung van can nhac hieu ung phan chieu. gui kem file artwork goc khong bi ghi chu de len. de nghi xuong kiem phuong an lot trang hoac cach xu ly mau phu hop voi loai decal cu the. ban chu thich khong phai file in hoan chinh va cac vung danh dau khong tu dong tro thanh lop muc trang. khi co mau thuc te, dat mau o dung ty le va quan sat duoi anh sang thuong, sau do nghieng nhe. kiem chu co con de doc, phan hieu ung co dung vi tri va mau hinh chinh co chap nhan duoc khong. neu mot vung sang lan at chi tiet, can nhac doi bo cuc hoac chat lieu roi duyet lai truoc khi dat ca lo. ban xem tren man hinh giup duyet y do, khong mo phong chinh xac phan xa cua decal va mang hoan thien. gui gi cung file dat in? chuan bi artwork, kich thuoc, so luong, muc dich su dung va ban chu thich vung hieu ung. ghi rieng yeu cau ve chu va mau can uu tien, dong thoi hoi cach duyet mau that neu mau sac quan trong. xem them checklist chuan bi file va duyet in de kiem cach gui file va cac buoc xac nhan. inut design co gioi thieu decal hologram trong nhom sticker diecut. gui artwork cung ghi chu cac vung bat sang qua dich vu in sticker diecut theo yeu cau de trao doi ve kha nang gia cong va phuong an phu hop truoc khi chot in. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "02b15cf665121bdf3bcf57bac4c86eb5b744fc8e347b8a7b7b123995b8b7dc84",
       "sourcePrecedence": 20
     },
     {
