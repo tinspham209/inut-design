@@ -1,6 +1,6 @@
 # Keychain Builder 3D Asset Provenance & Licensing
 
-**Change:** `improve-keychain-3d-visual-fidelity` (Phase 2A-V)  
+**Change:** `improve-keychain-3d-visual-fidelity` (Phase 2A-V) & `add-keychain-variant-comparison-and-optional-chain` (Phase 2B)  
 **Target route:** `/builder/keychain` (lazy 3D preview only; `0 B` fetched on initial 2D entry)  
 **Asset directory:** `public/keychain/3d/`  
 **Research archive reference:** `openspec/idea/builder-keychain/daerong-asset-research/` (archive SHA-256 recorded in handoff: `ad486b13df93aef3969c508e9132fd66b6cb11bb30ae8697abbf1ac21347ef84`)  
@@ -140,9 +140,9 @@ Applies to `public/keychain/3d/hotel_room_1k.hdr`.
 - **License:** Creative Commons Zero 1.0 Universal (CC0-1.0) — Public Domain Dedication (`https://creativecommons.org/publicdomain/zero/1.0/`).
 - **Notice:** To the extent possible under law, the creator has waived all copyright and related or neighboring rights to this work. It may be copied, modified, distributed, and used for commercial purposes without asking permission and without mandatory attribution (credit retained here for provenance). No warranty is provided.
 
-### MIT License Notice — `kevintngo/pocketling` (Material Preset Reference Only)
+### MIT License Notice — `kevintngo/pocketling` (Material Preset & Ball-Chain Architecture Reference Only)
 
-Applies solely if referencing silver chrome calibration values (`#d4d6d9`, `metalness: 1.0`, `roughness: 0.16`) from `src/device/materials.ts`:
+Applies solely to referencing silver chrome calibration values (`#d4d6d9`, `metalness: 1.0`, `roughness: 0.16`) from `src/device/materials.ts` and the procedural ball-chain primitive layout architecture (`BallChainModel3D.tsx`) from `src/device/chain.ts`:
 
 ```text
 MIT License

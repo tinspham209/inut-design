@@ -485,3 +485,16 @@ test("procedural ball-chain (ring-06) clears bevelled acrylic thickness and lug 
 		}
 	}
 });
+
+test("BallChainModel3D uses Strict-Mode-safe useEffect resource lifecycle and fixed InstancedMesh capacity", async () => {
+	const source = await readFile(path.join(root, "components/keychain-builder/preview/BallChainModel3D.tsx"), "utf8");
+	assert.match(source, /export const BALL_CHAIN_MAX_BEADS = 96;/);
+	assert.match(source, /export const BALL_CHAIN_MAX_LINKS = 97;/);
+	assert.match(source, /args=\{\[resources\.beadGeometry, resources\.material, BALL_CHAIN_MAX_BEADS\]\}/);
+	assert.match(source, /args=\{\[resources\.linkGeometry, resources\.material, BALL_CHAIN_MAX_LINKS\]\}/);
+	assert.match(source, /beadMesh\.count = beadCount;/);
+	assert.match(source, /linkMesh\.count = linkCount;/);
+	assert.doesNotMatch(source, /useMemo\(\(\) => \{[\s\S]*?new SphereGeometry/);
+	assert.doesNotMatch(source, /useMemo\(\(\) => \{[\s\S]*?new MeshStandardMaterial/);
+	assert.match(source, /created\.beadGeometry\.dispose\(\);[\s\S]*?created\.linkGeometry\.dispose\(\);[\s\S]*?created\.claspGeometry\.dispose\(\);[\s\S]*?created\.material\.dispose\(\);/);
+});

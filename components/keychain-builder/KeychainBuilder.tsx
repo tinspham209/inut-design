@@ -21,6 +21,7 @@ import { OpaqueAcrylicDialog } from "@/components/keychain-builder/controls/Opaq
 import { AppearanceControls } from "@/components/keychain-builder/controls/AppearanceControls";
 import { ImageUpload } from "@/components/keychain-builder/controls/ImageUpload";
 import { ExportDialog } from "@/components/keychain-builder/ExportDialog";
+import { CustomerProofDialog } from "@/components/keychain-builder/CustomerProofDialog";
 import { useExportDesign } from "@/components/keychain-builder/hooks/useExportDesign";
 import {
 	dieCutFrameSvg,
@@ -33,6 +34,7 @@ import {
 	type PngScale,
 	type PngScope,
 } from "@/components/keychain-builder/render/renderPng";
+import { renderCustomerProofPng } from "@/components/keychain-builder/render/renderProof";
 import { useLoadDesign } from "@/components/keychain-builder/hooks/useLoadDesign";
 import { trackKeychainAction } from "@/utils/keychainAnalytics";
 import { ShapeControls } from "@/components/keychain-builder/controls/ShapeControls";
@@ -260,6 +262,7 @@ export function KeychainBuilder() {
 	});
 	const exportReady = !exportBlocker;
 	const [exportOpen, setExportOpen] = useState(false);
+	const [proofOpen, setProofOpen] = useState(false);
 	const [lastExportedFace, setLastExportedFace] = useState<"front" | "back" | null>(null);
 	const {
 		exportDesign,
@@ -281,6 +284,7 @@ export function KeychainBuilder() {
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
 				setCompareOpen(false);
+				setProofOpen(false);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
@@ -471,6 +475,7 @@ export function KeychainBuilder() {
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
 				setCompareOpen(false);
+				setProofOpen(false);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
@@ -681,7 +686,7 @@ export function KeychainBuilder() {
 				view: session.view,
 				backMode: configRef.current.backMode,
 				isEditable: isEditableTarget(event.target),
-				modalOpen: exportOpen || compareOpen || Boolean(pendingAcrylic),
+				modalOpen: exportOpen || proofOpen || compareOpen || Boolean(pendingAcrylic),
 			});
 			if (!target) return;
 			const extracted = extractSingleImageFile({
@@ -698,7 +703,7 @@ export function KeychainBuilder() {
 		};
 		window.addEventListener("paste", onPaste);
 		return () => window.removeEventListener("paste", onPaste);
-	}, [compareOpen, exportOpen, notify, pendingAcrylic, selectLocalFaceImage, session.view]);
+	}, [compareOpen, exportOpen, notify, pendingAcrylic, proofOpen, selectLocalFaceImage, session.view]);
 	const removeBackImage = () => {
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("backCustom");
@@ -793,6 +798,39 @@ export function KeychainBuilder() {
 		},
 		[config, getExportInputs, session.view]
 	);
+	const renderCustomerProof = useCallback(async () => {
+		if (!exportReady || isDemoSampleRef.current) {
+			throw new Error(exportBlocker?.message || "Chưa sẵn sàng để tạo bản duyệt 2 mặt.");
+		}
+		const selectedFrameId = config.shape.type === "frame" ? config.shape.frameId : undefined;
+		const frameRecord = selectedFrameId
+			? FRAMES.find((item) => item.id === selectedFrameId)
+			: undefined;
+		if (selectedFrameId && !frameRecord) throw new Error("Không tìm thấy khung đã chọn.");
+		const fallbackFrameSource = frameRecord?.src;
+		if (!frameOverride && !fallbackFrameSource) throw new Error("Chưa có khung để dựng bản duyệt.");
+		const frame = frameOverride || (await loadFrameSvg(fallbackFrameSource as string));
+		const frontUrl = getFaceImageUrl(config.front);
+		const backUrl =
+			config.acrylicId === "clear" && config.backMode === "custom"
+				? getFaceImageUrl(config.backCustom)
+				: undefined;
+		const [frontImage, backImage] = await Promise.all([
+			frontUrl ? loadSanityImage(frontUrl) : Promise.resolve(undefined),
+			backUrl ? loadSanityImage(backUrl) : Promise.resolve(undefined),
+		]);
+		return renderCustomerProofPng({
+			frame,
+			config,
+			frontImage,
+			backImage,
+			activeVariantLabel,
+		});
+	}, [activeVariantLabel, config, exportBlocker?.message, exportReady, frameOverride]);
+	const handleProofDownloadComplete = useCallback((result: "success" | "error") => {
+		if (isDemoSampleRef.current) return;
+		trackKeychainAction("keychain_export", { variant: "customer-proof", result });
+	}, []);
 	const renderVariantComparePreview = useCallback(
 		async (slot: KeychainVariantSlot) => {
 			const slotConfig = slot.config;
@@ -821,11 +859,8 @@ export function KeychainBuilder() {
 		},
 		[session.view]
 	);
-	const handleExportButtonClick = useCallback(() => {
-		if (!exportBlocker) {
-			setExportOpen(true);
-			return;
-		}
+	const routeToExportBlocker = useCallback(() => {
+		if (!exportBlocker) return false;
 		notify(exportBlocker.message, exportBlocker.action === "wait" ? "info" : "warning");
 		const isMobileViewport =
 			typeof window !== "undefined" &&
@@ -833,7 +868,7 @@ export function KeychainBuilder() {
 			window.matchMedia("(max-width: 899.95px)").matches;
 		if (exportBlocker.action === "pick-front") {
 			triggerFrontPicker();
-			return;
+			return true;
 		}
 		if (exportBlocker.action === "open-back") {
 			if (isMobileViewport) {
@@ -843,7 +878,7 @@ export function KeychainBuilder() {
 					.getElementById("keychain-panel-back")
 					?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 			}
-			return;
+			return true;
 		}
 		if (exportBlocker.action === "open-shape") {
 			if (isMobileViewport) {
@@ -854,7 +889,16 @@ export function KeychainBuilder() {
 					?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 			}
 		}
+		return true;
 	}, [exportBlocker, notify, openSheet, triggerFrontPicker]);
+	const handleExportButtonClick = useCallback(() => {
+		if (routeToExportBlocker()) return;
+		setExportOpen(true);
+	}, [routeToExportBlocker]);
+	const handleProofButtonClick = useCallback(() => {
+		if (routeToExportBlocker()) return;
+		setProofOpen(true);
+	}, [routeToExportBlocker]);
 	const onExport = async (scope: PngScope, scale: PngScale) => {
 		if (!exportReady || isDemoSample) {
 			notify(exportBlocker?.message || "Chưa sẵn sàng để xuất PNG.", "warning");
@@ -1228,6 +1272,21 @@ export function KeychainBuilder() {
 									>
 										Xuất PNG
 									</Button>
+									<Button
+										fullWidth
+										variant="outlined"
+										disabled={isLoadingDesign}
+										onClick={handleProofButtonClick}
+										sx={{
+											minHeight: 44,
+											borderColor: "#4b4e5a",
+											color: "#f3f4f6",
+											fontWeight: 650,
+											"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+										}}
+									>
+										Tải bản duyệt 2 mặt
+									</Button>
 								</Stack>
 							</Paper>
 						</Stack>
@@ -1299,6 +1358,22 @@ export function KeychainBuilder() {
 									}}
 								>
 									Xuất PNG
+								</Button>
+								<Button
+									fullWidth
+									variant="outlined"
+									disabled={isLoadingDesign}
+									onClick={handleProofButtonClick}
+									sx={{
+										mt: 0.5,
+										minHeight: 34,
+										borderColor: "#4b4e5a",
+										color: "#f3f4f6",
+										fontWeight: 650,
+										"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+									}}
+								>
+									Tải bản duyệt 2 mặt
 								</Button>
 							</Panel>
 						</Box>
@@ -1405,6 +1480,16 @@ export function KeychainBuilder() {
 					onExport={(scope, scale) => void onExport(scope, scale)}
 					canExport={exportReady}
 					renderPreview={renderExportPreview}
+				/>
+				<CustomerProofDialog
+					open={proofOpen}
+					designRevision={session.revisions.config}
+					activeVariantId={variantState.activeId}
+					activeVariantLabel={activeVariantLabel}
+					blockerMessage={exportBlocker ? exportBlocker.message : null}
+					onClose={() => setProofOpen(false)}
+					renderProof={renderCustomerProof}
+					onDownloadComplete={handleProofDownloadComplete}
 				/>
 				{compareSnapshot.slots.B && (
 					<VariantCompareDialog

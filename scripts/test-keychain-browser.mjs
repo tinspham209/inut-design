@@ -65,7 +65,7 @@ try {
 					if (r.width === 0 || r.height === 0) return false;
 					if (el.closest('.keychain-preview-header') || el.closest('.keychain-preview-toolbar')) return true;
 					const txt = (el.innerText || '').trim();
-					return ['Ảnh','Dáng & móc','Mặt sau','Chất liệu','Chọn ảnh của bạn','Thử mẫu','Xuất PNG'].includes(txt);
+					return ['Ảnh','Dáng & móc','Mặt sau','Chất liệu','Chọn ảnh của bạn','Thử mẫu','Xuất PNG','Tải bản duyệt 2 mặt'].includes(txt);
 				}).map(el => {
 					const r = el.getBoundingClientRect();
 					return { text: (el.getAttribute('aria-label') || el.innerText || '').trim(), w: Math.round(r.width), h: Math.round(r.height) };
@@ -178,6 +178,12 @@ try {
 	assertBrowser(
 		"document.querySelector('[role=dialog]') === null && document.body.innerText.includes('Đang xem ảnh mẫu')",
 		"clicking Xuất PNG while blocked on demo sample keeps ExportDialog closed and shows guidance"
+	);
+	evaluate("Array.from(document.querySelectorAll('button')).find(e => e.innerText.trim() === 'Tải bản duyệt 2 mặt' && e.getBoundingClientRect().height > 0)?.click();true");
+	run("wait", "300");
+	assertBrowser(
+		"document.querySelector('[role=dialog]') === null && document.body.innerText.includes('Đang xem ảnh mẫu') && Number(window.__keychainUploadCount) === 0",
+		"clicking Tải bản duyệt 2 mặt while blocked on demo sample keeps CustomerProofDialog closed with zero uploads"
 	);
 
 	// Real upload replaces sample & unlocks ExportDialog disclosure
@@ -336,6 +342,32 @@ try {
 	);
 	run("wait", "300");
 
+	// Phase 3: Single-variant Customer Proof Dialog (local-only, zero uploads/snapshots, 1600x1080 PNG, allowlisted analytics)
+	evaluate("window.__proofGa=[];window.__proofUmami=[];window.gtag=(...a)=>window.__proofGa.push(a);window.umami={track:(...a)=>window.__proofUmami.push(a)};window.__proofApiCount=0;const _fp=window.fetch.bind(window);window.fetch=(input,init)=>{const u=typeof input==='string'?input:input?.url||'';if(u.includes('/api/keychain/uploads')||u.includes('/api/keychain/designs'))window.__proofApiCount++;return _fp(input,init)};true");
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('button')).find(e => e.innerText.trim() === 'Tải bản duyệt 2 mặt' && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; })()",
+		"opens CustomerProofDialog on real artwork"
+	);
+	run("wait", "900");
+	assertBrowser(
+		"(() => { const d = document.querySelector('[role=dialog]'); const img = d?.querySelector('[data-proof-preview-img=\"true\"]'); return Boolean(d && /bản duyệt mẫu 2 mặt/i.test(d.innerText) && /không dùng làm file in \\/ cắt máy/i.test(d.innerText) && img && img.complete && img.naturalWidth === 1600 && img.naturalHeight === 1080 && d.querySelectorAll('canvas').length === 0); })()",
+		"CustomerProofDialog renders crisp 1600x1080 2D proof preview with disclaimer and zero WebGL canvas"
+	);
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Tải ảnh bản duyệt'); if (!b || b.disabled) return false; b.click(); return true; })()",
+		"downloads local-only customer proof PNG"
+	);
+	run("wait", "400");
+	assertBrowser(
+		"Number(window.__proofApiCount) === 0 && window.__proofGa.length === 1 && window.__proofUmami.length === 1 && window.__proofGa[0][1] === 'keychain_export' && window.__proofGa[0][2]?.variant === 'customer-proof' && window.__proofGa[0][2]?.result === 'success' && window.__proofUmami[0][0] === 'keychain_export' && window.__proofUmami[0][1]?.variant === 'customer-proof'",
+		"customer proof download performs zero server uploads/snapshots and emits one allowlisted GA+Umami event"
+	);
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
+		"closes single-variant CustomerProofDialog"
+	);
+	run("wait", "300");
+
 	// Restore WebGL getContext for Phase 2B A/B 3D switching & procedural ball-chain verification
 	evaluate("if(window.__origCtx){HTMLCanvasElement.prototype.getContext=window.__origCtx;}true");
 
@@ -398,6 +430,22 @@ try {
 	assertBrowser(
 		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
 		"closes Variant B ExportDialog"
+	);
+	run("wait", "300");
+
+	// Phase 3: Active Variant B disclosure in CustomerProofDialog
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('button')).find(e => e.innerText.trim() === 'Tải bản duyệt 2 mặt' && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; })()",
+		"opens CustomerProofDialog with Variant B active"
+	);
+	run("wait", "700");
+	assertBrowser(
+		"document.querySelector('[data-proof-variant-label=\"true\"]')?.innerText?.includes('Phương án B') === true",
+		"CustomerProofDialog discloses active variant label Phương án B"
+	);
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
+		"closes Variant B CustomerProofDialog"
 	);
 	run("wait", "300");
 

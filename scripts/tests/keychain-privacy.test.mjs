@@ -70,3 +70,18 @@ test("A/B variant comparison controls emit zero new analytics events and preserv
 	);
 	assert.doesNotMatch(variantHandlersBlock, /trackKeychainAction\(/, "variant create/switch/delete handlers emit zero analytics events");
 });
+
+test("customer proof flow keeps zero upload, blocks demo analytics, and uses allowlisted customer-proof variant", async () => {
+	const { readFile } = await import("node:fs/promises");
+	const path = await import("node:path");
+	const builder = await readFile(path.resolve("components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const dialog = await readFile(path.resolve("components/keychain-builder/CustomerProofDialog.tsx"), "utf8");
+	const renderProofBlock = builder.slice(
+		builder.indexOf("const renderCustomerProof ="),
+		builder.indexOf("const routeToExportBlocker =")
+	);
+	assert.doesNotMatch(renderProofBlock, /resolveConfigForExport|saveKeychainSnapshot|uploadKeychainImage|exportDesign/);
+	assert.match(renderProofBlock, /if \(isDemoSampleRef\.current\) return;/);
+	assert.match(renderProofBlock, /trackKeychainAction\("keychain_export",\s*\{\s*variant:\s*"customer-proof",\s*result\s*\}\)/);
+	assert.doesNotMatch(dialog, /saveKeychainSnapshot|uploadKeychainImage|fetch\(|umami|gtag|trackKeychainAction/);
+});

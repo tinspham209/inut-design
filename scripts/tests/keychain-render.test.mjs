@@ -488,10 +488,12 @@ test("procedural ball-chain (ring-06) uses static demand-rendered instancing wit
 	assert.match(ballChain, /<instancedMesh[\s\S]*?name="ball-chain-beads"/);
 	assert.match(ballChain, /<instancedMesh[\s\S]*?name="ball-chain-links"/);
 	assert.match(ballChain, /<mesh[\s\S]*?name="ball-chain-clasp"/);
-	assert.match(ballChain, /geometries\.bead\.dispose\(\)/);
-	assert.match(ballChain, /geometries\.link\.dispose\(\)/);
-	assert.match(ballChain, /geometries\.clasp\.dispose\(\)/);
-	assert.match(ballChain, /material\.dispose\(\)/);
+	assert.match(ballChain, /created\.beadGeometry\.dispose\(\)/);
+	assert.match(ballChain, /created\.linkGeometry\.dispose\(\)/);
+	assert.match(ballChain, /created\.claspGeometry\.dispose\(\)/);
+	assert.match(ballChain, /created\.material\.dispose\(\)/);
+	assert.match(ballChain, /BALL_CHAIN_MAX_BEADS/);
+	assert.match(ballChain, /BALL_CHAIN_MAX_LINKS/);
 	assert.match(ballChain, /invalidate\(\)/);
 
 	// HardwareModel3D routes ring-06 to BallChainModel3D with zero GLB fetch; legacy3d bypasses HardwareModel3D to RingPlane
