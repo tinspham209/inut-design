@@ -10,6 +10,15 @@ import { getFaceImageUrl } from "../image/imageFace";
 import { PreviewToolbar } from "./PreviewToolbar";
 import { PreviewBackdropControl } from "./PreviewBackdropControl";
 import { getStageBackdropPalette, type StageBackdropId } from "./stageView";
+import { TechnicalOverlayCanvas } from "../inspection/TechnicalOverlayCanvas";
+import type { TechnicalOverlayLayers } from "../inspection/overlay2d";
+import type { ComputedWhiteMaskBundle } from "../inspection/whiteMask";
+
+export type Preview2DTechnicalOverlay = {
+	enabled: boolean;
+	layers: TechnicalOverlayLayers;
+	whiteMask?: ComputedWhiteMaskBundle | null;
+};
 
 type Props = {
 	config: KeychainConfig;
@@ -25,6 +34,7 @@ type Props = {
 	isDemoSample?: boolean;
 	onPickFrontImage?: () => void;
 	onTrySample?: () => void;
+	technicalOverlay?: Preview2DTechnicalOverlay;
 };
 const demoImages = new Map<string, Promise<HTMLImageElement>>();
 function loadDemoImage(src: string) {
@@ -54,11 +64,17 @@ export function Preview2D({
 	isDemoSample = false,
 	onPickFrontImage,
 	onTrySample,
+	technicalOverlay,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
 	const dragRef = useRef<{ x: number; y: number } | null>(null);
 	const [frame, setFrame] = useState<FrameSvgData | null>(null);
+	const [ringMetrics, setRingMetrics] = useState<{
+		width: number;
+		height: number;
+		hasConnectors?: boolean;
+	}>();
 	const [error, setError] = useState<string | null>(null);
 	const [fullScreen, setFullScreen] = useState(false);
 	const [keychainZoom, setKeychainZoom] = useState(1);
@@ -158,8 +174,18 @@ export function Preview2D({
 				: Promise.resolve(undefined);
 		void Promise.all([load, ring, connectorAssets])
 			.then(([image, ringImage, connectors]) => {
-				if (active)
+				if (active) {
+					setRingMetrics(
+						ringImage
+							? {
+									width: ringImage.width,
+									height: ringImage.height,
+									hasConnectors: Boolean(connectors),
+							  }
+							: undefined
+					);
 					return renderKeychain2d(canvas, frame, config, image, view, ringImage, connectors);
+				}
 			})
 			.catch((reason) => {
 				if (active)
@@ -459,6 +485,20 @@ export function Preview2D({
 									transition: "transform 140ms ease-out",
 								}}
 							/>
+							{technicalOverlay?.enabled && frame && (
+								<TechnicalOverlayCanvas
+									frame={frame}
+									config={config}
+									view={view}
+									stageWidth={stageSize.width}
+									stageHeight={stageSize.height}
+									keychainZoom={keychainZoom}
+									ringMetrics={ringMetrics}
+									layers={technicalOverlay.layers}
+									whiteMask={technicalOverlay.whiteMask}
+									isDemoSample={isDemoSample}
+								/>
+							)}
 						</Box>
 					)}
 					{isDemoSample && (

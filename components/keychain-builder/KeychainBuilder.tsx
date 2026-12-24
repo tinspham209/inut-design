@@ -41,6 +41,12 @@ import { ShapeControls } from "@/components/keychain-builder/controls/ShapeContr
 import { RemoveBackground } from "@/components/keychain-builder/controls/RemoveBackground";
 import { VariantCompareBar } from "@/components/keychain-builder/controls/VariantCompareBar";
 import { VariantCompareDialog } from "@/components/keychain-builder/controls/VariantCompareDialog";
+import {
+	DEFAULT_TECHNICAL_OVERLAY_LAYERS,
+	type TechnicalOverlayLayers,
+} from "@/components/keychain-builder/inspection/overlay2d";
+import { TechnicalInspectionPanel } from "@/components/keychain-builder/inspection/TechnicalInspectionPanel";
+import { useTechnicalInspection } from "@/components/keychain-builder/inspection/useTechnicalInspection";
 import { useDieCutGeometry } from "@/components/keychain-builder/hooks/useDieCutGeometry";
 import {
 	useBackgroundRemoval,
@@ -124,9 +130,16 @@ export function KeychainBuilder() {
 	const restoreFocusOnExitRef = useRef(false);
 	const compareButtonRef = useRef<HTMLButtonElement | null>(null);
 	const restoreCompareFocusRef = useRef(false);
+	const inspectionButtonRef = useRef<HTMLButtonElement | null>(null);
+	const restoreInspectionFocusRef = useRef(false);
 	const dieCutFrameCacheRef = useRef<Map<string, FrameSvgData>>(new Map());
 	const [activeSheet, setActiveSheet] = useState<MobileSheetGroup | null>(null);
 	const [compareOpen, setCompareOpen] = useState(false);
+	const [inspectionEnabled, setInspectionEnabled] = useState(false);
+	const [inspectionSheetOpen, setInspectionSheetOpen] = useState(false);
+	const [inspectionLayers, setInspectionLayers] = useState<TechnicalOverlayLayers>(
+		DEFAULT_TECHNICAL_OVERLAY_LAYERS
+	);
 	const [stageBackdrop, setStageBackdrop] = useState<StageBackdropId>("dark");
 	const [stageDragOver, setStageDragOver] = useState(false);
 	const [isDemoSample, setIsDemoSample] = useState(false);
@@ -261,6 +274,47 @@ export function KeychainBuilder() {
 		dieCutError: dieCutSourceError || dieCut.error,
 	});
 	const exportReady = !exportBlocker;
+	const technicalInspection = useTechnicalInspection({
+		enabled: inspectionEnabled,
+		config,
+		view: session.view,
+		designRevision: session.revisions.config,
+		geometryRevision: session.revisions.geometry,
+		activeVariantId: variantState.activeId,
+		frameOverride,
+		dieCutStatus: dieCut.status,
+		dieCutReady,
+		dieCutSourceStatus,
+		dieCutError: dieCutSourceError || dieCut.error,
+		isDemoSample,
+		frontAlphaKind,
+	});
+	const handleToggleInspectionLayer = useCallback((layer: keyof TechnicalOverlayLayers) => {
+		setInspectionLayers((current) => ({ ...current, [layer]: !current[layer] }));
+	}, []);
+	const handleToggleInspection = useCallback(() => {
+		const isMobileViewport =
+			typeof window !== "undefined" &&
+			typeof window.matchMedia === "function" &&
+			window.matchMedia("(max-width: 899.95px)").matches;
+		if (isMobileViewport) {
+			restoreInspectionFocusRef.current = true;
+			setInspectionEnabled(true);
+			setActiveSheet(null);
+			setInspectionSheetOpen(true);
+			return;
+		}
+		setInspectionEnabled((current) => !current);
+	}, []);
+	const handleCloseInspectionSheet = useCallback((restoreFocus = true) => {
+		restoreInspectionFocusRef.current = restoreFocus;
+		setInspectionSheetOpen(false);
+	}, []);
+	const handleDisableInspection = useCallback(() => {
+		restoreInspectionFocusRef.current = true;
+		setInspectionSheetOpen(false);
+		setInspectionEnabled(false);
+	}, []);
 	const [exportOpen, setExportOpen] = useState(false);
 	const [proofOpen, setProofOpen] = useState(false);
 	const [lastExportedFace, setLastExportedFace] = useState<"front" | "back" | null>(null);
@@ -421,6 +475,8 @@ export function KeychainBuilder() {
 			if (event.matches) {
 				restoreFocusOnExitRef.current = false;
 				setActiveSheet(null);
+				restoreInspectionFocusRef.current = false;
+				setInspectionSheetOpen(false);
 			}
 		};
 		mq.addEventListener?.("change", onChange);
@@ -1082,6 +1138,9 @@ export function KeychainBuilder() {
 						activeId={variantState.activeId}
 						canCreate={Boolean(config.front.url)}
 						compareButtonRef={compareButtonRef}
+						inspectionEnabled={inspectionEnabled}
+						inspectionButtonRef={inspectionButtonRef}
+						onToggleInspection={handleToggleInspection}
 						onCreateB={handleCreateVariantB}
 						onSelect={handleSwitchVariant}
 						onOpenCompare={handleOpenCompare}
@@ -1091,6 +1150,10 @@ export function KeychainBuilder() {
 						sx={{
 							display: "grid",
 							gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.35fr) minmax(440px, 1fr)" },
+							gridTemplateRows: {
+								xs: "auto",
+								md: inspectionEnabled ? "minmax(0, 1fr) auto" : "minmax(0, 1fr)",
+							},
 							gap: { xs: 0.75, md: 1 },
 							alignItems: "stretch",
 							flex: { md: 1 },
@@ -1161,6 +1224,15 @@ export function KeychainBuilder() {
 									onPickFrontImage={triggerFrontPicker}
 									onTrySample={onTrySample}
 									onNotify={notifyPreviewError}
+									technicalOverlay={
+										inspectionEnabled
+											? {
+													enabled: true,
+													layers: inspectionLayers,
+													whiteMask: technicalInspection.whiteMaskBundle,
+											  }
+											: undefined
+									}
 									on3D={() => {
 										dispatch({ type: "set-preview", preview: "3d" });
 										trackKeychainAction("keychain_view_change", { mode: "3d" });
@@ -1193,6 +1265,38 @@ export function KeychainBuilder() {
 								</StageBackdropContext.Provider>
 							)}
 						</Paper>
+
+						{/* Desktop: collapsible technical inspection draft docked below preview stage */}
+						{inspectionEnabled && (
+							<Paper
+								data-tech-desktop-panel="true"
+								sx={{
+									display: { xs: "none", md: "block" },
+									gridColumn: { md: "1 / 2" },
+									gridRow: { md: "2" },
+									maxHeight: "34vh",
+									overflowY: "auto",
+									minWidth: 0,
+									bgcolor: "#191a20",
+									color: "inherit",
+									border: "1px solid #3a3d4a",
+									borderRadius: 2,
+									p: 1,
+									boxShadow: "none",
+								}}
+							>
+								<TechnicalInspectionPanel
+									inspection={technicalInspection}
+									layers={inspectionLayers}
+									onToggleLayer={handleToggleInspectionLayer}
+									activeVariantId={variantState.activeId}
+									hasTwoVariants={twoVariantsActive}
+									activePreview={session.preview}
+									onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
+									onClose={handleDisableInspection}
+								/>
+							</Paper>
+						)}
 
 						{/* Mobile: compact 4-group Bottom Sheet launcher + natural-flow Export section */}
 						<Stack
@@ -1295,6 +1399,8 @@ export function KeychainBuilder() {
 						<Box
 							sx={{
 								display: { xs: "none", md: "grid" },
+								gridColumn: { md: "2" },
+								gridRow: { md: "1 / -1" },
 								gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
 								gap: 0.5,
 								alignContent: "start",
@@ -1452,6 +1558,97 @@ export function KeychainBuilder() {
 						{activeSheet === "shape" && renderShapeContent()}
 						{activeSheet === "back" && renderBackContent()}
 						{activeSheet === "material" && renderMaterialContent()}
+					</Box>
+				</Drawer>
+
+				{/* Mobile Technical Inspection Draft Bottom Sheet (<= 48vh, focus restore) */}
+				<Drawer
+					anchor="bottom"
+					open={inspectionSheetOpen}
+					onClose={() => handleCloseInspectionSheet(true)}
+					ModalProps={{ disableRestoreFocus: true }}
+					SlideProps={{
+						onExited: () => {
+							if (restoreInspectionFocusRef.current) {
+								restoreInspectionFocusRef.current = false;
+								inspectionButtonRef.current?.focus();
+							}
+						},
+					}}
+					slotProps={{
+						backdrop: {
+							sx: { bgcolor: "rgba(0, 0, 0, 0.28)" },
+						},
+					}}
+					sx={{ display: { xs: "block", md: "none" } }}
+					PaperProps={{
+						"data-tech-mobile-sheet": "true",
+						sx: {
+							maxHeight: "48vh",
+							bgcolor: "#191a20",
+							color: "#fff",
+							borderTop: "1px solid #3a3d4a",
+							borderTopLeftRadius: 16,
+							borderTopRightRadius: 16,
+							outline: "none",
+							display: "flex",
+							flexDirection: "column",
+							"& button": { minHeight: 44, textTransform: "none" },
+						},
+					}}
+				>
+					<Stack
+						direction="row"
+						alignItems="center"
+						justifyContent="space-between"
+						spacing={0.5}
+						sx={{
+							px: 1.5,
+							py: 0.5,
+							borderBottom: "1px solid #2c2d34",
+							position: "sticky",
+							top: 0,
+							bgcolor: "#191a20",
+							zIndex: 1,
+						}}
+					>
+						<Typography variant="body2" fontWeight={700} sx={{ color: "#ffd58a" }}>
+							Kỹ thuật (nháp)
+						</Typography>
+						<Stack direction="row" spacing={0.5} alignItems="center">
+							<Button
+								onClick={handleDisableInspection}
+								aria-label="Tắt kiểm tra kỹ thuật nháp"
+								sx={{ minHeight: 44, minWidth: 44, color: "#ff9f96", fontWeight: 600, textTransform: "none" }}
+							>
+								Tắt
+							</Button>
+							<Button
+								onClick={() => handleCloseInspectionSheet(true)}
+								sx={{ minHeight: 44, minWidth: 44, color: "#ffbe8c", fontWeight: 600, textTransform: "none" }}
+							>
+								Đóng
+							</Button>
+						</Stack>
+					</Stack>
+					<Box
+						sx={{
+							overflowY: "auto",
+							px: 1.25,
+							pt: 1,
+							pb: "calc(16px + env(safe-area-inset-bottom))",
+						}}
+					>
+						<TechnicalInspectionPanel
+							compact
+							inspection={technicalInspection}
+							layers={inspectionLayers}
+							onToggleLayer={handleToggleInspectionLayer}
+							activeVariantId={variantState.activeId}
+							hasTwoVariants={twoVariantsActive}
+							activePreview={session.preview}
+							onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
+						/>
 					</Box>
 				</Drawer>
 

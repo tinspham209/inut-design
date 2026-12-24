@@ -7,6 +7,9 @@ type Props = {
 	activeId: VariantSlotId;
 	canCreate: boolean;
 	compareButtonRef?: RefObject<HTMLButtonElement | null>;
+	inspectionEnabled?: boolean;
+	inspectionButtonRef?: RefObject<HTMLButtonElement | null>;
+	onToggleInspection?: () => void;
 	onCreateB: () => void;
 	onSelect: (id: VariantSlotId) => void;
 	onOpenCompare: () => void;
@@ -18,12 +21,15 @@ export function VariantCompareBar({
 	activeId,
 	canCreate,
 	compareButtonRef,
+	inspectionEnabled = false,
+	inspectionButtonRef,
+	onToggleInspection,
 	onCreateB,
 	onSelect,
 	onOpenCompare,
 	onDeleteActive,
 }: Props) {
-	if (!hasTwo && !canCreate) {
+	if (!hasTwo && !canCreate && !onToggleInspection) {
 		return null;
 	}
 
@@ -40,7 +46,7 @@ export function VariantCompareBar({
 			sx={{
 				minHeight: { xs: 44, md: 32 },
 				px: { xs: 0.5, md: 0.75 },
-				py: 0,
+				py: 0.3,
 				bgcolor: "#191a20",
 				border: "1px solid #2c2d34",
 				borderRadius: 1.5,
@@ -58,31 +64,15 @@ export function VariantCompareBar({
 					textTransform: "none",
 					fontSize: { xs: 11.5, md: 12 },
 					lineHeight: 1.1,
+					boxShadow: "none",
+					"&:focus-visible": {
+						outline: "2px solid #f47a28",
+						outlineOffset: -2,
+					},
 				},
 			}}
 		>
-			{!hasTwo ? (
-				<Button
-					size="small"
-					variant="outlined"
-					aria-label="Tạo Phương án B để so sánh"
-					onClick={onCreateB}
-					sx={{
-						px: { xs: 1.25, md: 1.25 },
-						borderColor: "#4f515e",
-						bgcolor: "#22232a",
-						color: "#ffbe8c",
-						fontWeight: 600,
-						borderRadius: 1.25,
-						"&:hover": {
-							borderColor: "#f47a28",
-							bgcolor: "#2a2b34",
-						},
-					}}
-				>
-					+ So sánh A/B
-				</Button>
-			) : (
+			{hasTwo ? (
 				<>
 					<Stack
 						role="group"
@@ -172,8 +162,87 @@ export function VariantCompareBar({
 						>
 							Xóa {activeId}
 						</Button>
+						{onToggleInspection && (
+							<Button
+								ref={inspectionButtonRef}
+								size="small"
+								data-tech-inspection-toggle="true"
+								aria-pressed={inspectionEnabled}
+								aria-label="Bật hoặc tắt kiểm tra kỹ thuật nháp"
+								variant="outlined"
+								onClick={onToggleInspection}
+								sx={{
+									px: { xs: 0.9, md: 1.1 },
+									borderColor: inspectionEnabled ? "#f47a28" : "#525663",
+									bgcolor: inspectionEnabled ? "#3a2e18" : "#22232a",
+									color: inspectionEnabled ? "#ffd58a" : "#e6e7ee",
+									fontWeight: 600,
+									borderRadius: 1.25,
+									boxShadow: "none",
+									"&:hover": {
+										borderColor: "#ffd58a",
+										bgcolor: inspectionEnabled ? "#47381d" : "#2a2b34",
+										boxShadow: "none",
+									},
+								}}
+							>
+								Kỹ thuật (nháp)
+							</Button>
+						)}
 					</Stack>
 				</>
+			) : (
+				<Stack direction="row" spacing={0.5} alignItems="center" flexShrink={0}>
+					{canCreate && (
+						<Button
+							size="small"
+							variant="outlined"
+							aria-label="Tạo Phương án B để so sánh"
+							onClick={onCreateB}
+							sx={{
+								px: { xs: 1.25, md: 1.25 },
+								borderColor: "#4f515e",
+								bgcolor: "#22232a",
+								color: "#ffbe8c",
+								fontWeight: 600,
+								borderRadius: 1.25,
+								"&:hover": {
+									borderColor: "#f47a28",
+									bgcolor: "#2a2b34",
+								},
+							}}
+						>
+							+ So sánh A/B
+						</Button>
+					)}
+					{onToggleInspection && (
+						<Button
+							ref={inspectionButtonRef}
+							size="small"
+							data-tech-inspection-toggle="true"
+							aria-pressed={inspectionEnabled}
+							aria-label="Bật hoặc tắt kiểm tra kỹ thuật nháp"
+							variant="outlined"
+							onClick={onToggleInspection}
+							sx={{
+								px: { xs: 1.0, md: 1.15 },
+								borderColor: inspectionEnabled ? "#f47a28" : "#525663",
+								bgcolor: inspectionEnabled ? "#3a2e18" : "#22232a",
+								color: inspectionEnabled ? "#ffd58a" : "#e6e7ee",
+								fontWeight: 600,
+								borderRadius: 1.25,
+								boxShadow: "none",
+								"&:hover": {
+									borderColor: "#ffd58a",
+									bgcolor: inspectionEnabled ? "#47381d" : "#2a2b34",
+									boxShadow: "none",
+								},
+							}}
+						>
+							Kỹ thuật (nháp)
+						</Button>
+					)}
+				</Stack>
 			)}
 		</Stack>
 	);

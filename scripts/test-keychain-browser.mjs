@@ -325,6 +325,68 @@ try {
 		"returning to 2D restores preview canvas on the same light backdrop"
 	);
 
+	// Default OFF check for Phase 4 technical inspection toggle
+	assertBrowser(
+		"document.querySelector('[data-tech-inspection-toggle=\"true\"]')?.getAttribute('aria-pressed') === 'false' && document.querySelector('[data-tech-overlay-canvas=\"true\"]') === null && document.querySelector('[data-tech-desktop-panel=\"true\"]') === null",
+		"technical inspection defaults to OFF with zero overlays on load"
+	);
+
+	// Desktop toggle ON -> unapproved-draft banner, overlays, layer toggle, contrast on 3 backdrops, 0 uploads
+	run("set", "viewport", "1280", "800");
+	run("wait", "200");
+	evaluate("window.__techUploadCount=0;const _ft=window.fetch.bind(window);window.fetch=(input,init)=>{const u=typeof input==='string'?input:input?.url||'';if(u.includes('/api/keychain/uploads'))window.__techUploadCount++;return _ft(input,init)};true");
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-tech-inspection-toggle=\"true\"]'); if (!b) return false; b.click(); return true; })()",
+		"enables technical inspection on desktop"
+	);
+	run("wait", "700");
+	assertBrowser(
+		"(() => { const p = document.querySelector('[data-tech-desktop-panel=\"true\"]'); const o = document.querySelector('[data-tech-overlay-canvas=\"true\"]'); return Boolean(p && o && p.innerText.includes('Bản kiểm tra nháp (chưa chốt chuẩn xưởng)') && p.innerText.includes('draft-v1') && p.innerText.includes('unapproved-draft') && !/Sẵn sàng in|Đạt chuẩn máy cắt/i.test(p.innerText) && Number(window.__techUploadCount) === 0); })()",
+		"technical inspection panel renders draft banner, overlays, no factory-ready wording, and zero uploads"
+	);
+	// Toggle whiteMask ON and verify orientation chip contrast >= 4.5:1 across all 3 backdrops
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-tech-layer-toggle=\"whiteMask\"]'); if (!b) return false; b.click(); return true; })()",
+		"toggles whiteMask layer ON"
+	);
+	run("wait", "300");
+	const checkTechChipContrast = (backdropId, labelPart) => {
+		assertBrowser(
+			`(() => { const b = document.querySelector('[role="group"][aria-label="Nền sân khấu"] button[aria-label*=${JSON.stringify(labelPart)}]'); if (!b) return false; b.click(); return true; })()`,
+			`switches 2D backdrop to ${backdropId} for technical chip contrast`
+		);
+		run("wait", "150");
+		const metricsRaw = evaluate(`JSON.stringify((() => {
+			const parseRgb = (c) => { const m = c.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)(?:,\\s*([\\d.]+))?\\)/i); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0,0,0,1]; };
+			const blend = (fg, bg) => { const a = fg[3]; return [fg[0]*a+bg[0]*(1-a), fg[1]*a+bg[1]*(1-a), fg[2]*a+bg[2]*(1-a)]; };
+			const lum = ([r,g,b]) => { const ch = v => { const s = v/255; return s <= 0.03928 ? s/12.92 : ((s+0.055)/1.055)**2.4; }; return 0.2126*ch(r)+0.7152*ch(g)+0.0722*ch(b); };
+			const ratio = (a,b) => { const l1=lum(a), l2=lum(b); return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05); };
+			const stage = document.querySelector('[data-stage-backdrop]');
+			const chip = document.querySelector('[data-tech-orientation-chip="true"]');
+			const text = chip?.querySelector('span, p, div') || chip;
+			if (!stage || !chip || !text) return { ok: false };
+			const stageBg = parseRgb(getComputedStyle(stage).backgroundColor);
+			const chipBg = blend(parseRgb(getComputedStyle(chip).backgroundColor), stageBg);
+			const fg = parseRgb(getComputedStyle(text).color);
+			return { ok: true, backdrop: stage.getAttribute('data-stage-backdrop'), contrast: +ratio(fg, chipBg).toFixed(2) };
+		})())`);
+		const metrics = JSON.parse(JSON.parse(metricsRaw));
+		assert.equal(metrics.ok, true, `tech orientation chip present on ${backdropId}`);
+		assert.ok(metrics.contrast >= 4.5, `${backdropId} tech chip contrast ${metrics.contrast}:1 < 4.5:1`);
+		return metrics;
+	};
+	const techChipContrast = [
+		checkTechChipContrast("dark", "Tối"),
+		checkTechChipContrast("neutral", "Trung tính"),
+		checkTechChipContrast("light", "Sáng"),
+	];
+	// Close inspection before returning to standard flow checks
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-tech-inspection-toggle=\"true\"]'); if (!b) return false; b.click(); return true; })()",
+		"turns off technical inspection before baseline export checks"
+	);
+	run("wait", "200");
+
 	// Open ExportDialog and verify active face, plain scope label, and disclosure
 	assertBrowser(
 		"(() => { const b = Array.from(document.querySelectorAll('button')).find(e => e.innerText.trim() === 'Xuất PNG' && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; })()",
@@ -449,15 +511,26 @@ try {
 	);
 	run("wait", "300");
 
-	// Side-by-side "Đối chiếu A/B" modal renders 2D previews with zero WebGL canvas & restores focus on close
+	// Phase 4: Re-enable technical inspection on Variant B, verify active variant badge, clean comparison modal, and 3D-to-2D one-click prompt
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-tech-inspection-toggle=\"true\"]'); if (!b) return false; b.click(); return true; })()",
+		"enables technical inspection with Variant B active"
+	);
+	run("wait", "600");
+	assertBrowser(
+		"document.querySelector('[data-tech-variant-badge=\"true\"]')?.innerText?.includes('Phương án B') === true",
+		"technical inspection panel displays active Variant B badge"
+	);
+
+	// Side-by-side "Đối chiếu A/B" modal renders 2D previews with zero WebGL canvas & zero tech overlays & restores focus on close
 	assertBrowser(
 		"(() => { const b = document.querySelector('[data-variant-compare-bar=\"true\"] button[aria-label=\"Đối chiếu Phương án A và B\"]'); if (!b) return false; b.click(); return true; })()",
 		"opens Đối chiếu A/B comparison modal"
 	);
 	run("wait", "800");
 	assertBrowser(
-		"document.querySelector('[role=dialog]')?.innerText.includes('Móc 6') && document.querySelector('[role=dialog]')?.innerText.includes('5 mm') && document.querySelectorAll('[role=dialog] canvas').length === 0",
-		"comparison modal shows diff summary and zero WebGL canvases"
+		"document.querySelector('[role=dialog]')?.innerText.includes('Móc 6') && document.querySelector('[role=dialog]')?.innerText.includes('5 mm') && document.querySelectorAll('[role=dialog] canvas').length === 0 && document.querySelectorAll('[role=dialog] [data-tech-overlay-canvas=\"true\"]').length === 0",
+		"comparison modal shows diff summary, zero WebGL canvases, and zero technical overlays"
 	);
 	assertBrowser(
 		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
@@ -494,16 +567,35 @@ try {
 		`ring-06 enhanced 3D remains strictly demand-rendered (0 idle rAF), observed ${observedIdleRaf}`
 	);
 
-	// Switch B -> A in 3D: strictly <=1 canvas, keeps 3D mode & backdrop
+	// Switch B -> A in 3D: strictly <=1 canvas, keeps 3D mode & backdrop, and updates technical inspection variant badge
 	assertBrowser(
 		"(() => { const b = document.querySelector('[data-variant-slot=\"A\"]'); if (!b) return false; b.click(); return true; })()",
 		"switches B -> A while staying in 3D"
 	);
 	run("wait", "700");
 	assertBrowser(
-		"document.querySelectorAll('[aria-label=\"Bản xem trước móc khóa\"] canvas').length === 1 && document.querySelector('[data-stage-backdrop=\"light\"]') !== null",
-		"switching B -> A preserves single 3D canvas and light backdrop"
+		"document.querySelectorAll('[aria-label=\"Bản xem trước móc khóa\"] canvas').length === 1 && document.querySelector('[data-stage-backdrop=\"light\"]') !== null && document.querySelector('[data-tech-variant-badge=\"true\"]')?.innerText?.includes('Phương án A') === true",
+		"switching B -> A preserves single 3D canvas, light backdrop, and updates technical inspection badge to Phương án A"
 	);
+	// Verify 3D-to-2D one-click prompt inside inspection panel works cleanly
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[data-tech-desktop-panel=\"true\"] button')).find(e => e.innerText.includes('Chuyển sang 2D để xem lớp kỹ thuật')); if (!b) return false; b.click(); return true; })()",
+		"clicks 3D-to-2D technical overlay prompt"
+	);
+	run("wait", "400");
+	assertBrowser(
+		"document.querySelector('[data-tech-overlay-canvas=\"true\"]') !== null",
+		"3D-to-2D prompt switches back to 2D with technical overlays active"
+	);
+	// Return to 3D for delete-variant regression check
+	run("find", "role", "button", "click", "--name", "Xem 3D");
+	run("wait", "1200");
+	// Turn off technical inspection before mobile/legacy checks
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-tech-inspection-toggle=\"true\"]'); if (!b) return false; b.click(); return true; })()",
+		"turns off technical inspection cleanly"
+	);
+	run("wait", "200");
 
 	// Delete Variant A while B holds ring-06; B survives cleanly inside single-variant mode
 	assertBrowser(
@@ -548,6 +640,7 @@ try {
 		uploadRequestsDuringSample: uploadCountDuringSample,
 		threeDAndWebglFallback: true,
 		fallbackContrast,
+		techChipContrast,
 		exportDialogDisclosure: true,
 		variantComparisonAB: true,
 		compareModalFocusRestore: true,

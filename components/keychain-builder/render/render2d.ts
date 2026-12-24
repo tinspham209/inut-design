@@ -26,6 +26,93 @@ export function getScaledRingWidth(frameWidth: number, frameHeight: number, lead
 	return Math.min(frameWidth * MAX_RING_WIDTH_RATIO, frameHeight * MAX_RING_LEAD_RATIO / Math.max(leadPerWidth, Number.EPSILON));
 }
 
+export type Keychain2dLayout = {
+	minX: number;
+	minY: number;
+	sourceWidth: number;
+	sourceHeight: number;
+	mmPerUnit: number;
+	useClassicChain: boolean;
+	leadPerWidth: number;
+	ringWidthUnits: number;
+	connectorLead: number;
+	bodyBelowHole: number;
+	sceneUnits: number;
+	inset: number;
+	effectiveInset: number;
+	pxPerUnit: number;
+	sceneHeight: number;
+	sceneTop: number;
+	frameX: number;
+	frameY: number;
+	holeX: number;
+	holeY: number;
+	ringWidth: number;
+	ringScale: number;
+};
+
+/** Pure read-only 2D assembly projection shared by renderKeychain2d and technical overlays. */
+export function computeKeychain2dLayout(
+	canvasWidth: number,
+	canvasHeight: number,
+	frame: FrameSvgData,
+	config: KeychainConfig,
+	ringMetrics?: { width: number; height: number; hasConnectors?: boolean },
+	options?: { isTexture?: boolean; inset?: number },
+): Keychain2dLayout {
+	const [minX, minY, sourceWidth, sourceHeight] = frame.viewBox;
+	const mmPerUnit = (config.sizeCm * 10) / Math.max(sourceWidth, sourceHeight);
+	const hasRing = Boolean(ringMetrics && ringMetrics.width > 0 && ringMetrics.height > 0);
+	const useClassicChain = Boolean(hasRing && config.ringId === "ring-01" && ringMetrics?.hasConnectors);
+	const leadPerWidth = useClassicChain
+		? CLASSIC_LEAD_PER_WIDTH
+		: hasRing && ringMetrics
+			? (ringMetrics.height / ringMetrics.width) * 0.94
+			: 0;
+	const ringWidthUnits = hasRing ? getScaledRingWidth(sourceWidth, sourceHeight, leadPerWidth) : 0;
+	const connectorLead = hasRing ? ringWidthUnits * leadPerWidth : frame.hole.cy - minY;
+	const bodyBelowHole = minY + sourceHeight - frame.hole.cy;
+	const sceneUnits = Math.max(1, connectorLead + bodyBelowHole);
+	const inset = options?.inset ?? Math.min(24, canvasWidth * 0.06, canvasHeight * 0.06);
+	const effectiveInset = options?.isTexture ? 0 : inset;
+	const pxPerUnit = Math.max(
+		0.01,
+		Math.min((canvasWidth - effectiveInset * 2) / sourceWidth, (canvasHeight - effectiveInset * 2) / sceneUnits),
+	);
+	const sceneHeight = sceneUnits * pxPerUnit;
+	const sceneTop = (canvasHeight - sceneHeight) / 2;
+	const frameX = (canvasWidth - sourceWidth * pxPerUnit) / 2 - minX * pxPerUnit;
+	const holeX = frameX + frame.hole.cx * pxPerUnit;
+	const holeY = sceneTop + connectorLead * pxPerUnit;
+	const frameY = holeY - frame.hole.cy * pxPerUnit;
+	const ringWidth = ringWidthUnits * pxPerUnit;
+	const ringScale = hasRing ? ringWidth / CLASSIC_CHAIN_LAYOUT.head.width : 0;
+	return {
+		minX,
+		minY,
+		sourceWidth,
+		sourceHeight,
+		mmPerUnit,
+		useClassicChain,
+		leadPerWidth,
+		ringWidthUnits,
+		connectorLead,
+		bodyBelowHole,
+		sceneUnits,
+		inset,
+		effectiveInset,
+		pxPerUnit,
+		sceneHeight,
+		sceneTop,
+		frameX,
+		frameY,
+		holeX,
+		holeY,
+		ringWidth,
+		ringScale,
+	};
+}
+
 /** Render the acrylic charm and its hardware as one fitted assembly. */
 export async function renderKeychain2d(
 	canvas: HTMLCanvasElement, frame: FrameSvgData, config: KeychainConfig,
@@ -35,29 +122,19 @@ export async function renderKeychain2d(
 ) {
 	const ctx = canvas.getContext("2d");
 	if (!ctx) throw new Error("Thiết bị không hỗ trợ Canvas 2D");
-	const [minX, minY, sourceWidth, sourceHeight] = frame.viewBox;
-	const mmPerUnit = config.sizeCm * 10 / Math.max(sourceWidth, sourceHeight);
 	const source = ring as (CanvasImageSource & { width: number; height: number }) | undefined;
-	const useClassicChain = Boolean(source && config.ringId === "ring-01" && connectors);
-	const leadPerWidth = useClassicChain ? CLASSIC_LEAD_PER_WIDTH : source ? (source.height / source.width) * 0.94 : 0;
-	const ringWidthUnits = source ? getScaledRingWidth(sourceWidth, sourceHeight, leadPerWidth) : 0;
-	const connectorLead = source ? ringWidthUnits * leadPerWidth
-		: frame.hole.cy - minY;
-	const bodyBelowHole = minY + sourceHeight - frame.hole.cy;
-	const sceneUnits = Math.max(1, connectorLead + bodyBelowHole);
 	const inset = Math.min(24, canvas.width * 0.06, canvas.height * 0.06);
-	const effectiveInset = options?.isTexture ? 0 : inset;
-	const pxPerUnit = Math.max(0.01, Math.min((canvas.width - effectiveInset * 2) / sourceWidth, (canvas.height - effectiveInset * 2) / sceneUnits));
+	const layout = computeKeychain2dLayout(
+		canvas.width,
+		canvas.height,
+		frame,
+		config,
+		source ? { width: source.width, height: source.height, hasConnectors: Boolean(connectors) } : undefined,
+		{ isTexture: options?.isTexture, inset },
+	);
+	const { minX, minY, sourceWidth, sourceHeight, mmPerUnit, useClassicChain, pxPerUnit, frameX, frameY, holeX, holeY, ringWidth, ringScale } = layout;
 	const bufferScale = canvas.width / Math.max(1, canvas.clientWidth || canvas.width);
 	canvas.dataset.frameMaxSize = String(pxPerUnit * Math.max(sourceWidth, sourceHeight) / bufferScale);
-	const sceneHeight = sceneUnits * pxPerUnit;
-	const sceneTop = (canvas.height - sceneHeight) / 2;
-	const frameX = (canvas.width - sourceWidth * pxPerUnit) / 2 - minX * pxPerUnit;
-	const holeX = frameX + frame.hole.cx * pxPerUnit;
-	const holeY = sceneTop + connectorLead * pxPerUnit;
-	const frameY = holeY - frame.hole.cy * pxPerUnit;
-	const ringWidth = ringWidthUnits * pxPerUnit;
-	const ringScale = source ? ringWidth / CLASSIC_CHAIN_LAYOUT.head.width : 0;
 	const drawReferenceLayer = (asset: CanvasImageSource, box: { x: number; y: number; width: number; height: number }, originX: number, originY: number) => {
 		ctx.drawImage(asset, originX + box.x * ringScale, originY + box.y * ringScale, box.width * ringScale, box.height * ringScale);
 	};
