@@ -22,7 +22,11 @@ import { AppearanceControls } from "@/components/keychain-builder/controls/Appea
 import { ImageUpload } from "@/components/keychain-builder/controls/ImageUpload";
 import { ExportDialog } from "@/components/keychain-builder/ExportDialog";
 import { useExportDesign } from "@/components/keychain-builder/hooks/useExportDesign";
-import { dieCutFrameSvg, loadFrameSvg } from "@/components/keychain-builder/geometry/frameSvg";
+import {
+	dieCutFrameSvg,
+	loadFrameSvg,
+	type FrameSvgData,
+} from "@/components/keychain-builder/geometry/frameSvg";
 import { loadSanityImage } from "@/components/keychain-builder/image/loadSanityImage";
 import {
 	renderShowcasePng,
@@ -33,6 +37,8 @@ import { useLoadDesign } from "@/components/keychain-builder/hooks/useLoadDesign
 import { trackKeychainAction } from "@/utils/keychainAnalytics";
 import { ShapeControls } from "@/components/keychain-builder/controls/ShapeControls";
 import { RemoveBackground } from "@/components/keychain-builder/controls/RemoveBackground";
+import { VariantCompareBar } from "@/components/keychain-builder/controls/VariantCompareBar";
+import { VariantCompareDialog } from "@/components/keychain-builder/controls/VariantCompareDialog";
 import { useDieCutGeometry } from "@/components/keychain-builder/hooks/useDieCutGeometry";
 import {
 	useBackgroundRemoval,
@@ -43,9 +49,25 @@ import {
 	createLocalMediaStore,
 	readKeychainSourceBlob,
 	resolveConfigForExport,
+	revokeUnusedLocalUrls,
 	validateAndRegisterLocalImage,
 	type LocalMediaStore,
 } from "@/components/keychain-builder/image/deferredUpload";
+import {
+	cloneKeychainConfig,
+	collectReferencedBlobUrls,
+	createInitialVariantState,
+	createVariantBFromActive,
+	deleteVariant,
+	getOrphanedBlobUrls,
+	getVariantLabel,
+	hasTwoVariants,
+	switchActiveVariant,
+	updateActiveVariant,
+	type KeychainVariantSlot,
+	type VariantComparisonState,
+	type VariantSlotId,
+} from "@/components/keychain-builder/image/variantComparison";
 import {
 	DEMO_SAMPLE_ALPHA_KIND,
 	DEMO_SAMPLE_URL,
@@ -57,7 +79,7 @@ import {
 	type ImageAlphaKind,
 } from "@/components/keychain-builder/image/inputSelection";
 import { removeSolidBackground } from "@/components/keychain-builder/image/removeSolidBackground";
-import type { KeychainAction } from "@/components/keychain-builder/types";
+import type { KeychainAction, KeychainConfig } from "@/components/keychain-builder/types";
 import dynamic from "next/dynamic";
 
 const LazyPreview3D = dynamic(
@@ -98,11 +120,56 @@ export function KeychainBuilder() {
 	const launcherRefs = useRef<Partial<Record<MobileSheetGroup, HTMLButtonElement | null>>>({});
 	const lastLauncherRef = useRef<MobileSheetGroup | null>(null);
 	const restoreFocusOnExitRef = useRef(false);
+	const compareButtonRef = useRef<HTMLButtonElement | null>(null);
+	const restoreCompareFocusRef = useRef(false);
+	const dieCutFrameCacheRef = useRef<Map<string, FrameSvgData>>(new Map());
 	const [activeSheet, setActiveSheet] = useState<MobileSheetGroup | null>(null);
+	const [compareOpen, setCompareOpen] = useState(false);
 	const [stageBackdrop, setStageBackdrop] = useState<StageBackdropId>("dark");
 	const [stageDragOver, setStageDragOver] = useState(false);
 	const [isDemoSample, setIsDemoSample] = useState(false);
+	const isDemoSampleRef = useRef(isDemoSample);
+	isDemoSampleRef.current = isDemoSample;
 	const [frontAlphaKind, setFrontAlphaKind] = useState<ImageAlphaKind | undefined>(undefined);
+	const frontAlphaKindRef = useRef(frontAlphaKind);
+	frontAlphaKindRef.current = frontAlphaKind;
+	const [variantState, setVariantState] = useState<VariantComparisonState>(() =>
+		createInitialVariantState(config, false, undefined)
+	);
+	const variantStateRef = useRef(variantState);
+	variantStateRef.current = variantState;
+	const getLatestVariantState = useCallback((): VariantComparisonState => {
+		const current = variantStateRef.current;
+		return updateActiveVariant(current, (slot) => ({
+			...slot,
+			config: configRef.current,
+			isDemoSample: isDemoSampleRef.current,
+			frontAlphaKind: frontAlphaKindRef.current,
+		}));
+	}, []);
+	const revokeIfUnused = useCallback(
+		(candidates: Array<string | undefined>, nextActiveConfig?: KeychainConfig) => {
+			const latest = getLatestVariantState();
+			const merged = nextActiveConfig
+				? updateActiveVariant(latest, (slot) => ({ ...slot, config: nextActiveConfig }))
+				: latest;
+			const retained = collectReferencedBlobUrls(merged);
+			revokeUnusedLocalUrls(mediaStore, candidates, retained);
+		},
+		[getLatestVariantState, mediaStore]
+	);
+	const twoVariantsActive = hasTwoVariants(variantState);
+	const activeVariantLabel = twoVariantsActive ? getVariantLabel(variantState.activeId) : undefined;
+	const getDieCutCacheKey = (candidate: KeychainConfig) =>
+		candidate.shape.type === "die-cut"
+			? [
+					getFaceImageUrl(candidate.front) || "",
+					candidate.sizeCm,
+					candidate.cutBorderPx ?? 20,
+					candidate.shape.paddingMm,
+					candidate.shape.smoothness,
+				].join("|")
+			: "";
 	const [dieCutSource, setDieCutSource] = useState<{
 		status: "ready" | "processing" | "error";
 		sourceUrl?: string;
@@ -132,6 +199,11 @@ export function KeychainBuilder() {
 				: undefined,
 		[config.shape.type, dieCutReady, dieCut.geometry]
 	);
+	useEffect(() => {
+		if (config.shape.type === "die-cut" && dieCutReady && frameOverride) {
+			dieCutFrameCacheRef.current.set(getDieCutCacheKey(config), frameOverride);
+		}
+	}, [config, dieCutReady, frameOverride]);
 	const [backFrameAspect, setBackFrameAspect] = useState(1);
 	useEffect(() => {
 		if (frameOverride) {
@@ -207,12 +279,121 @@ export function KeychainBuilder() {
 				cancelBackgroundRemoval("front");
 				cancelBackgroundRemoval("backCustom");
 				mediaStore.clear();
+				dieCutFrameCacheRef.current.clear();
+				setCompareOpen(false);
+				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
+				frontAlphaKindRef.current = undefined;
 				setFrontAlphaKind(undefined);
+				const resetState = createInitialVariantState(
+					{
+						version: 1,
+						ringId: "ring-01",
+						shape: { type: "frame", frameId: "heart" },
+						sizeCm: 5,
+						cutBorderPx: 20,
+						acrylicId: "clear",
+						printSides: 1,
+						backMode: "through-acrylic",
+						front: { transform: defaultImageTransform },
+						material: { thicknessMm: 3 },
+					},
+					false,
+					undefined
+				);
+				variantStateRef.current = resetState;
+				setVariantState(resetState);
 			}
 			dispatch(action);
 		},
 		[cancelBackgroundRemoval, dispatch, mediaStore]
+	);
+	const handleCreateVariantB = useCallback(() => {
+		const latest = getLatestVariantState();
+		const next = createVariantBFromActive(latest);
+		if (next === latest) return;
+		faceSelectionRevisions.current.front += 1;
+		faceSelectionRevisions.current.backCustom += 1;
+		cancelBackgroundRemoval("front");
+		cancelBackgroundRemoval("backCustom");
+		const slotB = next.slots.B;
+		variantStateRef.current = next;
+		setVariantState(next);
+		if (slotB) {
+			isDemoSampleRef.current = slotB.isDemoSample;
+			setIsDemoSample(slotB.isDemoSample);
+			frontAlphaKindRef.current = slotB.frontAlphaKind;
+			setFrontAlphaKind(slotB.frontAlphaKind);
+			dispatch({ type: "load", config: cloneKeychainConfig(slotB.config) });
+		}
+		notify("Đã tạo Phương án B từ cấu hình hiện tại.", "info");
+	}, [cancelBackgroundRemoval, dispatch, getLatestVariantState, notify]);
+	const handleSwitchVariant = useCallback(
+		(targetId: VariantSlotId) => {
+			const latest = getLatestVariantState();
+			const next = switchActiveVariant(latest, targetId);
+			if (next === latest) return;
+			const targetSlot = next.slots[next.activeId];
+			if (!targetSlot) return;
+			faceSelectionRevisions.current.front += 1;
+			faceSelectionRevisions.current.backCustom += 1;
+			cancelBackgroundRemoval("front");
+			cancelBackgroundRemoval("backCustom");
+			variantStateRef.current = next;
+			setVariantState(next);
+			isDemoSampleRef.current = targetSlot.isDemoSample;
+			setIsDemoSample(targetSlot.isDemoSample);
+			frontAlphaKindRef.current = targetSlot.frontAlphaKind;
+			setFrontAlphaKind(targetSlot.frontAlphaKind);
+			dispatch({ type: "load", config: cloneKeychainConfig(targetSlot.config) });
+		},
+		[cancelBackgroundRemoval, dispatch, getLatestVariantState]
+	);
+	const handleDeleteActiveVariant = useCallback(() => {
+		const latest = getLatestVariantState();
+		if (!hasTwoVariants(latest)) return;
+		const deletedId = latest.activeId;
+		const deletedLabel = getVariantLabel(deletedId);
+		const keptLabel = deletedId === "A" ? "Phương án B" : "Phương án A";
+		const next = deleteVariant(latest, deletedId);
+		const survivor = next.slots.A;
+		const orphaned = getOrphanedBlobUrls(latest, next);
+
+		faceSelectionRevisions.current.front += 1;
+		faceSelectionRevisions.current.backCustom += 1;
+		cancelBackgroundRemoval("front");
+		cancelBackgroundRemoval("backCustom");
+		setCompareOpen(false);
+		variantStateRef.current = next;
+		setVariantState(next);
+		isDemoSampleRef.current = survivor.isDemoSample;
+		setIsDemoSample(survivor.isDemoSample);
+		frontAlphaKindRef.current = survivor.frontAlphaKind;
+		setFrontAlphaKind(survivor.frontAlphaKind);
+		dispatch({ type: "load", config: cloneKeychainConfig(survivor.config) });
+		revokeUnusedLocalUrls(mediaStore, orphaned, collectReferencedBlobUrls(next));
+		notify(`Đã xóa ${deletedLabel} · Đang giữ ${keptLabel}.`, "info");
+	}, [cancelBackgroundRemoval, dispatch, getLatestVariantState, mediaStore, notify]);
+	const handleOpenCompare = useCallback(() => {
+		const latest = getLatestVariantState();
+		if (!hasTwoVariants(latest)) return;
+		variantStateRef.current = latest;
+		setVariantState(latest);
+		restoreCompareFocusRef.current = true;
+		setCompareOpen(true);
+	}, [getLatestVariantState]);
+	const handleCloseCompare = useCallback(() => {
+		setCompareOpen(false);
+	}, []);
+	const compareSnapshot = useMemo(
+		() =>
+			updateActiveVariant(variantState, (slot) => ({
+				...slot,
+				config,
+				isDemoSample,
+				frontAlphaKind,
+			})),
+		[config, frontAlphaKind, isDemoSample, variantState]
 	);
 	const imageUrl = getFaceImageUrl(config.front) || null;
 	const frontGuidanceText = isDemoSample
@@ -248,21 +429,26 @@ export function KeychainBuilder() {
 		faceSelectionRevisions.current.front += 1;
 		cancelBackgroundRemoval("front");
 		const previous = configRef.current.front;
+		const nextFront = { url: DEMO_SAMPLE_URL, transform: defaultImageTransform };
+		const nextConfig = { ...configRef.current, front: nextFront };
+		isDemoSampleRef.current = true;
 		setIsDemoSample(true);
+		frontAlphaKindRef.current = DEMO_SAMPLE_ALPHA_KIND;
 		setFrontAlphaKind(DEMO_SAMPLE_ALPHA_KIND);
 		dispatch({
 			type: "set-face",
 			face: "front",
-			value: { url: DEMO_SAMPLE_URL, transform: defaultImageTransform },
+			value: nextFront,
 		});
-		if (previous?.url && previous.url !== DEMO_SAMPLE_URL) {
-			mediaStore.revoke(previous.url);
-		}
-		if (previous?.processedUrl) {
-			mediaStore.revoke(previous.processedUrl);
-		}
+		revokeIfUnused(
+			[
+				previous?.url && previous.url !== DEMO_SAMPLE_URL ? previous.url : undefined,
+				previous?.processedUrl,
+			],
+			nextConfig
+		);
 		notify("Đã nạp ảnh mẫu cục bộ để xem trước.", "info");
-	}, [cancelBackgroundRemoval, dispatch, mediaStore, notify]);
+	}, [cancelBackgroundRemoval, dispatch, notify, revokeIfUnused]);
 	const onRing = (ringId: string) => {
 		dispatch({ type: "select-ring", ringId });
 		trackKeychainAction("keychain_ring_selected", { ring_id: ringId });
@@ -283,8 +469,15 @@ export function KeychainBuilder() {
 				cancelBackgroundRemoval("front");
 				cancelBackgroundRemoval("backCustom");
 				mediaStore.clear();
+				dieCutFrameCacheRef.current.clear();
+				setCompareOpen(false);
+				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
+				frontAlphaKindRef.current = undefined;
 				setFrontAlphaKind(undefined);
+				const hydratedState = createInitialVariantState(loadedConfig, false, undefined);
+				variantStateRef.current = hydratedState;
+				setVariantState(hydratedState);
 				seedSnapshot(loadedId, loadedConfig);
 			});
 		}
@@ -329,18 +522,20 @@ export function KeychainBuilder() {
 					"keychain-front-background-removed.webp"
 				);
 				const previousProcessedUrl = configRef.current.front.processedUrl;
+				const nextFront = {
+					...configRef.current.front,
+					processedImage: undefined,
+					processedUrl: localUrl,
+					useProcessed: true,
+				};
+				const nextConfig = { ...configRef.current, front: nextFront };
 				dispatch({
 					type: "set-face",
 					face: "front",
-					value: {
-						...configRef.current.front,
-						processedImage: undefined,
-						processedUrl: localUrl,
-						useProcessed: true,
-					},
+					value: nextFront,
 				});
 				if (previousProcessedUrl && previousProcessedUrl !== localUrl) {
-					mediaStore.revoke(previousProcessedUrl);
+					revokeIfUnused([previousProcessedUrl], nextConfig);
 				}
 				setDieCutSource({ status: "ready", sourceUrl });
 			} catch (reason) {
@@ -353,7 +548,7 @@ export function KeychainBuilder() {
 		return () => {
 			active = false;
 		};
-	}, [config.shape.type, config.front.url, dispatch, isDemoSample, mediaStore, notify]);
+	}, [config.shape.type, config.front.url, dispatch, isDemoSample, mediaStore, notify, revokeIfUnused]);
 	useEffect(() => {
 		if (exportError) notify(exportError, "error");
 	}, [exportError, notify]);
@@ -413,26 +608,40 @@ export function KeychainBuilder() {
 			try {
 				const { url, alphaKind } = await validateAndRegisterLocalImage(file, mediaStore);
 				if (faceSelectionRevisions.current[face] !== revision) {
-					mediaStore.revoke(url);
+					revokeIfUnused([url]);
 					return;
 				}
 				const previousFace =
 					face === "front" ? configRef.current.front : configRef.current.backCustom;
 				if (face === "front") {
+					isDemoSampleRef.current = false;
 					setIsDemoSample(false);
+					frontAlphaKindRef.current = alphaKind;
 					setFrontAlphaKind(alphaKind);
 				}
+				const nextFace = { url, transform: defaultImageTransform };
+				const nextConfig =
+					face === "front"
+						? { ...configRef.current, front: nextFace }
+						: { ...configRef.current, backCustom: nextFace };
 				dispatch({
 					type: "set-face",
 					face,
-					value: { url, transform: defaultImageTransform },
+					value: nextFace,
 				});
-				if (previousFace?.url && previousFace.url !== url && previousFace.url !== DEMO_SAMPLE_URL) {
-					mediaStore.revoke(previousFace.url);
-				}
-				if (previousFace?.processedUrl && previousFace.processedUrl !== url) {
-					mediaStore.revoke(previousFace.processedUrl);
-				}
+				revokeIfUnused(
+					[
+						previousFace?.url &&
+						previousFace.url !== url &&
+						previousFace.url !== DEMO_SAMPLE_URL
+							? previousFace.url
+							: undefined,
+						previousFace?.processedUrl && previousFace.processedUrl !== url
+							? previousFace.processedUrl
+							: undefined,
+					],
+					nextConfig
+				);
 				trackKeychainAction(analyticsName, { result: "success" });
 				if (notice) notify(notice, "info");
 			} catch (reason) {
@@ -445,7 +654,7 @@ export function KeychainBuilder() {
 				trackKeychainAction(analyticsName, { result: "error" });
 			}
 		},
-		[cancelBackgroundRemoval, dispatch, mediaStore, notify]
+		[cancelBackgroundRemoval, dispatch, mediaStore, notify, revokeIfUnused]
 	);
 	const onImage = useCallback(
 		(file?: File) => {
@@ -472,7 +681,7 @@ export function KeychainBuilder() {
 				view: session.view,
 				backMode: configRef.current.backMode,
 				isEditable: isEditableTarget(event.target),
-				modalOpen: exportOpen || Boolean(pendingAcrylic),
+				modalOpen: exportOpen || compareOpen || Boolean(pendingAcrylic),
 			});
 			if (!target) return;
 			const extracted = extractSingleImageFile({
@@ -489,30 +698,38 @@ export function KeychainBuilder() {
 		};
 		window.addEventListener("paste", onPaste);
 		return () => window.removeEventListener("paste", onPaste);
-	}, [exportOpen, notify, pendingAcrylic, selectLocalFaceImage, session.view]);
+	}, [compareOpen, exportOpen, notify, pendingAcrylic, selectLocalFaceImage, session.view]);
 	const removeBackImage = () => {
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("backCustom");
 		const previous = configRef.current.backCustom;
-		dispatch({ type: "set-face", face: "backCustom", value: { transform: defaultImageTransform } });
-		mediaStore.revoke(previous?.url);
-		mediaStore.revoke(previous?.processedUrl);
+		const nextBack = { transform: defaultImageTransform };
+		const nextConfig = { ...configRef.current, backCustom: nextBack };
+		dispatch({ type: "set-face", face: "backCustom", value: nextBack });
+		revokeIfUnused([previous?.url, previous?.processedUrl], nextConfig);
 	};
 	const removeFrontImage = () => {
 		faceSelectionRevisions.current.front += 1;
 		cancelBackgroundRemoval("front");
 		const previous = configRef.current.front;
+		isDemoSampleRef.current = false;
 		setIsDemoSample(false);
+		frontAlphaKindRef.current = undefined;
 		setFrontAlphaKind(undefined);
+		const nextFront = { transform: configRef.current.front.transform };
+		const nextConfig = { ...configRef.current, front: nextFront };
 		dispatch({
 			type: "set-face",
 			face: "front",
-			value: { transform: configRef.current.front.transform },
+			value: nextFront,
 		});
-		if (previous?.url && previous.url !== DEMO_SAMPLE_URL) {
-			mediaStore.revoke(previous.url);
-		}
-		mediaStore.revoke(previous?.processedUrl);
+		revokeIfUnused(
+			[
+				previous?.url && previous.url !== DEMO_SAMPLE_URL ? previous.url : undefined,
+				previous?.processedUrl,
+			],
+			nextConfig
+		);
 	};
 	const removeFaceBackground = async (face: BackgroundRemovalFace) => {
 		const value = face === "front" ? config.front : config.backCustom;
@@ -520,22 +737,27 @@ export function KeychainBuilder() {
 		if (processed && value) {
 			const latest = face === "front" ? configRef.current.front : configRef.current.backCustom;
 			if (!latest || latest.url !== value.url) {
-				mediaStore.revoke(processed.url);
+				revokeIfUnused([processed.url]);
 				return;
 			}
 			const previousProcessedUrl = latest.processedUrl;
+			const nextFace = {
+				...latest,
+				processedImage: undefined,
+				processedUrl: processed.url,
+				useProcessed: true,
+			};
+			const nextConfig =
+				face === "front"
+					? { ...configRef.current, front: nextFace }
+					: { ...configRef.current, backCustom: nextFace };
 			dispatch({
 				type: "set-face",
 				face,
-				value: {
-					...latest,
-					processedImage: undefined,
-					processedUrl: processed.url,
-					useProcessed: true,
-				},
+				value: nextFace,
 			});
 			if (previousProcessedUrl && previousProcessedUrl !== processed.url) {
-				mediaStore.revoke(previousProcessedUrl);
+				revokeIfUnused([previousProcessedUrl], nextConfig);
 			}
 			trackKeychainAction("keychain_background_removal", { result: "success" });
 		} else if (processed === null && value?.url) {
@@ -570,6 +792,34 @@ export function KeychainBuilder() {
 			return renderShowcasePng(frame, config, image, 1, scope, session.view);
 		},
 		[config, getExportInputs, session.view]
+	);
+	const renderVariantComparePreview = useCallback(
+		async (slot: KeychainVariantSlot) => {
+			const slotConfig = slot.config;
+			let frame: FrameSvgData | undefined;
+			const slotShape = slotConfig.shape;
+			if (slotShape.type === "die-cut") {
+				const cacheKey = getDieCutCacheKey(slotConfig);
+				frame = dieCutFrameCacheRef.current.get(cacheKey);
+				if (!frame) {
+					throw new Error("Chọn phương án này để dựng viền cắt trước khi đối chiếu 2D.");
+				}
+			} else {
+				const frameRecord = FRAMES.find((item) => item.id === slotShape.frameId);
+				if (!frameRecord) {
+					throw new Error("Không tìm thấy khung của phương án này.");
+				}
+				frame = await loadFrameSvg(frameRecord.src);
+			}
+			const url = getFaceImageUrl(
+				session.view === "back" && slotConfig.backMode === "custom"
+					? slotConfig.backCustom
+					: slotConfig.front
+			);
+			const image = url ? await loadSanityImage(url) : undefined;
+			return renderShowcasePng(frame, slotConfig, image, 1, "full-keychain", session.view);
+		},
+		[session.view]
 	);
 	const handleExportButtonClick = useCallback(() => {
 		if (!exportBlocker) {
@@ -782,13 +1032,24 @@ export function KeychainBuilder() {
 				}}
 			/>
 			<Container maxWidth="xl" sx={{ height: { md: "100%" }, px: { md: 1.5 } }}>
-				<Stack spacing={{ xs: 0.75, md: 0 }} sx={{ height: { md: "100%" }, minHeight: 0 }}>
+				<Stack spacing={{ xs: 0.75, md: 0.5 }} sx={{ height: { md: "100%" }, minHeight: 0 }}>
+					<VariantCompareBar
+						hasTwo={twoVariantsActive}
+						activeId={variantState.activeId}
+						canCreate={Boolean(config.front.url)}
+						compareButtonRef={compareButtonRef}
+						onCreateB={handleCreateVariantB}
+						onSelect={handleSwitchVariant}
+						onOpenCompare={handleOpenCompare}
+						onDeleteActive={handleDeleteActiveVariant}
+					/>
 					<Box
 						sx={{
 							display: "grid",
 							gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.35fr) minmax(440px, 1fr)" },
 							gap: { xs: 0.75, md: 1 },
 							alignItems: "stretch",
+							flex: { md: 1 },
 							minHeight: 0,
 							height: { md: "100%" },
 						}}
@@ -1136,6 +1397,7 @@ export function KeychainBuilder() {
 					open={exportOpen}
 					busy={exportStatus === "pending" || uploadOrProcessingBusy}
 					activeView={session.view}
+					activeVariantLabel={activeVariantLabel}
 					exportedFace={lastExportedFace}
 					error={exportBlocker ? exportBlocker.message : exportError}
 					link={exportLink}
@@ -1144,6 +1406,24 @@ export function KeychainBuilder() {
 					canExport={exportReady}
 					renderPreview={renderExportPreview}
 				/>
+				{compareSnapshot.slots.B && (
+					<VariantCompareDialog
+						open={compareOpen}
+						activeId={compareSnapshot.activeId}
+						variantA={compareSnapshot.slots.A}
+						variantB={compareSnapshot.slots.B}
+						activeView={session.view}
+						renderPreview={renderVariantComparePreview}
+						onSelect={handleSwitchVariant}
+						onClose={handleCloseCompare}
+						onExited={() => {
+							if (restoreCompareFocusRef.current) {
+								restoreCompareFocusRef.current = false;
+								compareButtonRef.current?.focus();
+							}
+						}}
+					/>
+				)}
 				<Snackbar
 					open={Boolean(toast)}
 					autoHideDuration={4500}

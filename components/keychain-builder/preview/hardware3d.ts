@@ -1,8 +1,55 @@
 import type { FrameSvgData } from "../geometry/frameSvg";
 
 export type HardwareMetalFinish = "silver" | "gold";
+export type Hardware3dKind = "glb" | "ball-chain" | "sprite";
 export type HardwarePartId = "jumpring" | "link" | "splitring";
 export type Vec3Tuple = readonly [number, number, number];
+
+export type BallChainBead = {
+	readonly positionMm: Vec3Tuple;
+};
+
+export type BallChainLink = {
+	readonly midpointMm: Vec3Tuple;
+	readonly direction: Vec3Tuple;
+	readonly lengthMm: number;
+};
+
+export type BallChainClasp = {
+	readonly positionMm: Vec3Tuple;
+	readonly direction: Vec3Tuple;
+	readonly lengthMm: number;
+	readonly radiusMm: number;
+};
+
+export type BallChainLayout = {
+	readonly anchor: HardwareHoleAnchor;
+	readonly beadRadiusMm: number;
+	readonly beadPitchMm: number;
+	readonly wireRadiusMm: number;
+	readonly clasp: BallChainClasp;
+	readonly beads: readonly BallChainBead[];
+	readonly links: readonly BallChainLink[];
+	readonly zClearMm: number;
+	readonly lugTopWallMm: number;
+	readonly lugTopDistanceMm: number;
+	readonly yClearMm: number;
+	readonly loopHeightMm: number;
+	readonly topYmm: number;
+};
+
+export const BALL_CHAIN_DIMENSIONS_MM = {
+	beadRadiusMm: 1.2,
+	beadPitchMm: 3.3,
+	wireRadiusMm: 0.38,
+	claspRadiusMm: 1.65,
+	claspLengthMm: 7.2,
+	loopHalfWidthMm: 7.5,
+	zClearanceMarginMm: 0.65,
+	yClearanceMarginMm: 0.8,
+	minLoopHeightMm: 38,
+	lugTopHeadroomMm: 28,
+} as const;
 
 export type HardwareMetalPreset = {
 	readonly color: string;
@@ -104,11 +151,24 @@ export const RING_HARDWARE_MAPPING: Readonly<Record<string, HardwareMetalFinish 
 	"ring-03": "silver",
 	"ring-04": "silver",
 	"ring-05": null,
-	"ring-06": null,
+	"ring-06": "silver",
 	"ring-07": "gold",
 	"ring-08": null,
 	"ring-09": null,
 	"ring-10": null,
+};
+
+export const RING_HARDWARE_3D_KIND: Readonly<Record<string, Hardware3dKind>> = {
+	"ring-01": "glb",
+	"ring-02": "sprite",
+	"ring-03": "glb",
+	"ring-04": "glb",
+	"ring-05": "sprite",
+	"ring-06": "ball-chain",
+	"ring-07": "glb",
+	"ring-08": "sprite",
+	"ring-09": "sprite",
+	"ring-10": "sprite",
 };
 
 export const HARDWARE_METAL_PRESETS: Readonly<Record<HardwareMetalFinish, HardwareMetalPreset>> = {
@@ -162,6 +222,12 @@ export function getHardwareMetalForRing(ringId: string): HardwareMetalFinish | n
 	return Object.prototype.hasOwnProperty.call(RING_HARDWARE_MAPPING, ringId)
 		? RING_HARDWARE_MAPPING[ringId]
 		: null;
+}
+
+export function getHardware3dKind(ringId: string): Hardware3dKind {
+	return Object.prototype.hasOwnProperty.call(RING_HARDWARE_3D_KIND, ringId)
+		? RING_HARDWARE_3D_KIND[ringId]
+		: "sprite";
 }
 
 export function getHardwareMetalPreset(finish: HardwareMetalFinish): HardwareMetalPreset {
@@ -279,9 +345,195 @@ export function buildHardwareAssemblyLayout(
 	};
 }
 
+function lerp(a: number, b: number, t: number): number {
+	return a + (b - a) * t;
+}
+
+function smoothstep(t: number): number {
+	const c = Math.max(0, Math.min(1, t));
+	return c * c * (3 - 2 * c);
+}
+
+function vecDist(a: Vec3Tuple, b: Vec3Tuple): number {
+	const dx = b[0] - a[0];
+	const dy = b[1] - a[1];
+	const dz = b[2] - a[2];
+	return Math.hypot(dx, dy, dz);
+}
+
+function vecSubNorm(a: Vec3Tuple, b: Vec3Tuple): { direction: Vec3Tuple; lengthMm: number } {
+	const dx = b[0] - a[0];
+	const dy = b[1] - a[1];
+	const dz = b[2] - a[2];
+	const lengthMm = Math.hypot(dx, dy, dz);
+	if (lengthMm <= 1e-9) {
+		return { direction: [0, 1, 0], lengthMm: 0 };
+	}
+	return { direction: [dx / lengthMm, dy / lengthMm, dz / lengthMm], lengthMm };
+}
+
+function samplePolylineAtArcLength(
+	points: readonly Vec3Tuple[],
+	cumLengths: readonly number[],
+	targetLen: number,
+): Vec3Tuple {
+	if (targetLen <= 0) return points[0];
+	const total = cumLengths[cumLengths.length - 1];
+	if (targetLen >= total) return points[points.length - 1];
+	let lo = 0;
+	let hi = cumLengths.length - 1;
+	while (lo + 1 < hi) {
+		const mid = (lo + hi) >> 1;
+		if (cumLengths[mid] <= targetLen) lo = mid;
+		else hi = mid;
+	}
+	const segLen = cumLengths[hi] - cumLengths[lo];
+	const t = segLen <= 1e-9 ? 0 : (targetLen - cumLengths[lo]) / segLen;
+	return [
+		lerp(points[lo][0], points[hi][0], t),
+		lerp(points[lo][1], points[hi][1], t),
+		lerp(points[lo][2], points[hi][2], t),
+	];
+}
+
+/**
+ * Builds deterministic real-world millimeter geometry for a static procedural silver ball-chain
+ * (`ring-06`) anchored at the Ø4 mm acrylic hole center.
+ * Dimensions (bead Ø2.4 mm, pitch 3.3 mm, wire Ø0.76 mm, barrel clasp Ø3.3×7.2 mm) stay fixed
+ * in physical millimeters regardless of `sizeCm`, while Z/Y clearance adapts to bevelled acrylic
+ * thickness (`2–5 mm` + `0.25 mm × 2`) and tall frame lugs (`10 cm`).
+ */
+export function buildBallChainLayout(
+	frame: FrameSvgData,
+	sizeCm: number,
+	options?: { thicknessMm?: number },
+): BallChainLayout {
+	const anchor = getWorldHoleAnchor(frame, sizeCm);
+	const thicknessMm = Math.max(0, options?.thicknessMm ?? 3);
+	const dims = BALL_CHAIN_DIMENSIONS_MM;
+	const minY = frame.viewBox[1];
+	const lugTopDistanceMm = Math.max(anchor.holeRadiusMm, (frame.hole.cy - minY) * anchor.worldPerUnit);
+	const lugTopWallMm = Math.max(0, lugTopDistanceMm - anchor.holeRadiusMm);
+
+	const totalAcrylicThicknessMm = thicknessMm + ACRYLIC_BEVEL_THICKNESS_MM * 2;
+	const zHalfAcrylicMm = totalAcrylicThicknessMm / 2;
+	const zClearMm = zHalfAcrylicMm + dims.beadRadiusMm + dims.zClearanceMarginMm;
+	const yClearMm = lugTopDistanceMm + dims.beadRadiusMm + dims.yClearanceMarginMm;
+	const loopHeightMm = Math.max(dims.minLoopHeightMm, lugTopDistanceMm + dims.lugTopHeadroomMm);
+	const claspHalfLenMm = dims.claspLengthMm / 2;
+
+	// Build ONE symmetric half-strand from the center of the Ø4 mm hole (0, 0, 0)
+	// out along +Z to clear the bevelled acrylic face, straight up past lugTopDistanceMm,
+	// then widening smoothly in +X while returning to z = 0 into the right end of the barrel clasp.
+	const halfPath: Vec3Tuple[] = [];
+	const holeSteps = 6;
+	for (let i = 0; i <= holeSteps; i += 1) {
+		halfPath.push([0, 0, lerp(0, zClearMm, i / holeSteps)]);
+	}
+	const riseSteps = 12;
+	for (let i = 1; i <= riseSteps; i += 1) {
+		halfPath.push([0, lerp(0, yClearMm, i / riseSteps), zClearMm]);
+	}
+	const shoulderEndY = loopHeightMm - 5.2;
+	const upperSteps = 20;
+	for (let i = 1; i <= upperSteps; i += 1) {
+		const t = i / upperSteps;
+		const y = lerp(yClearMm, shoulderEndY, t);
+		const x = dims.loopHalfWidthMm * smoothstep(Math.min(1, t / 0.55));
+		const z = zClearMm * (1 - smoothstep(Math.min(1, t / 0.72)));
+		halfPath.push([x, y, z]);
+	}
+	const archSteps = 12;
+	for (let i = 1; i <= archSteps; i += 1) {
+		const t = i / archSteps;
+		const angle = t * (Math.PI / 2);
+		const x = lerp(dims.loopHalfWidthMm, claspHalfLenMm, 1 - Math.cos(angle));
+		const y = lerp(shoulderEndY, loopHeightMm, Math.sin(angle));
+		halfPath.push([x, y, 0]);
+	}
+
+	const cumLengths: number[] = [0];
+	for (let i = 1; i < halfPath.length; i += 1) {
+		cumLengths.push(cumLengths[i - 1] + vecDist(halfPath[i - 1], halfPath[i]));
+	}
+	const totalHalfLen = cumLengths[cumLengths.length - 1];
+
+	// Sample evenly from s = 0 (hole center bead) up toward the clasp end, leaving clean link gap.
+	const endOffsetMm = dims.beadRadiusMm + 0.9;
+	const usableLen = Math.max(dims.beadPitchMm, totalHalfLen - endOffsetMm);
+	const sideBeadCount = Math.max(1, Math.floor(usableLen / dims.beadPitchMm));
+	const actualPitchMm = usableLen / sideBeadCount;
+
+	const frontStrand: Vec3Tuple[] = [];
+	const backStrand: Vec3Tuple[] = [];
+	for (let i = 1; i <= sideBeadCount; i += 1) {
+		const p = samplePolylineAtArcLength(halfPath, cumLengths, i * actualPitchMm);
+		frontStrand.push(p);
+		backStrand.push([-p[0], p[1], -p[2]]);
+	}
+
+	const beads: BallChainBead[] = [
+		{ positionMm: [0, 0, 0] },
+		...frontStrand.map((positionMm) => ({ positionMm })),
+		...backStrand.map((positionMm) => ({ positionMm })),
+	];
+
+	const links: BallChainLink[] = [];
+	const addLink = (a: Vec3Tuple, b: Vec3Tuple) => {
+		const { direction, lengthMm } = vecSubNorm(a, b);
+		if (lengthMm <= 1e-4) return;
+		links.push({
+			midpointMm: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2],
+			direction,
+			lengthMm,
+		});
+	};
+
+	const rightClaspEnd: Vec3Tuple = [claspHalfLenMm, loopHeightMm, 0];
+	const leftClaspEnd: Vec3Tuple = [-claspHalfLenMm, loopHeightMm, 0];
+
+	// Connect hole center -> front strand -> right clasp end
+	let prev: Vec3Tuple = [0, 0, 0];
+	for (const pt of frontStrand) {
+		addLink(prev, pt);
+		prev = pt;
+	}
+	addLink(prev, rightClaspEnd);
+
+	// Connect hole center -> back strand -> left clasp end
+	prev = [0, 0, 0];
+	for (const pt of backStrand) {
+		addLink(prev, pt);
+		prev = pt;
+	}
+	addLink(prev, leftClaspEnd);
+
+	return {
+		anchor,
+		beadRadiusMm: dims.beadRadiusMm,
+		beadPitchMm: dims.beadPitchMm,
+		wireRadiusMm: dims.wireRadiusMm,
+		clasp: {
+			positionMm: [0, loopHeightMm, 0],
+			direction: [1, 0, 0],
+			lengthMm: dims.claspLengthMm,
+			radiusMm: dims.claspRadiusMm,
+		},
+		beads,
+		links,
+		zClearMm,
+		lugTopWallMm,
+		lugTopDistanceMm,
+		yClearMm,
+		loopHeightMm,
+		topYmm: loopHeightMm + dims.claspRadiusMm,
+	};
+}
+
 /**
  * Computes a default front/back camera Z distance so large keychains (e.g., 10 cm)
- * fit charm + full 3D split ring comfortably inside the viewport while preserving 165 mm for <= 5 cm.
+ * fit charm + full 3D split ring (or procedural ball-chain) comfortably inside the viewport
+ * while preserving 165 mm for <= 5 cm.
  */
 export function getDefaultCameraDistance(
 	frame: FrameSvgData,
@@ -289,13 +541,18 @@ export function getDefaultCameraDistance(
 	thicknessMm = 3,
 	fovDeg = 44,
 	minDistanceMm = 165,
+	ringId?: string,
 ): number {
 	const layout = buildHardwareAssemblyLayout(frame, sizeCm, { thicknessMm });
 	const viewHeightMm = frame.viewBox[3] * layout.anchor.worldPerUnit;
 	const charmBottomMm = -viewHeightMm / 2;
-	const splitringTopMm =
-		layout.anchor.y + layout.splitring.positionMm[1] + HARDWARE_3D_PART_DIMENSIONS_MM.splitring.outerRadiusMm;
-	const halfExtentY = Math.max(Math.abs(charmBottomMm), Math.abs(splitringTopMm));
+	const hardwareTopMm =
+		ringId && getHardware3dKind(ringId) === "ball-chain"
+			? layout.anchor.y + buildBallChainLayout(frame, sizeCm, { thicknessMm }).topYmm
+			: layout.anchor.y +
+				layout.splitring.positionMm[1] +
+				HARDWARE_3D_PART_DIMENSIONS_MM.splitring.outerRadiusMm;
+	const halfExtentY = Math.max(Math.abs(charmBottomMm), Math.abs(hardwareTopMm));
 	const halfFovRad = (fovDeg * Math.PI) / 360;
 	const requiredDistance = (halfExtentY * 1.12) / Math.tan(halfFovRad);
 	return Math.max(minDistanceMm, Math.ceil(requiredDistance));

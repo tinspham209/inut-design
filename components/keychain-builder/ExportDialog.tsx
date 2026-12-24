@@ -23,6 +23,7 @@ type Props = {
 	open: boolean;
 	busy: boolean;
 	activeView?: "front" | "back";
+	activeVariantLabel?: string;
 	exportedFace?: "front" | "back" | null;
 	error?: string | null;
 	link?: string | null;
@@ -36,6 +37,7 @@ export function ExportDialog({
 	open,
 	busy,
 	activeView = "front",
+	activeVariantLabel,
 	exportedFace = null,
 	error,
 	link,
@@ -139,9 +141,29 @@ export function ExportDialog({
 							border: "1px solid #34353d",
 						}}
 					>
-						<Typography variant="body2" fontWeight={600}>
-							Mặt đang xuất: {activeFaceLabel}
-						</Typography>
+						<Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap">
+							{activeVariantLabel && (
+								<Box
+									component="span"
+									data-export-variant-label="true"
+									sx={{
+										px: 0.75,
+										py: 0.15,
+										borderRadius: 1,
+										bgcolor: "#f47a28",
+										color: "#111217",
+										fontSize: 11,
+										fontWeight: 700,
+										whiteSpace: "nowrap",
+									}}
+								>
+									Đang xuất: {activeVariantLabel}
+								</Box>
+							)}
+							<Typography variant="body2" fontWeight={600}>
+								Mặt đang xuất: {activeFaceLabel}
+							</Typography>
+						</Stack>
 						<Typography variant="caption" color="grey.400">
 							{scale}× · {getExportScopeLabel(scope)}
 						</Typography>

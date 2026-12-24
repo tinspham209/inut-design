@@ -72,9 +72,11 @@ Only **4** static files are shipped in `public/keychain/3d/`: 3 web-LOD MIT hard
 - **Binary verification:** `1,572,830 B` · MD5 `48b3c2fb3896ead69f570d4e60316ff5` (matches Poly Haven download checksum) · SHA-256 `a9cbe87f526df3a70041edcdbef86c95dda1cde961c5c69b1c84633d2f703fa7`.
 - **Runtime usage:** Lazily fetched only when 3D preview mounts, converted via `PMREMGenerator` into `scene.environment` only (`scene.background` remains `null` — never displayed directly as a backdrop).
 
-### C. Optional PBR Material Calibration Reference (No Shipped Binary)
+### C. Optional PBR Material Calibration & Static Ball-Chain Architecture Reference (No Shipped Binary)
 
-- **Reference only:** Starting silver chrome PBR calibration values (`color: "#d4d6d9"`, `metalness: 1.0`, `roughness: 0.16`) referenced from MIT-licensed `kevintngo/pocketling` (`https://github.com/kevintngo/pocketling`, `src/device/materials.ts`, Copyright © 2026 Kevin Ngo, SHA-256 `577b1e1239b9b597c476e868b9ac609b04fdc565f7166978e631b785fa219b18`). No binary or source file from `pocketling` is shipped in `public/keychain/3d/`.
+- **Material calibration reference:** Starting silver chrome PBR calibration values (`color: "#d4d6d9"`, `metalness: 1.0`, `roughness: 0.16`) referenced from MIT-licensed `kevintngo/pocketling` (`https://github.com/kevintngo/pocketling`, `src/device/materials.ts`, Copyright © 2026 Kevin Ngo, SHA-256 `577b1e1239b9b597c476e868b9ac609b04fdc565f7166978e631b785fa219b18`).
+- **Procedural ball-chain architecture reference (`ring-06`):** The static procedural instanced silver ball-chain (`components/keychain-builder/preview/BallChainModel3D.tsx` + `buildBallChainLayout` in `hardware3d.ts` — 3 draw calls: `InstancedMesh` spherical beads, `InstancedMesh` wire connector cylinders, and `CapsuleGeometry` top barrel clasp; `0` idle animation frames, zero Verlet/sway physics) is inspired by the bead/wire primitive proportions of MIT-licensed `kevintngo/pocketling` (`src/device/chain.ts`, Copyright © 2026 Kevin Ngo).
+- No binary or source file from `pocketling` is shipped in `public/keychain/3d/`.
 
 ---
 
@@ -177,7 +179,8 @@ All catalog rings `ring-01` through `ring-10` in `data/keychain/catalog.ts` rema
 | `ring-01` (default) | 3D GLB parts (`jumpring` + `link` + `splitring`) | Silver | **Discrepancy accepted by owner (A1):** 3D silhouette (split ring + chain) differs visually from the existing 2D preview / showcase PNG sprite (`ring-01` carabiner/connector head + chain) so guests immediately see 3D metallic hardware when opening 3D preview. 2D preview (`Preview2D.tsx`) and all 6 showcase PNG outputs (`renderPng.ts`) remain unchanged. |
 | `ring-03`, `ring-04` | 3D GLB parts (`jumpring` + `link` + `splitring`) | Silver | Illustrative visualization only; catalog approval unchanged. |
 | `ring-07` | 3D GLB parts (`jumpring` + `link` + `splitring`) | Gold | Illustrative visualization only; catalog approval unchanged. |
-| `ring-02`, `ring-05`, `ring-06`, `ring-08`, `ring-09`, `ring-10` | Existing 2D sprite (`RingPlane`) | — | No GLB mapping in Phase 2A-V; PBR acrylic edges remain active. |
+| `ring-06` | Static procedural 3D ball-chain (`BallChainModel3D`: beads + wire links + barrel clasp) | Silver | Phase 2B illustrative visualization matching `public/keychain/rings/ring-06.png` (`0 B` new binary assets, `0` idle rAF, zero physics loop). Catalog approval remains `unapproved-demo`; `?legacy3d=1` / `NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED=false` reverts cleanly to `RingPlane`. |
+| `ring-02`, `ring-05`, `ring-08`, `ring-09`, `ring-10` | Existing 2D sprite (`RingPlane`) | — | No GLB or procedural 3D mapping; PBR acrylic edges remain active. |
 
 - **Reversibility / Rollback:** Setting `NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED="false"` or opening `/builder/keychain?legacy3d=1` reverts to legacy unlit 3D acrylic + 2D sprite hardware with zero `.glb`/`.hdr` network requests and zero config/snapshot migration.
 - **Canonical isolation:** No GLB, HDRI, PBR material, or `?legacy3d=1` flag enters `KeychainConfig`, design fingerprints, snapshot payloads, showcase PNG exports, or analytics events.

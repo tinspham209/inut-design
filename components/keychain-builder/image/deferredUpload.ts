@@ -107,6 +107,23 @@ export function createLocalMediaStore(): LocalMediaStore {
 	return { entries, has, get, register, upload, revoke, clear };
 }
 
+/** Revoke candidate local blob: URLs only when no active or inactive variant still references them. */
+export function revokeUnusedLocalUrls(
+	store: Pick<LocalMediaStore, "revoke">,
+	candidateUrls: Iterable<string | undefined>,
+	retainedUrls: ReadonlySet<string>
+): string[] {
+	const revoked: string[] = [];
+	const seen = new Set<string>();
+	for (const url of candidateUrls) {
+		if (!url || seen.has(url) || retainedUrls.has(url)) continue;
+		seen.add(url);
+		store.revoke(url);
+		revoked.push(url);
+	}
+	return revoked;
+}
+
 /** Classify whether a decoded image contains meaningful alpha transparency without a second decode pass. */
 export function classifyDecodedImageAlpha(
 	fileType: string,

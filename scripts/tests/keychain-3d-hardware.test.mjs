@@ -4,14 +4,17 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { RINGS } from "../../data/keychain/catalog.ts";
+import { FRAMES, RINGS } from "../../data/keychain/catalog.ts";
 import { initialKeychainConfig } from "../../components/keychain-builder/hooks/useKeychainState.ts";
 import { dieCutFrameSvg } from "../../components/keychain-builder/geometry/frameSvg.ts";
 import {
 	ACRYLIC_BEVEL_THICKNESS_MM,
+	BALL_CHAIN_DIMENSIONS_MM,
+	buildBallChainLayout,
 	buildHardwareAssemblyLayout,
 	DEFAULT_CHAIN_LINK_COUNT,
 	getDefaultCameraDistance,
+	getHardware3dKind,
 	getHardwareMetalForRing,
 	getHardwareMetalPreset,
 	getWorldHoleAnchor,
@@ -24,6 +27,7 @@ import {
 	KEYCHAIN_HDRI_URL,
 	MAX_JUMPRING_WIRE_SCALE,
 	metersToMillimeters,
+	RING_HARDWARE_3D_KIND,
 	RING_HARDWARE_MAPPING,
 } from "../../components/keychain-builder/preview/hardware3d.ts";
 
@@ -211,20 +215,31 @@ test("isEnhanced3dPreviewEnabled respects NEXT_PUBLIC_KEYCHAIN_3D_PBR_ENABLED an
 test("ring mapping covers ring-01..ring-10 completely while preserving unapproved-demo catalog flags", () => {
 	const catalogIds = RINGS.map((ring) => ring.id).sort();
 	const mappedIds = Object.keys(RING_HARDWARE_MAPPING).sort();
+	const kindIds = Object.keys(RING_HARDWARE_3D_KIND).sort();
 	assert.deepEqual(mappedIds, catalogIds);
+	assert.deepEqual(kindIds, catalogIds);
 	assert.equal(catalogIds.length, 10);
 
 	assert.equal(getHardwareMetalForRing("ring-01"), "silver");
 	assert.equal(getHardwareMetalForRing("ring-03"), "silver");
 	assert.equal(getHardwareMetalForRing("ring-04"), "silver");
+	assert.equal(getHardwareMetalForRing("ring-06"), "silver");
 	assert.equal(getHardwareMetalForRing("ring-07"), "gold");
 
-	for (const spriteRing of ["ring-02", "ring-05", "ring-06", "ring-08", "ring-09", "ring-10"]) {
+	assert.equal(getHardware3dKind("ring-01"), "glb");
+	assert.equal(getHardware3dKind("ring-03"), "glb");
+	assert.equal(getHardware3dKind("ring-04"), "glb");
+	assert.equal(getHardware3dKind("ring-06"), "ball-chain");
+	assert.equal(getHardware3dKind("ring-07"), "glb");
+
+	for (const spriteRing of ["ring-02", "ring-05", "ring-08", "ring-09", "ring-10"]) {
 		assert.equal(getHardwareMetalForRing(spriteRing), null, `${spriteRing} must fall back to 2D sprite`);
+		assert.equal(getHardware3dKind(spriteRing), "sprite", `${spriteRing} must use sprite 3D kind`);
 	}
 
 	for (const unknown of ["", "ring-00", "ring-11", "toString", "__proto__"]) {
 		assert.equal(getHardwareMetalForRing(unknown), null, `unknown id ${unknown} must return null`);
+		assert.equal(getHardware3dKind(unknown), "sprite", `unknown id ${unknown} must fall back to sprite`);
 	}
 
 	for (const ring of RINGS) {
@@ -404,5 +419,69 @@ test("hardware 3D helpers never mutate canonical KeychainConfig or inject visual
 		const after = JSON.stringify(frozenConfig);
 		assert.equal(after, before);
 		assert.doesNotMatch(after, /legacy3d|hotel_room|xbox360|envMap|metalness|roughness|glb|hdri/i);
+	}
+});
+
+test("procedural ball-chain (ring-06) clears bevelled acrylic thickness and lug walls across all 18 frames x [3,5,10]cm x [2,3,4,5]mm", async () => {
+	assert.equal(FRAMES.length, 18);
+	for (const frameMeta of FRAMES) {
+		const svg = await readFile(path.join(root, "public", frameMeta.src), "utf8");
+		const vbMatch = svg.match(/viewBox="([^"]+)"/);
+		const holeTag = svg.match(/<circle[^>]*id="hole"[^>]*>/)?.[0] || svg.match(/<[^>]*id="hole"[^>]*>/)?.[0];
+		assert.ok(vbMatch && holeTag, `missing viewBox or hole in ${frameMeta.src}`);
+		const viewBox = vbMatch[1].trim().split(/[ ,]+/).map(Number);
+		const cx = Number(holeTag.match(/cx="([^"]+)"/)[1]);
+		const cy = Number(holeTag.match(/cy="([^"]+)"/)[1]);
+		const frame = { viewBox, cutPath: "M0 0", printPath: "M0 0", hole: { cx, cy, radiusMm: 2 }, source: svg };
+
+		for (const sizeCm of [3, 5, 10]) {
+			for (const thicknessMm of [2, 3, 4, 5]) {
+				const layout = buildBallChainLayout(frame, sizeCm, { thicknessMm });
+				const zHalfAcrylicMm = thicknessMm / 2 + ACRYLIC_BEVEL_THICKNESS_MM;
+
+				// Physical dimensions never scale with sizeCm
+				assert.equal(layout.beadRadiusMm, BALL_CHAIN_DIMENSIONS_MM.beadRadiusMm);
+				assert.equal(layout.beadPitchMm, BALL_CHAIN_DIMENSIONS_MM.beadPitchMm);
+				assert.equal(layout.wireRadiusMm, BALL_CHAIN_DIMENSIONS_MM.wireRadiusMm);
+				assert.equal(layout.clasp.lengthMm, BALL_CHAIN_DIMENSIONS_MM.claspLengthMm);
+				assert.equal(layout.clasp.radiusMm, BALL_CHAIN_DIMENSIONS_MM.claspRadiusMm);
+				assert.ok(layout.beadRadiusMm * 2 < frame.hole.radiusMm * 2, "bead diameter fits through Ø4 mm hole");
+				assert.ok(layout.beads.length >= 21 && layout.beads.length <= 45, `${frameMeta.id} ${sizeCm}cm/${thicknessMm}mm bead count ${layout.beads.length}`);
+				assert.equal(layout.links.length, layout.beads.length + 1, "one wire link per adjacent span plus two clasp-end connectors");
+
+				// Hole center anchor bead
+				assert.deepEqual(layout.beads[0].positionMm, [0, 0, 0]);
+
+				// Every bead & link midpoint clears the acrylic slab (either inside the Ø4 mm hole, outside ±Z faces, or above lugTopDistanceMm)
+				for (const bead of layout.beads) {
+					const [, y, z] = bead.positionMm;
+					const insideHole = Math.abs(y) + layout.beadRadiusMm <= frame.hole.radiusMm + 1e-6;
+					const clearsZ = Math.abs(z) - layout.beadRadiusMm >= zHalfAcrylicMm + 0.5;
+					const clearsY = y - layout.beadRadiusMm >= layout.lugTopDistanceMm + 0.5;
+					assert.ok(
+						insideHole || clearsZ || clearsY,
+						`${frameMeta.id} ${sizeCm}cm/${thicknessMm}mm bead at [${bead.positionMm.map((v) => v.toFixed(2)).join(",")}] clips acrylic (zHalf=${zHalfAcrylicMm}, lugTop=${layout.lugTopDistanceMm.toFixed(2)})`,
+					);
+				}
+
+				for (const link of layout.links) {
+					const [mx, my, mz] = link.midpointMm;
+					const insideHole = Math.abs(my) + layout.wireRadiusMm <= frame.hole.radiusMm + 1e-6 && Math.abs(mx) + layout.wireRadiusMm <= frame.hole.radiusMm + 1e-6;
+					const clearsZ = Math.abs(mz) - layout.wireRadiusMm >= zHalfAcrylicMm + 0.5;
+					const clearsY = my - layout.wireRadiusMm >= layout.lugTopDistanceMm + 0.5;
+					assert.ok(
+						insideHole || clearsZ || clearsY,
+						`${frameMeta.id} ${sizeCm}cm/${thicknessMm}mm link at [${link.midpointMm.map((v) => v.toFixed(2)).join(",")}] clips acrylic`,
+					);
+				}
+
+				// Barrel clasp sits cleanly above the lug top wall and inside default camera distance
+				assert.ok(layout.clasp.positionMm[1] - layout.clasp.radiusMm > layout.lugTopDistanceMm + 10);
+				const camDist = getDefaultCameraDistance(frame, sizeCm, thicknessMm, 44, 165, "ring-06");
+				const halfVisibleY = camDist * Math.tan((44 * Math.PI) / 360);
+				const topMm = layout.anchor.y + layout.topYmm;
+				assert.ok(halfVisibleY >= topMm, `${frameMeta.id} ${sizeCm}cm/${thicknessMm}mm ball-chain top ${topMm.toFixed(1)} clipped at z=${camDist}`);
+			}
+		}
 	}
 });

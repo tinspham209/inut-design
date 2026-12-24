@@ -329,6 +329,165 @@ try {
 		"document.body.innerText.includes('Mặt đang xuất: Mặt trước') && document.body.innerText.includes('Kèm khoen (móc khóa đầy đủ)') && document.body.innerText.includes('INUT lưu ảnh đang dùng và cấu hình')",
 		"ExportDialog discloses active face, plain scope label, and storage notice"
 	);
+	// Close single-variant ExportDialog before testing Phase 2B A/B comparison & ring-06 ball-chain
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
+		"closes ExportDialog"
+	);
+	run("wait", "300");
+
+	// Restore WebGL getContext for Phase 2B A/B 3D switching & procedural ball-chain verification
+	evaluate("if(window.__origCtx){HTMLCanvasElement.prototype.getContext=window.__origCtx;}true");
+
+	// Create Variant B from real-artwork Variant A
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-variant-compare-bar=\"true\"] button[aria-label=\"Tạo Phương án B để so sánh\"]'); if (!b) return false; b.click(); return true; })()",
+		"creates Variant B from active Variant A"
+	);
+	run("wait", "400");
+	assertBrowser(
+		"document.querySelector('[data-variant-slot=\"B\"]')?.getAttribute('aria-pressed') === 'true' && document.querySelector('[data-variant-slot=\"A\"]')?.getAttribute('aria-pressed') === 'false'",
+		"Variant B is active immediately after creation"
+	);
+
+	// Customize Variant B to ring-06 (ball-chain) and 5 mm thickness so A and B differ
+	assertBrowser(
+		"(() => { const r = document.querySelector('#keychain-panel-shape button[aria-label=\"Móc 6\"]'); if (!r) return false; r.click(); return true; })()",
+		"selects ring-06 (ball-chain) on Variant B"
+	);
+	assertBrowser(
+		"(() => { const t = Array.from(document.querySelectorAll('#keychain-panel-material button')).find(e => e.innerText.trim() === '5 mm'); if (!t) return false; t.click(); return true; })()",
+		"sets 5 mm thickness on Variant B"
+	);
+	run("wait", "350");
+
+	// Mobile A/B bar touch target >=44x44 & zero horizontal overflow at 360x800 and 390x844
+	for (const [mw, mh] of [[360, 800], [390, 844]]) {
+		run("set", "viewport", String(mw), String(mh));
+		run("wait", "200");
+		assertBrowser(
+			"document.documentElement.scrollWidth <= window.innerWidth",
+			`${mw}x${mh} with 2-variant A/B bar has zero horizontal overflow`
+		);
+		const abIssuesRaw = evaluate(
+			`JSON.stringify(Array.from(document.querySelectorAll('[data-variant-compare-bar="true"] button')).map(el => {
+				const r = el.getBoundingClientRect();
+				return { label: el.getAttribute('aria-label') || el.innerText.trim(), w: Math.round(r.width), h: Math.round(r.height) };
+			}).filter(x => x.w < 44 || x.h < 44))`
+		);
+		const abIssues = JSON.parse(JSON.parse(abIssuesRaw));
+		assert.deepEqual(
+			abIssues,
+			[],
+			`${mw}x${mh} VariantCompareBar buttons meet >=44x44 CSS px: ${JSON.stringify(abIssues)}`
+		);
+	}
+
+	// Desktop ExportDialog discloses active Variant B
+	run("set", "viewport", "1280", "800");
+	run("wait", "250");
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('button')).find(e => e.innerText.trim() === 'Xuất PNG' && e.getBoundingClientRect().height > 0); if (!b) return false; b.click(); return true; })()",
+		"opens ExportDialog with Variant B active"
+	);
+	run("wait", "500");
+	assertBrowser(
+		"document.querySelector('[data-export-variant-label=\"true\"]')?.innerText?.includes('Phương án B') === true",
+		"ExportDialog discloses active variant label Phương án B"
+	);
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
+		"closes Variant B ExportDialog"
+	);
+	run("wait", "300");
+
+	// Side-by-side "Đối chiếu A/B" modal renders 2D previews with zero WebGL canvas & restores focus on close
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-variant-compare-bar=\"true\"] button[aria-label=\"Đối chiếu Phương án A và B\"]'); if (!b) return false; b.click(); return true; })()",
+		"opens Đối chiếu A/B comparison modal"
+	);
+	run("wait", "800");
+	assertBrowser(
+		"document.querySelector('[role=dialog]')?.innerText.includes('Móc 6') && document.querySelector('[role=dialog]')?.innerText.includes('5 mm') && document.querySelectorAll('[role=dialog] canvas').length === 0",
+		"comparison modal shows diff summary and zero WebGL canvases"
+	);
+	assertBrowser(
+		"(() => { const b = Array.from(document.querySelectorAll('[role=dialog] button')).find(e => e.innerText.trim() === 'Đóng'); if (!b) return false; b.click(); return true; })()",
+		"closes comparison modal"
+	);
+	run("wait", "500");
+	assertBrowser(
+		"document.activeElement?.getAttribute('aria-label') === 'Đối chiếu Phương án A và B'",
+		"closing comparison modal restores focus to Đối chiếu trigger"
+	);
+
+	// Switch to 3D with Variant B (ring-06 procedural ball-chain) and assert <=1 canvas, 0 extra GLB fetch, 0 idle rAF
+	evaluate("window.__keychain3dFetches=[];const _f3=window.fetch.bind(window);window.fetch=(input,init)=>{const u=typeof input==='string'?input:input?.url||'';if(u.includes('/keychain/3d/'))window.__keychain3dFetches.push(u);return _f3(input,init)};true");
+	run("find", "role", "button", "click", "--name", "Xem 3D");
+	run("wait", "1800");
+	assertBrowser(
+		"document.querySelectorAll('[aria-label=\"Bản xem trước móc khóa\"] canvas').length === 1",
+		"3D preview mounts strictly 1 WebGL canvas with Variant B active"
+	);
+	const ring06GlbFetchesRaw = evaluate("JSON.stringify((window.__keychain3dFetches||[]).filter(u => u.endsWith('.glb')))");
+	const ring06GlbFetches = JSON.parse(JSON.parse(ring06GlbFetchesRaw));
+	assert.deepEqual(
+		ring06GlbFetches,
+		[],
+		`ring-06 procedural ball-chain triggers zero GLB fetches, got ${JSON.stringify(ring06GlbFetches)}`
+	);
+	// Check 0 idle rAF over 600ms (Note: R3F demand loop uses rAF only when invalidated)
+	evaluate("window.__rafCount=0; const orig=window.requestAnimationFrame.bind(window); window.requestAnimationFrame=(cb)=>{window.__rafCount++;return orig(cb)}; true");
+	run("wait", "600");
+	const observedIdleRaf = Number(evaluate("window.__rafCount || 0"));
+	assert.equal(
+		observedIdleRaf,
+		0,
+		`ring-06 enhanced 3D remains strictly demand-rendered (0 idle rAF), observed ${observedIdleRaf}`
+	);
+
+	// Switch B -> A in 3D: strictly <=1 canvas, keeps 3D mode & backdrop
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-variant-slot=\"A\"]'); if (!b) return false; b.click(); return true; })()",
+		"switches B -> A while staying in 3D"
+	);
+	run("wait", "700");
+	assertBrowser(
+		"document.querySelectorAll('[aria-label=\"Bản xem trước móc khóa\"] canvas').length === 1 && document.querySelector('[data-stage-backdrop=\"light\"]') !== null",
+		"switching B -> A preserves single 3D canvas and light backdrop"
+	);
+
+	// Delete Variant A while B holds ring-06; B survives cleanly inside single-variant mode
+	assertBrowser(
+		"(() => { const b = document.querySelector('[data-variant-compare-bar=\"true\"] button[aria-label*=\"Xóa phương án đang chọn\"]'); if (!b) return false; b.click(); return true; })()",
+		"deletes Variant A while preserving Variant B"
+	);
+	run("wait", "600");
+	assertBrowser(
+		"document.querySelector('[data-variant-compare-bar=\"true\"] button[aria-label=\"Tạo Phương án B để so sánh\"]') !== null && document.querySelector('#keychain-panel-shape button[aria-label=\"Móc 6\"]')?.getAttribute('aria-pressed') === 'true' && document.querySelectorAll('[aria-label=\"Bản xem trước móc khóa\"] canvas').length === 1",
+		"deleting Variant A keeps Variant B (ring-06) active, renderable in 3D, and returns cleanly to 1-variant bar"
+	);
+
+	// Verify ?legacy3d=1 rollback for ring-06 (0 HDR/GLB fetches, renders 2D sprite hardware)
+	const legacyRoute = new URL("/builder/keychain?legacy3d=1", baseUrl).toString();
+	run("open", legacyRoute);
+	run("wait", "2200");
+	evaluate("window.__legacy3dFetches=[];const _fl=window.fetch.bind(window);window.fetch=(input,init)=>{const u=typeof input==='string'?input:input?.url||'';if(u.includes('/keychain/3d/'))window.__legacy3dFetches.push(u);return _fl(input,init)};true");
+	run("upload", "input[type=file]", `${process.cwd()}/public/keychain/fixtures/transparent-blob.png`);
+	run("wait", "700");
+	assertBrowser(
+		"(() => { const r = document.querySelector('#keychain-panel-shape button[aria-label=\"Móc 6\"]'); if (!r) return false; r.click(); return true; })()",
+		"selects ring-06 under ?legacy3d=1"
+	);
+	run("find", "role", "button", "click", "--name", "Xem 3D");
+	run("wait", "1400");
+	const legacy3dFetchesRaw = evaluate("JSON.stringify(window.__legacy3dFetches||[])");
+	const legacy3dFetches = JSON.parse(JSON.parse(legacy3dFetchesRaw));
+	assert.deepEqual(
+		legacy3dFetches,
+		[],
+		`?legacy3d=1 with ring-06 performs zero /keychain/3d/ fetches, got ${JSON.stringify(legacy3dFetches)}`
+	);
 
 	const uploadCountDuringSample = Number(evaluate("window.__keychainUploadCount || 0"));
 	console.log(JSON.stringify({
@@ -342,6 +501,12 @@ try {
 		threeDAndWebglFallback: true,
 		fallbackContrast,
 		exportDialogDisclosure: true,
+		variantComparisonAB: true,
+		compareModalFocusRestore: true,
+		deleteAPreservesB: true,
+		ring06ProceduralGlbFetches: ring06GlbFetches.length,
+		ring06IdleRaf: observedIdleRaf,
+		legacy3dRollbackFetches: legacy3dFetches.length,
 	}, null, 2));
 } finally {
 	try {

@@ -13,12 +13,14 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FrameSvgData } from "../geometry/frameSvg";
 import {
 	buildHardwareAssemblyLayout,
+	getHardware3dKind,
 	getHardwareMetalForRing,
 	getHardwareMetalPreset,
 	HARDWARE_3D_ASSET_URLS,
 	type HardwareMetalFinish,
 	type HardwarePartId,
 } from "./hardware3d";
+import { BallChainModel3D } from "./BallChainModel3D";
 import { RingPlane } from "./RingPlane";
 
 export type HardwareMaterialParams = {
@@ -184,7 +186,8 @@ export function HardwareModel3D({
 	onLoadError,
 }: HardwareModel3DProps) {
 	const { invalidate } = useThree();
-	const finish = getHardwareMetalForRing(ringId);
+	const hardwareKind = getHardware3dKind(ringId);
+	const finish = hardwareKind === "glb" ? getHardwareMetalForRing(ringId) : null;
 	const requestIdRef = useRef(0);
 	const onLoadErrorRef = useRef(onLoadError);
 	const [material, setMaterial] = useState<MeshStandardMaterial | null>(null);
@@ -278,6 +281,18 @@ export function HardwareModel3D({
 		() => (finish ? buildHardwareAssemblyLayout(frame, sizeCm, { linkCount, thicknessMm }) : null),
 		[finish, frame, linkCount, sizeCm, thicknessMm],
 	);
+
+	// Static procedural ball-chain (ring-06): zero GLB fetches, 3 instanced/primitive draw calls.
+	if (hardwareKind === "ball-chain") {
+		return (
+			<BallChainModel3D
+				sizeCm={sizeCm}
+				frame={frame}
+				thicknessMm={thicknessMm}
+				envReady={envReady}
+			/>
+		);
+	}
 
 	// Unmapped ring or per-ring GLB fetch/decode failure -> legacy 2D sprite fallback.
 	if (!finish || (loadState.status === "error" && loadState.ringId === ringId)) {

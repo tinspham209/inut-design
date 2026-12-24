@@ -439,3 +439,66 @@ test("Preview3D wires enhanced PBR environment, ACES tone mapping, 3D hardware, 
 	assert.match(preview3d, /Ảnh mẫu cục bộ/);
 	assert.doesNotMatch(preview3d, /trackKeychainAction|legacy3d/);
 });
+
+test("A/B variant comparison keeps single preview stage, zero modal WebGL canvases, active-variant export disclosure, and preserved layout invariants", async () => {
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const bar = await readFile(path.join(root, "components/keychain-builder/controls/VariantCompareBar.tsx"), "utf8");
+	const compareDialog = await readFile(path.join(root, "components/keychain-builder/controls/VariantCompareDialog.tsx"), "utf8");
+	const exportDialog = await readFile(path.join(root, "components/keychain-builder/ExportDialog.tsx"), "utf8");
+
+	// Single stage: VariantCompareBar sits outside .keychain-preview-header and outside the desktop 5-panel grid
+	const barIdx = builder.indexOf("<VariantCompareBar");
+	const gridIdx = builder.indexOf('gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.35fr) minmax(440px, 1fr)" }');
+	const panel01Idx = builder.indexOf('title="01" label="Ảnh mặt trước"');
+	assert.ok(barIdx > 0 && gridIdx > barIdx && panel01Idx > gridIdx, "VariantCompareBar is outside preview header and outside 5-panel sidebar");
+	assert.doesNotMatch(bar, /keychain-preview-header|<Canvas/);
+	assert.doesNotMatch(compareDialog, /<Canvas|@react-three|Preview3D|webgl/i, "comparison modal renders static 2D previews with zero WebGL canvas");
+
+	// ExportDialog discloses active variant when provided while keeping existing copy intact
+	assert.match(exportDialog, /activeVariantLabel\?: string/);
+	assert.match(exportDialog, /Đang xuất: \{activeVariantLabel\}/);
+	assert.match(builder, /activeVariantLabel=\{activeVariantLabel\}/);
+
+	// Reference-safe blob revocation used across KeychainBuilder face replacement/deletion paths
+	assert.match(builder, /revokeUnusedLocalUrls\(mediaStore/);
+	assert.doesNotMatch(builder, /mediaStore\.revoke\(/, "all per-face revokes route through reference-safe revokeUnusedLocalUrls");
+
+	// Accessible controls & mobile 44px targets on VariantCompareBar & VariantCompareDialog
+	assert.match(bar, /role="group"/);
+	assert.match(bar, /aria-label="Chọn phương án so sánh"/);
+	assert.match(bar, /aria-pressed=\{active\}/);
+	assert.match(bar, /minHeight: \{ xs: 44, md: 26 \}/);
+	assert.match(bar, /minWidth: \{ xs: 44, md: "auto" \}/);
+	assert.match(compareDialog, /URL\.revokeObjectURL\(url\)/);
+	assert.match(compareDialog, /onExited/);
+
+	// Layout invariants preserved
+	assert.match(builder, /minHeight: \{ xs: "60vh", md: 0 \}/);
+	assert.match(builder, /maxHeight: "48vh"/);
+	assert.doesNotMatch(builder, /position: "fixed"/);
+});
+
+test("procedural ball-chain (ring-06) uses static demand-rendered instancing with zero physics/rAF, L4 offset fix, and ?legacy3d=1 rollback", async () => {
+	const ballChain = await readFile(path.join(root, "components/keychain-builder/preview/BallChainModel3D.tsx"), "utf8");
+	const hardwareModel = await readFile(path.join(root, "components/keychain-builder/preview/HardwareModel3D.tsx"), "utf8");
+	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+
+	// Strictly static: 3 draw calls, zero animation loops, proper disposal
+	assert.doesNotMatch(ballChain, /useFrame|requestAnimationFrame|setInterval|DynamicDrawUsage|verlet/i);
+	assert.match(ballChain, /<instancedMesh[\s\S]*?name="ball-chain-beads"/);
+	assert.match(ballChain, /<instancedMesh[\s\S]*?name="ball-chain-links"/);
+	assert.match(ballChain, /<mesh[\s\S]*?name="ball-chain-clasp"/);
+	assert.match(ballChain, /geometries\.bead\.dispose\(\)/);
+	assert.match(ballChain, /geometries\.link\.dispose\(\)/);
+	assert.match(ballChain, /geometries\.clasp\.dispose\(\)/);
+	assert.match(ballChain, /material\.dispose\(\)/);
+	assert.match(ballChain, /invalidate\(\)/);
+
+	// HardwareModel3D routes ring-06 to BallChainModel3D with zero GLB fetch; legacy3d bypasses HardwareModel3D to RingPlane
+	assert.match(hardwareModel, /const hardwareKind = getHardware3dKind\(ringId\)/);
+	assert.match(hardwareModel, /if \(hardwareKind === "ball-chain"\)/);
+	assert.match(hardwareModel, /<BallChainModel3D/);
+	assert.match(preview3d, /frameloop="demand"/);
+	assert.match(preview3d, /getDefaultCameraDistance\(frame, config\.sizeCm, config\.material\.thicknessMm, 44, 165, config\.ringId\)/);
+	assert.match(preview3d, /bottom: isDemoSample \? \{ xs: 68, md: 42 \} : 8/);
+});

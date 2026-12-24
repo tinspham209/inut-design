@@ -53,3 +53,20 @@ test("demo sample activation and stale export discards do not emit real-artwork 
 	const onExportBlock = builder.slice(builder.indexOf("const onExport ="), builder.indexOf("const renderFrontContent"));
 	assert.match(onExportBlock, /if \(outcome\.status === "completed"\)\s*\{[\s\S]*?setLastExportedFace\(session\.view\);[\s\S]*?trackKeychainAction\("keychain_export"/, "stale export never emits keychain_export success or false face confirmation");
 });
+
+test("A/B variant comparison controls emit zero new analytics events and preserve allowlist", async () => {
+	const { readFile } = await import("node:fs/promises");
+	const path = await import("node:path");
+	const bar = await readFile(path.resolve("components/keychain-builder/controls/VariantCompareBar.tsx"), "utf8");
+	const dialog = await readFile(path.resolve("components/keychain-builder/controls/VariantCompareDialog.tsx"), "utf8");
+	const helper = await readFile(path.resolve("components/keychain-builder/image/variantComparison.ts"), "utf8");
+	const builder = await readFile(path.resolve("components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	assert.doesNotMatch(bar, /trackKeychainAction|umami|gtag/);
+	assert.doesNotMatch(dialog, /trackKeychainAction|umami|gtag/);
+	assert.doesNotMatch(helper, /trackKeychainAction|umami|gtag/);
+	const variantHandlersBlock = builder.slice(
+		builder.indexOf("const handleCreateVariantB"),
+		builder.indexOf("const compareSnapshot")
+	);
+	assert.doesNotMatch(variantHandlersBlock, /trackKeychainAction\(/, "variant create/switch/delete handlers emit zero analytics events");
+});

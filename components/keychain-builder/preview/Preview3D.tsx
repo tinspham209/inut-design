@@ -153,8 +153,11 @@ export function Preview3D({
 	const frameId = config.shape.type === "frame" ? config.shape.frameId : "heart";
 	const source = FRAMES.find((item) => item.id === frameId)?.src;
 	const cameraDistance = useMemo(
-		() => (frame && enhanced3d ? getDefaultCameraDistance(frame, config.sizeCm, config.material.thicknessMm) : 165),
-		[config.material.thicknessMm, config.sizeCm, enhanced3d, frame],
+		() =>
+			frame && enhanced3d
+				? getDefaultCameraDistance(frame, config.sizeCm, config.material.thicknessMm, 44, 165, config.ringId)
+				: 165,
+		[config.material.thicknessMm, config.ringId, config.sizeCm, enhanced3d, frame],
 	);
 	const maxCameraDistance = Math.max(280, Math.ceil(cameraDistance * 1.7));
 	const dieCutPending = config.shape.type === "die-cut" && !frameOverride;
@@ -442,7 +445,7 @@ export function Preview3D({
 									data-orbit-hint="true"
 									sx={{
 										position: "absolute",
-										bottom: isDemoSample ? { xs: 62, sm: 42 } : 8,
+										bottom: isDemoSample ? { xs: 68, md: 42 } : 8,
 										left: "50%",
 										transform: "translateX(-50%)",
 										maxWidth: "calc(100% - 16px)",
