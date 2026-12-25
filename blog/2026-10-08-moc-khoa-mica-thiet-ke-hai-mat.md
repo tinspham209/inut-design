@@ -45,6 +45,18 @@ Chuyển lần lượt giữa **Mặt trước** và **Mặt sau**. Kiểm tra c
 
 Bản 2D giúp chốt bố cục; không dùng để duyệt màu in hoặc độ bền chỗ gắn khoen. Trước khi xác nhận sản xuất, gửi xưởng hai mặt đã chọn và đánh dấu vùng cần trong suốt, vùng cần lót trắng hoặc nét cắt quá mảnh để xưởng kiểm. Xem thêm [quy trình chuẩn bị file và duyệt in](/blog/chuan-bi-file-in-va-quy-trinh-duyet-in-tai-inut-design).
 
+## Khi hai hình khác nhau có thể nhìn lẫn qua mica
+
+Ví dụ, mặt trước là nhân vật tóc đen, mặt sau là chiếc áo màu kem. Nếu một nét tối ở mặt trước hiện mờ trong vùng kem khi lật móc khóa, đó không nhất thiết là lỗi đảo chiều artwork. [Hướng dẫn của Vograce](https://vograce.com/pages/custom-acrylic-keychain-design-guide) lưu ý rằng màu tương phản hoặc đường nét của hai thiết kế khác nhau có thể nhìn thấy qua mica trong. Khả năng nhìn lẫn phụ thuộc vào cấu tạo và cách in thực tế.
+
+Trước khi gửi file, hãy đối chiếu hai hình ở cùng tỷ lệ thành phẩm, theo hướng nhìn sau khi lật vật thật. Đánh dấu nơi nét tối của mặt này trùng vùng màu nhạt của mặt kia. Đây chỉ là cách tìm vùng cần kiểm, không phải mô phỏng độ che phủ của mực.
+
+- Ghi rõ vùng cần giữ trong suốt có chủ đích, vùng cần hạn chế nhìn thấy hình ở mặt đối diện.
+- Hỏi xưởng cách thể hiện hai vùng đó có khả thi với cấu tạo và lớp lót trắng của mẫu hay không.
+- Nếu có mẫu thật phù hợp, xem từng mặt dưới ánh sáng thông thường, trên nền sáng và tối; ghi lại vùng nhìn lẫn nào chấp nhận được, vùng nào cần sửa trước khi chốt lô.
+
+Bản duyệt 2D hay ảnh chụp chỉ giúp tham khảo; nếu chưa có mẫu vật lý, đừng coi độ che phủ đã được xác nhận.
+
 ## Cách duyệt bộ nhiều mẫu
 
 Nếu làm nhiều mẫu, tạo một bảng đối chiếu gồm tên thiết kế, file mặt trước, file mặt sau, kích thước và số lượng. Mở bản xem trước ở tỷ lệ thành phẩm để kiểm tra cả chi tiết hình ảnh lẫn nội dung chữ. Ghi lại điểm cần sửa theo từng mã mẫu thay vì mô tả chung như “sửa mặt sau”.
