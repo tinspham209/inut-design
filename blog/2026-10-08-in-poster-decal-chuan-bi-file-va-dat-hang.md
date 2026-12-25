@@ -57,6 +57,8 @@ Ví dụ, ghi trên brief: “Dán mặt trong cửa kính; khách ngoài đư�
 
 Khi duyệt, yêu cầu bản xem trước ghi rõ “nhìn từ ngoài”. Đọc thử chữ, số và kiểm chiều mũi tên nếu có. Nếu nền sáng hoặc phản chiếu mạnh, xem mẫu trên đúng ô kính trước khi chốt cả lô.
 
+Nếu có mã QR trên decal trong, [DENSO WAVE lưu ý về độ tương phản và phản xạ ánh sáng trên vật liệu trong suốt](https://www.qrcode.com/en/faq.html); vì vậy hãy trao đổi với xưởng về phương án nền sáng, ổn định dưới mã. Thử quét bằng điện thoại trên mẫu đặt đúng ô kính, từ phía khách và khoảng cách dự kiến sử dụng, trong điều kiện ánh sáng thực tế (kể cả lúc kính phản chiếu), rồi xác nhận mở đúng đường dẫn. Mã quét được trên file chưa thay thế bước này; nếu chưa có mẫu, ghi rõ chưa thử trên kính; nếu mã khó quét, trao đổi lại về nền, kích thước hoặc vị trí trước khi chốt cả lô.
+
 Tham khảo [dịch vụ in Poster decal của INUT Design](/services/an-pham-su-kien/poster-decal) để gửi file và yêu cầu báo giá.
 
 - [https://inutdesign.com/services/an-pham-su-kien/poster-decal](/services/an-pham-su-kien/poster-decal)
