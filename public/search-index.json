@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "b4cc9af1848260d83163d828b45b728576b3e28ef3837736c947518f00ef72f0",
-  "generatedAt": "2026-12-24T12:02:35.811Z",
-  "sourceCommit": "f49d1ae46191f74d83a6385affff9bad322ae961",
-  "documentCount": 698,
-  "documentsHash": "b4cc9af1848260d83163d828b45b728576b3e28ef3837736c947518f00ef72f0",
+  "version": "ef322cf07bbe5524b62c118a481beea0ebed30df99d5e317da2ad20ca9a01ba0",
+  "generatedAt": "2026-12-25T03:14:51.524Z",
+  "sourceCommit": "21a82fb464cb9ea4f5945d174f2742d5cf4ae2a7",
+  "documentCount": 699,
+  "documentsHash": "ef322cf07bbe5524b62c118a481beea0ebed30df99d5e317da2ad20ca9a01ba0",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1630,6 +1630,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "422ff1ced4b8bffcdc933fc94a212093ebfc9dcb7afb6852537a4aca916d8624",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:skin-macbook-chua-logo-hay-che-logo",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Skin MacBook: Chừa Logo Apple Hay Che Logo Khi Đặt In?",
+      "url": "/blog/skin-macbook-chua-logo-hay-che-logo",
+      "summary": "\nKhi chọn skin mặt lưng MacBook, bạn muốn giữ logo Apple hiện trên vỏ máy hay để họa tiết liền mạch qua vị trí logo? Hai ý đồ này cần cách chuẩn bị thiết kế khác nhau. Hãy xác định mong muốn và hỏi khả năng gia công theo đúng model trước khi đặt.\n\n",
+      "keywords": "skin macbook: chua logo apple hay che logo khi dat in? blog skin-macbook-chua-logo-hay-che-logo khi chon skin mat lung macbook, ban muon giu logo apple hien tren vo may hay de hoa tiet lien mach qua vi tri logo? hai y do nay can cach chuan bi thiet ke khac nhau. hay xac dinh mong muon va hoi kha nang gia cong theo dung model truoc khi dat. khi chon skin mat lung macbook, ban muon giu logo apple hien tren vo may hay de hoa tiet lien mach qua vi tri logo? hai y do nay can cach chuan bi thiet ke khac nhau. hay xac dinh mong muon va hoi kha nang gia cong theo dung model truoc khi dat. chua logo va che logo khac nhau o dau? neu muon thay logo goc tren mat lung, ban co the hoi ve phuong an khoet mieng skin tai vi tri logo. khi co duong khoet phu hop, phan vo may nam trong vung do khong bi skin phu len. mau va anh sang phan chieu o vung ho phu thuoc vao chinh chiec macbook. neu muon hinh anh chay lien qua giua mat lung, hay noi ro mong muon che logo. mot mieng skin khong co lo khoet van co the nhin khac nhau tuy do trong cua vat lieu, mau nen va cach in. khong nen mac dinh rang logo goc se hoan toan bien mat. cung can phan biet logo goc duoc nhin thay qua lo khoet voi hinh logo duoc in tren skin. hinh logo in la mot phan cua artwork, khong phai phan vo may ho. neu muon dung hinh anh, logo hay chu cua nguoi khac trong thiet ke rieng, can dam bao quyen su dung. cac tuy chon tuy thuoc mau thiet ke, model va quy cach thuc te cua don vi san xuat. chang han, mot nguoi dung macbook pro tung hoi ve tuy chon khong khoet logo , trong khi mot nguoi dung khac muon giu logo hien ro tren thiet ke . day la hai uu tien tham my khac nhau, khong phai bang chung mot phuong an phu hop cho moi nguoi hay ca hai deu co san tai inut. chon phuong an theo bo cuc artwork hay hinh dung cung mot mat lung voi hai bo cuc gia dinh: voi hoa tiet soc lap lai, logo goc co the tao diem nhan. ban co the can nhac giu vung quanh logo don gian de logo khong bi hoa tiet lan at. voi mot tranh minh hoa co nhan vat o giua, lo khoet co the cat qua mot phan hinh quan trong. neu muon giu logo goc, thu doi nhan vat sang ben hoac bo tri khoang trong co chu dich. neu muon tranh lien mach, hoi truoc kha nang lam skin khong khoet logo va muc che phu thuc te. dung tu lay kich thuoc logo tren mot macbook khac de ve duong khoet. dung dung ten model, kich thuoc may va ban bo cuc de xuong xac nhan vi tri. cach xem dung model macbook huong dan doi chieu ten may; khong can cung cap so se-ri. ghi yeu cau ve logo truoc khi dat khi chon mau co san, kiem tra hinh mat lung va cac lua chon cua dung mau. vi du, daisy quilt co anh minh hoa cac mat, lua chon model va pham vi dan. trang nay khong hien thi lua chon rieng ve khoet logo; vi vay khong nen suy tu anh minh hoa rang co the chuyen tuy y sang kieu cat khac. neu logo la chi tiet quyet dinh viec mua, hay hoi truoc khi them vao gio hoac chot thiet ke. ban co the gui: ten model macbook, nam hoac chip neu can phan biet, cung pham vi dan mat lung. ten mau co san hoac file artwork goc. yeu cau ro rang: muon nhin thay logo goc hoac muon hoa tiet lien qua vi tri logo. ban sao artwork danh dau vung logo va cac chi tiet khong muon bi mat. khong dung ban chu thich thay file in goc. de nghi xem lai bo cuc va xac nhan kieu xu ly logo co kha thi khong truoc khi dat. ban xem truoc the hien y do thiet ke, khong thay cho viec kiem kich thuoc va vat lieu thuc te. kiem mieng skin truoc khi dan sau khi nhan dung mau, hay dat thu mieng skin con nguyen giay de len mat lung. so canh va goc may truoc; neu skin co khoet logo, doi chieu them vi tri logo. neu khong khop, dung lai, chup anh luc uom va gui kem model de duoc kiem tra. khong tu cat mieng skin ngay tren may hoac keo gian de ep lo khoet trung logo. xem huong dan tu dan skin macbook tai nha de biet cac buoc can chinh, boc de va hoan thien. viec chon giu hay che logo chu yeu la quyet dinh ve thiet ke, khong thay doi yeu cau can dung model. neu ban co artwork rieng hoac muon hoi cach xu ly logo tren mot mau, gui model, pham vi dan va ban bo cuc qua dich vu skin laptop custom cua inut design de trao doi phuong an kha thi truoc khi dat. https://inutdesign.com/services/ca-nhan-hoa/skin-laptop-customize thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "841632b39369c92b41c215d7b281bb5d3aa1d3737aedba89151a0e5cdae82710",
       "sourcePrecedence": 20
     },
     {
