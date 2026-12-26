@@ -11,6 +11,7 @@ import { COLOR_CODE } from "@/utils";
 import { isZaloPhoneCheckEnabled } from "@/utils/env-const";
 import { trackEvent, trackFormSubmit } from "@/utils/analytics";
 import { trackUmamiEvent } from "@/utils/umamiAnalytics";
+import { initialQuoteQuantity, quoteQuantityChoices } from "@/utils/quoteFormOptions";
 import { createQuoteFormJourney } from "@/utils/quoteFormAnalytics";
 import { isValidVietnamesePhone, normalizePhone } from "@/utils/phone";
 import useDialogSlice from "@/store/dialog/slice";
@@ -22,6 +23,8 @@ import {
 	Card,
 	CardContent,
 	Checkbox,
+	Chip,
+	Stack,
 	CircularProgress,
 	FormControl,
 	FormControlLabel,
@@ -41,11 +44,6 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
 const USAGE_PURPOSE_OPTIONS = [
-	{ title: "Bật lửa custom theo yêu cầu", value: UsagePurposeValue.LIGHTER_CUSTOMIZE },
-	{ title: "Skin laptop custom theo yêu cầu", value: UsagePurposeValue.LAPTOP_CUSTOMIZE },
-	{ title: "Nút phím custom theo yêu cầu", value: UsagePurposeValue.MACNUT_CUSTOMIZE },
-	{ title: "Skin phone custom theo yêu cầu", value: UsagePurposeValue.PHONE_CUSTOMIZE },
-
 	{ title: "Sticker", value: UsagePurposeValue.STICKER },
 	{ title: "Sticker sheet", value: UsagePurposeValue.STICKER_SHEET },
 	{ title: "Sticker magnet", value: UsagePurposeValue.STICKER_MAGNET },
@@ -55,6 +53,11 @@ const USAGE_PURPOSE_OPTIONS = [
 	{ title: "Móc khóa mica", value: UsagePurposeValue.MOC_KHOA_MICA },
 	{ title: "Pin cài áo mica", value: UsagePurposeValue.PIN_CAI_AO_MICA },
 	{ title: "Acrylic magnet", value: UsagePurposeValue.ACRYLIC_MAGNET },
+
+	{ title: "Bật lửa custom theo yêu cầu", value: UsagePurposeValue.LIGHTER_CUSTOMIZE },
+	{ title: "Skin laptop custom theo yêu cầu", value: UsagePurposeValue.LAPTOP_CUSTOMIZE },
+	{ title: "Nút phím custom theo yêu cầu", value: UsagePurposeValue.MACNUT_CUSTOMIZE },
+	{ title: "Skin phone custom theo yêu cầu", value: UsagePurposeValue.PHONE_CUSTOMIZE },
 
 	{
 		title: "Thiết kế in ấn cửa hàng trọn gói",
@@ -117,6 +120,8 @@ export default function QuoteRequestFormComponent() {
 	const [submitSuccess, setSubmitSuccess] = React.useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [manualLighterHelp, setManualLighterHelp] = useState(false);
+	const [showOptionalDetails, setShowOptionalDetails] = useState(false);
+	const quantityEditedRef = useRef(false);
 
 	const router = useRouter();
 	const fromQuery = router.query.from as string;
@@ -137,12 +142,12 @@ export default function QuoteRequestFormComponent() {
 			email: "",
 			usagePurpose: undefined,
 			usagePurposeOtherDetail: "",
-			quantity: 1,
+			quantity: null,
 			deviceModel: "",
-			receiveQuoteChannel: undefined,
+			receiveQuoteChannel: "zalo",
 			receiveQuoteChannelOtherDetail: "",
 			designStatus: undefined,
-			priorityLevel: undefined,
+			priorityLevel: PriorityLevelValue.BINH_THUONG,
 			urgentDate: "",
 			notes: "",
 		},
@@ -150,6 +155,7 @@ export default function QuoteRequestFormComponent() {
 
 	const usagePurpose = watch("usagePurpose");
 	const quantity = watch("quantity");
+	const quantityChoices = quoteQuantityChoices(usagePurpose);
 	const showLighterSuggestion = isSmallLighterQuote(usagePurpose, quantity);
 
 	useEffect(() => {
@@ -172,10 +178,16 @@ export default function QuoteRequestFormComponent() {
 	const { status: zaloStatus } = usePhoneZaloCheck(phoneValue);
 
 	useEffect(() => {
-		if (fromQuery && Object.values(UsagePurposeValue).includes(fromQuery as UsagePurposeValue)) {
+		if (
+			typeof fromQuery === "string" &&
+			USAGE_PURPOSE_OPTIONS.some((option) => option.value === fromQuery)
+		) {
 			setValue("usagePurpose", fromQuery as UsagePurposeValue, { shouldValidate: true });
+			if (!quantityEditedRef.current)
+				setValue("quantity", initialQuoteQuantity(fromQuery as UsagePurposeValue));
 		}
-		if (noteQuery) {
+		if (typeof noteQuery === "string" && noteQuery) {
+			setShowOptionalDetails(true);
 			setValue("notes", noteQuery, { shouldValidate: true });
 		}
 	}, [fromQuery, noteQuery, setValue]);
@@ -243,7 +255,9 @@ export default function QuoteRequestFormComponent() {
 		if (typeof window !== "undefined" && typeof window.crypto?.randomUUID === "function") {
 			return window.crypto.randomUUID();
 		}
-		return `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+		return `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random()
+			.toString(36)
+			.slice(2)}`;
 	};
 
 	const onSubmit = async (data: CreateQuoteRequestInput) => {
@@ -279,6 +293,8 @@ export default function QuoteRequestFormComponent() {
 			setSubmitSuccess(true);
 			window.scrollTo(0, 0);
 			setManualLighterHelp(false);
+			quantityEditedRef.current = false;
+			setShowOptionalDetails(false);
 			reset();
 		} catch (error) {
 			if (!requestSucceeded) journeyRef.current.submitFailure(data.usagePurpose, error);
@@ -320,6 +336,13 @@ export default function QuoteRequestFormComponent() {
 						onClick={() => {
 							journeyRef.current.reset();
 							setSubmitSuccess(false);
+							if (
+								typeof fromQuery === "string" &&
+								USAGE_PURPOSE_OPTIONS.some((option) => option.value === fromQuery)
+							) {
+								setValue("usagePurpose", fromQuery as UsagePurposeValue);
+								setValue("quantity", initialQuoteQuantity(fromQuery as UsagePurposeValue));
+							}
 						}}
 						fullWidth
 						disabled={isLoading}
@@ -338,7 +361,7 @@ export default function QuoteRequestFormComponent() {
 					Đăng ký nhận báo giá
 				</Typography>
 				<Typography variant="body2" sx={{ color: "text.secondary" }}>
-					Vui lòng điền đầy đủ thông tin bên dưới, chúng tôi sẽ liên hệ tư vấn báo giá cho bạn.
+					Chọn sản phẩm và số lượng bạn cần. INUT sẽ liên hệ tư vấn báo giá.
 				</Typography>
 				<Typography variant="body2" sx={{ color: "text.secondary", mb: 3 }}>
 					Nếu gấp, bạn có thể liên hệ trực tiếp qua số điện thoại <strong>0327124321</strong> hoặc
@@ -352,13 +375,217 @@ export default function QuoteRequestFormComponent() {
 					onChangeCapture={() => journeyRef.current.start(usagePurpose)}
 					onInvalidCapture={(event) => {
 						const field = event.target as HTMLInputElement;
-						if (field.validity) journeyRef.current.nativeInvalid(usagePurpose, field.name, field.validity);
+						if (field.validity)
+							journeyRef.current.nativeInvalid(usagePurpose, field.name, field.validity);
 					}}
 					onSubmit={handleSubmit(handleSubmitForm, (invalidFields) => {
 						journeyRef.current.validationErrors(usagePurpose, invalidFields);
 					})}
 				>
 					<Grid container spacing={1.5}>
+						{/* Usage Purpose */}
+						<Grid item xs={12}>
+							<Controller
+								name="usagePurpose"
+								control={control}
+								rules={{ required: "Vui lòng chọn mục đích sử dụng" }}
+								render={({ field: { onChange, value, ...field } }) => (
+									<Autocomplete
+										{...field}
+										options={USAGE_PURPOSE_OPTIONS}
+										getOptionLabel={(option) => option.title}
+										value={USAGE_PURPOSE_OPTIONS.find((option) => option.value === value) || null}
+										onChange={(_, newValue) => {
+											journeyRef.current.start(newValue?.value);
+											onChange(newValue ? newValue.value : null);
+											if (!quantityEditedRef.current)
+												setValue("quantity", initialQuoteQuantity(newValue?.value));
+											setValue("deviceModel", "");
+											setManualLighterHelp(false);
+										}}
+										isOptionEqualToValue={(option, value) => option.value === value.value}
+										renderInput={(params) => (
+											<TextField
+												{...params}
+												label="Sản phẩm bạn cần *"
+												error={!!errors.usagePurpose}
+												helperText={errors.usagePurpose?.message}
+												placeholder="Tìm kiếm hoặc chọn sản phẩm"
+											/>
+										)}
+										fullWidth
+									/>
+								)}
+							/>
+						</Grid>
+
+						{/* Device Model (Conditional) */}
+						{usagePurpose && DEVICE_MODEL_PURPOSE.includes(usagePurpose) && (
+							<Grid item xs={12} md={6}>
+								<Controller
+									name="deviceModel"
+									control={control}
+									render={({ field }) => (
+										<TextField
+											{...field}
+											fullWidth
+											label="Model thiết bị (nếu biết)"
+											placeholder={"Ví dụ: MacBook Air 13, iPhone 15..."}
+											helperText={
+												<MuiLink
+													target="_blank"
+													component={Link}
+													href="/blog/huong-dan-xem-doi-may-ten-model-may-tinh-laptop"
+												>
+													Hướng dẫn xem đời máy, tên model máy tính Laptop
+												</MuiLink>
+											}
+										/>
+									)}
+								/>
+							</Grid>
+						)}
+
+						{/* Other Purpose Detail */}
+						{usagePurpose === UsagePurposeValue.OTHER && (
+							<Grid item xs={12}>
+								<Controller
+									name="usagePurposeOtherDetail"
+									control={control}
+									rules={{ required: "Vui lòng mô tả mục đích sử dụng" }}
+									render={({ field }) => (
+										<TextField
+											{...field}
+											fullWidth
+											multiline
+											rows={2}
+											label="Vui lòng mô tả mục đích sử dụng *"
+											error={!!errors.usagePurposeOtherDetail}
+											helperText={errors.usagePurposeOtherDetail?.message}
+										/>
+									)}
+								/>
+							</Grid>
+						)}
+
+						{/* Quantity */}
+						<Grid item xs={12} md={6}>
+							<Controller
+								name="quantity"
+								control={control}
+								rules={{
+									required: "Vui lòng nhập số lượng",
+									min: { value: 1, message: "Số lượng phải lớn hơn hoặc bằng 1" },
+									validate: (value) =>
+										Number.isInteger(Number(value)) || "Số lượng phải là số nguyên",
+								}}
+								render={({ field }) => (
+									<TextField
+										{...field}
+										fullWidth
+										type="number"
+										value={field.value ?? ""}
+										onChange={(event) => {
+											quantityEditedRef.current = true;
+											field.onChange(event);
+											setManualLighterHelp(false);
+										}}
+										label="Số lượng *"
+										error={!!errors.quantity}
+										helperText={errors.quantity?.message}
+										inputProps={{ min: 1, step: 1, inputMode: "numeric" }}
+									/>
+								)}
+							/>
+							{quantityChoices.length > 0 && (
+								<Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 1 }}>
+									{quantityChoices.map((choice) => (
+										<Chip
+											key={choice}
+											label={choice}
+											clickable
+											aria-pressed={Number(quantity) === choice}
+											color={Number(quantity) === choice ? "primary" : "default"}
+											variant={Number(quantity) === choice ? "filled" : "outlined"}
+											onClick={() => {
+												journeyRef.current.start(usagePurpose);
+												quantityEditedRef.current = true;
+												setValue("quantity", choice, { shouldDirty: true, shouldValidate: true });
+											}}
+										/>
+									))}
+								</Stack>
+							)}
+						</Grid>
+
+						{showLighterSuggestion && (
+							<Grid item xs={12}>
+								<Alert severity="info" sx={{ "& .MuiAlert-message": { width: "100%" } }}>
+									<Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+										Tự thiết kế bật lửa và đặt hàng online
+									</Typography>
+									<Typography variant="body2" sx={{ mb: 2 }}>
+										Với đơn bật lửa dưới 10 cái, bạn có thể tải ảnh thiết kế có sẵn, xem trước mẫu
+										bật lửa và đặt hàng trực tiếp mà không cần chờ báo giá. Bạn có thể điều chỉnh số
+										lượng trong giỏ hàng.
+									</Typography>
+									<Button
+										component={Link}
+										href="/builder/lighters"
+										variant="contained"
+										fullWidth
+										onClick={() => trackLighterChoice("quote_lighter_open_builder")}
+									>
+										Tự thiết kế & đặt hàng
+									</Button>
+									<FormControlLabel
+										sx={{ mt: 1, mr: 0 }}
+										control={
+											<Checkbox
+												checked={manualLighterHelp}
+												onChange={(_, checked) => {
+													setManualLighterHelp(checked);
+													trackLighterChoice("quote_lighter_manual_help", checked);
+												}}
+											/>
+										}
+										label="Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+									/>
+								</Alert>
+							</Grid>
+						)}
+
+						{/* Design Status */}
+						<Grid item xs={12}>
+							<FormControl component="fieldset" error={!!errors.designStatus}>
+								<FormLabel component="legend">Bạn đã có thiết kế chưa? *</FormLabel>
+								<Controller
+									name="designStatus"
+									control={control}
+									rules={{ required: "Vui lòng chọn trạng thái thiết kế" }}
+									render={({ field }) => (
+										<RadioGroup {...field}>
+											<FormControlLabel
+												value={DesignStatusValue.HAVE_DESIGN}
+												control={<Radio />}
+												label="Đã có thiết kế"
+											/>
+											<FormControlLabel
+												value={DesignStatusValue.NEED_DESIGN_AND_PRINT}
+												control={<Radio />}
+												label="Cần hỗ trợ thiết kế"
+											/>
+										</RadioGroup>
+									)}
+								/>
+								{errors.designStatus && (
+									<Typography variant="caption" color="error">
+										{errors.designStatus.message}
+									</Typography>
+								)}
+							</FormControl>
+						</Grid>
+
 						{/* Customer Name */}
 						<Grid item xs={12} md={6}>
 							<Controller
@@ -377,13 +604,31 @@ export default function QuoteRequestFormComponent() {
 							/>
 						</Grid>
 
-						{/* Company/Brand */}
+						{/* Phone */}
 						<Grid item xs={12} md={6}>
 							<Controller
-								name="companyBrand"
+								name="phone"
 								control={control}
+								rules={{
+									required: "Vui lòng nhập số điện thoại",
+									validate: (value) =>
+										isValidVietnamesePhone(value) ||
+										"Số điện thoại không hợp lệ. Vui lòng nhập số di động 10 số bắt đầu bằng 03, 05, 07, 08 hoặc 09 (ví dụ: 0912345678).",
+								}}
 								render={({ field }) => (
-									<TextField {...field} fullWidth label="Tên Công ty hoặc Brand (nếu có)" />
+									<TextField
+										{...field}
+										fullWidth
+										label="Số điện thoại *"
+										inputProps={{ inputMode: "tel", maxLength: 20 }}
+										error={!!errors.phone || zaloStatus === "not_registered"}
+										helperText={
+											errors.phone?.message ||
+											(zaloStatus === "not_registered"
+												? "Số này chưa đăng ký Zalo. Bạn vẫn có thể gửi — chúng tôi sẽ liên hệ qua số điện thoại trực tiếp."
+												: undefined)
+										}
+									/>
 								)}
 							/>
 						</Grid>
@@ -400,7 +645,6 @@ export default function QuoteRequestFormComponent() {
 										<RadioGroup {...field} row>
 											<FormControlLabel value="zalo" control={<Radio />} label="Zalo" />
 											<FormControlLabel value="phone" control={<Radio />} label="Số điện thoại" />
-											<FormControlLabel value="email" control={<Radio disabled />} label="Email" />
 											<FormControlLabel value="other" control={<Radio />} label="Khác" />
 										</RadioGroup>
 									)}
@@ -439,35 +683,6 @@ export default function QuoteRequestFormComponent() {
 							</Grid>
 						)}
 
-						{/* Phone */}
-						<Grid item xs={12} md={6}>
-							<Controller
-								name="phone"
-								control={control}
-								rules={{
-									required: "Vui lòng nhập số điện thoại",
-									validate: (value) =>
-										isValidVietnamesePhone(value) ||
-										"Số điện thoại không hợp lệ. Vui lòng nhập số di động 10 số bắt đầu bằng 03, 05, 07, 08 hoặc 09 (ví dụ: 0912345678).",
-								}}
-								render={({ field }) => (
-									<TextField
-										{...field}
-										fullWidth
-										label="Số điện thoại *"
-										inputProps={{ inputMode: "tel", maxLength: 20 }}
-										error={!!errors.phone || zaloStatus === "not_registered"}
-										helperText={
-											errors.phone?.message ||
-											(zaloStatus === "not_registered"
-												? "Số này chưa đăng ký Zalo. Bạn vẫn có thể gửi — chúng tôi sẽ liên hệ qua số điện thoại trực tiếp."
-												: undefined)
-										}
-									/>
-								)}
-							/>
-						</Grid>
-
 						{/* Email */}
 						{receiveQuoteChannel === "email" && (
 							<Grid item xs={12} md={6}>
@@ -495,205 +710,29 @@ export default function QuoteRequestFormComponent() {
 							</Grid>
 						)}
 
-						{/* Usage Purpose */}
+						{/* Priority Level */}
 						<Grid item xs={12}>
 							<Controller
-								name="usagePurpose"
+								name="priorityLevel"
 								control={control}
-								rules={{ required: "Vui lòng chọn mục đích sử dụng" }}
-								render={({ field: { onChange, value, ...field } }) => (
-									<Autocomplete
-										{...field}
-										options={USAGE_PURPOSE_OPTIONS}
-										getOptionLabel={(option) => option.title}
-										value={USAGE_PURPOSE_OPTIONS.find((option) => option.value === value) || null}
-										onChange={(_, newValue) => {
-											journeyRef.current.start(newValue?.value);
-											onChange(newValue ? newValue.value : null);
-											setValue("deviceModel", "");
-											setManualLighterHelp(false);
-										}}
-										isOptionEqualToValue={(option, value) => option.value === value.value}
-										renderInput={(params) => (
-											<TextField
-												{...params}
-												label="Mục đích sử dụng *"
-												error={!!errors.usagePurpose}
-												helperText={errors.usagePurpose?.message}
-												placeholder="Tìm kiếm hoặc chọn mục đích sử dụng"
-											/>
-										)}
-										fullWidth
-									/>
-								)}
-							/>
-						</Grid>
-
-						{/* Quantity */}
-						<Grid item xs={12} md={6}>
-							<Controller
-								name="quantity"
-								control={control}
-								rules={{
-									required: "Vui lòng nhập số lượng",
-									min: { value: 1, message: "Số lượng phải lớn hơn hoặc bằng 1" },
-									validate: (value) =>
-										Number.isInteger(Number(value)) || "Số lượng phải là số nguyên",
-								}}
 								render={({ field }) => (
-									<TextField
-										{...field}
-										fullWidth
-										type="number"
-										onChange={(event) => {
-											field.onChange(event);
-											setManualLighterHelp(false);
-										}}
-										label="Số lượng *"
-										error={!!errors.quantity}
-										helperText={errors.quantity?.message}
-										inputProps={{ min: 1, step: 1 }}
-									/>
-								)}
-							/>
-						</Grid>
-
-						{showLighterSuggestion && (
-							<Grid item xs={12}>
-								<Alert severity="info" sx={{ "& .MuiAlert-message": { width: "100%" } }}>
-									<Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-										Tự thiết kế bật lửa và đặt hàng online
-									</Typography>
-									<Typography variant="body2" sx={{ mb: 2 }}>
-										Với đơn bật lửa dưới 10 cái, bạn có thể tải ảnh thiết kế có sẵn,
-										xem trước mẫu bật lửa và đặt hàng trực tiếp mà không cần chờ báo giá.
-										Bạn có thể điều chỉnh số lượng trong giỏ hàng.
-									</Typography>
-									<Button
-										component={Link}
-										href="/builder/lighters"
-										variant="contained"
-										fullWidth
-										onClick={() => trackLighterChoice("quote_lighter_open_builder")}
-									>
-										Tự thiết kế & đặt hàng
-									</Button>
 									<FormControlLabel
-										sx={{ mt: 1, mr: 0 }}
 										control={
 											<Checkbox
-												checked={manualLighterHelp}
+												name={field.name}
+												checked={field.value === PriorityLevelValue.GAP}
 												onChange={(_, checked) => {
-													setManualLighterHelp(checked);
-													trackLighterChoice("quote_lighter_manual_help", checked);
+													field.onChange(
+														checked ? PriorityLevelValue.GAP : PriorityLevelValue.BINH_THUONG
+													);
+													if (!checked) setValue("urgentDate", "");
 												}}
 											/>
 										}
-										label="Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
+										label="Tôi cần gấp (chọn ngày cần)"
 									/>
-								</Alert>
-							</Grid>
-						)}
-
-						{/* Device Model (Conditional) */}
-						{usagePurpose && DEVICE_MODEL_PURPOSE.includes(usagePurpose) && (
-							<Grid item xs={12} md={6}>
-								<Controller
-									name="deviceModel"
-									control={control}
-									render={({ field }) => (
-										<TextField
-											{...field}
-											fullWidth
-											label="Model thiết bị"
-											placeholder={"Ví dụ: MacBook Air 13, iPhone 15..."}
-											helperText={
-												<MuiLink target="_blank" component={Link} href="/blog/huong-dan-xem-doi-may-ten-model-may-tinh-laptop">
-														Hướng dẫn xem đời máy, tên model máy tính Laptop
-													</MuiLink>
-											}
-										/>
-									)}
-								/>
-							</Grid>
-						)}
-
-						{/* Other Purpose Detail */}
-						{usagePurpose === UsagePurposeValue.OTHER && (
-							<Grid item xs={12}>
-								<Controller
-									name="usagePurposeOtherDetail"
-									control={control}
-									rules={{ required: "Vui lòng mô tả mục đích sử dụng" }}
-									render={({ field }) => (
-										<TextField
-											{...field}
-											fullWidth
-											multiline
-											rows={2}
-											label="Vui lòng mô tả mục đích sử dụng *"
-											error={!!errors.usagePurposeOtherDetail}
-											helperText={errors.usagePurposeOtherDetail?.message}
-										/>
-									)}
-								/>
-							</Grid>
-						)}
-
-						{/* Design Status */}
-						<Grid item xs={12}>
-							<FormControl component="fieldset" error={!!errors.designStatus}>
-								<FormLabel component="legend">Bạn đã có thiết kế chưa? *</FormLabel>
-								<Controller
-									name="designStatus"
-									control={control}
-									rules={{ required: "Vui lòng chọn trạng thái thiết kế" }}
-									render={({ field }) => (
-										<RadioGroup {...field}>
-											<FormControlLabel
-												value={DesignStatusValue.HAVE_DESIGN}
-												control={<Radio />}
-												label="Đã có, chỉ cần tư vấn in ấn"
-											/>
-											<FormControlLabel
-												value={DesignStatusValue.NEED_DESIGN_AND_PRINT}
-												control={<Radio />}
-												label="Chưa có, cần tư vấn thiết kế và in ấn"
-											/>
-										</RadioGroup>
-									)}
-								/>
-								{errors.designStatus && (
-									<Typography variant="caption" color="error">
-										{errors.designStatus.message}
-									</Typography>
 								)}
-							</FormControl>
-						</Grid>
-
-						{/* Priority Level */}
-						<Grid item xs={12}>
-							<FormControl component="fieldset">
-								<FormLabel component="legend">Mức độ ưu tiên</FormLabel>
-								<Controller
-									name="priorityLevel"
-									control={control}
-									render={({ field }) => (
-										<RadioGroup {...field}>
-											<FormControlLabel
-												value={PriorityLevelValue.BINH_THUONG}
-												control={<Radio />}
-												label="Bình thường"
-											/>
-											<FormControlLabel
-												value={PriorityLevelValue.GAP}
-												control={<Radio />}
-												label="Gấp (vui lòng điền ngày bạn cần)"
-											/>
-										</RadioGroup>
-									)}
-								/>
-							</FormControl>
+							/>
 						</Grid>
 
 						{/* Urgent Date */}
@@ -729,42 +768,74 @@ export default function QuoteRequestFormComponent() {
 							</Grid>
 						)}
 
-						{/* Notes */}
 						<Grid item xs={12}>
-							<Typography variant="body2" sx={{ color: COLOR_CODE.TEXT_MUTED, mb: 1 }}>
-								Ghi chú thêm
-							</Typography>
-							<Controller
-								name="notes"
-								control={control}
-								render={({ field }) => (
-									<TextareaAutosize
-										{...field}
-										minRows={3}
-										placeholder="Nhập ghi chú của bạn càng chi tiết INUT báo giá càng nhanh"
-										style={{
-											width: "100%",
-											padding: "12px",
-											fontSize: "1rem",
-											fontFamily: "inherit",
-											borderRadius: "4px",
-											border: `1px solid rgba(0,0,0,0.23)`,
-											resize: "vertical",
-											backgroundColor: "transparent",
-											color: "inherit",
-										}}
-										onFocus={(e) => {
-											e.target.style.outlineColor = COLOR_CODE.PRIMARY;
-										}}
-										onBlur={(e) => {
-											e.target.style.outlineColor = "rgba(0,0,0,0.23";
-										}}
+							<Button
+								type="button"
+								aria-expanded={showOptionalDetails}
+								aria-controls="quote-optional-details"
+								onClick={() => setShowOptionalDetails((visible) => !visible)}
+							>
+								{showOptionalDetails
+									? "Ẩn thông tin bổ sung"
+									: "+ Thêm công ty / ghi chú (không bắt buộc)"}
+							</Button>
+						</Grid>
+						<Grid
+							item
+							xs={12}
+							id="quote-optional-details"
+							sx={{ display: showOptionalDetails ? "block" : "none" }}
+						>
+							<Grid container spacing={1.5}>
+								{/* Company/Brand */}
+								<Grid item xs={12} md={6}>
+									<Controller
+										name="companyBrand"
+										control={control}
+										render={({ field }) => (
+											<TextField {...field} fullWidth label="Tên Công ty hoặc Brand (nếu có)" />
+										)}
 									/>
-								)}
-							/>
-							<Typography variant="body2">
-								Nếu muốn báo giá nhiều sản phẩm, vui lòng điền vào ghi chú thêm cho INUT nha
-							</Typography>
+								</Grid>
+
+								{/* Notes */}
+								<Grid item xs={12}>
+									<Typography variant="body2" sx={{ color: COLOR_CODE.TEXT_MUTED, mb: 1 }}>
+										Ghi chú thêm
+									</Typography>
+									<Controller
+										name="notes"
+										control={control}
+										render={({ field }) => (
+											<TextareaAutosize
+												{...field}
+												minRows={3}
+												placeholder="Nhập ghi chú của bạn càng chi tiết INUT báo giá càng nhanh"
+												style={{
+													width: "100%",
+													padding: "12px",
+													fontSize: "1rem",
+													fontFamily: "inherit",
+													borderRadius: "4px",
+													border: `1px solid rgba(0,0,0,0.23)`,
+													resize: "vertical",
+													backgroundColor: "transparent",
+													color: "inherit",
+												}}
+												onFocus={(e) => {
+													e.target.style.outlineColor = COLOR_CODE.PRIMARY;
+												}}
+												onBlur={(e) => {
+													e.target.style.outlineColor = "rgba(0,0,0,0.23";
+												}}
+											/>
+										)}
+									/>
+									<Typography variant="body2">
+										Nếu muốn báo giá nhiều sản phẩm, vui lòng điền vào ghi chú thêm cho INUT nha
+									</Typography>
+								</Grid>
+							</Grid>
 						</Grid>
 
 						{/* Submit Button */}
@@ -775,7 +846,9 @@ export default function QuoteRequestFormComponent() {
 								color="primary"
 								size="large"
 								fullWidth
-								disabled={isSubmitting || isLoading || (showLighterSuggestion && !manualLighterHelp)}
+								disabled={
+									isSubmitting || isLoading || (showLighterSuggestion && !manualLighterHelp)
+								}
 								startIcon={isSubmitting || isLoading ? <CircularProgress size={20} /> : null}
 							>
 								{isSubmitting || isLoading
