@@ -110,7 +110,7 @@ agent-browser wait --url "**/builder/lighters*"
 assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pathname)' "Builder CTA opens the existing builder route."
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
-agent-browser wait 700
+agent-browser wait --fn 'document.querySelector("input[role=combobox]")?.value === "Sticker"' --timeout 15000
 assert_browser 'document.querySelector("input[role=combobox]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Sticker starts with no inferred quantity; no lighter guard."
 agent-browser find role button click --name "50"
 assert_browser 'document.querySelector("input[name=quantity]")?.value === "50"' "Quantity chip sets the actual quantity."
