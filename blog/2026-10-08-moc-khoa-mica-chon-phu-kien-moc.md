@@ -26,6 +26,16 @@ Trang sản phẩm Móc Khóa Mica của INUT giới thiệu khoen khóa inox v�
 - **Màu sắc và phong cách:** Chọn phụ kiện hài hòa với concept, nhưng ưu tiên cách sử dụng và độ tiện lợi.
 - **Thiết kế hai mặt:** Nếu artwork thể hiện cả hai mặt, thống nhất nội dung và chiều hiển thị để sản phẩm không bị đảo hướng ngoài ý muốn.
 
+## Kiểm tra lỗ khoen và khoảng mica còn lại trước khi duyệt
+
+Khoen luồn qua lỗ chưa chắc đã gắn vừa. Khi xem bản duyệt, hãy nhìn cả phần mica quanh lỗ và kiểu phụ kiện sẽ dùng, thay vì chỉ kiểm vị trí lỗ trên hình in.
+
+1. **Đánh dấu vùng mica hẹp nhất:** Xem đường cắt ở tỷ lệ thành phẩm, tìm khoảng cách ngắn nhất từ thành lỗ tới mép cắt. Với artwork đầu mèo có tai nhọn, chỗ lõm bên cạnh tai có thể gần lỗ hơn đỉnh tai. Viền trong suốt quanh hình in không tự cho biết phần mica còn đủ hay không.
+2. **Đối chiếu khoen thật:** Nếu đổi sang khoen to hơn, đừng tự tăng đường kính lỗ. Lỗ rộng thêm có thể làm phần mica quanh đó hẹp đi. Hãy gửi ảnh hoặc quy cách khoen để xưởng kiểm lỗ, độ dày thành phẩm và khoảng để khoen đóng, xoay.
+3. **Kiểm tra mẫu đã lắp:** Quan sát vùng quanh lỗ trước và sau khi gắn đúng phụ kiện. Nếu khoen lọt nhưng bị cấn khi khép hoặc thấy vết rạn mới, dừng duyệt và trao đổi lại vị trí lỗ, đường cắt hoặc kiểu khoen.
+
+[Hướng dẫn gia công mica của ACRYLITE](https://www.acrylite.co/resources/fabrication-manuals/laser-machining-acrylite) lưu ý mép cắt laser có thể có ứng suất. Thử lắp giúp kiểm tra sự tương thích, không chứng minh khả năng chịu kéo hay va đập. Chốt với xưởng trên mẫu đúng quy cách.
+
 ## Phát triển thành bộ đồng nhất
 
 Với đơn hàng có nhiều nhân vật hoặc phiên bản, giữ cùng một kiểu phụ kiện và vị trí gắn sẽ giúp bộ móc khóa trông thống nhất. Nếu có mẫu đặc biệt, ghi rõ trong danh sách để tránh nhầm giữa các thiết kế. Có thể tạo khác biệt giữa các mẫu bằng artwork hoặc màu sắc, thay vì thay đổi quá nhiều yếu tố cùng lúc.
