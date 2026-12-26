@@ -11,6 +11,7 @@ import { COLOR_CODE } from "@/utils";
 import { isZaloPhoneCheckEnabled } from "@/utils/env-const";
 import { trackEvent, trackFormSubmit } from "@/utils/analytics";
 import { trackUmamiEvent } from "@/utils/umamiAnalytics";
+import { createQuoteFormJourney } from "@/utils/quoteFormAnalytics";
 import { isValidVietnamesePhone, normalizePhone } from "@/utils/phone";
 import useDialogSlice from "@/store/dialog/slice";
 import { DIALOG_TYPES } from "@/store/dialog/type";
@@ -111,6 +112,7 @@ export default function QuoteRequestFormComponent() {
 	const dialogSlice = useDialogSlice();
 	const zaloConfirmRef = useRef(false);
 	const submissionLockRef = useRef(false);
+	const journeyRef = useRef(createQuoteFormJourney());
 	const submissionAttemptRef = useRef<{ key: string; semantic: string } | null>(null);
 	const [submitSuccess, setSubmitSuccess] = React.useState(false);
 	const [isLoading, setIsLoading] = useState(false);
@@ -179,7 +181,9 @@ export default function QuoteRequestFormComponent() {
 	}, [fromQuery, noteQuery, setValue]);
 
 	const handleSubmitForm = async (data: CreateQuoteRequestInput) => {
+		journeyRef.current.start(data.usagePurpose);
 		if (isSmallLighterQuote(data.usagePurpose, data.quantity) && !manualLighterHelp) {
+			journeyRef.current.manualConfirmationRequired(data.usagePurpose);
 			toast.error("Vui lòng xác nhận bạn cần INUT hỗ trợ thiết kế trước khi gửi báo giá.");
 			return;
 		}
@@ -253,6 +257,7 @@ export default function QuoteRequestFormComponent() {
 			};
 		}
 
+		let requestSucceeded = false;
 		try {
 			setIsLoading(true);
 			await submit({
@@ -260,8 +265,14 @@ export default function QuoteRequestFormComponent() {
 				idempotencyKey: submissionAttemptRef.current.key,
 			});
 
+			requestSucceeded = true;
 			submissionAttemptRef.current = null;
-			trackFormSubmit("quote_request", data.usagePurpose);
+			try {
+				journeyRef.current.start(data.usagePurpose);
+				trackFormSubmit("quote_request", data.usagePurpose);
+			} catch {
+				// Tracking failure must not turn a successful request into a failed request.
+			}
 
 			toast.success("Gửi yêu cầu báo giá thành công!");
 
@@ -270,6 +281,7 @@ export default function QuoteRequestFormComponent() {
 			setManualLighterHelp(false);
 			reset();
 		} catch (error) {
+			if (!requestSucceeded) journeyRef.current.submitFailure(data.usagePurpose, error);
 			console.error("Error submitting quote request:", error);
 			toast.error("Có lỗi xảy ra. Vui lòng thử lại!");
 		} finally {
@@ -305,7 +317,10 @@ export default function QuoteRequestFormComponent() {
 					<Button
 						variant="outlined"
 						color="primary"
-						onClick={() => setSubmitSuccess(false)}
+						onClick={() => {
+							journeyRef.current.reset();
+							setSubmitSuccess(false);
+						}}
 						fullWidth
 						disabled={isLoading}
 					>
@@ -333,7 +348,16 @@ export default function QuoteRequestFormComponent() {
 					</Link>
 				</Typography>
 
-				<form onSubmit={handleSubmit(handleSubmitForm)}>
+				<form
+					onChangeCapture={() => journeyRef.current.start(usagePurpose)}
+					onInvalidCapture={(event) => {
+						const field = event.target as HTMLInputElement;
+						if (field.validity) journeyRef.current.nativeInvalid(usagePurpose, field.name, field.validity);
+					}}
+					onSubmit={handleSubmit(handleSubmitForm, (invalidFields) => {
+						journeyRef.current.validationErrors(usagePurpose, invalidFields);
+					})}
+				>
 					<Grid container spacing={1.5}>
 						{/* Customer Name */}
 						<Grid item xs={12} md={6}>
@@ -484,6 +508,7 @@ export default function QuoteRequestFormComponent() {
 										getOptionLabel={(option) => option.title}
 										value={USAGE_PURPOSE_OPTIONS.find((option) => option.value === value) || null}
 										onChange={(_, newValue) => {
+											journeyRef.current.start(newValue?.value);
 											onChange(newValue ? newValue.value : null);
 											setValue("deviceModel", "");
 											setManualLighterHelp(false);

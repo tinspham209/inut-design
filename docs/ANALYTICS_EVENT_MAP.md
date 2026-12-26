@@ -80,6 +80,9 @@ interface GA4Item {
 | `phone_click` | Phone number click | `contact_method: "phone"` | Call tracking |
 | `zalo_click` | Zalo button click | `contact_method: "zalo"` | Zalo engagement |
 | `form_submit` | Form submission | `form_type` | Form conversion |
+| `form_start` | First quote form edit or submit attempt | `form_type`, optional `product_name` | Quote journey measurement |
+| `form_validation_error` | Quote submit blocked by validation | `form_type`, optional `product_name`, `field`, `error_category` | Group validation friction |
+| `form_submit_error` | Quote API request rejects | `form_type`, optional `product_name`, `error_category` | Group request failures |
 | `order_button_click` | Order via Messenger | `product_name`, `product_category` | Messenger orders |
 
 ### Engagement Events
@@ -242,6 +245,9 @@ Umami events mirror GA4 events with normalized parameter names:
 | `purchase` | `purchase` | `orderId`, `itemCount`, `totalValue`, `currency` |
 | `contact_click` | `contact_click` | `method`, `productName` |
 | `form_submit` | `form_submit` | `formType` |
+| `form_start` | `form_start` | `formType`, optional `productName` |
+| `form_validation_error` | `form_validation_error` | `formType`, optional `productName`, `field`, `error_category` |
+| `form_submit_error` | `form_submit_error` | `formType`, optional `productName`, `error_category` |
 | `search` | `search` | `searchTerm`, `resultsCount` |
 
 ---
