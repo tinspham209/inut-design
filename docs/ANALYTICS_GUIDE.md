@@ -92,7 +92,13 @@ invalid_format, invalid_range, confirmation_required or other for validation,
 network_or_transport or request_failed for rejected API calls. No input values,
 error messages, identifiers, note query or raw referrer are included. The
 diagnostic wrapper suppresses explicitly denied analytics consent and isolates
-collector exceptions. A repeated invalid submit counts as a separate attempt;
+collector exceptions. Start acceptance is tracked per provider, so a late-loaded
+collector can receive its own start on a subsequent genuine interaction or
+submission attempt without duplicating the other provider. It uses the original
+allowlisted product context, retries throwing starts at most three times per
+provider per journey, and emits new diagnostics only to providers whose start
+invocation returned without throwing. This is local dispatch acceptance, not
+confirmation of hosted delivery. A repeated invalid submit counts as a separate attempt;
 several invalid fields can yield several events, so use unique sessions/visitors
 for funnel conversion, not validation event totals.
 

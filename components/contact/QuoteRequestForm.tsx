@@ -268,6 +268,7 @@ export default function QuoteRequestFormComponent() {
 			requestSucceeded = true;
 			submissionAttemptRef.current = null;
 			try {
+				journeyRef.current.start(data.usagePurpose);
 				trackFormSubmit("quote_request", data.usagePurpose);
 			} catch {
 				// Tracking failure must not turn a successful request into a failed request.

@@ -112,3 +112,83 @@ test("Denied consent, missing collectors and one collector throwing are safely h
 		} finally { f.restore(); }
 	}
 });
+
+test("Late collectors receive exactly one start before diagnostics; the first product context stays consistent", () => {
+	for (const lateProvider of ["ga", "umami"]) {
+		const f = fixture();
+		try {
+			const journey = createQuoteFormJourney();
+			const ga = window.gtag;
+			const umami = window.umami;
+			if (lateProvider === "ga") delete window.gtag;
+			else delete window.umami;
+			journey.start("moc-khoa-mica");
+			journey.start("sticker");
+			if (lateProvider === "ga") window.gtag = ga;
+			else window.umami = umami;
+			journey.validationErrors("sticker", { quantity: { type: "min" } });
+			journey.start("sticker");
+			assert.deepEqual(f.ga.map(([, name]) => name), ["form_start", "form_validation_error"]);
+			assert.deepEqual(f.umami.map(({ name }) => name), ["form_start", "form_validation_error"]);
+			assert.equal(f.ga[0][2].product_name, "moc-khoa-mica");
+			assert.equal(f.umami[0].data.productName, "moc-khoa-mica");
+			assert.doesNotMatch(JSON.stringify([f.ga, f.umami]), /private-fixture/);
+		} finally { f.restore(); }
+	}
+});
+
+test("Denied consent does not consume a start; a later consent grant can start on the next attempt", () => {
+	const f = fixture({ denied: true });
+	try {
+		const journey = createQuoteFormJourney();
+		journey.start("sticker");
+		journey.validationErrors("sticker", { quantity: { type: "min" } });
+		assert.equal(f.ga.length, 0);
+		assert.equal(f.umami.length, 0);
+		localStorage.getItem = () => JSON.stringify({ analytics_storage: "granted" });
+		journey.submitFailure("sticker", new TypeError("private-fixture"));
+		journey.start("sticker");
+		assert.deepEqual(f.ga.map(([, name]) => name), ["form_start", "form_submit_error"]);
+		assert.deepEqual(f.umami.map(({ name }) => name), ["form_start", "form_submit_error"]);
+		assert.doesNotMatch(JSON.stringify([f.ga, f.umami]), /private-fixture/);
+	} finally { f.restore(); }
+});
+
+test("Throwing collector retries are bounded, diagnostics need a start, and the other collector continues", () => {
+	const f = fixture();
+	try {
+		const journey = createQuoteFormJourney();
+		const ga = window.gtag;
+		let attempts = 0;
+		window.gtag = (...args) => { attempts++; throw new Error("private-fixture"); };
+		for (let i = 0; i < 5; i++) journey.start("sticker");
+		assert.equal(attempts, 3);
+		window.gtag = ga;
+		journey.validationErrors("sticker", { quantity: { type: "min" } });
+		assert.equal(f.ga.length, 0);
+		assert.deepEqual(f.umami.map(({ name }) => name), ["form_start", "form_validation_error"]);
+		journey.reset();
+		journey.start("sticker");
+		assert.deepEqual(f.ga.map(([, name]) => name), ["form_start"]);
+		assert.deepEqual(f.umami.map(({ name }) => name), ["form_start", "form_validation_error", "form_start"]);
+	} finally { f.restore(); }
+});
+
+test("Collectors available only when the successful submit returns start before the legacy conversion", () => {
+	const f = fixture();
+	try {
+		const journey = createQuoteFormJourney();
+		const ga = window.gtag;
+		const umami = window.umami;
+		delete window.gtag;
+		delete window.umami;
+		journey.start("moc-khoa-mica");
+		window.gtag = ga;
+		window.umami = umami;
+		// Matches the component's last start attempt just before the existing success conversion.
+		journey.start("moc-khoa-mica");
+		trackFormSubmit("quote_request", "moc-khoa-mica");
+		assert.deepEqual(f.ga.map(([, name]) => name), ["form_start", "form_submit"]);
+		assert.deepEqual(f.umami.map(({ name }) => name), ["form_start", "form_submit"]);
+	} finally { f.restore(); }
+});
