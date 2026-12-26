@@ -68,6 +68,42 @@ not hosted GA4/GTM or Umami delivery.
 
 ---
 
+## Quote request diagnostics
+
+Scope: `/contact/form` only (not the INUT Skin checkout or other forms).
+The existing `form_submit` success conversion remains unchanged:
+GA4 `form_type=quote_request`, `product_name`; Umami
+`formType=quote_request`, `productName`.
+
+| Event | When | Additional dimensions |
+| --- | --- | --- |
+| `form_start` | First actual field change or submission attempt per form journey; a new request after success starts a new journey | Product enum when already selected |
+| `form_validation_error` | One event per known invalid field for a blocked submission (React Hook Form or native form validation), or the small-lighter manual-confirmation guard | `field`, `error_category` |
+| `form_submit_error` | Actual rejected quote API call, not canceled dialog/validation or analytics failure | `error_category` |
+
+All diagnostics send the constant quote form type and only allowlisted product
+enums (GA4 `form_type` / `product_name`; Umami `formType` /
+`productName`). Product selection may be unknown at start; do not interpret
+missing product context as a particular product. Field labels are coarse names,
+not entered values: contact_identity, contact_phone, contact_email, product,
+product_detail, quantity, contact_channel, contact_channel_detail, design_status,
+urgent_date, manual_lighter_confirmation. Error categories are required,
+invalid_format, invalid_range, confirmation_required or other for validation,
+network_or_transport or request_failed for rejected API calls. No input values,
+error messages, identifiers, note query or raw referrer are included. The
+diagnostic wrapper suppresses explicitly denied analytics consent and isolates
+collector exceptions. A repeated invalid submit counts as a separate attempt;
+several invalid fields can yield several events, so use unique sessions/visitors
+for funnel conversion, not validation event totals.
+
+Local verification:
+`node --import ./scripts/register-typescript-loader.mjs --test scripts/tests/quote-form-analytics.test.mjs`.
+Use mocked collectors and a mock quote API for browser QA; never send a real
+quote. Before release, confirm GA4 Enhanced Measurement's automatic form
+interactions and GTM container tags are not also sending `form_start` or
+`form_submit` for this route. Repository dispatch deduplication cannot disable
+remote provider settings; no GA4, GTM or Umami configuration is changed here.
+
 ## 🚀 Quick Start
 
 1. **Update Environment Variables**
