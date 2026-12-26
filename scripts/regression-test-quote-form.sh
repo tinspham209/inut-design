@@ -78,7 +78,7 @@ fill_form() {
     agent-browser fill 'input[role="combobox"]' "Bật lửa custom"
     agent-browser find role option click --name "Bật lửa custom theo yêu cầu"
     agent-browser find role radio click --name "$channel"
-    agent-browser find role radio click --name "Đã có, chỉ cần tư vấn in ấn"
+    agent-browser find role radio click --name "Đã có thiết kế"
     agent-browser find role checkbox click --name "Tôi không thể tự thiết kế, cần INUT hỗ trợ và báo giá."
 }
 
@@ -111,7 +111,24 @@ assert_browser '["/builder/lighters", "/builder/lighters/"].includes(location.pa
 agent-browser open "$URL/contact/form?from=sticker"
 agent-browser wait --text "Đăng ký nhận báo giá"
 agent-browser wait 700
-assert_browser 'document.querySelector("input[role=combobox]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "1" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Non-lighter quote remains unchanged."
+assert_browser 'document.querySelector("input[role=combobox]")?.value === "Sticker" && document.querySelector("input[name=quantity]")?.value === "" && document.querySelector("button[type=submit]")?.disabled === false && ![...document.querySelectorAll("a")].some(a => a.textContent.includes("Tự thiết kế & đặt hàng"))' "Sticker starts with no inferred quantity; no lighter guard."
+agent-browser find role button click --name "50"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "50"' "Quantity chip sets the actual quantity."
+agent-browser fill "input[name=quantity]" "37"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "37"' "Custom quantity remains editable."
+agent-browser fill 'input[role="combobox"]' "Móc khóa mica"
+agent-browser find role option click --name "Móc khóa mica"
+assert_browser 'document.querySelector("input[name=quantity]")?.value === "37" && document.querySelector("input[name=receiveQuoteChannel][value=zalo]")?.checked === true' "Changing product preserves explicit quantity and Zalo defaults."
+agent-browser find role button click --name "+ Thêm công ty / ghi chú (không bắt buộc)"
+agent-browser fill "input[name=companyBrand]" "Fixture brand"
+agent-browser fill "textarea[name=notes]" "Fixture notes"
+agent-browser find role button click --name "Ẩn thông tin bổ sung"
+agent-browser find role button click --name "+ Thêm công ty / ghi chú (không bắt buộc)"
+assert_browser 'document.querySelector("input[name=companyBrand]")?.value === "Fixture brand" && document.querySelector("textarea[name=notes]")?.value === "Fixture notes"' "Collapsing optional fields preserves values."
+agent-browser find role checkbox click --name "Tôi cần gấp (chọn ngày cần)"
+assert_browser '!!document.querySelector("input[name=urgentDate]")' "Urgent toggle reveals date."
+agent-browser find role checkbox click --name "Tôi cần gấp (chọn ngày cần)"
+assert_browser '!document.querySelector("input[name=urgentDate]")' "Turning urgency off hides date."
 if [[ "$MODE" == "--self-service-only" ]]; then
     echo "Read-only checks passed; no quote submission attempted."
     exit 0
