@@ -40,8 +40,6 @@ export function TechnicalOverlayCanvas({
 	ringMetrics,
 	layers,
 	whiteMask,
-	isDemoSample = false,
-	hasEmptyOverlay = false,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -93,18 +91,13 @@ export function TechnicalOverlayCanvas({
 					data-tech-orientation-chip="true"
 					sx={{
 						position: "absolute",
-						bottom: hasEmptyOverlay
-							? { xs: 140, md: 112 }
-							: isDemoSample
-								? { xs: 68, md: 42 }
-								: 8,
-						left: "50%",
-						transform: "translateX(-50%)",
-						maxWidth: "calc(100% - 16px)",
+						top: 6,
+						right: 6,
+						maxWidth: "calc(100% - 12px)",
 						zIndex: 2,
 						pointerEvents: "none",
-						px: 1.15,
-						py: 0.35,
+						px: 0.9,
+						py: 0.2,
 						borderRadius: 999,
 						bgcolor: TECHNICAL_OVERLAY_PALETTE.chipBg,
 						border: `1px solid ${TECHNICAL_OVERLAY_PALETTE.chipBorder}`,

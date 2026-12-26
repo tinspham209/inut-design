@@ -1,4 +1,5 @@
 import { DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT } from "@/data/keychain/workshopProfiles";
+import { DIE_CUT_ALGORITHM_REVISION } from "../geometry/dieCut";
 import {
 	PROOF_CANVAS_HEIGHT,
 	PROOF_CANVAS_WIDTH,
@@ -533,7 +534,7 @@ export async function buildPilotPackage(options: {
 			activeVariantId: snapshot.guard.activeVariantId,
 			...(snapshot.activeVariantLabel ? { activeVariantLabel: snapshot.activeVariantLabel } : {}),
 			geometryAlgorithmRevision:
-				snapshot.config.shape.type === "die-cut" ? "die-cut-ear-r5-v1" : "frame-svg-normalized-v1",
+				snapshot.config.shape.type === "die-cut" ? DIE_CUT_ALGORITHM_REVISION : "frame-svg-normalized-v1",
 		},
 		widthMm: cutline.widthMm,
 		heightMm: cutline.heightMm,

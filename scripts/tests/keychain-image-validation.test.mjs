@@ -5,6 +5,8 @@ import {
 	decodeBase64Image,
 	validateKeychainImage,
 } from "../../utils/keychain/imageValidation.ts";
+import { processSolidBackgroundRgba } from "../../components/keychain-builder/image/removeSolidBackground.ts";
+import { createSyntheticAsymmetricWhiteEdgedFixture } from "./keychain-geometry-oracle.mjs";
 
 const fixture = async (format, width = 64, height = 32) =>
 	sharp({
@@ -62,4 +64,46 @@ test("enforces standard canonical padding, alphabet and trailing bits", () => {
 	for (const value of ["", "A", "AAA", "====", "A===", "AA=A", "AB==", "AAB=", "//9=", "/x==", " AA==", "AA==\n", "AAA\n", "AAA\r", "AA\r\n", "__==", "AA==AAAA"]) {
 		assert.throws(() => decodeBase64Image(value), /INVALID_BASE64/, value);
 	}
+});
+
+test("removeSolidBackground preserves transparent padded PNGs and opaque white edging while removing solid opaque black/white backgrounds", () => {
+	// 1. Padded transparent PNG with opaque white edging -> preserved untouched (no crop/re-encode)
+	const fx = createSyntheticAsymmetricWhiteEdgedFixture(160, 120);
+	const transparentResult = processSolidBackgroundRgba(fx.rgba, fx.width, fx.height);
+	assert.equal(transparentResult.status, "preserve-original");
+
+	// 2. Solid opaque white background around colored subject -> background removed locally
+	const makeOpaqueBg = (bgRgb) => {
+		const w = 80;
+		const h = 80;
+		const data = new Uint8ClampedArray(w * h * 4);
+		for (let y = 0; y < h; y += 1) {
+			for (let x = 0; x < w; x += 1) {
+				const o = (y * w + x) * 4;
+				const inBody = x >= 20 && x < 60 && y >= 20 && y < 60;
+				data[o] = inBody ? 240 : bgRgb[0];
+				data[o + 1] = inBody ? 90 : bgRgb[1];
+				data[o + 2] = inBody ? 30 : bgRgb[2];
+				data[o + 3] = 255;
+			}
+		}
+		return { data, w, h };
+	};
+	const opaqueWhite = makeOpaqueBg([255, 255, 255]);
+	const whiteRemoved = processSolidBackgroundRgba(opaqueWhite.data, opaqueWhite.w, opaqueWhite.h);
+	assert.equal(whiteRemoved.status, "removed");
+	assert.ok(whiteRemoved.removedPixels > 0);
+	assert.equal(whiteRemoved.data[3], 0, "corner background pixel becomes transparent");
+	assert.equal(whiteRemoved.data[(40 * 80 + 40) * 4 + 3], 255, "center subject remains opaque");
+
+	// 3. Solid opaque black background around colored subject -> background removed locally
+	const opaqueBlack = makeOpaqueBg([0, 0, 0]);
+	const blackRemoved = processSolidBackgroundRgba(opaqueBlack.data, opaqueBlack.w, opaqueBlack.h);
+	assert.equal(blackRemoved.status, "removed");
+	assert.equal(blackRemoved.data[3], 0);
+	assert.equal(blackRemoved.data[(40 * 80 + 40) * 4 + 3], 255);
+
+	// 4. Non-uniform colorful opaque background -> throws actionable Vietnamese error
+	const colorful = makeOpaqueBg([40, 140, 210]);
+	assert.throws(() => processSolidBackgroundRgba(colorful.data, colorful.w, colorful.h), /PNG trong suốt|đen\/trắng/);
 });

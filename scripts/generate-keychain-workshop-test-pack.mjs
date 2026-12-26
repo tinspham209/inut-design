@@ -411,7 +411,9 @@ for (const tc of CASES) {
 		activeVariantId: tc.variantId,
 		...(tc.variantLabel ? { activeVariantLabel: tc.variantLabel } : {}),
 		geometryAlgorithmRevision:
-			tc.config.shape.type === "die-cut" ? "die-cut-ear-r5-v1" : "frame-svg-normalized-v1",
+			tc.config.shape.type === "die-cut"
+				? "synthetic-hand-authored-test-pack-v1"
+				: "frame-svg-normalized-v1",
 	};
 
 	const readmeText = buildPilotReadmeVi({

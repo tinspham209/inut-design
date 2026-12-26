@@ -292,6 +292,8 @@ function drawCleanArtworkOnPhysicalFrame(
 	ctx.translate(-printCenterX, -printCenterY);
 
 	const artBounds = config.shape.type === "die-cut" ? frame.artBoundsMm : undefined;
+	const frontPlacement =
+		config.shape.type === "die-cut" && !isCustomBack ? frame.frontPlacementMm : undefined;
 	const imageBounds =
 		config.shape.type === "die-cut" && !isCustomBack ? frame.imageBoundsMm : undefined;
 	const dieCutBodyTop = minY + frame.hole.cy;
@@ -302,40 +304,59 @@ function drawCleanArtworkOnPhysicalFrame(
 		: config.shape.type === "die-cut"
 			? dieCutBodyTop + dieCutBodyHeight / 2
 			: minY + sourceHeight / 2;
-	const centerX = baseCenterX + transform.xMm / mmPerUnit;
-	const centerY = baseCenterY + transform.yMm / mmPerUnit;
 
-	ctx.translate(centerX, centerY);
-	ctx.rotate((transform.rotation * Math.PI) / 180);
-	ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
-
-	if (imageBounds) {
+	if (frontPlacement) {
+		// Physical pilot coordinates (NO 2D view reflection; B07 mirror-front convention preserved when mirror=true).
+		if (mirror) {
+			ctx.translate(baseCenterX, 0);
+			ctx.scale(-1, 1);
+			ctx.translate(-baseCenterX, 0);
+		}
+		ctx.translate(frontPlacement.pivotXMm, frontPlacement.pivotYMm);
+		ctx.rotate((frontPlacement.rotation * Math.PI) / 180);
+		ctx.scale(frontPlacement.flipX ? -1 : 1, 1);
 		ctx.drawImage(
 			image,
-			imageBounds.x - baseCenterX,
-			imageBounds.y - baseCenterY,
-			imageBounds.width,
-			imageBounds.height,
+			-frontPlacement.drawnWidthMm / 2,
+			-frontPlacement.drawnHeightMm / 2,
+			frontPlacement.drawnWidthMm,
+			frontPlacement.drawnHeightMm,
 		);
 	} else {
-		const fit =
-			isCustomBack && config.shape.type === "die-cut"
-				? Math.max(
-						(artBounds ? artBounds.width : sourceWidth) / image.width,
-						(artBounds ? artBounds.height : dieCutBodyHeight) / image.height,
-				  )
-				: artBounds
-					? Math.min(artBounds.width / image.width, artBounds.height / image.height)
-					: config.shape.type === "die-cut"
-						? Math.max(sourceWidth / image.width, dieCutBodyHeight / image.height)
-						: Math.max((sourceWidth * 0.72) / image.width, (sourceHeight * 0.72) / image.height);
-		ctx.drawImage(
-			image,
-			(-image.width * fit) / 2,
-			(-image.height * fit) / 2,
-			image.width * fit,
-			image.height * fit,
-		);
+		const centerX = baseCenterX + transform.xMm / mmPerUnit;
+		const centerY = baseCenterY + transform.yMm / mmPerUnit;
+		ctx.translate(centerX, centerY);
+		ctx.rotate((transform.rotation * Math.PI) / 180);
+		ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
+
+		if (imageBounds) {
+			ctx.drawImage(
+				image,
+				imageBounds.x - baseCenterX,
+				imageBounds.y - baseCenterY,
+				imageBounds.width,
+				imageBounds.height,
+			);
+		} else {
+			const fit =
+				isCustomBack && config.shape.type === "die-cut"
+					? Math.max(
+							(artBounds ? artBounds.width : sourceWidth) / image.width,
+							(artBounds ? artBounds.height : dieCutBodyHeight) / image.height,
+					  )
+					: artBounds
+						? Math.min(artBounds.width / image.width, artBounds.height / image.height)
+						: config.shape.type === "die-cut"
+							? Math.max(sourceWidth / image.width, dieCutBodyHeight / image.height)
+							: Math.max((sourceWidth * 0.72) / image.width, (sourceHeight * 0.72) / image.height);
+			ctx.drawImage(
+				image,
+				(-image.width * fit) / 2,
+				(-image.height * fit) / 2,
+				image.width * fit,
+				image.height * fit,
+			);
+		}
 	}
 
 	ctx.restore();

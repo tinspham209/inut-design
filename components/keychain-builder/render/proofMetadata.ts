@@ -1,4 +1,5 @@
 import { ACRYLICS, FRAMES, RINGS } from "@/data/keychain/catalog";
+import { getEffectiveDieCutBorderMm } from "../geometry/borderPolicy";
 import type { BackMode, KeychainConfig } from "../types";
 
 export const PROOF_CANVAS_WIDTH = 1600;
@@ -187,7 +188,7 @@ export function buildProofMetadata(
 	const shapeNote =
 		shape.type === "frame"
 			? `Viền cắt ${Math.round(Math.max(0, Math.min(80, config.cutBorderPx ?? 20)))} px`
-			: `Lề cắt ${shape.paddingMm} mm · độ mượt ${shape.smoothness}`;
+			: `Viền cắt ${getEffectiveDieCutBorderMm(config).toFixed(1)} mm`;
 	const acrylicLabel = acrylic?.label || config.acrylicId;
 	const ringLabel = `${ring?.label || config.ringId} (minh họa)`;
 	const localReference = buildLocalProofReference(config, activeVariantLabel);

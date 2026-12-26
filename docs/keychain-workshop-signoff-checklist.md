@@ -21,7 +21,7 @@ node scripts/generate-keychain-workshop-test-pack.mjs
 Thư mục đầu ra mặc định (đã gitignore, **không bao giờ** ghi vào `public/` hay commit vào git):
 `test-results/keychain-workshop-test-pack/`
 
-Gồm 5 gói ZIP + `test-pack-summary.json` + `test-pack-checklist.md`:
+Gồm 5 gói ZIP + `test-pack-summary.json` + `test-pack-checklist.md` (lưu ý: các ca die-cut trong test-pack tổng hợp dùng đường path dựng tay `synthetic-hand-authored-test-pack-v1` để kiểm định pipeline RIP/ZIP, tách biệt hoàn toàn với đường cắt thật do worker trình duyệt `die-cut-offset-cubic-r4-v2` sinh ra):
 1. `case-01-diecut-alpha-white-semi` — Die-cut ảnh PNG có kênh alpha, vùng trắng đục & bán trong suốt.
 2. `case-02-frame-heart-custom-back` — Khung `heart` (`viewBox` gốc khác `(0, 0)`) + mặt sau `custom` bất đối xứng.
 3. `case-03-frame-white-backing` — Khung chuẩn chế độ `backMode: "white"` (`solid-fill-backing-draft`).
@@ -38,7 +38,7 @@ Gồm 5 gói ZIP + `test-pack-summary.json` + `test-pack-checklist.md`:
    - Nhóm `<g id="cut-outer">` chỉ có **1 đường biên ngoài** (không cắt đúp lỗ treo).
    - Nhóm `<g id="cut-hole">` có đúng **1 lỗ tròn `Ø4.0 mm`** tại tâm khớp `geometry.hole`.
    - Quy ước nét hiện hành là nét đen `#000000`, `0.1 mm`, **chưa bù kerf** (`kerfCompensationApplied: false`). Chốt màu/stroke/kerf chuẩn máy cắt của xưởng (**B08**).
-   - Đo thành tai treo giữa mép ngoài tai và mép lỗ `Ø4 mm` (**B04**, **B12**: xác nhận giữ `earRadiusMm = 5` hay đổi theo SOP `8 mm`).
+   - Đo thành tai treo giữa mép ngoài tai và mép lỗ `Ø4 mm` (**B04**, **B12**: xác nhận tai nháp danh nghĩa `Ø8 mm` / `earRadiusMm = 4` với thành tai `~2 mm` và khoảng hở mép lỗ tới hình in `>= 0.50 mm` trên bản `die-cut-offset-cubic-r4-v2` — vẫn `unapproved-draft` chờ duyệt xưởng).
 
 ---
 
@@ -84,7 +84,7 @@ Mỗi mục khi chuyển từ `pending` → `verified` trong `data/keychain/work
 | B09 | raster-ink | Hướng gắn khoen & đọc chữ trên phôi mica | `pending` | — | — | — | — | — | — |
 | B10 | cutter-format | Chuẩn nhập SVG/PNG & sai màu RIP UV | `pending` | — | — | — | — | — | — |
 | B11 | rollout-signoff | Quyền phát hành & quy trình lưu trữ nội bộ | `pending` | — | — | — | — | — | — |
-| B12 | geometry | Chốt `earRadiusMm = 5` so với tai SOP `8 mm` | `pending` | — | — | — | — | — | — |
+| B12 | geometry | Nghiệm thu tai treo nháp `Ø8 mm` (`earRadiusMm = 4`, `die-cut-offset-cubic-r4-v2`) với chuẩn xưởng | `pending` | — | — | — | — | — | — |
 | B13 | rollout-signoff | Nghiệm thu in/cắt thực tế & chữ ký xưởng | `pending` | — | — | — | — | — | — |
 
 ### Kiểm chứng thiết bị di động vật lý

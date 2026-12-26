@@ -3,6 +3,7 @@ import {
 	type KeychainWorkshopProfile,
 } from "@/data/keychain/workshopProfiles";
 import type { FrameSvgData } from "../geometry/frameSvg";
+import { getEffectiveDieCutBorderMm } from "../geometry/borderPolicy";
 import type { KeychainConfig } from "../types";
 
 export type BoundsMm = {
@@ -260,11 +261,9 @@ export function getFramePrintScale(config: KeychainConfig): { cutBorderPx: numbe
 	return { cutBorderPx, printScale };
 }
 
-/** Match dieCut.ts physical border mapping from cutBorderPx (0..80 -> 0..8 mm capped by sizeCm). */
+/** Shared physical die-cut border in mm (0.5 mm min, 0.5 mm step, max 4.5 mm at 3 cm and 6.0 mm at 4–10 cm). */
 export function getDieCutBorderMm(config: KeychainConfig): number {
-	const cutBorderPx = Math.max(0, Math.min(80, config.cutBorderPx ?? 20));
-	const sizeMm = config.sizeCm * 10;
-	return Math.min(Math.max(0, cutBorderPx * 0.1), Math.max(0, (sizeMm - 8) * 0.25));
+	return getEffectiveDieCutBorderMm(config);
 }
 
 /**
@@ -305,23 +304,27 @@ export function computePhysicalDimensions(
 	};
 
 	const outerLugWidthMm = isDieCut
-		? Math.max(holeDiameterMm, centerMm.cy * 2)
+		? frame.lugRadiusMm
+			? frame.lugRadiusMm * 2
+			: Math.max(holeDiameterMm, centerMm.cy * 2)
 		: parseFrameLugWidthUnits(frame.cutPath) * mmPerUnit;
 	const ligamentMm = (outerLugWidthMm - holeDiameterMm) / 2;
 	const lugMatchesSopTarget = Math.abs(outerLugWidthMm - profile.sopTargetOuterLugWidthMm) <= 0.5;
 	const ligamentMeetsDraftMin = ligamentMm >= profile.minLigamentMm;
 
 	const holeNoteVi = isDieCut
-		? `Lỗ Ø${holeDiameterMm.toFixed(1)} mm. Tai cắt theo ảnh hiện dùng earRadiusMm = 5 (đường kính ngoài ~${outerLugWidthMm.toFixed(1)} mm sau chuẩn hóa), khác SOP dự kiến ${profile.sopTargetOuterLugWidthMm} mm (chờ chốt B04/B12).`
+		? `Lỗ Ø${holeDiameterMm.toFixed(1)} mm. Tai cắt theo ảnh nháp Ø${outerLugWidthMm.toFixed(1)} mm (bán kính tai ${(outerLugWidthMm / 2).toFixed(1)} mm, thành tai danh nghĩa ~${ligamentMm.toFixed(1)} mm), đối chiếu SOP dự kiến ${profile.sopTargetOuterLugWidthMm} mm (chưa duyệt xưởng — chờ chốt B04/B12).`
 		: `Lỗ Ø${holeDiameterMm.toFixed(1)} mm. Tai khung scale theo size hiện rộng ~${outerLugWidthMm.toFixed(1)} mm (thành tai ~${ligamentMm.toFixed(1)} mm), đối chiếu SOP dự kiến ${profile.sopTargetOuterLugWidthMm} mm (chờ chốt B04/B12).`;
 
+	const effectiveDieCutBorderMm =
+		isDieCut && frame.borderMm !== undefined ? frame.borderMm : getDieCutBorderMm(config);
 	const borderMetrics: BorderMetrics = isDieCut
 		? {
 				kind: "die-cut-mm",
-				borderMm: getDieCutBorderMm(config),
+				borderMm: effectiveDieCutBorderMm,
 				cutBorderPx,
 				recommendedRangeMm: { ...profile.recommendedClearBorderMm },
-				noteVi: `Viền cắt theo ảnh: ${getDieCutBorderMm(config).toFixed(1)} mm (từ thanh kéo ${Math.round(cutBorderPx)} px; khuyến nghị nháp ${profile.recommendedClearBorderMm.min}–${profile.recommendedClearBorderMm.max} mm — chờ chốt B03).`,
+				noteVi: `Viền cắt theo ảnh: ${effectiveDieCutBorderMm.toFixed(1)} mm (bước 0.5 mm, mặc định 2.0 mm; khuyến nghị nháp ${profile.recommendedClearBorderMm.min}–${profile.recommendedClearBorderMm.max} mm — chờ chốt B03).`,
 		  }
 		: {
 				kind: "frame-scale-px",
@@ -390,7 +393,19 @@ export function computeFaceImagePlacementMm(
 	const scale = Math.max(0.01, transform.scale || 1);
 	const isDieCut = config.shape.type === "die-cut";
 	const artBounds = isDieCut ? frame.artBoundsMm : undefined;
+	const frontPlacement = isDieCut && !isCustomBack ? frame.frontPlacementMm : undefined;
 	const imageBounds = isDieCut && !isCustomBack ? frame.imageBoundsMm : undefined;
+
+	if (frontPlacement) {
+		return {
+			faceRole,
+			drawnWidthMm: frontPlacement.drawnWidthMm,
+			drawnHeightMm: frontPlacement.drawnHeightMm,
+			placementKind: "die-cut-image-bounds",
+			scale: 1,
+			rotationDeg: frontPlacement.rotation,
+		};
+	}
 
 	if (imageBounds) {
 		return {

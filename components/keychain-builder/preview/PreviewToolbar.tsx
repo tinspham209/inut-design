@@ -13,6 +13,8 @@ type PreviewToolbarProps = {
 	artworkLabel: string;
 	fullScreen: boolean;
 	disabled?: boolean;
+	artworkZoomDisabled?: boolean;
+	artworkZoomDisabledReason?: string;
 	onArtworkRotate: () => void;
 	onArtworkFlip: () => void;
 	onArtworkZoomOut: () => void;
@@ -28,6 +30,8 @@ export function PreviewToolbar({
 	artworkLabel,
 	fullScreen,
 	disabled = false,
+	artworkZoomDisabled = false,
+	artworkZoomDisabledReason,
 	onArtworkRotate,
 	onArtworkFlip,
 	onArtworkZoomOut,
@@ -49,11 +53,11 @@ export function PreviewToolbar({
 		},
 	];
 	const artworkTools = [
-		{ label: `Xoay ${artworkLabel} 90°`, icon: <Rotate90DegreesCcwIcon />, action: onArtworkRotate },
-		{ label: `Lật ${artworkLabel}`, icon: <FlipIcon />, action: onArtworkFlip },
-		{ label: `Thu nhỏ ${artworkLabel}`, icon: <RemoveIcon />, action: onArtworkZoomOut },
-		{ label: `Phóng to ${artworkLabel}`, icon: <AddIcon />, action: onArtworkZoomIn },
-		{ label: `Đặt lại ${artworkLabel}`, icon: <RestartAltIcon />, action: onArtworkReset },
+		{ label: `Xoay ${artworkLabel} 90°`, icon: <Rotate90DegreesCcwIcon />, action: onArtworkRotate, locked: false },
+		{ label: `Lật ${artworkLabel}`, icon: <FlipIcon />, action: onArtworkFlip, locked: false },
+		{ label: `Thu nhỏ ${artworkLabel}`, icon: <RemoveIcon />, action: onArtworkZoomOut, locked: artworkZoomDisabled },
+		{ label: `Phóng to ${artworkLabel}`, icon: <AddIcon />, action: onArtworkZoomIn, locked: artworkZoomDisabled },
+		{ label: `Đặt lại ${artworkLabel}`, icon: <RestartAltIcon />, action: onArtworkReset, locked: false },
 	];
 	const shortFaceBadge = artworkLabel.includes("sau") ? "Mặt sau" : "Mặt trước";
 	const buttonSx = {
@@ -61,11 +65,11 @@ export function PreviewToolbar({
 		border: "1px solid #34353d",
 		bgcolor: "#22232a",
 		borderRadius: 1,
-		width: { xs: 44, md: 32 },
-		minWidth: { xs: 44, md: 32 },
-		height: { xs: 44, md: 32 },
-		minHeight: { xs: 44, md: 32 },
-		maxHeight: { xs: 44, md: 32 },
+		width: { xs: 32, md: 26 },
+		minWidth: { xs: 32, md: 26 },
+		height: { xs: 32, md: 26 },
+		minHeight: { xs: 32, md: 26 },
+		maxHeight: { xs: 32, md: 26 },
 		p: 0,
 		flexShrink: 0,
 		"&:hover": { bgcolor: "#303139", borderColor: "#4d4f5c" },
@@ -75,8 +79,8 @@ export function PreviewToolbar({
 		<Box
 			sx={{
 				position: "relative",
-				width: { xs: "100%", md: 34 },
-				flex: { xs: "0 0 auto", md: "0 0 34px" },
+				width: { xs: "100%", md: 28 },
+				flex: { xs: "0 0 auto", md: "0 0 28px" },
 				minWidth: 0,
 				flexShrink: 0,
 			}}
@@ -84,16 +88,16 @@ export function PreviewToolbar({
 		<Box
 			className="keychain-preview-toolbar"
 			sx={{
-				width: { xs: "100%", md: 34 },
-				flex: { xs: "0 0 auto", md: "0 0 34px" },
-				py: { xs: 0, md: 0.25 },
-				pr: { xs: 2, md: 0 },
+				width: { xs: "100%", md: 28 },
+				flex: { xs: "0 0 auto", md: "0 0 28px" },
+				py: { xs: 0, md: 0.15 },
+				pr: { xs: 1.5, md: 0 },
 				display: "flex",
 				flexDirection: { xs: "row", md: "column" },
 				flexWrap: "nowrap",
 				alignItems: "center",
 				justifyContent: { xs: "flex-start", md: "flex-start" },
-				gap: 0.5,
+				gap: 0.35,
 				minWidth: 0,
 				overflowX: { xs: "auto", md: "visible" },
 				overflowY: { xs: "hidden", md: "auto" },
@@ -110,7 +114,7 @@ export function PreviewToolbar({
 					flexDirection: { xs: "row", md: "column" },
 					flexWrap: "nowrap",
 					alignItems: "center",
-					gap: 0.5,
+					gap: 0.35,
 					flexShrink: 0,
 				}}
 			>
@@ -130,7 +134,7 @@ export function PreviewToolbar({
 								display: "inline-flex",
 								alignItems: "center",
 								justifyContent: "center",
-								"& > svg": { fontSize: 20 },
+								"& > svg": { fontSize: 16 },
 							}}
 						>
 							{tool.icon}
@@ -144,9 +148,9 @@ export function PreviewToolbar({
 				sx={{
 					flexShrink: 0,
 					width: { xs: "1px", md: "65%" },
-					height: { xs: 24, md: "1px" },
-					mx: { xs: 0.25, md: 0 },
-					my: { xs: 0, md: 0.25 },
+					height: { xs: 18, md: "1px" },
+					mx: { xs: 0.15, md: 0 },
+					my: { xs: 0, md: 0.15 },
 					bgcolor: "#45464e",
 				}}
 			/>
@@ -159,7 +163,7 @@ export function PreviewToolbar({
 					flexDirection: { xs: "row", md: "column" },
 					flexWrap: "nowrap",
 					alignItems: "center",
-					gap: 0.5,
+					gap: 0.35,
 					flexShrink: 0,
 				}}
 			>
@@ -168,13 +172,13 @@ export function PreviewToolbar({
 					sx={{
 						display: { xs: "inline-flex", md: "none" },
 						alignItems: "center",
-						px: 0.75,
-						height: 24,
+						px: 0.6,
+						height: 20,
 						borderRadius: 999,
 						bgcolor: "#2b2d37",
 						border: "1px solid #45464e",
 						color: "#e6e7ee",
-						fontSize: 10,
+						fontSize: 9.5,
 						fontWeight: 700,
 						whiteSpace: "nowrap",
 						flexShrink: 0,
@@ -186,11 +190,15 @@ export function PreviewToolbar({
 					<Button
 						key={tool.label}
 						className="keychain-preview-tool"
-						title={tool.label}
+						title={tool.locked && artworkZoomDisabledReason ? `${tool.label} — ${artworkZoomDisabledReason}` : tool.label}
 						aria-label={tool.label}
-						disabled={disabled}
+						aria-disabled={disabled || tool.locked ? "true" : undefined}
+						disabled={disabled || tool.locked}
 						onClick={tool.action}
-						sx={buttonSx}
+						sx={{
+							...buttonSx,
+							...(tool.locked ? { opacity: 0.42 } : {}),
+						}}
 					>
 						<Box
 							component="span"
@@ -198,7 +206,7 @@ export function PreviewToolbar({
 								display: "inline-flex",
 								alignItems: "center",
 								justifyContent: "center",
-								"& > svg": { fontSize: 20 },
+								"& > svg": { fontSize: 16 },
 							}}
 						>
 							{tool.icon}

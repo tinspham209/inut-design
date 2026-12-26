@@ -58,10 +58,14 @@ export function computeKeychain2dLayout(
 	frame: FrameSvgData,
 	config: KeychainConfig,
 	ringMetrics?: { width: number; height: number; hasConnectors?: boolean },
-	options?: { isTexture?: boolean; inset?: number },
+	options?: { isTexture?: boolean; inset?: number; side?: RenderSide },
 ): Keychain2dLayout {
 	const [minX, minY, sourceWidth, sourceHeight] = frame.viewBox;
 	const mmPerUnit = (config.sizeCm * 10) / Math.max(sourceWidth, sourceHeight);
+	const reflectRear2d =
+		options?.side === "back" && config.shape.type === "die-cut" && !options?.isTexture;
+	const midX = minX + sourceWidth / 2;
+	const effectiveHoleCx = reflectRear2d ? 2 * midX - frame.hole.cx : frame.hole.cx;
 	const hasRing = Boolean(ringMetrics && ringMetrics.width > 0 && ringMetrics.height > 0);
 	const useClassicChain = Boolean(hasRing && config.ringId === "ring-01" && ringMetrics?.hasConnectors);
 	const leadPerWidth = useClassicChain
@@ -82,7 +86,7 @@ export function computeKeychain2dLayout(
 	const sceneHeight = sceneUnits * pxPerUnit;
 	const sceneTop = (canvasHeight - sceneHeight) / 2;
 	const frameX = (canvasWidth - sourceWidth * pxPerUnit) / 2 - minX * pxPerUnit;
-	const holeX = frameX + frame.hole.cx * pxPerUnit;
+	const holeX = frameX + effectiveHoleCx * pxPerUnit;
 	const holeY = sceneTop + connectorLead * pxPerUnit;
 	const frameY = holeY - frame.hole.cy * pxPerUnit;
 	const ringWidth = ringWidthUnits * pxPerUnit;
@@ -130,9 +134,11 @@ export async function renderKeychain2d(
 		frame,
 		config,
 		source ? { width: source.width, height: source.height, hasConnectors: Boolean(connectors) } : undefined,
-		{ isTexture: options?.isTexture, inset },
+		{ isTexture: options?.isTexture, inset, side },
 	);
 	const { minX, minY, sourceWidth, sourceHeight, mmPerUnit, useClassicChain, pxPerUnit, frameX, frameY, holeX, holeY, ringWidth, ringScale } = layout;
+	const reflectRear2d = side === "back" && config.shape.type === "die-cut" && !options?.isTexture;
+	const midX = minX + sourceWidth / 2;
 	const bufferScale = canvas.width / Math.max(1, canvas.clientWidth || canvas.width);
 	canvas.dataset.frameMaxSize = String(pxPerUnit * Math.max(sourceWidth, sourceHeight) / bufferScale);
 	const drawReferenceLayer = (asset: CanvasImageSource, box: { x: number; y: number; width: number; height: number }, originX: number, originY: number) => {
@@ -160,6 +166,11 @@ export async function renderKeychain2d(
 	ctx.save();
 	ctx.translate(frameX, frameY);
 	ctx.scale(pxPerUnit, pxPerUnit);
+	if (reflectRear2d) {
+		ctx.translate(midX, 0);
+		ctx.scale(-1, 1);
+		ctx.translate(-midX, 0);
+	}
 	const cut = new Path2D(frame.cutPath);
 	const print = new Path2D(frame.printPath);
 	const acrylicColor = config.acrylicId === "clear" ? "rgba(183,220,240,0.28)" : config.acrylicId;
@@ -176,7 +187,8 @@ export async function renderKeychain2d(
 		if (config.backMode === "white") { ctx.fillStyle = "#fff"; ctx.fill(cut); }
 		if (config.backMode === "material") { ctx.fillStyle = acrylicColor; ctx.fill(cut); }
 		if (config.backMode === "through-acrylic" || config.backMode === "mirror-front") {
-			mirror = backTextureOrientation !== "match-front-unmirrored";
+			// When reflectRear2d is active, the frame reflection already reverses the front artwork once with the outline.
+			mirror = !reflectRear2d && backTextureOrientation !== "match-front-unmirrored";
 		}
 		if (config.backMode === "custom") renderImage = image;
 		if (config.backMode === "material") renderImage = undefined;
@@ -206,6 +218,8 @@ export async function renderKeychain2d(
 			const transform = face?.transform || config.front.transform;
 			const art = renderImage as CanvasImageSource & { width: number; height: number };
 			const artBounds = config.shape.type === "die-cut" ? frame.artBoundsMm : undefined;
+			const frontPlacement =
+				config.shape.type === "die-cut" && !isCustomBack ? frame.frontPlacementMm : undefined;
 			const imageBounds =
 				config.shape.type === "die-cut" && !isCustomBack ? frame.imageBoundsMm : undefined;
 			const dieCutBodyTop = minY + frame.hole.cy;
@@ -216,28 +230,27 @@ export async function renderKeychain2d(
 				: config.shape.type === "die-cut"
 					? dieCutBodyTop + dieCutBodyHeight / 2
 					: minY + sourceHeight / 2;
-			if (backTextureOrientation === "mirror-before-transform") {
+
+			if (frontPlacement) {
+				// Apply orientation strictly once using the exact physical pivot and unstretched drawn dimensions.
+				// Rear 2D reflection (reflectRear2d) already mirrors the entire frame around midX;
+				// 3D rear texture uses match-front-unmirrored so frontPlacement aligns pixel-for-pixel.
+				ctx.translate(frontPlacement.pivotXMm, frontPlacement.pivotYMm);
+				ctx.rotate((frontPlacement.rotation * Math.PI) / 180);
+				ctx.scale(frontPlacement.flipX ? -1 : 1, 1);
+				ctx.drawImage(
+					art,
+					-frontPlacement.drawnWidthMm / 2,
+					-frontPlacement.drawnHeightMm / 2,
+					frontPlacement.drawnWidthMm,
+					frontPlacement.drawnHeightMm,
+				);
+			} else if (backTextureOrientation === "mirror-before-transform") {
 				ctx.translate(baseCenterX, baseCenterY);
 				ctx.scale(-1, 1);
 				ctx.translate(transform.xMm / mmPerUnit, transform.yMm / mmPerUnit);
 				ctx.rotate((transform.rotation * Math.PI) / 180);
 				ctx.scale(transform.scale * (transform.flipX ? -1 : 1), transform.scale);
-			} else {
-				const centerX = baseCenterX + transform.xMm / mmPerUnit;
-				const centerY = baseCenterY + transform.yMm / mmPerUnit;
-				ctx.translate(centerX, centerY);
-				ctx.rotate((transform.rotation * Math.PI) / 180);
-				ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
-			}
-			if (imageBounds) {
-				ctx.drawImage(
-					art,
-					imageBounds.x - baseCenterX,
-					imageBounds.y - baseCenterY,
-					imageBounds.width,
-					imageBounds.height
-				);
-			} else {
 				const fit = isCustomBack && config.shape.type === "die-cut"
 					? Math.max(
 							(artBounds ? artBounds.width : sourceWidth) / art.width,
@@ -249,6 +262,47 @@ export async function renderKeychain2d(
 							? Math.max(sourceWidth / art.width, dieCutBodyHeight / art.height)
 							: Math.max(sourceWidth * 0.72 / art.width, sourceHeight * 0.72 / art.height);
 				ctx.drawImage(art, -art.width * fit / 2, -art.height * fit / 2, art.width * fit, art.height * fit);
+			} else if (reflectRear2d && isCustomBack) {
+				// Compensate rear die-cut frame reflection so custom back text reads forward and drags/rotates naturally.
+				ctx.translate(midX, 0);
+				ctx.scale(-1, 1);
+				ctx.translate(-midX, 0);
+				const reflectedCenterX = 2 * midX - baseCenterX;
+				ctx.translate(reflectedCenterX + transform.xMm / mmPerUnit, baseCenterY + transform.yMm / mmPerUnit);
+				ctx.rotate((transform.rotation * Math.PI) / 180);
+				ctx.scale(transform.scale * (transform.flipX ? -1 : 1), transform.scale);
+				const fit = Math.max(
+					(artBounds ? artBounds.width : sourceWidth) / art.width,
+					(artBounds ? artBounds.height : dieCutBodyHeight) / art.height,
+				);
+				ctx.drawImage(art, -art.width * fit / 2, -art.height * fit / 2, art.width * fit, art.height * fit);
+			} else {
+				const centerX = baseCenterX + transform.xMm / mmPerUnit;
+				const centerY = baseCenterY + transform.yMm / mmPerUnit;
+				ctx.translate(centerX, centerY);
+				ctx.rotate((transform.rotation * Math.PI) / 180);
+				ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
+				if (imageBounds) {
+					ctx.drawImage(
+						art,
+						imageBounds.x - baseCenterX,
+						imageBounds.y - baseCenterY,
+						imageBounds.width,
+						imageBounds.height
+					);
+				} else {
+					const fit = isCustomBack && config.shape.type === "die-cut"
+						? Math.max(
+								(artBounds ? artBounds.width : sourceWidth) / art.width,
+								(artBounds ? artBounds.height : dieCutBodyHeight) / art.height
+							)
+						: artBounds
+							? Math.min(artBounds.width / art.width, artBounds.height / art.height)
+							: config.shape.type === "die-cut"
+								? Math.max(sourceWidth / art.width, dieCutBodyHeight / art.height)
+								: Math.max(sourceWidth * 0.72 / art.width, sourceHeight * 0.72 / art.height);
+					ctx.drawImage(art, -art.width * fit / 2, -art.height * fit / 2, art.width * fit, art.height * fit);
+				}
 			}
 		}
 		ctx.restore();

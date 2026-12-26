@@ -3,10 +3,25 @@ import { getDraftExportImageIssue, type LocalBlobCheck } from "./exportReadiness
 
 export type ImageAlphaKind = "transparent" | "opaque";
 
-export const DEMO_SAMPLE_URL = "/keychain/samples/inut-demo-sample.png";
+export type DemoSampleItem = {
+	readonly id: "inut-rgb" | "inut-cmyk";
+	readonly label: string;
+	readonly url: string;
+};
+
+export const DEMO_SAMPLES: readonly DemoSampleItem[] = [
+	{ id: "inut-rgb", label: "INUT RGB", url: "/keychain/samples/INUT-RGB.png" },
+	{ id: "inut-cmyk", label: "INUT CMYK", url: "/keychain/samples/INUT-CMYK.png" },
+] as const;
+
+export const DEMO_SAMPLE_URL = DEMO_SAMPLES[0].url;
 export const DEMO_SAMPLE_ALPHA_KIND: ImageAlphaKind = "transparent";
 export const MULTI_FILE_REJECTION_MESSAGE = "Mỗi lần chọn một ảnh cho mặt này.";
 export const PASTE_FRONT_NOTICE_MESSAGE = "Đã cập nhật ảnh mặt trước.";
+
+export function isDemoSampleUrl(url?: string | null): boolean {
+	return Boolean(url && DEMO_SAMPLES.some((sample) => sample.url === url));
+}
 
 type DataTransferItemLike = {
 	kind?: string;

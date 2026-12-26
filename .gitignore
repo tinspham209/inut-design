@@ -63,3 +63,6 @@ artifacts/migration/operations/
 artifacts/migration/dns/
 artifacts/migration/release/
 artifacts/migration/baseline/browser/*.png
+
+
+openspec/idea/builder-keychain

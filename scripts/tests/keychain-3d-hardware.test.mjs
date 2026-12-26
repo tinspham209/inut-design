@@ -498,3 +498,89 @@ test("BallChainModel3D uses Strict-Mode-safe useEffect resource lifecycle and fi
 	assert.doesNotMatch(source, /useMemo\(\(\) => \{[\s\S]*?new MeshStandardMaterial/);
 	assert.match(source, /created\.beadGeometry\.dispose\(\);[\s\S]*?created\.linkGeometry\.dispose\(\);[\s\S]*?created\.claspGeometry\.dispose\(\);[\s\S]*?created\.material\.dispose\(\);/);
 });
+
+test("new die-cut cubic contour extrudes with 1 open Ø4 mm hole, aligned UVs, and mapped ring 01/03/04/06/07 clearance at 3/5/10 cm and 2/3/5 mm", async () => {
+	const { SVGLoader } = await import("three/examples/jsm/loaders/SVGLoader.js");
+	const { ExtrudeGeometry } = await import("three");
+	const { createDieCutGeometry } = await import("../../components/keychain-builder/geometry/dieCut.ts");
+	const { dieCutFrameSvg } = await import("../../components/keychain-builder/geometry/frameSvg.ts");
+	const { splitExtrudeMaterialGroups } = await import("../../components/keychain-builder/geometry/extrudeMaterialGroups.ts");
+	const { mapCenteredGeometryToFrameUv } = await import("../../components/keychain-builder/geometry/frameUv.ts");
+	const { createSyntheticAsymmetricWhiteEdgedFixture } = await import("./keychain-geometry-oracle.mjs");
+
+	const prevDomParser = globalThis.DOMParser;
+	globalThis.DOMParser = class {
+		parseFromString(svgText) {
+			const paths = [...svgText.matchAll(/<path\s+id="([^"]+)"\s+d="([^"]+)"\s*\/>/g)].map(([, id, d]) => ({
+				nodeType: 1,
+				nodeName: "path",
+				id,
+				style: {},
+				childNodes: [],
+				hasAttribute: (k) => k === "d" || k === "id",
+				getAttribute: (k) => (k === "d" ? d : k === "id" ? id : null),
+			}));
+			const vb = svgText.match(/viewBox="([^"]+)"/)?.[1] || "";
+			return {
+				documentElement: {
+					nodeType: 1,
+					nodeName: "svg",
+					style: {},
+					childNodes: paths,
+					hasAttribute: (k) => k === "viewBox",
+					getAttribute: (k) => (k === "viewBox" ? vb : null),
+				},
+				querySelectorAll: () => [],
+			};
+		}
+	};
+
+	try {
+		const fx = createSyntheticAsymmetricWhiteEdgedFixture(200, 150);
+		const mask = { width: fx.width, height: fx.height, alpha: fx.alpha };
+		for (const sizeCm of [3, 5, 10]) {
+			const geo = createDieCutGeometry(mask, sizeCm, 1.0, 20);
+			const frame = dieCutFrameSvg(geo);
+			const parsed = new SVGLoader().parse(frame.source);
+			const cutPath = parsed.paths.find((p) => p.userData?.node?.id === "cut");
+			assert.ok(cutPath, `SVGLoader parses #cut at ${sizeCm}cm`);
+			const shapes = SVGLoader.createShapes(cutPath);
+			assert.equal(shapes.length, 1);
+			assert.equal(shapes[0].holes.length, 1, "single open Ø4 mm hole in extruded die-cut");
+			const [minX, minY, viewWidth, viewHeight] = frame.viewBox;
+			const scale = (sizeCm * 10) / Math.max(viewWidth, viewHeight);
+			for (const thicknessMm of [2, 3, 5]) {
+				const extrude = new ExtrudeGeometry(shapes[0], {
+					depth: thicknessMm / scale,
+					bevelEnabled: true,
+					bevelSegments: 2,
+					steps: 1,
+					bevelSize: 0.25 / scale,
+					bevelThickness: 0.25 / scale,
+					curveSegments: 12,
+				});
+				const groups = splitExtrudeMaterialGroups(extrude.groups);
+				assert.equal(groups.length, 3);
+				extrude.scale(scale, -scale, scale);
+				extrude.translate(-(minX + viewWidth / 2) * scale, (minY + viewHeight / 2) * scale, -thicknessMm / 2);
+				const pos = extrude.getAttribute("position");
+				for (let i = 0; i < pos.count; i += Math.max(1, Math.floor(pos.count / 120))) {
+					const [u, v] = mapCenteredGeometryToFrameUv(pos.getX(i), pos.getY(i), viewWidth * scale, viewHeight * scale);
+					assert.ok(u >= -0.02 && u <= 1.02 && v >= -0.02 && v <= 1.02, `UV within frame bounds: (${u}, ${v})`);
+				}
+				for (const ringId of ["ring-01", "ring-03", "ring-04", "ring-06", "ring-07"]) {
+					if (getHardware3dKind(ringId) === "ball-chain") {
+						const bc = buildBallChainLayout(frame, sizeCm, { thicknessMm });
+						assert.ok(bc.beads.length > 0);
+					} else {
+						const asm = buildHardwareAssemblyLayout(frame, sizeCm, { thicknessMm });
+						assert.ok(Number.isFinite(asm.anchor.x) && Number.isFinite(asm.anchor.y));
+					}
+				}
+				extrude.dispose();
+			}
+		}
+	} finally {
+		globalThis.DOMParser = prevDomParser;
+	}
+});

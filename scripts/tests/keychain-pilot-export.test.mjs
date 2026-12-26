@@ -79,6 +79,7 @@ const DIECUT_FRAME = {
 
 const REAL_FRONT_CONFIG = {
 	...initialKeychainConfig,
+	shape: { type: "frame", frameId: "heart" },
 	front: {
 		url: "blob:local-front-real",
 		transform: { xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false },
@@ -137,7 +138,7 @@ test("1.1 evaluatePilotExportEligibility hard-blocks demo/missing/pending/degene
 
 	// Missing front art
 	const missingFront = evaluatePilotExportEligibility({
-		config: initialKeychainConfig,
+		config: { ...initialKeychainConfig, shape: { type: "frame", frameId: "heart" } },
 		frame: HEART_FRAME,
 	});
 	assert.equal(missingFront.eligible, false);
@@ -541,7 +542,7 @@ test("3.1 & 3.2 manifest v1, readme, verifyPilotZipArchive end-to-end pass, tamp
 			designRevision: 7,
 			geometryRevision: 3,
 			activeVariantId: "A",
-			geometryAlgorithmRevision: "die-cut-ear-r5-v1",
+			geometryAlgorithmRevision: "die-cut-offset-cubic-r4-v2",
 		},
 		widthMm: cutline.widthMm,
 		heightMm: cutline.heightMm,
@@ -776,5 +777,290 @@ test("4.1 & 4.2 pilot dialog palette meets WCAG AA >= 4.5:1, zero canvas/bypass,
 	const allDeps = { ...pkg.dependencies, ...pkg.devDependencies };
 	for (const dep of ["jszip", "fflate", "archiver", "adm-zip", "pako"]) {
 		assert.equal(allDeps[dep], undefined, `Unexpected zip dependency: ${dep}`);
+	}
+});
+
+test("4.4 & 4.5 real worker die-cut contour round-trips through pilot cutlineSvg + ZIP verification with post-serialization clearance & bounds checks and fixed-frame control", async () => {
+	const { createDieCutGeometry, DIE_CUT_ALGORITHM_REVISION } = await import(
+		"../../components/keychain-builder/geometry/dieCut.ts"
+	);
+	const { dieCutFrameSvg } = await import("../../components/keychain-builder/geometry/frameSvg.ts");
+	const { computePhysicalDimensions } = await import(
+		"../../components/keychain-builder/inspection/dimensions.ts"
+	);
+	const { createSyntheticAsymmetricWhiteEdgedFixture, measureContourAgainstAlpha } = await import(
+		"./keychain-geometry-oracle.mjs"
+	);
+
+	// 1. Build an actual worker die-cut contour at 5 cm, 2.0 mm border
+	const fx = createSyntheticAsymmetricWhiteEdgedFixture(280, 210);
+	const mask = { width: fx.width, height: fx.height, alpha: fx.alpha };
+	const geo = createDieCutGeometry(mask, 5, 1.0, 20);
+	const frame = dieCutFrameSvg(geo);
+	const dieCutConfig = {
+		...REAL_FRONT_CONFIG,
+		shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+		sizeCm: 5,
+		cutBorderPx: 20,
+	};
+
+	const cutline = buildCutlineSvg(frame, 5);
+	const pxW = Math.round((cutline.widthMm * 300) / 25.4);
+	const pxH = Math.round((cutline.heightMm * 300) / 25.4);
+	const printFront = injectPngPhysChunk(makeMinimalValidPng(pxW, pxH), 300);
+	const whiteMask = injectPngPhysChunk(makeMinimalValidPng(pxW, pxH), 300);
+	const proofPng = makeMinimalValidPng(1600, 1080);
+
+	const dims = computePhysicalDimensions(frame, dieCutConfig, DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT);
+	assert.equal(dims.borderMetrics.kind, "die-cut-mm");
+	assert.equal(dims.borderMetrics.borderMm, 2);
+	assert.equal(dims.holeMetrics.outerLugWidthMm, 8);
+
+	const eligibility = evaluatePilotExportEligibility({ config: dieCutConfig, frame, dimensions: dims });
+	const readmeText = buildPilotReadmeVi({
+		designRef: "LOCAL-REAL0001",
+		revisions: {
+			designRevision: 4,
+			geometryRevision: 2,
+			activeVariantId: "A",
+			geometryAlgorithmRevision: DIE_CUT_ALGORITHM_REVISION,
+		},
+		widthMm: cutline.widthMm,
+		heightMm: cutline.heightMm,
+		holeDiameterMm: 4,
+		pixelWidth: pxW,
+		pixelHeight: pxH,
+		outputDpi: 300,
+		effectiveBackMode: "through-acrylic",
+		frontDpiLabel: "400 DPI",
+		warnings: eligibility.warnings,
+		filePaths: eligibility.plannedFiles,
+		blockers: DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT.unresolvedBlockers,
+	});
+	assert.match(readmeText, /Ø8 mm/);
+	assert.match(readmeText, /B04\/B12/);
+
+	const payloadEntries = [
+		{ path: "cut/cutline.svg", bytes: utf8.encode(cutline.svg) },
+		{ path: "preview/proof.png", bytes: proofPng },
+		{ path: "print/front.png", bytes: printFront },
+		{ path: "print/white-mask.png", bytes: whiteMask },
+		{ path: "readme.txt", bytes: utf8.encode(readmeText) },
+	];
+	const roleMap = {
+		"cut/cutline.svg": ["cut-vector", "image/svg+xml"],
+		"preview/proof.png": ["reference-proof", "image/png"],
+		"print/front.png": ["print-front", "image/png"],
+		"print/white-mask.png": ["white-mask-front", "image/png"],
+		"readme.txt": ["readme", "text/plain; charset=utf-8"],
+	};
+	const files = [];
+	for (const e of payloadEntries) {
+		files.push({
+			role: roleMap[e.path][0],
+			path: e.path,
+			mimeType: roleMap[e.path][1],
+			bytes: e.bytes.length,
+			sha256: await computeSha256Hex(e.bytes),
+		});
+	}
+	const manifest = buildPilotManifestV1({
+		snapshot: {
+			guard: { requestId: 1, designRevision: 4, geometryRevision: 2, activeVariantId: "A" },
+			config: dieCutConfig,
+			frame,
+			activeView: "front",
+			isDemoSample: false,
+			dimensions: dims,
+			frontDpi: null,
+			backDpi: null,
+			whiteMask: null,
+			preflight: null,
+			profile: DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT,
+		},
+		eligibility,
+		cutline,
+		raster: { outputDpi: 300, pixelWidth: pxW, pixelHeight: pxH, pixelsPerMeter: dpiToPixelsPerMeter(300) },
+		whiteMaskFrontStats: {
+			mode: "artwork-alpha",
+			alphaThreshold: 16,
+			holeExcluded: true,
+			colorSpace: "rgba-white-on-transparent",
+			coveredPixelCount: 1000,
+			opaqueWhitePixelCount: 200,
+			semiTransparentPixelCount: 0,
+			coveragePercent: 55,
+			holeArtCollision: false,
+			holeCollisionPixelCount: 0,
+			noteVi: "OK",
+		},
+		whiteMaskBackStats: null,
+		files,
+		generatedAtIso: "2026-12-25T02:00:00.000Z",
+	});
+	assert.equal(manifest.revisions.geometryAlgorithmRevision, DIE_CUT_ALGORITHM_REVISION);
+	assert.equal(manifest.approval, "unapproved-draft");
+	assert.equal(manifest.unresolvedBlockers.length, 13);
+
+	const zipBytes = createStoreZip([
+		...payloadEntries,
+		{ path: "manifest.json", bytes: utf8.encode(`${JSON.stringify(manifest, null, 2)}\n`) },
+	]);
+	const verified = await verifyPilotZipArchive(zipBytes, { expectedEntryPaths: eligibility.plannedFiles });
+	assert.equal(verified.ok, true, verified.errors.join("; "));
+
+	// 2. Parse final millimeter SVG directly back out of the verified ZIP archive
+	const unzipped = readStoreZip(zipBytes);
+	const svgText = new TextDecoder().decode(unzipped.find((e) => e.path === "cut/cutline.svg").bytes);
+	const pathMatches = [...svgText.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)];
+	const circleMatches = [...svgText.matchAll(/<circle\b[^>]*\bcx="([0-9.-]+)"[^>]*\bcy="([0-9.-]+)"[^>]*\br="([0-9.]+)"/g)];
+	assert.equal(pathMatches.length, 1, "exactly one closed outer contour path");
+	assert.equal(circleMatches.length, 1, "exactly one separate Ø4 mm circle");
+	const parsedHole = {
+		cx: Number(circleMatches[0][1]),
+		cy: Number(circleMatches[0][2]),
+		radiusMm: Number(circleMatches[0][3]),
+	};
+	assert.equal(parsedHole.radiusMm, 2);
+
+	// 3. Re-measure serialized pilot SVG path against placed source alpha AFTER normalization & rounding!
+	const postZipMeasured = measureContourAgainstAlpha({
+		outerPath: pathMatches[0][1],
+		hole: parsedHole,
+		mask,
+		imageBoundsMm: geo.imageBoundsMm,
+		expectedBorderMm: 2.0,
+		toleranceMm: 0.10,
+		expectedSizeMm: 50,
+		exceptionZones: geo.exceptionZones,
+	});
+	assert.equal(postZipMeasured.ok, true, `Post-ZIP SVG measurement failed: ${postZipMeasured.reasons.join("; ")}`);
+	assert.ok(postZipMeasured.ordinaryMinMm >= 1.90 && postZipMeasured.ordinaryMaxMm <= 2.10);
+	assert.ok(Math.abs(postZipMeasured.longestDimensionMm - 50) <= 0.10);
+
+	// 4. Verify synthetic test-pack distinguishes provenance explicitly from real worker output
+	const testPackScript = await readFile(path.join(root, "scripts/generate-keychain-workshop-test-pack.mjs"), "utf8");
+	assert.match(testPackScript, /synthetic-hand-authored-test-pack-v1/);
+
+	// 5. Unchanged fixed-frame control
+	const heartCutline = buildCutlineSvg(HEART_FRAME, 5);
+	assert.equal(heartCutline.sourcePathKind, "frame-cut");
+	assert.equal(heartCutline.holeRadiusMm, 2);
+	assert.ok(Math.abs(Math.max(heartCutline.widthMm, heartCutline.heightMm) - 50) <= 0.02);
+});
+
+test("4.1 & 4.2 pilot printLayers applies frontPlacementMm once for original/rotated/flipped art with zero 2D rear reflection", async () => {
+	const { renderPilotPrintLayers } = await import(
+		"../../components/keychain-builder/pilot/printLayers.ts"
+	);
+	const prevDoc = globalThis.document;
+	const prevPath2D = globalThis.Path2D;
+	const drawRecords = [];
+	globalThis.Path2D = class {
+		constructor(d) {
+			this.d = d;
+		}
+	};
+	globalThis.document = {
+		createElement: () => {
+			const stack = [];
+			let mat = [1, 0, 0, 1, 0, 0];
+			const mul = (a2, b2, c2, d2, e2, f2) => {
+				const [a1, b1, c1, d1, e1, f1] = mat;
+				mat = [
+					a1 * a2 + c1 * b2,
+					b1 * a2 + d1 * b2,
+					a1 * c2 + c1 * d2,
+					b1 * c2 + d1 * d2,
+					a1 * e2 + c1 * f2 + e1,
+					b1 * e2 + d1 * f2 + f1,
+				];
+			};
+			const canvas = {
+				width: 100,
+				height: 100,
+				getContext: () => ({
+					fillStyle: "",
+					globalCompositeOperation: "source-over",
+					clearRect() {},
+					save() { stack.push([...mat]); },
+					restore() { mat = stack.pop() || [1, 0, 0, 1, 0, 0]; },
+					translate(x, y) { mul(1, 0, 0, 1, x, y); },
+					rotate(rad) { const c = Math.cos(rad), s = Math.sin(rad); mul(c, s, -s, c, 0, 0); },
+					scale(sx, sy) { mul(sx, 0, 0, sy, 0, 0); },
+					clip() {},
+					beginPath() {},
+					arc() {},
+					fill() {},
+					createImageData(w, h) { return { data: new Uint8ClampedArray(w * h * 4) }; },
+					putImageData() {},
+					drawImage(img, dx, dy, dw, dh) {
+						drawRecords.push({ dx, dy, dw, dh, mat: [...mat] });
+					},
+					getImageData(x, y, w, h) {
+						const data = new Uint8ClampedArray(w * h * 4);
+						for (let i = 3; i < data.length; i += 4) data[i] = 255;
+						return { data };
+					},
+				}),
+				toBlob(cb, type) {
+					const png = makeMinimalValidPng(this.width, this.height);
+					cb(new Blob([png], { type }));
+				},
+			};
+			return canvas;
+		},
+	};
+	try {
+		const apply = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f];
+		for (const orient of [
+			{ label: "original", rotation: 0, flipX: false },
+			{ label: "rotated90", rotation: 90, flipX: false },
+			{ label: "flipped", rotation: 0, flipX: true },
+		]) {
+			drawRecords.length = 0;
+			const frame = {
+				...DIECUT_FRAME,
+				viewBox: [0, 0, 40, 50],
+				frontPlacementMm: {
+					pivotXMm: 20,
+					pivotYMm: 28,
+					drawnWidthMm: 36,
+					drawnHeightMm: 24,
+					rotation: orient.rotation,
+					flipX: orient.flipX,
+				},
+			};
+			const cfg = {
+				...REAL_FRONT_CONFIG,
+				shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+				front: {
+					url: "blob:front",
+					transform: { xMm: 0, yMm: 0, scale: 1, rotation: orient.rotation, flipX: orient.flipX },
+				},
+			};
+			await renderPilotPrintLayers({
+				frame,
+				config: cfg,
+				profile: DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT,
+				frontImage: { width: 360, height: 240 },
+				assertCurrent: () => {},
+			});
+			assert.equal(drawRecords.length, 1, `${orient.label} draws front raster once`);
+			assert.equal(drawRecords[0].dw, 36, `${orient.label} preserves exact unstretched drawnWidthMm`);
+			assert.equal(drawRecords[0].dh, 24, `${orient.label} preserves exact unstretched drawnHeightMm`);
+			const [x0, y0] = apply(drawRecords[0].mat, 0, 0);
+			const [x1, y1] = apply(drawRecords[0].mat, 10, 0);
+			if (orient.label === "original") {
+				assert.ok(x1 > x0 && Math.abs(y1 - y0) < 1e-3);
+			} else if (orient.label === "rotated90") {
+				assert.ok(Math.abs(x1 - x0) < 1e-3 && y1 > y0, "rotated90 applied strictly once (not 180°)");
+			} else if (orient.label === "flipped") {
+				assert.ok(x1 < x0 && Math.abs(y1 - y0) < 1e-3, "flipped applied strictly once");
+			}
+		}
+	} finally {
+		globalThis.document = prevDoc;
+		globalThis.Path2D = prevPath2D;
 	}
 });

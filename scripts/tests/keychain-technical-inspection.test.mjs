@@ -41,10 +41,12 @@ const DIECUT_FRAME = {
 	viewBox: [0, 0, 46, 50],
 	cutPath: "M 0 0 L 46 0 L 46 50 L 0 50 Z",
 	printPath: "M 0 0 L 46 0 L 46 50 L 0 50 Z",
-	hole: { cx: 23, cy: 5, radiusMm: 2 },
+	hole: { cx: 23, cy: 4, radiusMm: 2 },
 	source: "",
 	artBoundsMm: { x: 6, y: 12, width: 34, height: 34 },
 	imageBoundsMm: { x: 2, y: 8, width: 42, height: 42 },
+	lugRadiusMm: 4,
+	borderMm: 2,
 };
 
 test("1.1 draft workshop profile stays versioned, frozen, unapproved-draft, and isolated from catalog/config v1", async () => {
@@ -76,7 +78,12 @@ test("1.1 draft workshop profile stays versioned, frozen, unapproved-draft, and 
 });
 
 test("1.2 computeKeychain2dLayout preserves identical projection math and dimensions report truthful mm/lug/border metrics", () => {
-	const layout = computeKeychain2dLayout(600, 600, HEART_FRAME, initialKeychainConfig, {
+	const heartFrameConfig = {
+		...initialKeychainConfig,
+		ringId: "ring-01",
+		shape: { type: "frame", frameId: "heart" },
+	};
+	const layout = computeKeychain2dLayout(600, 600, HEART_FRAME, heartFrameConfig, {
 		width: 431,
 		height: 536,
 		hasConnectors: true,
@@ -93,7 +100,7 @@ test("1.2 computeKeychain2dLayout preserves identical projection math and dimens
 
 	// Frame physical dimensions at 5 cm
 	const frameDims = computePhysicalDimensions(HEART_FRAME, {
-		...initialKeychainConfig,
+		...heartFrameConfig,
 		sizeCm: 5,
 		cutBorderPx: 20,
 		material: { thicknessMm: 3 },
@@ -114,14 +121,14 @@ test("1.2 computeKeychain2dLayout preserves identical projection math and dimens
 
 	// Changing cutBorderPx scales frame printable bounds truthfully
 	const frameDimsTight = computePhysicalDimensions(HEART_FRAME, {
-		...initialKeychainConfig,
+		...heartFrameConfig,
 		sizeCm: 5,
 		cutBorderPx: 0,
 	});
 	assert.ok(frameDimsTight.artworkBoundsMm.widthMm > frameDims.artworkBoundsMm.widthMm);
 	assert.equal(frameDimsTight.borderMetrics.printScale, 1.08);
 
-	// Die-cut physical dimensions use exact borderMm & normalized ear (~10mm vs 8mm SOP)
+	// Die-cut physical dimensions use exact borderMm & nominal Ø8 mm draft lug (still unapproved-draft, B04/B12 pending)
 	const dieCutDims = computePhysicalDimensions(DIECUT_FRAME, {
 		...initialKeychainConfig,
 		shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
@@ -130,10 +137,30 @@ test("1.2 computeKeychain2dLayout preserves identical projection math and dimens
 	});
 	assert.equal(dieCutDims.borderMetrics.kind, "die-cut-mm");
 	assert.equal(dieCutDims.borderMetrics.borderMm, 2);
-	assert.equal(dieCutDims.holeMetrics.outerLugWidthMm, 10);
-	assert.equal(dieCutDims.holeMetrics.lugMatchesSopTarget, false);
-	assert.match(dieCutDims.holeMetrics.noteVi, /earRadiusMm = 5/);
+	assert.equal(dieCutDims.holeMetrics.outerLugWidthMm, 8);
+	assert.equal(dieCutDims.holeMetrics.ligamentMm, 2);
+	assert.equal(dieCutDims.holeMetrics.lugMatchesSopTarget, true);
+	assert.match(dieCutDims.holeMetrics.noteVi, /Ø8\.0 mm.*B04\/B12/);
 	assert.equal(dieCutDims.artworkBoundsMm.widthMm, 34);
+
+	// Rear die-cut layout reflects hole center around viewBox midline for hardware & overlay alignment
+	const asymDieCutFrame = { ...DIECUT_FRAME, hole: { cx: 18, cy: 4, radiusMm: 2 } };
+	const dieCutCfg = { ...initialKeychainConfig, shape: { type: "die-cut", paddingMm: 5, smoothness: 4 } };
+	const frontLayout = computeKeychain2dLayout(600, 600, asymDieCutFrame, dieCutCfg, undefined, { side: "front" });
+	const backLayout = computeKeychain2dLayout(600, 600, asymDieCutFrame, dieCutCfg, undefined, { side: "back" });
+	const midScreenX = frontLayout.frameX + (asymDieCutFrame.viewBox[0] + asymDieCutFrame.viewBox[2] / 2) * frontLayout.pxPerUnit;
+	assert.ok(Math.abs((frontLayout.holeX - midScreenX) + (backLayout.holeX - midScreenX)) < 1e-6, "rear die-cut holeX mirrors around frame midline");
+
+	// Rotated/flipped frontPlacementMm keeps effective DPI invariant without pixel-axis stretch
+	const rotatedFrame = {
+		...DIECUT_FRAME,
+		frontPlacementMm: { pivotXMm: 23, pivotYMm: 29, drawnWidthMm: 42, drawnHeightMm: 28, rotation: 90, flipX: true },
+	};
+	const rotDpi = computeEffectiveSourceDpi(rotatedFrame, dieCutCfg, { width: 1200, height: 800 }, "front");
+	assert.ok(rotDpi);
+	assert.ok(Math.abs(rotDpi.dpiX - rotDpi.dpiY) < 0.5, "non-square rotated art preserves exact aspect ratio in DPI");
+	assert.equal(rotDpi.drawnWidthMm, 42);
+	assert.equal(rotDpi.drawnHeightMm, 28);
 });
 
 test("1.2 computeEffectiveSourceDpi calculates independent front/custom-back DPI and reacts to transform.scale", () => {
@@ -491,4 +518,95 @@ test("3.1 overlay palette satisfies WCAG AA >= 4.5:1 on all 3 stage backdrops an
 	// Verify Preview2D mounts TechnicalOverlayCanvas only when technicalOverlay?.enabled
 	const preview2d = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
 	assert.match(preview2d, /technicalOverlay\?\.enabled && frame && \(\s*<TechnicalOverlayCanvas/);
+});
+
+test("4.1 & 4.2 computeDraftWhiteMask uses frontPlacementMm once and reflects rear die-cut silhouette & hole cleanly", async () => {
+	const { computeDraftWhiteMask } = await import(
+		"../../components/keychain-builder/inspection/whiteMask.ts"
+	);
+	const prevDoc = globalThis.document;
+	const prevPath2D = globalThis.Path2D;
+	const recorded = [];
+	globalThis.Path2D = class {
+		constructor(d) {
+			this.d = d;
+		}
+	};
+	globalThis.document = {
+		createElement: () => {
+			const stack = [];
+			let mat = [1, 0, 0, 1, 0, 0];
+			const mul = (a2, b2, c2, d2, e2, f2) => {
+				const [a1, b1, c1, d1, e1, f1] = mat;
+				mat = [
+					a1 * a2 + c1 * b2,
+					b1 * a2 + d1 * b2,
+					a1 * c2 + c1 * d2,
+					b1 * c2 + d1 * d2,
+					a1 * e2 + c1 * f2 + e1,
+					b1 * e2 + d1 * f2 + f1,
+				];
+			};
+			const canvas = {
+				width: 64,
+				height: 64,
+				getContext: () => ({
+					fillStyle: "",
+					clearRect() {},
+					save() { stack.push([...mat]); },
+					restore() { mat = stack.pop() || [1, 0, 0, 1, 0, 0]; },
+					translate(x, y) { mul(1, 0, 0, 1, x, y); },
+					rotate(rad) { const c = Math.cos(rad), s = Math.sin(rad); mul(c, s, -s, c, 0, 0); },
+					scale(sx, sy) { mul(sx, 0, 0, sy, 0, 0); },
+					clip() {},
+					fill() { recorded.push({ op: "fill", mat: [...mat] }); },
+					drawImage(img, dx, dy, dw, dh) { recorded.push({ op: "drawImage", dx, dy, dw, dh, mat: [...mat] }); },
+					getImageData(x, y, w, h) {
+						const data = new Uint8ClampedArray(w * h * 4);
+						for (let i = 3; i < data.length; i += 4) data[i] = 255;
+						return { data };
+					},
+				}),
+			};
+			return canvas;
+		},
+	};
+	try {
+		const frame = {
+			...DIECUT_FRAME,
+			hole: { cx: 16, cy: 4, radiusMm: 2 },
+			frontPlacementMm: {
+				pivotXMm: 23,
+				pivotYMm: 28,
+				drawnWidthMm: 40,
+				drawnHeightMm: 30,
+				rotation: 90,
+				flipX: true,
+			},
+		};
+		const cfg = {
+			...initialKeychainConfig,
+			shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+			front: { url: "blob:front", transform: { xMm: 0, yMm: 0, scale: 1, rotation: 90, flipX: true } },
+		};
+		const img = { width: 400, height: 300 };
+
+		// Front draft white mask: unreflected silhouette, single orientation transform (no double-rotate)
+		recorded.length = 0;
+		computeDraftWhiteMask(frame, cfg, img, "front", DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT, 128);
+		const frontFill = recorded.find((r) => r.op === "fill");
+		const frontDraw = recorded.find((r) => r.op === "drawImage");
+		assert.ok(frontFill.mat[0] > 0, "front silhouette is unreflected");
+		assert.equal(frontDraw.dw, 40);
+		assert.equal(frontDraw.dh, 30);
+
+		// Rear draft white mask: silhouette reflected horizontally (mat[0] < 0) to match rear 2D presentation
+		recorded.length = 0;
+		computeDraftWhiteMask(frame, cfg, img, "back", DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT, 128);
+		const backFill = recorded.find((r) => r.op === "fill");
+		assert.ok(backFill.mat[0] < 0, "rear die-cut white-mask silhouette reflects horizontally around midline");
+	} finally {
+		globalThis.document = prevDoc;
+		globalThis.Path2D = prevPath2D;
+	}
 });

@@ -3,6 +3,7 @@ import {
 	DEFAULT_KEYCHAIN_ROLLOUT_PROFILE_DRAFT,
 	evaluateProductionRolloutGate,
 } from "@/data/keychain/workshopRollout";
+import { DIE_CUT_ALGORITHM_REVISION } from "../geometry/dieCut";
 import { buildLocalProofReference } from "../render/proofMetadata";
 import { resolvePilotEffectiveBackMode } from "./eligibility";
 import {
@@ -154,7 +155,7 @@ export function buildPilotManifestV1(params: {
 			activeVariantId: snapshot.guard.activeVariantId,
 			...(snapshot.activeVariantLabel ? { activeVariantLabel: snapshot.activeVariantLabel } : {}),
 			geometryAlgorithmRevision:
-				config.shape.type === "die-cut" ? "die-cut-ear-r5-v1" : "frame-svg-normalized-v1",
+				config.shape.type === "die-cut" ? DIE_CUT_ALGORITHM_REVISION : "frame-svg-normalized-v1",
 		},
 		profile: {
 			id: profile.id,
@@ -343,7 +344,7 @@ export function buildPilotReadmeVi(params: {
 
 	lines.push("", `CÁC MỤC CHỜ CHỐT VỚI XƯỞNG (${params.blockers.join(", ")}):`);
 	lines.push("- B01/B02: Xác nhận cỡ thực tế (gồm/không gồm tai) và quy chuẩn danh mục khung/móc.");
-	lines.push("- B03/B04/B12: Xác nhận viền an toàn, kích thước tai treo (earRadiusMm=5 hiện hành) và khoảng hở lỗ Ø4 mm.");
+	lines.push("- B03/B04/B12: Xác nhận viền an toàn (mm), kích thước tai treo nháp Ø8 mm (earRadiusMm=4, thành tai danh nghĩa 2 mm) và khoảng hở lỗ Ø4 mm (>= 0.50 mm tới hình in).");
 	lines.push("- B05: Kiểm tra DPI nguồn thực tế trước khi đưa vào hàng đợi in UV.");
 	lines.push("- B06: Xác nhận cực tính mask mực trắng, ngưỡng alpha, pixel bán trong suốt và dùng chung hay tách mask 2 mặt.");
 	lines.push("- B07/B09: Kiểm tra chiều lật mặt sau (mirror-front/custom) và hướng gắn trên phôi mica.");

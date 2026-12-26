@@ -109,8 +109,7 @@ export function Preview3D({
 	frameOverride,
 	geometryStatus,
 	geometryError,
-	isDemoSample = false,
-	onPickFrontImage,
+	onRetryDieCut,
 }: {
 	config: KeychainConfig;
 	view: "front" | "back";
@@ -122,8 +121,7 @@ export function Preview3D({
 	frameOverride?: FrameSvgData;
 	geometryStatus?: DieCutStatus;
 	geometryError?: string;
-	isDemoSample?: boolean;
-	onPickFrontImage?: () => void;
+	onRetryDieCut?: () => void;
 }) {
 	const [frame, setFrame] = useState<FrameSvgData | null>(null);
 	const [textures, setTextures] = useState<[CanvasTexture, CanvasTexture] | null>(null);
@@ -169,7 +167,12 @@ export function Preview3D({
 	useEffect(() => {
 		let active = true;
 		if (config.shape.type === "die-cut") {
-			if (frameOverride) { setFrame(frameOverride); setError(null); }
+			if (frameOverride) {
+				setFrame(frameOverride);
+				setError(null);
+			} else {
+				setFrame(null);
+			}
 			return;
 		}
 		if (!source) { setError("Không tìm thấy khung 3D."); return; }
@@ -209,6 +212,9 @@ export function Preview3D({
 		setCameraCommandSeq((seq) => seq + 1);
 	};
 	const editableFace = get3dEditableFace(view, config.backMode);
+	const isDieCutFrontLocked = config.shape.type === "die-cut" && editableFace === "front";
+	const dieCutLockReason =
+		"Cắt theo ảnh tự khớp toàn bộ ảnh mặt trước; hãy dùng phóng to góc nhìn hoặc đổi cỡ móc khóa.";
 	const updateArtwork = (transformUpdate: (transform: KeychainConfig["front"]["transform"]) => KeychainConfig["front"]["transform"]) => {
 		const value = editableFace === "backCustom" ? config.backCustom : config.front;
 		if (value) dispatch({ type: "set-face", face: editableFace, value: { ...value, transform: transformUpdate(value.transform) } });
@@ -218,122 +224,97 @@ export function Preview3D({
 	const activeFaceHint = editableFace === "backCustom" ? "Mặt sau" : "Mặt trước";
 	const updateArtworkRotation = () => updateArtwork((transform) => ({ ...transform, rotation: (transform.rotation + 90) % 360 }));
 	const updateArtworkFlip = () => updateArtwork((transform) => ({ ...transform, flipX: !transform.flipX }));
-	const zoomArtworkOut = () => updateArtwork((transform) => ({ ...transform, scale: Math.max(0.25, transform.scale / 1.1) }));
-	const zoomArtworkIn = () => updateArtwork((transform) => ({ ...transform, scale: Math.min(12, transform.scale * 1.1) }));
+	const zoomArtworkOut = () => {
+		if (isDieCutFrontLocked) return;
+		updateArtwork((transform) => ({ ...transform, scale: Math.max(0.25, transform.scale / 1.1) }));
+	};
+	const zoomArtworkIn = () => {
+		if (isDieCutFrontLocked) return;
+		updateArtwork((transform) => ({ ...transform, scale: Math.min(12, transform.scale * 1.1) }));
+	};
 	const resetArtwork = () => updateArtwork(() => ({ xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false }));
 	return (
 		<Stack
-			spacing={0.5}
+			spacing={0.35}
 			sx={{
 				width: "100%",
 				height: "100%",
 				flex: 1,
 				minHeight: 0,
 				minWidth: 0,
-				...(fullScreen ? { position: "fixed", zIndex: 1400, inset: 0, p: { xs: 1, md: 2 }, bgcolor: "#15161b", overflow: "auto" } : {}),
+				...(fullScreen ? { position: "fixed", zIndex: 1400, inset: 0, p: { xs: 0.75, md: 1.5 }, bgcolor: "#15161b", overflow: "auto" } : {}),
 			}}
 		>
 			<Stack
 				className="keychain-preview-header"
 				direction="row"
-				spacing={0.5}
+				spacing={0.4}
 				alignItems="center"
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 44, md: 34 },
-					minHeight: { xs: 44, md: 34 },
-					flex: { xs: "0 0 44px", md: "0 0 34px" },
+					height: { xs: 32, md: 28 },
+					minHeight: { xs: 32, md: 28 },
+					flex: { xs: "0 0 32px", md: "0 0 28px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 44, md: 28 },
-						minHeight: { xs: 44, md: 28 },
-						minWidth: { xs: 44, md: 32 },
+						height: { xs: 28, md: 24 },
+						minHeight: { xs: 28, md: 24 },
+						minWidth: { xs: 28, md: 24 },
 						py: 0,
 						flexShrink: 0,
 					},
 				}}
 			>
-				<Box sx={{ position: "relative", flex: "1 1 auto", minWidth: 0, display: "flex", alignItems: "center" }}>
-					<Stack
-						direction="row"
-						spacing={0.5}
-						alignItems="center"
-						flexWrap="nowrap"
-						sx={{
-							flex: "1 1 auto",
-							minWidth: 0,
-							pr: { xs: 2, md: 0 },
-							justifyContent: { xs: "flex-start", md: "space-between" },
-							overflowX: "auto",
-							overflowY: "hidden",
-							scrollbarWidth: "none",
-							"&::-webkit-scrollbar": { display: "none" },
-						}}
-					>
-						<Stack
-							role="group"
-							aria-label="Góc nhìn 3D"
-							direction="row"
-							spacing={0.25}
-							flexShrink={0}
-							sx={{ p: 0, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1.25 }}
-						>
-							{CAMERA_VIEW_PRESETS.map((preset) => {
-								const active = cameraPreset === preset.id;
-								return (
-									<Button
-										key={preset.id}
-										size="small"
-										aria-pressed={active}
-										aria-label={preset.ariaLabel}
-										variant={active ? "contained" : "text"}
-										onClick={() => selectCameraPreset(preset.id)}
-										sx={{
-											minWidth: { xs: 44, md: 0 },
-											px: { xs: 1, md: 0.9 },
-											fontSize: { xs: 12, md: 12 },
-											whiteSpace: "nowrap",
-											lineHeight: 1,
-											borderRadius: "9px",
-											bgcolor: active ? "#f47a28" : "transparent",
-											color: "#fff",
-											"&:hover": { bgcolor: active ? "#ff8a36" : "#303139" },
-										}}
-									>
-										{preset.label}
-									</Button>
-								);
-							})}
-						</Stack>
-						<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
-						<Box sx={{ display: { xs: "none", md: "block" }, flexShrink: 0, width: 0 }} />
+				<Stack
+					role="group"
+					aria-label="Góc nhìn 3D"
+					direction="row"
+					spacing={0.2}
+					flexShrink={0}
+					sx={{ p: 0, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1 }}
+				>
+					{CAMERA_VIEW_PRESETS.map((preset) => {
+						const active = cameraPreset === preset.id;
+						return (
+							<Button
+								key={preset.id}
+								size="small"
+								aria-pressed={active}
+								aria-label={preset.ariaLabel}
+								variant={active ? "contained" : "text"}
+								onClick={() => selectCameraPreset(preset.id)}
+								sx={{
+									minWidth: 0,
+									px: { xs: 0.75, md: 0.7 },
+									fontSize: 11,
+									whiteSpace: "nowrap",
+									lineHeight: 1,
+									borderRadius: "7px",
+									bgcolor: active ? "#f47a28" : "transparent",
+									color: "#fff",
+									"&:hover": { bgcolor: active ? "#ff8a36" : "#303139" },
+								}}
+							>
+								{preset.label}
+							</Button>
+						);
+					})}
+				</Stack>
+				<Stack direction="row" spacing={0.35} alignItems="center" flexShrink={0}>
+					<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
+					<Stack role="group" aria-label="Chế độ xem" direction="row" spacing={0.2} flexShrink={0}>
+						<Button size="small" onClick={onBack} sx={{ color: "#c5c6ce", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}>2D</Button>
+						<Button size="small" variant="outlined" aria-current="true" sx={{ borderColor: "#45464e", color: "#c5c6ce", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}>3D</Button>
 					</Stack>
-					<Box
-						aria-hidden="true"
-						sx={{
-							display: { xs: "block", md: "none" },
-							position: "absolute",
-							top: 0,
-							right: 0,
-							bottom: 0,
-							width: 20,
-							pointerEvents: "none",
-							background: "linear-gradient(to left, #191a20 15%, rgba(25, 26, 32, 0))",
-						}}
-					/>
-				</Box>
-				<Stack role="group" aria-label="Chế độ xem" direction="row" spacing={0.25} flexShrink={0}>
-					<Button size="small" onClick={onBack} sx={{ color: "#c5c6ce", borderRadius: "10px", px: { xs: 1, md: 0.75 } }}>2D</Button>
-					<Button size="small" variant="outlined" aria-current="true" sx={{ borderColor: "#45464e", color: "#c5c6ce", borderRadius: "10px", px: { xs: 1, md: 0.75 } }}>3D</Button>
 				</Stack>
 			</Stack>
-			<Stack direction={{ xs: "column", md: "row" }} spacing={0.5} alignItems="stretch" sx={{ minHeight: 0, flex: 1, minWidth: 0 }}>
-				<PreviewToolbar artworkLabel={artworkLabel} fullScreen={fullScreen} onArtworkRotate={updateArtworkRotation} onArtworkFlip={updateArtworkFlip} onArtworkZoomOut={zoomArtworkOut} onArtworkZoomIn={zoomArtworkIn} onArtworkReset={resetArtwork} onViewZoomOut={() => updateCamera(1.1)} onViewZoomIn={() => updateCamera(0.9)} onViewReset={resetCamera} onFullScreenToggle={() => setFullScreen((value) => !value)} />
+			<Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 0.35, md: 0.4 }} alignItems="stretch" sx={{ minHeight: 0, flex: 1, minWidth: 0 }}>
+				<PreviewToolbar artworkLabel={artworkLabel} fullScreen={fullScreen} artworkZoomDisabled={isDieCutFrontLocked} artworkZoomDisabledReason={dieCutLockReason} onArtworkRotate={updateArtworkRotation} onArtworkFlip={updateArtworkFlip} onArtworkZoomOut={zoomArtworkOut} onArtworkZoomIn={zoomArtworkIn} onArtworkReset={resetArtwork} onViewZoomOut={() => updateCamera(1.1)} onViewZoomIn={() => updateCamera(0.9)} onViewReset={resetCamera} onFullScreenToggle={() => setFullScreen((value) => !value)} />
 				<Box
 					data-stage-backdrop={palette.id}
 					sx={{
@@ -384,9 +365,33 @@ export function Preview3D({
 							</Stack>
 						</Box>
 					) : (!frame || !textures) && dieCutPending ? (
-						<Typography role="status" sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", p: 2, textAlign: "center", color: geometryStatus === "error" ? palette.errorText : palette.statusText }}>
-							{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}
-						</Typography>
+						<Stack spacing={1.25} alignItems="center" justifyContent="center" sx={{ position: "absolute", inset: 0, p: 2 }}>
+							<Typography role="status" sx={{ textAlign: "center", maxWidth: 380, color: geometryStatus === "error" ? palette.errorText : palette.statusText }}>
+								{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}
+							</Typography>
+							{geometryStatus === "error" && Boolean(config.front.url) && (
+								<Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="center">
+									{onRetryDieCut && (
+										<Button
+											size="small"
+											variant="contained"
+											onClick={onRetryDieCut}
+											sx={{ minHeight: { xs: 44, md: 32 }, bgcolor: "#f47a28", color: "#fff", fontWeight: 700 }}
+										>
+											Thử lại
+										</Button>
+									)}
+									<Button
+										size="small"
+										variant="outlined"
+										onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
+										sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#5c5d66", color: palette.statusText }}
+									>
+										Dùng khung có sẵn
+									</Button>
+								</Stack>
+							)}
+						</Stack>
 					) : !frame || !textures ? (
 						<Typography role="status" sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: geometryStatus === "error" ? palette.errorText : palette.statusText }}>
 							{geometryError || "Đang dựng bản xem trước 3D…"}
@@ -439,36 +444,6 @@ export function Preview3D({
 									}}
 								/>
 							</Canvas>
-							{!dieCutPending && (
-								<Box
-									role="note"
-									data-orbit-hint="true"
-									sx={{
-										position: "absolute",
-										bottom: isDemoSample ? { xs: 68, md: 42 } : 8,
-										left: "50%",
-										transform: "translateX(-50%)",
-										maxWidth: "calc(100% - 16px)",
-										zIndex: 2,
-										pointerEvents: "none",
-										px: 1.25,
-										py: 0.35,
-										borderRadius: 999,
-										bgcolor: palette.chipBg,
-										border: `1px solid ${palette.chipBorder}`,
-										whiteSpace: "nowrap",
-									}}
-								>
-									<Typography variant="caption" sx={{ color: palette.chipText, fontSize: 11, fontWeight: 500 }}>
-										<Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
-											Kéo xoay 3D · Ảnh: {activeFaceHint}
-										</Box>
-										<Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
-											Kéo để xoay mô hình · Căn ảnh: {activeFaceHint}
-										</Box>
-									</Typography>
-								</Box>
-							)}
 							{dieCutPending && (
 								<Typography role="status" sx={{ position: "absolute", inset: 0, zIndex: 1, display: "grid", placeItems: "center", p: 2, textAlign: "center", color: geometryStatus === "error" ? palette.errorText : palette.statusText, bgcolor: palette.loadingOverlayBg }}>
 									{geometryError || (geometryStatus === "processing" ? "Đang tạo đường cắt…" : "Chọn ảnh mặt trước để tạo đường cắt.")}
@@ -476,61 +451,30 @@ export function Preview3D({
 							)}
 						</SceneBoundary>
 					)}
-					{isDemoSample && (
-						<Stack
-							direction="row"
-							spacing={0.75}
-							alignItems="center"
-							role="status"
-							sx={{
-								position: "absolute",
-								bottom: 8,
-								left: "50%",
-								transform: "translateX(-50%)",
-								maxWidth: "calc(100% - 16px)",
-								zIndex: 2,
-								pl: 1.25,
-								pr: onPickFrontImage ? 0.5 : 1.25,
-								py: 0.35,
-								borderRadius: 999,
-								bgcolor: "rgba(16, 17, 22, 0.88)",
-								border: "1px solid #f47a28",
-								whiteSpace: "nowrap",
-							}}
-						>
-							<Typography variant="caption" sx={{ color: "#ffbe8c", fontSize: 11, fontWeight: 600 }}>
-								<Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
-									Ảnh mẫu cục bộ
-								</Box>
-								<Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
-									Ảnh mẫu cục bộ · Chỉ xem trước
-								</Box>
-							</Typography>
-							{onPickFrontImage && (
-								<Button
-									size="small"
-									onClick={onPickFrontImage}
-									sx={{
-										minHeight: { xs: 44, md: 24 },
-										minWidth: { xs: 44, md: "auto" },
-										px: 1,
-										py: 0,
-										borderRadius: 999,
-										bgcolor: "#f47a28",
-										color: "#fff",
-										fontSize: 10,
-										fontWeight: 700,
-										textTransform: "none",
-										"&:hover": { bgcolor: "#ff8a36" },
-									}}
-								>
-									Đổi ảnh của bạn
-								</Button>
-							)}
-						</Stack>
-					)}
 				</Box>
 			</Stack>
+			<Typography
+				variant="caption"
+				role="note"
+				data-orbit-hint="true"
+				sx={{
+					flexShrink: 0,
+					px: 0.5,
+					color: "#8e909c",
+					fontSize: 10,
+					lineHeight: 1.25,
+					textAlign: "center",
+				}}
+			>
+				<Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
+					{isDieCutFrontLocked ? "Kéo xoay 3D · Khóa phóng mặt trước" : `Kéo xoay 3D · Ảnh: ${activeFaceHint}`}
+				</Box>
+				<Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
+					{isDieCutFrontLocked
+						? "Kéo để xoay mô hình · Mặt trước khóa phóng/kéo (vẫn xoay, lật)"
+						: `Kéo để xoay mô hình · Căn ảnh: ${activeFaceHint}`}
+				</Box>
+			</Typography>
 		</Stack>
 	);
 }

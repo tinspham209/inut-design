@@ -155,12 +155,16 @@ export function drawTechnicalOverlay2d(
 ) {
 	ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 	const dpr = Math.max(1, options?.dpr ?? 1);
+	const side: RenderSide = options?.view ?? "front";
 	const inset = Math.min(24, canvasWidth * 0.06, canvasHeight * 0.06);
 	const layout = computeKeychain2dLayout(canvasWidth, canvasHeight, frame, config, ringMetrics, {
 		isTexture: false,
 		inset,
+		side,
 	});
-	const { frameX, frameY, pxPerUnit, mmPerUnit, holeX, holeY } = layout;
+	const { minX, sourceWidth, frameX, frameY, pxPerUnit, mmPerUnit, holeX, holeY } = layout;
+	const reflectRear2d = side === "back" && config.shape.type === "die-cut";
+	const midX = minX + sourceWidth / 2;
 
 	// 1. Draft White-Mask overlay (cyan + diagonal hatch, hole excluded)
 	if (layers.whiteMask && options?.whiteMask && options.whiteMask.analysis.mode !== "no-ink") {
@@ -187,6 +191,11 @@ export function drawTechnicalOverlay2d(
 		ctx.save();
 		ctx.translate(frameX, frameY);
 		ctx.scale(pxPerUnit, pxPerUnit);
+		if (reflectRear2d) {
+			ctx.translate(midX, 0);
+			ctx.scale(-1, 1);
+			ctx.translate(-midX, 0);
+		}
 		const cut = new Path2D(frame.cutPath);
 		ctx.lineJoin = "round";
 		ctx.lineCap = "round";

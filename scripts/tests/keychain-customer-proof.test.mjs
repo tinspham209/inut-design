@@ -93,7 +93,7 @@ test("buildProofMetadata handles die-cut shapes and omits variant row when singl
 	assert.equal(meta.rows.some((row) => row.id === "variant"), false);
 	const shapeRow = meta.rows.find((row) => row.id === "shape");
 	assert.equal(shapeRow.value, "Cắt theo ảnh");
-	assert.match(shapeRow.note, /Lề cắt 4 mm/);
+	assert.match(shapeRow.note, /Viền cắt 3\.0 mm/);
 	assert.doesNotMatch(meta.filename, /phuong-an/);
 });
 

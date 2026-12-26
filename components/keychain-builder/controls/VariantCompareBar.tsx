@@ -41,30 +41,31 @@ export function VariantCompareBar({
 		<Stack
 			data-variant-compare-bar="true"
 			direction="row"
-			spacing={0.5}
+			spacing={0.4}
 			alignItems="center"
 			justifyContent={hasTwo ? "space-between" : "flex-end"}
 			flexWrap="nowrap"
 			sx={{
-				minHeight: { xs: 44, md: 32 },
-				px: { xs: 0.5, md: 0.75 },
-				py: 0.3,
+				minHeight: { xs: 30, md: 26 },
+				px: { xs: 0.5, md: 0.6 },
+				py: 0.2,
 				bgcolor: "#191a20",
 				border: "1px solid #2c2d34",
-				borderRadius: 1.5,
+				borderRadius: 1.25,
 				minWidth: 0,
 				overflowX: "auto",
 				overflowY: "hidden",
 				scrollbarWidth: "none",
 				"&::-webkit-scrollbar": { display: "none" },
 				"&& .MuiButton-root": {
-					minHeight: { xs: 44, md: 26 },
-					minWidth: { xs: 44, md: "auto" },
+					minHeight: { xs: 26, md: 22 },
+					height: { xs: 26, md: 22 },
+					minWidth: "auto",
 					py: 0,
 					whiteSpace: "nowrap",
 					flexShrink: 0,
 					textTransform: "none",
-					fontSize: { xs: 11.5, md: 12 },
+					fontSize: { xs: 10.5, md: 11 },
 					lineHeight: 1.1,
 					boxShadow: "none",
 					"&:focus-visible": {

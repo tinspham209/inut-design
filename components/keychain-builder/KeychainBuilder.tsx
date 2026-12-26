@@ -20,7 +20,11 @@ import {
 import { Preview2D } from "@/components/keychain-builder/preview/Preview2D";
 import { Preview3DLoading, StageBackdropContext } from "@/components/keychain-builder/preview/Preview3DLoading";
 import type { StageBackdropId } from "@/components/keychain-builder/preview/stageView";
-import { useKeychainState } from "@/components/keychain-builder/hooks/useKeychainState";
+import {
+	initialKeychainConfig,
+	initialKeychainSession,
+	useKeychainState,
+} from "@/components/keychain-builder/hooks/useKeychainState";
 import { BackControls } from "@/components/keychain-builder/controls/BackControls";
 import { OpaqueAcrylicDialog } from "@/components/keychain-builder/controls/OpaqueAcrylicDialog";
 import { AppearanceControls } from "@/components/keychain-builder/controls/AppearanceControls";
@@ -33,6 +37,10 @@ import {
 	loadFrameSvg,
 	type FrameSvgData,
 } from "@/components/keychain-builder/geometry/frameSvg";
+import {
+	getDieCutGeometryCacheKey,
+	normalizeDieCutDraftConfig,
+} from "@/components/keychain-builder/geometry/borderPolicy";
 import { loadSanityImage } from "@/components/keychain-builder/image/loadSanityImage";
 import {
 	renderShowcasePng,
@@ -87,11 +95,13 @@ import {
 	type VariantSlotId,
 } from "@/components/keychain-builder/image/variantComparison";
 import {
+	DEMO_SAMPLES,
 	DEMO_SAMPLE_ALPHA_KIND,
 	DEMO_SAMPLE_URL,
 	extractSingleImageFile,
 	getExportBlocker,
 	getImageAlphaGuidance,
+	isDemoSampleUrl,
 	isEditableTarget,
 	resolvePasteTargetFace,
 	type ImageAlphaKind,
@@ -117,6 +127,13 @@ const LazyInternalPilotExportDialog = dynamic(
 	{ ssr: false }
 );
 const defaultImageTransform = { xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false };
+const initialBuilderSession = {
+	...initialKeychainSession,
+	config: {
+		...initialKeychainConfig,
+		front: { url: DEMO_SAMPLE_URL, transform: defaultImageTransform },
+	},
+};
 
 type MobileSheetGroup = "front" | "shape" | "back" | "material";
 
@@ -135,7 +152,7 @@ export function KeychainBuilder() {
 		[]
 	);
 	const notifyPreviewError = useCallback((message: string) => notify(message, "error"), [notify]);
-	const [config, dispatch, session] = useKeychainState();
+	const [config, dispatch, session] = useKeychainState(initialBuilderSession);
 	const configRef = useRef(config);
 	configRef.current = config;
 	const mediaStoreRef = useRef<LocalMediaStore | null>(null);
@@ -163,14 +180,14 @@ export function KeychainBuilder() {
 	);
 	const [stageBackdrop, setStageBackdrop] = useState<StageBackdropId>("dark");
 	const [stageDragOver, setStageDragOver] = useState(false);
-	const [isDemoSample, setIsDemoSample] = useState(false);
+	const [isDemoSample, setIsDemoSample] = useState(true);
 	const isDemoSampleRef = useRef(isDemoSample);
 	isDemoSampleRef.current = isDemoSample;
-	const [frontAlphaKind, setFrontAlphaKind] = useState<ImageAlphaKind | undefined>(undefined);
+	const [frontAlphaKind, setFrontAlphaKind] = useState<ImageAlphaKind | undefined>(DEMO_SAMPLE_ALPHA_KIND);
 	const frontAlphaKindRef = useRef(frontAlphaKind);
 	frontAlphaKindRef.current = frontAlphaKind;
 	const [variantState, setVariantState] = useState<VariantComparisonState>(() =>
-		createInitialVariantState(config, false, undefined)
+		createInitialVariantState(config, true, DEMO_SAMPLE_ALPHA_KIND)
 	);
 	const variantStateRef = useRef(variantState);
 	variantStateRef.current = variantState;
@@ -196,16 +213,8 @@ export function KeychainBuilder() {
 	);
 	const twoVariantsActive = hasTwoVariants(variantState);
 	const activeVariantLabel = twoVariantsActive ? getVariantLabel(variantState.activeId) : undefined;
-	const getDieCutCacheKey = (candidate: KeychainConfig) =>
-		candidate.shape.type === "die-cut"
-			? [
-					getFaceImageUrl(candidate.front) || "",
-					candidate.sizeCm,
-					candidate.cutBorderPx ?? 20,
-					candidate.shape.paddingMm,
-					candidate.shape.smoothness,
-				].join("|")
-			: "";
+	const [dieCutRetryToken, setDieCutRetryToken] = useState(0);
+	const [dieCutAdjustmentNotice, setDieCutAdjustmentNotice] = useState<string | null>(null);
 	const [dieCutSource, setDieCutSource] = useState<{
 		status: "ready" | "processing" | "error";
 		sourceUrl?: string;
@@ -223,7 +232,8 @@ export function KeychainBuilder() {
 		config,
 		session.revisions.geometry,
 		dieCutSourceStatus,
-		dieCutSourceError
+		dieCutSourceError,
+		dieCutRetryToken
 	);
 	const dieCutReady =
 		config.shape.type === "frame" ||
@@ -237,7 +247,7 @@ export function KeychainBuilder() {
 	);
 	useEffect(() => {
 		if (config.shape.type === "die-cut" && dieCutReady && frameOverride) {
-			dieCutFrameCacheRef.current.set(getDieCutCacheKey(config), frameOverride);
+			dieCutFrameCacheRef.current.set(getDieCutGeometryCacheKey(config), frameOverride);
 		}
 	}, [config, dieCutReady, frameOverride]);
 	const [backFrameAspect, setBackFrameAspect] = useState(1);
@@ -395,6 +405,7 @@ export function KeychainBuilder() {
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
+				setDieCutAdjustmentNotice(null);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
@@ -453,6 +464,7 @@ export function KeychainBuilder() {
 			faceSelectionRevisions.current.backCustom += 1;
 			cancelBackgroundRemoval("front");
 			cancelBackgroundRemoval("backCustom");
+			setDieCutAdjustmentNotice(null);
 			variantStateRef.current = next;
 			setVariantState(next);
 			isDemoSampleRef.current = targetSlot.isDemoSample;
@@ -478,6 +490,7 @@ export function KeychainBuilder() {
 		cancelBackgroundRemoval("front");
 		cancelBackgroundRemoval("backCustom");
 		setCompareOpen(false);
+		setDieCutAdjustmentNotice(null);
 		variantStateRef.current = next;
 		setVariantState(next);
 		isDemoSampleRef.current = survivor.isDemoSample;
@@ -541,30 +554,35 @@ export function KeychainBuilder() {
 	const triggerFrontPicker = useCallback(() => {
 		hiddenFrontInputRef.current?.click();
 	}, []);
-	const onTrySample = useCallback(() => {
-		faceSelectionRevisions.current.front += 1;
-		cancelBackgroundRemoval("front");
-		const previous = configRef.current.front;
-		const nextFront = { url: DEMO_SAMPLE_URL, transform: defaultImageTransform };
-		const nextConfig = { ...configRef.current, front: nextFront };
-		isDemoSampleRef.current = true;
-		setIsDemoSample(true);
-		frontAlphaKindRef.current = DEMO_SAMPLE_ALPHA_KIND;
-		setFrontAlphaKind(DEMO_SAMPLE_ALPHA_KIND);
-		dispatch({
-			type: "set-face",
-			face: "front",
-			value: nextFront,
-		});
-		revokeIfUnused(
-			[
-				previous?.url && previous.url !== DEMO_SAMPLE_URL ? previous.url : undefined,
-				previous?.processedUrl,
-			],
-			nextConfig
-		);
-		notify("Đã nạp ảnh mẫu cục bộ để xem trước.", "info");
-	}, [cancelBackgroundRemoval, dispatch, notify, revokeIfUnused]);
+	const onTrySample = useCallback(
+		(sampleUrl: string = DEMO_SAMPLE_URL) => {
+			const resolvedSample =
+				DEMO_SAMPLES.find((item) => item.url === sampleUrl) ?? DEMO_SAMPLES[0];
+			faceSelectionRevisions.current.front += 1;
+			cancelBackgroundRemoval("front");
+			const previous = configRef.current.front;
+			const nextFront = { url: resolvedSample.url, transform: defaultImageTransform };
+			const nextConfig = { ...configRef.current, front: nextFront };
+			isDemoSampleRef.current = true;
+			setIsDemoSample(true);
+			frontAlphaKindRef.current = DEMO_SAMPLE_ALPHA_KIND;
+			setFrontAlphaKind(DEMO_SAMPLE_ALPHA_KIND);
+			dispatch({
+				type: "set-face",
+				face: "front",
+				value: nextFront,
+			});
+			revokeIfUnused(
+				[
+					previous?.url && !isDemoSampleUrl(previous.url) ? previous.url : undefined,
+					previous?.processedUrl,
+				],
+				nextConfig
+			);
+			notify(`Đã nạp ảnh mẫu ${resolvedSample.label} để xem trước.`, "info");
+		},
+		[cancelBackgroundRemoval, dispatch, notify, revokeIfUnused]
+	);
 	const onRing = (ringId: string) => {
 		dispatch({ type: "select-ring", ringId });
 		trackKeychainAction("keychain_ring_selected", { ring_id: ringId });
@@ -589,17 +607,23 @@ export function KeychainBuilder() {
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
+				setDieCutAdjustmentNotice(null);
 				isDemoSampleRef.current = false;
 				setIsDemoSample(false);
 				frontAlphaKindRef.current = undefined;
 				setFrontAlphaKind(undefined);
-				const hydratedState = createInitialVariantState(loadedConfig, false, undefined);
+				const { config: normalizedLoaded, adjustment } = normalizeDieCutDraftConfig(loadedConfig);
+				const hydratedState = createInitialVariantState(normalizedLoaded, false, undefined);
 				variantStateRef.current = hydratedState;
 				setVariantState(hydratedState);
 				seedSnapshot(loadedId, loadedConfig);
+				setDieCutAdjustmentNotice(adjustment.summaryVi);
+				if (adjustment.summaryVi) {
+					notify(adjustment.summaryVi, "warning");
+				}
 			});
 		}
-	}, [cancelBackgroundRemoval, designId, dispatch, load, mediaStore, router.isReady, seedSnapshot]);
+	}, [cancelBackgroundRemoval, designId, dispatch, load, mediaStore, notify, router.isReady, seedSnapshot]);
 	useEffect(() => {
 		if (config.shape.type !== "die-cut") {
 			setDieCutSource({ status: "ready" });
@@ -610,12 +634,20 @@ export function KeychainBuilder() {
 			setDieCutSource({ status: "ready" });
 			return;
 		}
-		if (isDemoSample || sourceUrl === DEMO_SAMPLE_URL) {
+		if (isDemoSample || isDemoSampleUrl(sourceUrl)) {
+			setDieCutSource({ status: "ready", sourceUrl });
+			return;
+		}
+		if (frontAlphaKind === "transparent") {
 			setDieCutSource({ status: "ready", sourceUrl });
 			return;
 		}
 		const currentFront = configRef.current.front;
 		if (currentFront.useProcessed && currentFront.processedUrl) {
+			setDieCutSource({ status: "ready", sourceUrl });
+			return;
+		}
+		if (currentFront.processedUrl && currentFront.useProcessed === false) {
 			setDieCutSource({ status: "ready", sourceUrl });
 			return;
 		}
@@ -666,7 +698,7 @@ export function KeychainBuilder() {
 		return () => {
 			active = false;
 		};
-	}, [config.shape.type, config.front.url, dispatch, isDemoSample, mediaStore, notify, revokeIfUnused]);
+	}, [config.shape.type, config.front.url, dispatch, frontAlphaKind, isDemoSample, mediaStore, notify, revokeIfUnused]);
 	useEffect(() => {
 		if (exportError) notify(exportError, "error");
 	}, [exportError, notify]);
@@ -751,7 +783,7 @@ export function KeychainBuilder() {
 					[
 						previousFace?.url &&
 						previousFace.url !== url &&
-						previousFace.url !== DEMO_SAMPLE_URL
+						!isDemoSampleUrl(previousFace.url)
 							? previousFace.url
 							: undefined,
 						previousFace?.processedUrl && previousFace.processedUrl !== url
@@ -844,7 +876,7 @@ export function KeychainBuilder() {
 		});
 		revokeIfUnused(
 			[
-				previous?.url && previous.url !== DEMO_SAMPLE_URL ? previous.url : undefined,
+				previous?.url && !isDemoSampleUrl(previous.url) ? previous.url : undefined,
 				previous?.processedUrl,
 			],
 			nextConfig
@@ -1150,7 +1182,7 @@ export function KeychainBuilder() {
 			let frame: FrameSvgData | undefined;
 			const slotShape = slotConfig.shape;
 			if (slotShape.type === "die-cut") {
-				const cacheKey = getDieCutCacheKey(slotConfig);
+				const cacheKey = getDieCutGeometryCacheKey(slotConfig);
 				frame = dieCutFrameCacheRef.current.get(cacheKey);
 				if (!frame) {
 					throw new Error("Chọn phương án này để dựng viền cắt trước khi đối chiếu 2D.");
@@ -1243,6 +1275,7 @@ export function KeychainBuilder() {
 				isDemoSample={isDemoSample}
 				guidanceText={frontGuidanceText}
 				onSelect={onImage}
+				onSelectSample={onTrySample}
 				onMultipleFiles={handleMultipleFiles}
 				onRemove={removeFrontImage}
 			/>
@@ -1259,14 +1292,55 @@ export function KeychainBuilder() {
 			/>
 		</>
 	);
+	const handleSizeChange = useCallback(
+		(sizeCm: number) => {
+			if (configRef.current.shape.type === "die-cut") {
+				const { adjustment } = normalizeDieCutDraftConfig({
+					...configRef.current,
+					sizeCm,
+				});
+				setDieCutAdjustmentNotice(adjustment.summaryVi);
+				if (adjustment.summaryVi) {
+					notify(adjustment.summaryVi, "info");
+				}
+			} else {
+				setDieCutAdjustmentNotice(null);
+			}
+			dispatch({ type: "set-size", sizeCm });
+		},
+		[dispatch, notify]
+	);
+	const handleRetryDieCut = useCallback(() => {
+		setDieCutRetryToken((current) => current + 1);
+	}, []);
 	const renderShapeContent = () => (
 		<>
 			<ShapeControls
 				config={config}
+				adjustmentNotice={dieCutAdjustmentNotice}
 				onChange={(action) => {
+					if (action.type === "select-die-cut") {
+						const candidate: KeychainConfig = {
+							...configRef.current,
+							shape:
+								configRef.current.shape.type === "die-cut"
+									? configRef.current.shape
+									: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+						};
+						const { adjustment } = normalizeDieCutDraftConfig(candidate);
+						setDieCutAdjustmentNotice(adjustment.summaryVi);
+						dispatch(action);
+						if (adjustment.summaryVi) {
+							notify(adjustment.summaryVi, "info");
+						} else {
+							notify("Đang tạo đường cắt theo ảnh…", "info");
+						}
+						return;
+					}
+					if (action.type === "select-frame" || action.type === "set-cut-border") {
+						setDieCutAdjustmentNotice(null);
+					}
 					dispatch(action);
-					if (action.type === "select-die-cut")
-						notify("Đang tạo đường cắt theo ảnh…", "info");
 				}}
 			/>
 			<AppearanceControls
@@ -1274,7 +1348,7 @@ export function KeychainBuilder() {
 				config={config}
 				onRing={onRing}
 				onFrame={onFrame}
-				onSize={(sizeCm) => dispatch({ type: "set-size", sizeCm })}
+				onSize={handleSizeChange}
 				onAcrylic={onAcrylic}
 				onOpaque={setPendingAcrylic}
 				onMaterial={(material) => dispatch({ type: "set-material", material })}
@@ -1321,7 +1395,7 @@ export function KeychainBuilder() {
 			config={config}
 			onRing={onRing}
 			onFrame={onFrame}
-			onSize={(sizeCm) => dispatch({ type: "set-size", sizeCm })}
+			onSize={handleSizeChange}
 			onAcrylic={onAcrylic}
 			onOpaque={setPendingAcrylic}
 			onMaterial={(material) => dispatch({ type: "set-material", material })}
@@ -1357,14 +1431,14 @@ export function KeychainBuilder() {
 				minHeight: "calc(100vh - 72px)",
 				bgcolor: "#101116",
 				color: "#fff",
-				py: { xs: 0.75, md: 0.75 },
+				py: { xs: 0.5, md: 0.5 },
 				pb: {
-					xs: "calc(16px + env(safe-area-inset-bottom))",
-					md: "calc(8px + env(safe-area-inset-bottom))",
+					xs: "calc(12px + env(safe-area-inset-bottom))",
+					md: "calc(6px + env(safe-area-inset-bottom))",
 				},
 				overflow: { md: "hidden" },
 				overflowX: "hidden",
-				"& button": { minHeight: { xs: 44, md: 34 }, textTransform: "none", fontSize: { md: 12 } },
+				"& button": { minHeight: { xs: 32, md: 28 }, textTransform: "none", fontSize: { xs: 11.5, md: 11.5 } },
 				"& input": { fontSize: 16 },
 			}}
 		>
@@ -1388,8 +1462,8 @@ export function KeychainBuilder() {
 					}
 				}}
 			/>
-			<Container maxWidth="xl" sx={{ height: { md: "100%" }, px: { md: 1.5 } }}>
-				<Stack spacing={{ xs: 0.75, md: 0.5 }} sx={{ height: { md: "100%" }, minHeight: 0 }}>
+			<Container maxWidth="xl" sx={{ height: { md: "100%" }, px: { xs: 1, md: 1.25 } }}>
+				<Stack spacing={{ xs: 0.5, md: 0.4 }} sx={{ height: { md: "100%" }, minHeight: 0 }}>
 					<VariantCompareBar
 						hasTwo={twoVariantsActive}
 						activeId={variantState.activeId}
@@ -1407,12 +1481,12 @@ export function KeychainBuilder() {
 					<Box
 						sx={{
 							display: "grid",
-							gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.35fr) minmax(440px, 1fr)" },
+							gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.45fr) minmax(420px, 1fr)" },
 							gridTemplateRows: {
 								xs: "auto",
 								md: inspectionEnabled ? "minmax(0, 1fr) auto" : "minmax(0, 1fr)",
 							},
-							gap: { xs: 0.75, md: 1 },
+							gap: { xs: 0.5, md: 0.75 },
 							alignItems: "stretch",
 							flex: { md: 1 },
 							minHeight: 0,
@@ -1455,16 +1529,16 @@ export function KeychainBuilder() {
 								position: { md: "relative" },
 								top: 0,
 								minHeight: { xs: "60vh", md: 0 },
-								height: { xs: "60vh", md: "100%" },
+								height: { xs: "62vh", md: "100%" },
 								display: "flex",
 								flexDirection: "column",
 								overflow: "hidden",
 								bgcolor: "#191a20",
 								color: "inherit",
-								p: { xs: 1, md: 1.5 },
+								p: { xs: 0.6, md: 0.75 },
 								border: "1px solid",
 								borderColor: stageDragOver ? "#f47a28" : "#2c2d34",
-								borderRadius: 2.5,
+								borderRadius: 2,
 								backgroundImage: "radial-gradient(#30313a 0.7px, transparent 0.7px)",
 								backgroundSize: "18px 18px",
 							}}
@@ -1478,9 +1552,7 @@ export function KeychainBuilder() {
 									frameOverride={frameOverride}
 									geometryStatus={dieCut.status}
 									geometryError={dieCut.error}
-									isDemoSample={isDemoSample}
-									onPickFrontImage={triggerFrontPicker}
-									onTrySample={onTrySample}
+									onRetryDieCut={handleRetryDieCut}
 									onNotify={notifyPreviewError}
 									technicalOverlay={
 										inspectionEnabled
@@ -1513,8 +1585,7 @@ export function KeychainBuilder() {
 										frameOverride={frameOverride}
 										geometryStatus={dieCut.status}
 										geometryError={dieCut.error}
-										isDemoSample={isDemoSample}
-										onPickFrontImage={triggerFrontPicker}
+										onRetryDieCut={handleRetryDieCut}
 										onBack={() => {
 											dispatch({ type: "set-preview", preview: "2d" });
 											trackKeychainAction("keychain_view_change", { mode: "2d" });
@@ -1561,7 +1632,7 @@ export function KeychainBuilder() {
 
 						{/* Mobile: compact 4-group Bottom Sheet launcher + natural-flow Export section */}
 						<Stack
-							spacing={1}
+							spacing={0.6}
 							sx={{ display: { xs: "flex", md: "none" }, minWidth: 0 }}
 						>
 							<Box
@@ -1570,7 +1641,7 @@ export function KeychainBuilder() {
 								sx={{
 									display: "grid",
 									gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-									gap: 0.75,
+									gap: 0.45,
 								}}
 							>
 								{MOBILE_SHEET_GROUPS.map((group) => (
@@ -1583,10 +1654,11 @@ export function KeychainBuilder() {
 										aria-expanded={activeSheet === group.id}
 										onClick={() => openSheet(group.id)}
 										sx={{
-											minWidth: 44,
-											minHeight: 44,
-											px: 0.5,
-											fontSize: 12,
+											minWidth: 0,
+											minHeight: 34,
+											height: 34,
+											px: 0.4,
+											fontSize: 11,
 											fontWeight: 600,
 											whiteSpace: "nowrap",
 											borderColor: activeSheet === group.id ? "#f47a28" : "#383942",
@@ -1600,58 +1672,62 @@ export function KeychainBuilder() {
 							</Box>
 							<Paper
 								sx={{
-									p: 1.25,
+									p: 0.85,
 									bgcolor: "#191a20",
 									color: "inherit",
 									border: "1px solid #2c2d34",
-									borderRadius: 2,
+									borderRadius: 1.5,
 									boxShadow: "none",
 								}}
 							>
-								<Stack spacing={0.75}>
+								<Stack spacing={0.5}>
 									<Typography
 										variant="caption"
 										role="status"
 										sx={{
 											color: exportBlocker ? "#ffbe8c" : "#9ad3a6",
-											fontSize: 12,
-											lineHeight: 1.35,
+											fontSize: 11,
+											lineHeight: 1.3,
 										}}
 									>
 										{exportBlocker
 											? exportBlocker.message
 											: "Sẵn sàng xuất PNG giới thiệu · không phải file sản xuất."}
 									</Typography>
-									<Button
-										fullWidth
-										variant="contained"
-										disabled={isLoadingDesign || exportStatus === "pending"}
-										onClick={handleExportButtonClick}
-										sx={{
-											minHeight: 48,
-											bgcolor: "#f47a28",
-											color: "#fff",
-											fontWeight: 750,
-											"&:hover": { bgcolor: "#ff8a36" },
-										}}
-									>
-										Xuất PNG
-									</Button>
-									<Button
-										fullWidth
-										variant="outlined"
-										disabled={isLoadingDesign}
-										onClick={handleProofButtonClick}
-										sx={{
-											minHeight: 44,
-											borderColor: "#4b4e5a",
-											color: "#f3f4f6",
-											fontWeight: 650,
-											"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
-										}}
-									>
-										Tải bản duyệt 2 mặt
-									</Button>
+									<Stack direction="row" spacing={0.5}>
+										<Button
+											fullWidth
+											variant="contained"
+											disabled={isLoadingDesign || exportStatus === "pending"}
+											onClick={handleExportButtonClick}
+											sx={{
+												minHeight: 36,
+												bgcolor: "#f47a28",
+												color: "#fff",
+												fontSize: 12,
+												fontWeight: 750,
+												"&:hover": { bgcolor: "#ff8a36" },
+											}}
+										>
+											Xuất PNG
+										</Button>
+										<Button
+											fullWidth
+											variant="outlined"
+											disabled={isLoadingDesign}
+											onClick={handleProofButtonClick}
+											sx={{
+												minHeight: 36,
+												borderColor: "#4b4e5a",
+												color: "#f3f4f6",
+												fontSize: 11.5,
+												fontWeight: 650,
+												"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+											}}
+										>
+											Bản duyệt 2 mặt
+										</Button>
+									</Stack>
 								</Stack>
 							</Paper>
 						</Stack>

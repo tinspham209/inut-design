@@ -1,4 +1,5 @@
 import { ACRYLICS, FRAMES, RINGS } from "@/data/keychain/catalog";
+import { getEffectiveDieCutBorderMm } from "../geometry/borderPolicy";
 import type { BackMode, ImageFace, KeychainConfig } from "../types";
 import type { ImageAlphaKind } from "./inputSelection";
 
@@ -225,8 +226,7 @@ export function getOrphanedBlobUrls(
 
 function getShapeLabel(config: KeychainConfig): string {
 	if (config.shape.type === "die-cut") {
-		const border = config.cutBorderPx ?? 20;
-		return `Cắt theo ảnh (viền ${border}px)`;
+		return `Cắt theo ảnh (viền ${getEffectiveDieCutBorderMm(config).toFixed(1)} mm)`;
 	}
 	const frameId = config.shape.frameId;
 	const label = FRAMES.find((item) => item.id === frameId)?.label || frameId;

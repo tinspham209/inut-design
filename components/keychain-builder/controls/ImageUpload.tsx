@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box, Button, Stack, Typography } from "@mui/material";
-import { extractSingleImageFile } from "../image/inputSelection";
+import { DEMO_SAMPLES, extractSingleImageFile } from "../image/inputSelection";
 
 type Props = {
 	hasImage: boolean;
@@ -8,6 +8,7 @@ type Props = {
 	isDemoSample?: boolean;
 	guidanceText?: string | null;
 	onSelect: (file: File) => void;
+	onSelectSample?: (sampleUrl: string) => void;
 	onMultipleFiles?: (message: string) => void;
 	onRemove: () => void;
 };
@@ -18,6 +19,7 @@ export function ImageUpload({
 	isDemoSample = false,
 	guidanceText,
 	onSelect,
+	onSelectSample,
 	onMultipleFiles,
 	onRemove,
 }: Props) {
@@ -112,10 +114,10 @@ export function ImageUpload({
 					aria-label={hasImage && !isDemoSample ? "Thay ảnh mặt trước" : "Tải ảnh mặt trước"}
 					title={hasImage && !isDemoSample ? "Thay ảnh" : "Tải ảnh"}
 					sx={{
-						minWidth: { xs: 44, md: 32 },
-						width: { xs: 44, md: 32 },
-						height: { xs: 44, md: 32 },
-						minHeight: { xs: 44, md: 32 },
+						minWidth: { xs: 34, md: 28 },
+						width: { xs: 34, md: 28 },
+						height: { xs: 34, md: 28 },
+						minHeight: { xs: 34, md: 28 },
 						p: 0,
 						flex: "0 0 auto",
 						borderColor: "#55565f",
@@ -140,10 +142,10 @@ export function ImageUpload({
 						aria-label="Xóa ảnh mặt trước"
 						title="Xóa ảnh"
 						sx={{
-							minWidth: { xs: 44, md: 28 },
-							width: { xs: 44, md: 28 },
-							height: { xs: 44, md: 32 },
-							minHeight: { xs: 44, md: 32 },
+							minWidth: { xs: 34, md: 26 },
+							width: { xs: 34, md: 26 },
+							height: { xs: 34, md: 28 },
+							minHeight: { xs: 34, md: 28 },
 							p: 0,
 							flex: "0 0 auto",
 							color: "grey.400",
@@ -153,6 +155,42 @@ export function ImageUpload({
 					</Button>
 				)}
 			</Stack>
+			{onSelectSample && (
+				<Stack direction="row" spacing={0.4} alignItems="center" flexWrap="wrap">
+					<Typography variant="caption" color="grey.500" sx={{ fontSize: 10 }}>
+						Ảnh mẫu:
+					</Typography>
+					{DEMO_SAMPLES.map((sample) => {
+						const active = isDemoSample && imageUrl === sample.url;
+						return (
+							<Button
+								key={sample.id}
+								size="small"
+								aria-pressed={active}
+								onClick={() => onSelectSample(sample.url)}
+								sx={{
+									minHeight: { xs: 28, md: 22 },
+									height: { xs: 28, md: 22 },
+									minWidth: "auto",
+									px: 0.75,
+									py: 0,
+									borderRadius: 1,
+									fontSize: 10,
+									fontWeight: active ? 700 : 500,
+									border: "1px solid",
+									borderColor: active ? "#f47a28" : "#36373e",
+									bgcolor: active ? "rgba(244, 122, 40, 0.16)" : "#22232a",
+									color: active ? "#ffbe8c" : "#c5c6ce",
+									textTransform: "none",
+									"&:hover": { borderColor: "#f47a28", bgcolor: "#2a2b34" },
+								}}
+							>
+								{sample.label}
+							</Button>
+						);
+					})}
+				</Stack>
+			)}
 			{guidanceText && (
 				<Typography
 					variant="caption"

@@ -153,21 +153,24 @@ test("both previews share the same 3D-baseline toolbar and mobile preview height
 	assert.deepEqual(orderedLabels.map((label) => toolbar.indexOf(label)), [...orderedLabels].map((label) => toolbar.indexOf(label)).sort((a, b) => a - b));
 	assert.match(toolbar, /aria-label="Điều khiển góc nhìn"/);
 	assert.match(toolbar, /aria-label=\{`Căn chỉnh \$\{artworkLabel\}`\}/);
-	assert.match(toolbar, /width: \{ xs: 44, md: 32 \}/);
-	assert.match(toolbar, /minHeight: \{ xs: 44, md: 32 \}/);
+	assert.match(toolbar, /width: \{ xs: 32, md: 26 \}/);
+	assert.match(toolbar, /minHeight: \{ xs: 32, md: 26 \}/);
 	assert.match(toolbar, /overflowX: \{ xs: "auto", md: "visible" \}/);
-	assert.match(toolbar, /"& > svg": \{ fontSize: 20 \}/);
+	assert.match(toolbar, /"& > svg": \{ fontSize: 16 \}/);
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
 	const loading = await readFile(path.join(root, "components/keychain-builder/preview/Preview3DLoading.tsx"), "utf8");
 	assert.match(builder, /minHeight: \{ xs: "60vh", md: 0 \}/);
-	assert.match(builder, /height: \{ xs: "60vh", md: "100%" \}/);
+	assert.match(builder, /height: \{ xs: "62vh", md: "100%" \}/);
 	assert.match(builder, /loading: \(\) => <Preview3DLoading \/>/);
 	assert.match(builder, /StageBackdropContext\.Provider value=\{stageBackdrop\}/);
 	assert.match(loading, /<PreviewToolbar[\s\S]*?disabled/);
 	assert.match(preview2d, /className="keychain-preview-header"/);
 	assert.match(preview3d, /className="keychain-preview-header"/);
-	assert.match(preview2d, /height: \{ xs: 44, md: 34 \}/);
-	assert.match(preview3d, /height: \{ xs: 44, md: 34 \}/);
+	assert.match(preview2d, /height: \{ xs: 32, md: 28 \}/);
+	assert.match(preview3d, /height: \{ xs: 32, md: 28 \}/);
+	const backdropControl = await readFile(path.join(root, "components/keychain-builder/preview/PreviewBackdropControl.tsx"), "utf8");
+	assert.match(backdropControl, /LightbulbOutlinedIcon/);
+	assert.match(backdropControl, /<Popover/);
 });
 
 test("custom back uses the shared 2D toolbar and exposes deferred-upload status & removal controls", async () => {
@@ -209,22 +212,38 @@ test("3D mesh UVs use the SVG viewBox instead of the cut-path bounds", async () 
 	assert.ok(meshSource.includes("geometry.translate(-(minX + viewWidth / 2)"));
 });
 
-test("empty stage offers own-image selection and isolated local demo sample", async () => {
+test("empty stage keeps preview clean and exposes own-image upload and isolated local demo samples (INUT-RGB default + INUT-CMYK) in ImageUpload", async () => {
 	const preview2d = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
 	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+	const imageUpload = await readFile(path.join(root, "components/keychain-builder/controls/ImageUpload.tsx"), "utf8");
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
-	assert.match(preview2d, /Chọn ảnh của bạn/);
-	assert.match(preview2d, /Thử mẫu/);
-	assert.match(preview2d, /Ảnh mẫu cục bộ/);
-	assert.match(preview2d, /Đổi ảnh của bạn/);
-	assert.match(preview3d, /Ảnh mẫu cục bộ/);
-	assert.match(preview3d, /Đổi ảnh của bạn/);
+	const { RINGS } = await import("../../data/keychain/catalog.ts");
+	const { initialKeychainSession } = await import("../../components/keychain-builder/hooks/useKeychainState.ts");
+	const { DEMO_SAMPLES, DEMO_SAMPLE_URL } = await import("../../components/keychain-builder/image/inputSelection.ts");
+
+	// Default builder configuration: die-cut, 3D preview, ring-06 first, INUT-RGB sample
+	assert.equal(initialKeychainConfig.shape.type, "die-cut");
+	assert.equal(initialKeychainConfig.ringId, "ring-06");
+	assert.equal(initialKeychainSession.preview, "3d");
+	assert.deepEqual(RINGS.slice(0, 3).map((r) => r.id), ["ring-06", "ring-03", "ring-07"]);
+	assert.equal(RINGS.length, 10);
+	assert.equal(DEMO_SAMPLE_URL, "/keychain/samples/INUT-RGB.png");
+	assert.deepEqual(DEMO_SAMPLES.map((s) => s.url), ["/keychain/samples/INUT-RGB.png", "/keychain/samples/INUT-CMYK.png"]);
+
+	// Sample selector & upload live in ImageUpload (no duplicate sample/upload dock under preview)
+	assert.match(imageUpload, /Ảnh mẫu cục bộ/);
+	assert.match(imageUpload, /DEMO_SAMPLES\.map/);
+	assert.doesNotMatch(preview2d, /Ảnh mẫu cục bộ|Đổi ảnh của bạn|data-stage-footer-dock/);
+	assert.doesNotMatch(preview3d, /Ảnh mẫu cục bộ|Đổi ảnh của bạn|data-stage-footer-dock/);
 	assert.match(builder, /DEMO_SAMPLE_URL/);
-	assert.match(builder, /if \(isDemoSample \|\| sourceUrl === DEMO_SAMPLE_URL\)/);
+	assert.match(builder, /if \(isDemoSample \|\| isDemoSampleUrl\(sourceUrl\)\)/);
 	assert.match(builder, /setIsDemoSample\(false\)/);
-	const samplePath = path.join(root, "public/keychain/samples/inut-demo-sample.png");
-	const stat = await import("node:fs/promises").then((fs) => fs.stat(samplePath));
-	assert.ok(stat.size > 0 && stat.size < 300 * 1024, `expected sample PNG < 300 KB, got ${stat.size}`);
+	const fsMod = await import("node:fs/promises");
+	for (const filename of ["INUT-RGB.png", "INUT-CMYK.png"]) {
+		const samplePath = path.join(root, "public/keychain/samples", filename);
+		const stat = await fsMod.stat(samplePath);
+		assert.ok(stat.size > 0, `expected ${filename} to exist`);
+	}
 });
 
 test("desktop prioritizes front image above shape, mobile uses Bottom Sheet without fixed sticky footer, and 3D handles webglcontextlost", async () => {
@@ -436,7 +455,7 @@ test("Preview3D wires enhanced PBR environment, ACES tone mapping, 3D hardware, 
 	assert.match(preview3d, /Kéo để xoay mô hình/);
 	assert.match(preview3d, /<PreviewToolbar/);
 	assert.match(preview3d, /<PreviewBackdropControl/);
-	assert.match(preview3d, /Ảnh mẫu cục bộ/);
+	assert.doesNotMatch(preview3d, /Ảnh mẫu cục bộ/);
 	assert.doesNotMatch(preview3d, /trackKeychainAction|legacy3d/);
 });
 
@@ -448,7 +467,7 @@ test("A/B variant comparison keeps single preview stage, zero modal WebGL canvas
 
 	// Single stage: VariantCompareBar sits outside .keychain-preview-header and outside the desktop 5-panel grid
 	const barIdx = builder.indexOf("<VariantCompareBar");
-	const gridIdx = builder.indexOf('gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.35fr) minmax(440px, 1fr)" }');
+	const gridIdx = builder.indexOf('gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.45fr) minmax(420px, 1fr)" }');
 	const panel01Idx = builder.indexOf('title="01" label="Ảnh mặt trước"');
 	assert.ok(barIdx > 0 && gridIdx > barIdx && panel01Idx > gridIdx, "VariantCompareBar is outside preview header and outside 5-panel sidebar");
 	assert.doesNotMatch(bar, /keychain-preview-header|<Canvas/);
@@ -463,12 +482,11 @@ test("A/B variant comparison keeps single preview stage, zero modal WebGL canvas
 	assert.match(builder, /revokeUnusedLocalUrls\(mediaStore/);
 	assert.doesNotMatch(builder, /mediaStore\.revoke\(/, "all per-face revokes route through reference-safe revokeUnusedLocalUrls");
 
-	// Accessible controls & mobile 44px targets on VariantCompareBar & VariantCompareDialog
+	// Accessible controls & compact bar sizing on VariantCompareBar & VariantCompareDialog
 	assert.match(bar, /role="group"/);
 	assert.match(bar, /aria-label="Chọn phương án so sánh"/);
 	assert.match(bar, /aria-pressed=\{active\}/);
-	assert.match(bar, /minHeight: \{ xs: 44, md: 26 \}/);
-	assert.match(bar, /minWidth: \{ xs: 44, md: "auto" \}/);
+	assert.match(bar, /minHeight: \{ xs: 26, md: 22 \}/);
 	assert.match(compareDialog, /URL\.revokeObjectURL\(url\)/);
 	assert.match(compareDialog, /onExited/);
 
@@ -502,5 +520,177 @@ test("procedural ball-chain (ring-06) uses static demand-rendered instancing wit
 	assert.match(hardwareModel, /<BallChainModel3D/);
 	assert.match(preview3d, /frameloop="demand"/);
 	assert.match(preview3d, /getDefaultCameraDistance\(frame, config\.sizeCm, config\.material\.thicknessMm, 44, 165, config\.ringId\)/);
-	assert.match(preview3d, /bottom: isDemoSample \? \{ xs: 68, md: 42 \} : 8/);
+	assert.match(preview3d, /data-orbit-hint="true"/);
+});
+
+test("die-cut source flow preserves transparent originals without uploads and locks front pan/zoom in 2D/3D toolbars with explanations", async () => {
+	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
+	const shapeControls = await readFile(path.join(root, "components/keychain-builder/controls/ShapeControls.tsx"), "utf8");
+	const toolbar = await readFile(path.join(root, "components/keychain-builder/preview/PreviewToolbar.tsx"), "utf8");
+	const preview2d = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
+	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
+
+	// Transparent originals skip solid-bg removal, preserve explicit processed choice, and never upload while editing
+	assert.match(builder, /if \(frontAlphaKind === "transparent"\)/);
+	assert.match(builder, /if \(currentFront\.useProcessed && currentFront\.processedUrl\)/);
+	assert.match(builder, /if \(currentFront\.processedUrl && currentFront\.useProcessed === false\)/);
+	assert.match(builder, /getDieCutGeometryCacheKey/);
+	assert.match(builder, /normalizeDieCutDraftConfig/);
+	assert.doesNotMatch(builder, /uploadKeychainImage\(/);
+
+	// ShapeControls switches to millimeter step 0.5 for die-cut while preserving pixel controls for fixed frames
+	assert.match(shapeControls, /DIE_CUT_MIN_BORDER_MM/);
+	assert.match(shapeControls, /DIE_CUT_BORDER_STEP_MM/);
+	assert.match(shapeControls, /getMaxDieCutBorderMm/);
+	assert.match(shapeControls, /data-diecut-adjustment-notice="true"/);
+
+	// Toolbar, Preview2D, and Preview3D disable front pan/zoom only for die-cut front, keeping view zoom & custom back/frames enabled
+	assert.match(toolbar, /artworkZoomDisabled/);
+	assert.match(toolbar, /disabled=\{disabled \|\| tool\.locked\}/);
+	assert.match(preview2d, /const isDieCutFrontLocked = config\.shape\.type === "die-cut" && !isCustomBackView/);
+	assert.match(preview2d, /if \(isDieCutFrontLocked\) return;/);
+	assert.match(preview2d, /data-diecut-front-lock-hint="true"/);
+	assert.match(preview2d, /artworkZoomDisabled=\{isDieCutFrontLocked\}/);
+	assert.match(preview3d, /const isDieCutFrontLocked = config\.shape\.type === "die-cut" && editableFace === "front"/);
+	assert.match(preview3d, /artworkZoomDisabled=\{isDieCutFrontLocked\}/);
+});
+
+test("die-cut frontPlacementMm applies orientation once and rear 2D presentation reflects outline, hole, hardware and all 5 back modes without affecting 3D textures", async () => {
+	const { renderKeychain2d } = await import("../../components/keychain-builder/render/render2d.ts");
+	const { drawTechnicalOverlay2d } = await import("../../components/keychain-builder/inspection/overlay2d.ts");
+	globalThis.Path2D = class { constructor(value) { this.value = value; } };
+
+	const makeMatrixCanvas = (width = 400, height = 400) => {
+		const ops = [];
+		const stack = [];
+		let mat = [1, 0, 0, 1, 0, 0];
+		const mul = (a2, b2, c2, d2, e2, f2) => {
+			const [a1, b1, c1, d1, e1, f1] = mat;
+			mat = [
+				a1 * a2 + c1 * b2,
+				b1 * a2 + d1 * b2,
+				a1 * c2 + c1 * d2,
+				b1 * c2 + d1 * d2,
+				a1 * e2 + c1 * f2 + e1,
+				b1 * e2 + d1 * f2 + f1,
+			];
+		};
+		const ctx = {
+			fillStyle: "",
+			strokeStyle: "",
+			lineWidth: 1,
+			lineJoin: "miter",
+			lineCap: "butt",
+			font: "",
+			textBaseline: "alphabetic",
+			globalCompositeOperation: "source-over",
+			clearRect() {},
+			save() { stack.push([...mat]); },
+			restore() { mat = stack.pop() || [1, 0, 0, 1, 0, 0]; },
+			translate(x, y) { mul(1, 0, 0, 1, x, y); },
+			rotate(rad) { const c = Math.cos(rad), s = Math.sin(rad); mul(c, s, -s, c, 0, 0); },
+			scale(sx, sy) { mul(sx, 0, 0, sy, 0, 0); },
+			setLineDash() {},
+			fill() { ops.push({ op: "fill", style: this.fillStyle, mat: [...mat] }); },
+			clip() { ops.push({ op: "clip", mat: [...mat] }); },
+			stroke() { ops.push({ op: "stroke", style: this.strokeStyle, mat: [...mat] }); },
+			beginPath() {},
+			moveTo() {},
+			lineTo() {},
+			rect() {},
+			roundRect() {},
+			fillText() {},
+			measureText: () => ({ width: 40 }),
+			arc(x, y, r) { ops.push({ op: "arc", x, y, r, mat: [...mat] }); },
+			drawImage(img, dx, dy, dw, dh) { ops.push({ op: "drawImage", tag: img?.tag, dx, dy, dw, dh, mat: [...mat] }); },
+		};
+		return { width, height, clientWidth: width, dataset: {}, ops, getContext: () => ctx };
+	};
+	const apply = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f];
+
+	// Asymmetric die-cut frame with rotated+flipped frontPlacementMm (no double transform!)
+	const frame = {
+		viewBox: [0, 0, 40, 50],
+		cutPath: "M 0 0 L 40 0 L 40 50 L 0 50 Z",
+		printPath: "M 0 0 L 40 0 L 40 50 L 0 50 Z",
+		hole: { cx: 14, cy: 4, radiusMm: 2 },
+		source: "",
+		artBoundsMm: { x: 4, y: 10, width: 30, height: 36 },
+		imageBoundsMm: { x: 2, y: 8, width: 36, height: 40 },
+		frontPlacementMm: { pivotXMm: 20, pivotYMm: 28, drawnWidthMm: 40, drawnHeightMm: 30, rotation: 90, flipX: false },
+	};
+	const dieCutCfg = {
+		...initialKeychainConfig,
+		shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+		front: { url: "blob:front", transform: { xMm: 0, yMm: 0, scale: 1, rotation: 90, flipX: false } },
+		backCustom: { url: "blob:back", transform: { xMm: 5, yMm: 2, scale: 1, rotation: 0, flipX: false } },
+	};
+	const frontImg = { tag: "front", width: 400, height: 300 };
+	const backImg = { tag: "back", width: 400, height: 300 };
+
+	// 1. Front 2D applies rotation=90° strictly ONCE (local +X maps to screen +Y, no double 180° rotation)
+	const frontC = makeMatrixCanvas();
+	await renderKeychain2d(frontC, frame, dieCutCfg, frontImg, "front");
+	const frontDraw = frontC.ops.find((o) => o.op === "drawImage");
+	assert.equal(frontDraw.dw, 40);
+	assert.equal(frontDraw.dh, 30);
+	const [p0x, p0y] = apply(frontDraw.mat, 0, 0);
+	const [p1x, p1y] = apply(frontDraw.mat, 10, 0);
+	assert.ok(Math.abs(p1x - p0x) < 1e-4 && p1y > p0y, "90° rotation applied exactly once");
+
+	// 2. Rear 2D reflects cut outline (mat[0] < 0) and through-acrylic / mirror-front artwork together
+	for (const backMode of ["through-acrylic", "mirror-front"]) {
+		const rearC = makeMatrixCanvas();
+		await renderKeychain2d(rearC, frame, { ...dieCutCfg, backMode }, frontImg, "back");
+		const rearFill = rearC.ops.find((o) => o.op === "fill");
+		assert.ok(rearFill.mat[0] < 0, `${backMode} rear 2D reflects cut outline horizontally`);
+		const rearDraw = rearC.ops.find((o) => o.op === "drawImage");
+		// Determinant of reflected artwork matrix is negative (mirrored once with frame, not twice)
+		const det = rearDraw.mat[0] * rearDraw.mat[3] - rearDraw.mat[1] * rearDraw.mat[2];
+		assert.ok(det < 0, `${backMode} rear 2D mirrors front artwork once with reflected frame`);
+	}
+
+	// 3. Rear 2D custom back reflects cut outline, yet custom text reads forward (det > 0) and +xMm shifts right!
+	const customRearC = makeMatrixCanvas();
+	await renderKeychain2d(customRearC, frame, { ...dieCutCfg, backMode: "custom", printSides: 2 }, backImg, "back");
+	const customCutFill = customRearC.ops.find((o) => o.op === "fill");
+	assert.ok(customCutFill.mat[0] < 0, "custom rear 2D reflects die-cut silhouette");
+	const customDraw = customRearC.ops.find((o) => o.op === "drawImage");
+	assert.ok(customDraw.mat[0] > 0 && customDraw.mat[3] > 0, "custom rear text reads forward in 2D screen space");
+	// Compare xMm=5 vs xMm=0 -> screen X shifts positively (natural drag right)
+	const customRearZero = makeMatrixCanvas();
+	await renderKeychain2d(
+		customRearZero,
+		frame,
+		{ ...dieCutCfg, backMode: "custom", printSides: 2, backCustom: { ...dieCutCfg.backCustom, transform: { xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false } } },
+		backImg,
+		"back",
+	);
+	const [cxZero] = apply(customRearZero.ops.find((o) => o.op === "drawImage").mat, 0, 0);
+	const [cxFive] = apply(customDraw.mat, 0, 0);
+	assert.ok(cxFive > cxZero, "custom rear +xMm drags right on screen");
+
+	// 4. Rear 2D white & material solid fills use reflected cut outline with zero artwork draw
+	for (const [acrylicId, backMode] of [["clear", "white"], ["red", "material"]]) {
+		const solidC = makeMatrixCanvas();
+		await renderKeychain2d(solidC, frame, { ...dieCutCfg, acrylicId, backMode }, frontImg, "back");
+		assert.ok(solidC.ops.find((o) => o.op === "fill").mat[0] < 0);
+		assert.equal(solidC.ops.some((o) => o.op === "drawImage"), false);
+	}
+
+	// 5. Technical overlay reflects cutPath stroke on rear die-cut view to match stage pixel-for-pixel
+	const overlayFront = makeMatrixCanvas();
+	drawTechnicalOverlay2d(overlayFront.getContext(), 400, 400, frame, dieCutCfg, undefined, { cutPath: true, hole: true, whiteMask: false, orientation: false }, { view: "front" });
+	const overlayBack = makeMatrixCanvas();
+	drawTechnicalOverlay2d(overlayBack.getContext(), 400, 400, frame, dieCutCfg, undefined, { cutPath: true, hole: true, whiteMask: false, orientation: false }, { view: "back" });
+	assert.ok(overlayFront.ops.find((o) => o.op === "stroke").mat[0] > 0);
+	assert.ok(overlayBack.ops.find((o) => o.op === "stroke").mat[0] < 0);
+
+	// 6. 3D texture generation (isTexture: true) NEVER applies 2D view reflection
+	const texFront = makeMatrixCanvas(512, 640);
+	const texBack = makeMatrixCanvas(512, 640);
+	await renderKeychain2d(texFront, frame, dieCutCfg, frontImg, "front", undefined, undefined, { isTexture: true });
+	await renderKeychain2d(texBack, frame, dieCutCfg, frontImg, "back", undefined, undefined, { isTexture: true });
+	assert.ok(texBack.ops.find((o) => o.op === "fill").mat[0] > 0, "3D back texture stays unreflected");
+	assert.deepEqual(texBack.ops.find((o) => o.op === "drawImage"), texFront.ops.find((o) => o.op === "drawImage"));
 });

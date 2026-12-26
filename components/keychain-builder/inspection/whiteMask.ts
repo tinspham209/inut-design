@@ -252,11 +252,15 @@ function drawArtworkForMask(
 	mmPerUnit: number,
 ) {
 	const [minX, minY, sourceWidth, sourceHeight] = frame.viewBox;
+	const reflectRear2d = side === "back" && config.shape.type === "die-cut";
+	const midX = minX + sourceWidth / 2;
 	const cut = new Path2D(frame.cutPath);
 	const print = new Path2D(frame.printPath);
 	const isCustomBack = side === "back" && config.backMode === "custom";
 	const mirror =
-		side === "back" && (config.backMode === "through-acrylic" || config.backMode === "mirror-front");
+		!reflectRear2d &&
+		side === "back" &&
+		(config.backMode === "through-acrylic" || config.backMode === "mirror-front");
 	const face = isCustomBack ? config.backCustom : config.front;
 	const transform = face?.transform || config.front.transform;
 	const borderPx = Math.max(0, Math.min(80, config.cutBorderPx ?? 20));
@@ -265,6 +269,11 @@ function drawArtworkForMask(
 	const printCenterY = minY + sourceHeight / 2;
 
 	ctx.save();
+	if (reflectRear2d) {
+		ctx.translate(midX, 0);
+		ctx.scale(-1, 1);
+		ctx.translate(-midX, 0);
+	}
 	ctx.clip(cut);
 	ctx.translate(printCenterX, printCenterY);
 	ctx.scale(printScale, printScale);
@@ -275,6 +284,8 @@ function drawArtworkForMask(
 	ctx.translate(-printCenterX, -printCenterY);
 
 	const artBounds = config.shape.type === "die-cut" ? frame.artBoundsMm : undefined;
+	const frontPlacement =
+		config.shape.type === "die-cut" && !isCustomBack ? frame.frontPlacementMm : undefined;
 	const imageBounds =
 		config.shape.type === "die-cut" && !isCustomBack ? frame.imageBoundsMm : undefined;
 	const dieCutBodyTop = minY + frame.hole.cy;
@@ -285,40 +296,66 @@ function drawArtworkForMask(
 		: config.shape.type === "die-cut"
 			? dieCutBodyTop + dieCutBodyHeight / 2
 			: minY + sourceHeight / 2;
-	const centerX = baseCenterX + transform.xMm / mmPerUnit;
-	const centerY = baseCenterY + transform.yMm / mmPerUnit;
 
-	ctx.translate(centerX, centerY);
-	ctx.rotate((transform.rotation * Math.PI) / 180);
-	ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
-
-	if (imageBounds) {
+	if (frontPlacement) {
+		ctx.translate(frontPlacement.pivotXMm, frontPlacement.pivotYMm);
+		ctx.rotate((frontPlacement.rotation * Math.PI) / 180);
+		ctx.scale(frontPlacement.flipX ? -1 : 1, 1);
 		ctx.drawImage(
 			image,
-			imageBounds.x - baseCenterX,
-			imageBounds.y - baseCenterY,
-			imageBounds.width,
-			imageBounds.height,
+			-frontPlacement.drawnWidthMm / 2,
+			-frontPlacement.drawnHeightMm / 2,
+			frontPlacement.drawnWidthMm,
+			frontPlacement.drawnHeightMm,
 		);
+	} else if (reflectRear2d && isCustomBack) {
+		ctx.translate(midX, 0);
+		ctx.scale(-1, 1);
+		ctx.translate(-midX, 0);
+		const reflectedCenterX = 2 * midX - baseCenterX;
+		ctx.translate(reflectedCenterX + transform.xMm / mmPerUnit, baseCenterY + transform.yMm / mmPerUnit);
+		ctx.rotate((transform.rotation * Math.PI) / 180);
+		ctx.scale(transform.scale * (transform.flipX ? -1 : 1), transform.scale);
+		const fit = Math.max(
+			(artBounds ? artBounds.width : sourceWidth) / image.width,
+			(artBounds ? artBounds.height : dieCutBodyHeight) / image.height,
+		);
+		ctx.drawImage(image, (-image.width * fit) / 2, (-image.height * fit) / 2, image.width * fit, image.height * fit);
 	} else {
-		const fit =
-			isCustomBack && config.shape.type === "die-cut"
-				? Math.max(
-						(artBounds ? artBounds.width : sourceWidth) / image.width,
-						(artBounds ? artBounds.height : dieCutBodyHeight) / image.height,
-				  )
-				: artBounds
-					? Math.min(artBounds.width / image.width, artBounds.height / image.height)
-					: config.shape.type === "die-cut"
-						? Math.max(sourceWidth / image.width, dieCutBodyHeight / image.height)
-						: Math.max((sourceWidth * 0.72) / image.width, (sourceHeight * 0.72) / image.height);
-		ctx.drawImage(
-			image,
-			(-image.width * fit) / 2,
-			(-image.height * fit) / 2,
-			image.width * fit,
-			image.height * fit,
-		);
+		const centerX = baseCenterX + transform.xMm / mmPerUnit;
+		const centerY = baseCenterY + transform.yMm / mmPerUnit;
+		ctx.translate(centerX, centerY);
+		ctx.rotate((transform.rotation * Math.PI) / 180);
+		ctx.scale(transform.scale * (transform.flipX ? -1 : 1) * (mirror ? -1 : 1), transform.scale);
+
+		if (imageBounds) {
+			ctx.drawImage(
+				image,
+				imageBounds.x - baseCenterX,
+				imageBounds.y - baseCenterY,
+				imageBounds.width,
+				imageBounds.height,
+			);
+		} else {
+			const fit =
+				isCustomBack && config.shape.type === "die-cut"
+					? Math.max(
+							(artBounds ? artBounds.width : sourceWidth) / image.width,
+							(artBounds ? artBounds.height : dieCutBodyHeight) / image.height,
+					  )
+					: artBounds
+						? Math.min(artBounds.width / image.width, artBounds.height / image.height)
+						: config.shape.type === "die-cut"
+							? Math.max(sourceWidth / image.width, dieCutBodyHeight / image.height)
+							: Math.max((sourceWidth * 0.72) / image.width, (sourceHeight * 0.72) / image.height);
+			ctx.drawImage(
+				image,
+				(-image.width * fit) / 2,
+				(-image.height * fit) / 2,
+				image.width * fit,
+				image.height * fit,
+			);
+		}
 	}
 
 	ctx.restore();
@@ -336,18 +373,22 @@ export function computeDraftWhiteMask(
 	profile: KeychainWorkshopProfile = DEFAULT_KEYCHAIN_WORKSHOP_PROFILE_DRAFT,
 	maxDim = 512,
 ): ComputedWhiteMaskBundle {
-	const [, , sourceWidth, sourceHeight] = frame.viewBox;
+	const [minX, , sourceWidth, sourceHeight] = frame.viewBox;
 	const cap = Math.max(64, Math.min(maxDim, profile.whiteMaskMaxAnalysisPx));
 	const aspect = Math.max(0.1, sourceWidth / Math.max(1e-6, sourceHeight));
 	const width = aspect >= 1 ? cap : Math.max(32, Math.round(cap * aspect));
 	const height = aspect >= 1 ? Math.max(32, Math.round(cap / aspect)) : cap;
+	const reflectRear2d = side === "back" && config.shape.type === "die-cut";
+	const midX = minX + sourceWidth / 2;
 
 	const layout = computeKeychain2dLayout(width, height, frame, config, undefined, {
 		isTexture: true,
 		inset: 0,
+		side,
 	});
+	const effectiveHoleCx = reflectRear2d ? 2 * midX - frame.hole.cx : frame.hole.cx;
 	const holePx: HolePxCircle = {
-		cx: layout.holeX,
+		cx: layout.frameX + effectiveHoleCx * layout.pxPerUnit,
 		cy: layout.holeY,
 		radiusPx: (frame.hole.radiusMm / layout.mmPerUnit) * layout.pxPerUnit,
 	};
@@ -372,6 +413,11 @@ export function computeDraftWhiteMask(
 		silCtx.save();
 		silCtx.translate(layout.frameX, layout.frameY);
 		silCtx.scale(layout.pxPerUnit, layout.pxPerUnit);
+		if (reflectRear2d) {
+			silCtx.translate(midX, 0);
+			silCtx.scale(-1, 1);
+			silCtx.translate(-midX, 0);
+		}
 		silCtx.fillStyle = "#fff";
 		silCtx.fill(new Path2D(frame.cutPath));
 		silCtx.restore();

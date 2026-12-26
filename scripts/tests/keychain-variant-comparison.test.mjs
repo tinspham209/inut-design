@@ -20,6 +20,8 @@ import {
 	updateActiveVariant,
 } from "../../components/keychain-builder/image/variantComparison.ts";
 import { createKeychainRequestFingerprint } from "../../utils/keychain/requestFingerprint.ts";
+import { getDieCutGeometryCacheKey } from "../../components/keychain-builder/geometry/borderPolicy.ts";
+import { isLatestGeometryRevision } from "../../components/keychain-builder/geometry/dieCut.ts";
 
 function ensureSanityEnv() {
 	process.env.NEXT_PUBLIC_SANITY_PROJECT_ID = "abc123";
@@ -83,6 +85,8 @@ test("A -> B cloning isolates config, transform, demo flag, and alphaKind across
 	const initial = createInitialVariantState(
 		{
 			...initialKeychainConfig,
+			ringId: "ring-01",
+			shape: { type: "frame", frameId: "heart" },
 			front: { url: "blob:shared-front", transform: { ...initialKeychainConfig.front.transform } },
 		},
 		false,
@@ -252,6 +256,8 @@ test("export resolves and uploads only the active variant while preserving canon
 test("describeVariantDifferences reports plain Vietnamese diffs and handles identical variants", () => {
 	const base = createInitialVariantState({
 		...initialKeychainConfig,
+		ringId: "ring-01",
+		shape: { type: "frame", frameId: "heart" },
 		front: { url: "blob:same", transform: { ...initialKeychainConfig.front.transform } },
 	});
 	const withB = createVariantBFromActive(base);
@@ -287,4 +293,50 @@ test("describeVariantDifferences reports plain Vietnamese diffs and handles iden
 	assert.equal(diffs.find((d) => d.id === "size").valueB, "8 cm");
 	assert.equal(diffs.find((d) => d.id === "backMode").valueB, "Màu mica đặc");
 	assert.match(diffs.find((d) => d.id === "artwork").valueB, /tỉ lệ 125%.*xoay 90°/);
+});
+
+test("same-source A/B die-cut orientations stay isolated in comparison cache and stale worker replies are discarded", () => {
+	const sharedFrontUrl = "blob:shared-noodle";
+	const baseDieCut = {
+		...initialKeychainConfig,
+		shape: { type: "die-cut", paddingMm: 5, smoothness: 4 },
+		cutBorderPx: 20,
+		front: {
+			url: sharedFrontUrl,
+			transform: { xMm: 0, yMm: 0, scale: 1, rotation: 0, flipX: false },
+		},
+	};
+	let state = createInitialVariantState(baseDieCut, false, "transparent");
+	state = createVariantBFromActive(state);
+
+	// Rotate A by 90°, flip B horizontally — same source URL!
+	state = switchActiveVariant(state, "A");
+	state = updateActiveVariant(state, (slot) => ({
+		...slot,
+		config: {
+			...slot.config,
+			front: { ...slot.config.front, transform: { ...slot.config.front.transform, rotation: 90 } },
+		},
+	}));
+	state = switchActiveVariant(state, "B");
+	state = updateActiveVariant(state, (slot) => ({
+		...slot,
+		config: {
+			...slot.config,
+			front: { ...slot.config.front, transform: { ...slot.config.front.transform, flipX: true } },
+		},
+	}));
+
+	const keyA = getDieCutGeometryCacheKey(state.slots.A.config);
+	const keyB = getDieCutGeometryCacheKey(state.slots.B.config);
+	assert.notEqual(keyA, keyB, "same-source A (90°) and B (flipX) must produce distinct cache keys");
+
+	// Non-die-cut camera/view changes do not change the cache key
+	assert.equal(getDieCutGeometryCacheKey(state.slots.A.config), keyA);
+
+	// Stale worker replies from earlier revision are discarded when user rapidly switches A <-> B
+	const currentRevision = 12;
+	assert.equal(isLatestGeometryRevision(10, currentRevision), false);
+	assert.equal(isLatestGeometryRevision(11, currentRevision), false);
+	assert.equal(isLatestGeometryRevision(12, currentRevision), true);
 });
