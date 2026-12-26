@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "c85537fbe2fd436a853f2548f8c942a1055a3241e313f0935bd16a2574de896b",
-  "generatedAt": "2026-12-26T06:57:23.281Z",
-  "sourceCommit": "3aade351df43c4eca2ed5859d23db5f94a509ea9",
-  "documentCount": 699,
-  "documentsHash": "c85537fbe2fd436a853f2548f8c942a1055a3241e313f0935bd16a2574de896b",
+  "version": "7f659655e9814875ef1fd25b943d70e05c29536bb41c72a4bca66b269d05b948",
+  "generatedAt": "2026-12-26T08:11:17.158Z",
+  "sourceCommit": "1d72be392a516ff0d9ceb63d33cdb1602023b713",
+  "documentCount": 700,
+  "documentsHash": "7f659655e9814875ef1fd25b943d70e05c29536bb41c72a4bca66b269d05b948",
   "fieldAllowList": [
     "id",
     "kind",
@@ -785,6 +785,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "22b0377acebb0e914c86b0df55917ddd9dbb518747a23839d737c6babc4ebcad",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:co-nen-dan-skin-trackpad-macbook",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Có Nên Dán Skin Trackpad MacBook Hay Để Nguyên?",
+      "url": "/blog/co-nen-dan-skin-trackpad-macbook",
+      "summary": "\nNếu thường xuyên dùng trackpad để rê chuột, cuộn trang và chỉnh ảnh, bạn không nhất thiết phải dán cả vùng này khi chọn skin MacBook. Hãy cân nhắc cảm giác thao tác, vùng phủ thực tế và khả năng đóng máy trước khi quyết định.\n\n",
+      "keywords": "co nen dan skin trackpad macbook hay de nguyen? blog co-nen-dan-skin-trackpad-macbook neu thuong xuyen dung trackpad de re chuot, cuon trang va chinh anh, ban khong nhat thiet phai dan ca vung nay khi chon skin macbook. hay can nhac cam giac thao tac, vung phu thuc te va kha nang dong may truoc khi quyet dinh. neu thuong xuyen dung trackpad de re chuot, cuon trang va chinh anh, ban khong nhat thiet phai dan ca vung nay khi chon skin macbook. hay can nhac cam giac thao tac, vung phu thuc te va kha nang dong may truoc khi quyet dinh. trackpad va vung ke tay phuc vu hai viec khac nhau trackpad la phan ban re nhan thao tac ngon tay. ke tay la vung hai ben noi ban tua tay khi go phim. ca hai co the nam trong pham vi skin mat trong, nhung mong muon trang tri khong nhat thiet giong nhau. mot nguoi dung macbook air m1 tai viet nam tung chon dan nhieu vung nhung de trackpad nguyen vi thich cam giac re chuot cua may. mot thao luan ve skin trackpad cung cho thay cam giac be mat va do nhay thao tac la hai moi quan tam khac nhau. day la trai nghiem voi san pham cu the, khong phai ket qua thu tren skin inut. neu ban hai long voi trackpad goc, giu vung do nguyen la lua chon hop ly. neu muon hoa tiet dong bo voi noi that may, hay hoi ro cac mieng di kem va xem chat lieu thuc te truoc khi quyet dinh dan. chon pham vi theo thoi quen su dung thuong chinh anh, keo tha hoac cuon nhieu: uu tien cam giac ban re goc neu do la phan ban khong muon thay doi. chu yeu dung chuot roi: van nen can nhac cac luc can trackpad khi di chuyen hoac di hop. chi muon doi dien mao ben ngoai: xem phuong an mat lung hoac mat day; khong can mua them vung dan chi de du bo. vi du, neu ban dang dung macbook air va quen cham nhe de bam, hay ghi ro muon giu nguyen ban re khi hoi ve bo mat trong. mau cham bi do do co cac lua chon mat lung, mat day, mat phim va ke tay, hoac full ba mat. hoi inut ve phan trackpad cu the theo dung mau va model truoc khi dat; khong suy ra rang moi bo deu co mieng ban re rieng hoac co the thay doi quy cach tuy y. kiem nhung thao tac minh su dung hang ngay truoc khi quyet dinh, hay thu thao tac thuong dung tren trackpad nguyen ban: cham de bam neu da bat tinh nang nay, di chuyen con tro, cuon bang hai ngon va thu phong. apple huong dan cac cu chi tren mac ; chon nhung cu chi may ban ho tro va dang bat. neu nha cung cap da xac nhan mieng dan phu hop voi dung model va ban chon su dung, hay kiem lai cac thao tac do. dung neu kho re, bam hoac cuon bat thuong; hoi cach xu ly phu hop voi chat lieu, thay vi tu tang luc bam hay chinh cai dat de bu cho mot loi chua ro nguyen nhan. cam giac on khi thu khong chung minh rang mieng dan an toan voi man hinh khi gap may. apple khuyen cao thao cac loai nap che camera, ke tay va ban phim truoc khi dong man hinh vi khoang ho nho. khong coi khuyen cao nay la chung nhan tuong thich cua mot loai skin. neu chua xac nhan duoc khoang ho hoac thay phan dan can tro dong mo, khong ep may dong. ghi ro phan muon giu nguyen khi dat gui ten model macbook, mau yeu thich, cac mat can dan va ghi chu ve vung ban re. khong can gui so se-ri. neu da nhan bo skin, hay doi chieu tung mieng con nguyen giay de voi huong dan tu dan skin macbook ; dung tu cat tren may de thay doi vung phu. xem cac mau trong danh muc skin macbook cua inut skin va xac nhan pham vi dan phu hop voi thoi quen su dung truoc khi dat. https://inutdesign.com/skin/skin-laptop thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "f5461b70bd28230b54ccee846c781b5b52077bb81a8026f867155c8d3e76305d",
       "sourcePrecedence": 20
     },
     {
