@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "564a22bc11bfc1c0a4ce718d842f9dadbeae644312f5dd697646cf3b9e4803f3",
-  "generatedAt": "2026-12-27T03:10:35.592Z",
-  "sourceCommit": "02b8cd8131d09ad050e24af6fedd890dfa201166",
-  "documentCount": 702,
-  "documentsHash": "564a22bc11bfc1c0a4ce718d842f9dadbeae644312f5dd697646cf3b9e4803f3",
+  "version": "5b7f0c680d9050f026076e8584d5873396bb59f9ab69c231ee4f6274f71c9ac6",
+  "generatedAt": "2026-12-27T08:07:58.928Z",
+  "sourceCommit": "646da3692dcc51aa2ee3df21ed828a69d49c179b",
+  "documentCount": 703,
+  "documentsHash": "5b7f0c680d9050f026076e8584d5873396bb59f9ab69c231ee4f6274f71c9ac6",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1799,6 +1799,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "9f19ee8abe297f194d0852f4492479e17be700aa4aebf1dafcee4cd788ce6869",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-vali-nhua-co-ranh",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Vali Nhựa Có Rãnh: Chọn Vị Trí Và Kích Thước Trước Khi In",
+      "url": "/blog/sticker-dan-vali-nhua-co-ranh",
+      "summary": "\nMột mẫu sticker đẹp trên màn hình có thể quá lớn so với khoảng phẳng giữa các rãnh vali. Trước chuyến đi cuối năm hoặc Tết, hãy đo vị trí định dán và thử mẫu giấy đúng kích thước trước khi đặt in.\n\n",
+      "keywords": "sticker dan vali nhua co ranh: chon vi tri va kich thuoc truoc khi in blog sticker-dan-vali-nhua-co-ranh mot mau sticker dep tren man hinh co the qua lon so voi khoang phang giua cac ranh vali. truoc chuyen di cuoi nam hoac tet, hay do vi tri dinh dan va thu mau giay dung kich thuoc truoc khi dat in. mot mau sticker dep tren man hinh co the qua lon so voi khoang phang giua cac ranh vali. truoc chuyen di cuoi nam hoac tet, hay do vi tri dinh dan va thu mau giay dung kich thuoc truoc khi dat in. nhin be mat vali truoc khi chon hinh vo vali cung co the co vung phang xen ke ranh, duong cong hoac phan nham. lop phu ben ngoai cung co the khac giua cac mau. sticker can tiep xuc voi be mat; do nham, lop phu va do am co the anh huong den tiep xuc, con ket qua phu thuoc vao san pham cu the nhu huong dan chon sticker cua avery luu y. ngay ca mat nhua trong nhan cung khong bao dam moi loai sticker deu bam phu hop. hay tim mot vung phang lien tuc giua cac ranh, tranh banh xe, tay keo, mep vali va nhung noi thuong xuyen co xat. de trong the hanh ly, ma vach, thong tin nhan dang va cac bo phan can su dung. dung dua vao anh san pham de do thay cho chiec vali thuc te. do khoang phang va thu mau giay do chieu rong, chieu cao cua vung phang dinh dung, roi kiem tra ca hinh dang duong cat. chang han, neu vung phang do duoc khoang 35 × 45 mm , hay cat hai mau giay minh hoa 30 × 40 mm va 60 × 45 mm o dung ty le. dat lan luot len vali: mau lon co the vuot qua ranh hoac mep vung phang, trong khi mau nho co the nam gon hon. day chi la vi du, khong phai kich thuoc chuan; hinh cat va hinh hoc thuc te cua moi vali khac nhau. neu mot hinh lon phai bac qua nhieu ranh, can nhac tach thiet ke thanh cac hinh nho dat tren nhung vung phang rieng. mau giay giup nhin bo cuc va kich thuoc, nhung khong kiem chung duoc do bam. neu khong co vung phu hop, hay chon vi tri khac hoac khong dan. thu sticker that truoc khi dat ca bo kiem tra huong dan cua nha san xuat dung mau vali ve viec cham soc va kha nang tuong thich truoc khi thu. tai mot vung duoc phep va kin dao, dung dung loai sticker du kien tren cung be mat, lop phu va dieu kien su dung. sau thoi gian cho phu hop theo huong dan cua nha san xuat sticker, quan sat phan tiep xuc va mep co bi nhac len khong; tiep tuc quan sat khi dung vali binh thuong. day khong phai phep thu hoa chat hay cam ket tuoi tho. neu tiep xuc khong phu hop hoac chua xac nhan duoc tinh tuong thich, hay doi vi tri hoac khong dan thay vi dat ca bo. de can nhac hinh thuc theo vat dung, xem them so sanh bon chat lieu sticker theo be mat dan . sau khi chon duoc phuong an phu hop, huong dan can chinh sticker diecut co them goi y thao tac. chuan bi thong tin gui inut ghi kich thuoc tung hinh, so luong, cach su dung va loai be mat hoac mau vali neu biet. chup vung dinh dan de trao doi bo cuc, nhung che hoac loai khoi anh thong tin ca nhan, ma vach va the hanh ly. noi ro neu ban can kiem tra mau truoc khi quyet dinh dat bo sticker. xem dich vu sticker diecut tai inut design de gui yeu cau ve vi tri va kich thuoc mong muon. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "ef55bfd5c4c80ea34c7bbee2a06496690ce04a7e9f9dd521da461cf80b77cd59",
       "sourcePrecedence": 20
     },
     {
