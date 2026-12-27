@@ -78,6 +78,7 @@ export const SKIN_LAPTOP_DATA: ProductPageData = {
 		bullets: [
 			"Gửi model máy để INUT kiểm tra và tư vấn mẫu phù hợp.",
 			"Khi dùng ảnh riêng, gửi ảnh gốc rõ nét. Nếu ảnh dọc dùng cho mặt lưng ngang, đánh dấu chi tiết cần giữ và trao đổi cách cắt cúp hoặc chừa nền; không kéo giãn ảnh.",
+			"Với hình hoặc chữ có chiều đọc, đánh dấu cạnh bản lề trên bản thiết kế và kiểm tra hướng hiển thị mong muốn khi mở hoặc đóng máy trước khi duyệt in.",
 			"Trao đổi chất liệu và bề mặt phù hợp với nhu cầu sử dụng.",
 			"Kiểm tra thiết kế, màu sắc và quy cách trước khi duyệt in.",
 			"Màu thực tế có thể chênh lệch so với màn hình; độ tương đồng khoảng 90–95%.",
