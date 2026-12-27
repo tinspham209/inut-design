@@ -16,6 +16,7 @@ import {
 	PROOF_DISCLAIMER_TEXT,
 	PROOF_HEADER_TEXT,
 	PROOF_SIZE_HONESTY_NOTE,
+	PROOF_THEMES,
 	rectsOverlap,
 } from "../../components/keychain-builder/render/proofMetadata.ts";
 import { renderShowcasePng } from "../../components/keychain-builder/render/renderPng.ts";
@@ -37,7 +38,7 @@ const FIXED_DATE = new Date(2026, 11, 24, 9, 55, 0);
 test("buildProofMetadata covers all 5 backMode values with truthful Vietnamese labels and B02-honest sizeCm", () => {
 	const modes = [
 		{ acrylicId: "clear", backMode: "through-acrylic", expected: "through-acrylic", label: "Nhìn xuyên mica" },
-		{ acrylicId: "clear", backMode: "mirror-front", expected: "mirror-front", label: "In đối xứng mặt trước" },
+		{ acrylicId: "clear", backMode: "mirror-front", expected: "mirror-front", label: "In đối xứng" },
 		{ acrylicId: "clear", backMode: "custom", expected: "custom", label: "Ảnh mặt sau riêng" },
 		{ acrylicId: "clear", backMode: "white", expected: "white", label: "Phủ trắng" },
 		{ acrylicId: "red", backMode: "material", expected: "material", label: "Màu mica đặc" },
@@ -72,13 +73,13 @@ test("buildProofMetadata covers all 5 backMode values with truthful Vietnamese l
 		assert.equal(byId.variant.value, "Phương án B");
 		assert.equal(byId.size.value, "7 cm");
 		assert.equal(byId.size.note, PROOF_SIZE_HONESTY_NOTE);
-		assert.match(byId.size.note, /tham khảo, chưa chốt chuẩn thành phẩm B02/);
-		assert.match(byId.ring.value, /Móc 6.*minh họa/);
+		assert.equal(byId.ring.value, "Móc 6");
 		assert.match(byId.material.value, /5 mm/);
 		assert.equal(byId.backMode.value, entry.label);
-		assert.match(byId.reference.value, /^LOCAL-[0-9A-F]{8}$/);
+		assert.equal(byId.reference, undefined);
 		assert.match(meta.filename, /^inut-ban-duyet-2-mat-phuong-an-b-local-[0-9a-f]{8}\.png$/);
 	}
+	assert.deepEqual(Object.keys(PROOF_THEMES), ["light", "neutral", "dark"]);
 });
 
 test("buildProofMetadata handles die-cut shapes and omits variant row when single variant", () => {
@@ -93,7 +94,7 @@ test("buildProofMetadata handles die-cut shapes and omits variant row when singl
 	assert.equal(meta.rows.some((row) => row.id === "variant"), false);
 	const shapeRow = meta.rows.find((row) => row.id === "shape");
 	assert.equal(shapeRow.value, "Cắt theo ảnh");
-	assert.match(shapeRow.note, /Viền cắt 3\.0 mm/);
+	assert.match(shapeRow.note, /Viền 3\.0 mm/);
 	assert.doesNotMatch(meta.filename, /phuong-an/);
 });
 

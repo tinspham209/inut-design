@@ -1,4 +1,5 @@
 import { useState, type RefObject } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
 	Box,
@@ -58,54 +59,74 @@ export function BuilderTopBar({
 			component="header"
 			data-builder-compact-header="true"
 			sx={{
-				height: 48,
-				minHeight: 48,
-				flex: "0 0 48px",
+				height: { xs: 40, md: 42 },
+				minHeight: { xs: 40, md: 42 },
+				flex: { xs: "0 0 40px", md: "0 0 42px" },
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "space-between",
-				gap: 0.75,
-				px: { xs: 0.75, md: 1.5 },
+				gap: 0.5,
+				px: { xs: 0.5, md: 1.25 },
 				bgcolor: "#14151b",
 				borderBottom: "1px solid #262730",
 				minWidth: 0,
 			}}
 		>
-			<Stack direction="row" spacing={0.5} alignItems="center" sx={{ minWidth: 0, flex: "1 1 auto" }}>
+			<Stack direction="row" spacing={0.4} alignItems="center" sx={{ minWidth: 0, flex: "1 1 auto" }}>
 				<Button
 					component={Link}
 					href="/"
 					aria-label="Quay lại trang chủ INUT Design"
 					sx={{
-						minWidth: { xs: 44, md: 36 },
-						width: { xs: 44, md: 36 },
-						minHeight: { xs: 44, md: 36 },
-						height: { xs: 44, md: 36 },
+						minWidth: 32,
+						width: 32,
+						minHeight: 32,
+						height: 32,
 						p: 0,
 						color: "#e6e7ee",
-						borderRadius: 1.25,
+						borderRadius: 1,
 						flexShrink: 0,
 						"&:hover": { bgcolor: "#232530" },
 						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 					}}
 				>
-					<ArrowBackIcon sx={{ fontSize: 20 }} />
+					<ArrowBackIcon sx={{ fontSize: 18 }} />
 				</Button>
-				<Typography
-					component="h1"
-					noWrap
+				<Box
+					component={Link}
+					href="/"
+					aria-label="INUT Design"
 					sx={{
-						fontSize: { xs: 14, md: 15 },
-						fontWeight: 700,
-						color: "#f5f6fa",
-						letterSpacing: -0.1,
-						minWidth: 0,
+						display: "inline-flex",
+						alignItems: "center",
+						textDecoration: "none",
+						borderRadius: 1,
+						px: 0.25,
+						flexShrink: 0,
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 					}}
 				>
-					<Box component="span" sx={{ display: { xs: "none", md: "inline" }, color: "#ff9a52", mr: 0.6 }}>
-						INUT ·
-					</Box>
-					Móc khóa mica
+					<Image
+						src="/branding/logo.avif"
+						alt="INUT Design"
+						width={82}
+						height={24}
+						priority
+						style={{ display: "block", height: 24, width: "auto", objectFit: "contain" }}
+					/>
+				</Box>
+				<Typography
+					component="h1"
+					sx={{
+						position: "absolute",
+						width: 1,
+						height: 1,
+						overflow: "hidden",
+						clip: "rect(0 0 0 0)",
+						whiteSpace: "nowrap",
+					}}
+				>
+					Thiết kế móc khóa mica — INUT Design
 				</Typography>
 			</Stack>
 
@@ -137,15 +158,15 @@ export function BuilderTopBar({
 									variant={active ? "contained" : "text"}
 									onClick={() => onSelectVariant(slotId)}
 									sx={{
-										minWidth: { xs: 44, md: 52 },
-										minHeight: { xs: 44, md: 32 },
-										height: { xs: 44, md: 32 },
-										px: { xs: 0.75, md: 1.1 },
-										borderRadius: 1.1,
+										minWidth: { xs: 36, md: 44 },
+										minHeight: 28,
+										height: 28,
+										px: { xs: 0.65, md: 0.9 },
+										borderRadius: 1,
 										bgcolor: active ? "#f47a28" : "transparent",
 										color: active ? "#101116" : "#e8e9f0",
 										fontWeight: active ? 750 : 600,
-										fontSize: { xs: 12, md: 12 },
+										fontSize: 11.5,
 										textTransform: "none",
 										whiteSpace: "nowrap",
 										boxShadow: "none",
@@ -170,19 +191,19 @@ export function BuilderTopBar({
 					aria-expanded={menuOpen}
 					aria-controls={menuOpen ? "keychain-more-menu" : undefined}
 					variant="outlined"
-					endIcon={<KeyboardArrowDownIcon sx={{ fontSize: 18 }} />}
+					endIcon={<KeyboardArrowDownIcon sx={{ fontSize: 16 }} />}
 					onClick={(event) => setMenuAnchor(event.currentTarget)}
 					sx={{
-						minWidth: 44,
-						minHeight: { xs: 44, md: 34 },
-						height: { xs: 44, md: 34 },
-						px: { xs: 1.15, md: 1.35 },
-						borderRadius: 1.5,
+						minWidth: 36,
+						minHeight: 30,
+						height: 30,
+						px: { xs: 0.9, md: 1.1 },
+						borderRadius: 1.25,
 						borderColor: menuOpen || inspectionEnabled ? "#f47a28" : "#3a3c48",
 						bgcolor: menuOpen ? "#252734" : "#1c1e26",
 						color: "#f5f6fa",
 						fontWeight: 650,
-						fontSize: { xs: 12.5, md: 12.5 },
+						fontSize: 12,
 						textTransform: "none",
 						whiteSpace: "nowrap",
 						flexShrink: 0,

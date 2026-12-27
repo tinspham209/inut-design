@@ -60,7 +60,7 @@ export function ShapeControls({
 					sx={{
 						flex: "1 1 0",
 						minWidth: 0,
-						minHeight: { xs: 44, md: 32 },
+						minHeight: { xs: 32, md: 30 },
 						px: { xs: 0.75, md: 0.85 },
 						justifyContent: "center",
 						whiteSpace: "nowrap",
@@ -88,7 +88,7 @@ export function ShapeControls({
 					sx={{
 						flex: "1 1 0",
 						minWidth: 0,
-						minHeight: { xs: 44, md: 32 },
+						minHeight: { xs: 32, md: 30 },
 						px: { xs: 0.75, md: 0.85 },
 						justifyContent: "center",
 						whiteSpace: "nowrap",
@@ -133,7 +133,7 @@ export function ShapeControls({
 								onClick={() => onChange({ type: "select-frame", frameId: frame.id })}
 								sx={{
 									minWidth: 0,
-									minHeight: { xs: 48, md: 30 },
+									minHeight: { xs: 36, md: 30 },
 									p: { xs: 0.5, md: 0.25 },
 									border: "1px solid",
 									borderColor:
@@ -171,7 +171,7 @@ export function ShapeControls({
 									}}
 									sx={{
 										width: 72,
-										"& .MuiInputBase-root": { height: { xs: 44, md: 32 } },
+										"& .MuiInputBase-root": { height: { xs: 34, md: 30 } },
 										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white", fontSize: 13 },
 										".MuiOutlinedInput-notchedOutline": { borderColor: "#41424a" },
 									}}
@@ -190,7 +190,7 @@ export function ShapeControls({
 									inputProps={{ min: 0, max: maxCutBorderPx, step: 1, "aria-label": "Viền cắt (px)" }}
 									sx={{
 										width: 68,
-										"& .MuiInputBase-root": { height: { xs: 44, md: 32 } },
+										"& .MuiInputBase-root": { height: { xs: 34, md: 30 } },
 										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white", fontSize: 13 },
 										".MuiOutlinedInput-notchedOutline": { borderColor: "#41424a" },
 									}}

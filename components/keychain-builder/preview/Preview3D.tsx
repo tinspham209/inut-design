@@ -284,18 +284,18 @@ export function Preview3D({
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 44, md: 34 },
-					minHeight: { xs: 44, md: 34 },
-					flex: { xs: "0 0 44px", md: "0 0 34px" },
+					height: { xs: 32, md: 30 },
+					minHeight: { xs: 32, md: 30 },
+					flex: { xs: "0 0 32px", md: "0 0 30px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 44, md: 30 },
-						minHeight: { xs: 44, md: 30 },
-						minWidth: { xs: 44, md: 36 },
+						height: { xs: 28, md: 26 },
+						minHeight: { xs: 28, md: 26 },
+						minWidth: { xs: 34, md: 32 },
 						py: 0,
 						flexShrink: 0,
 						textTransform: "none",
@@ -307,9 +307,9 @@ export function Preview3D({
 					role="group"
 					aria-label="Góc nhìn 3D"
 					direction="row"
-					spacing={0.25}
+					spacing={0.2}
 					flexShrink={0}
-					sx={{ p: 0.2, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1.5 }}
+					sx={{ p: 0.15, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1.25 }}
 				>
 					{CAMERA_VIEW_PRESETS.map((preset) => {
 						const active = cameraPreset === preset.id;
@@ -323,13 +323,13 @@ export function Preview3D({
 								variant={active ? "contained" : "text"}
 								onClick={() => selectCameraPreset(preset.id)}
 								sx={{
-									minWidth: { xs: 44, md: 56 },
-									px: { xs: 0.9, md: 1 },
-									fontSize: { xs: 12, md: 12 },
+									minWidth: { xs: 42, md: 48 },
+									px: { xs: 0.75, md: 0.85 },
+									fontSize: 11.5,
 									fontWeight: active ? 750 : 600,
 									whiteSpace: "nowrap",
 									lineHeight: 1,
-									borderRadius: 1.15,
+									borderRadius: 1,
 									bgcolor: active ? "#f47a28" : "transparent",
 									color: active ? "#101116" : "#e8e9f0",
 									boxShadow: "none",

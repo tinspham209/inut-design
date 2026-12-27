@@ -277,18 +277,47 @@ export async function updateOrderStatus(
 }
 
 export async function uploadImageAssetToSanity(
-	file: Blob,
+	file: Blob | Uint8Array,
 	options: { filename?: string; contentType?: string } = {}
 ): Promise<{ _type: string; asset: { _ref: string; _type: string } }> {
-	const asset = await getSanityServerClient().assets.upload("image", file, {
-		filename: options.filename,
-		contentType: options.contentType,
+	if (typeof window !== "undefined") throw new Error("Server-only Sanity adapter");
+	const projectId = requireServerEnv("NEXT_PUBLIC_SANITY_PROJECT_ID");
+	const dataset = requireServerEnv("NEXT_PUBLIC_SANITY_DATASET");
+	const token = requireServerEnv("SANITY_TOKEN");
+	const contentType =
+		options.contentType || (file instanceof Blob && file.type) || "application/octet-stream";
+	const url = new URL(
+		`https://${projectId}.api.sanity.io/v2022-09-19/assets/images/${encodeURIComponent(dataset)}`
+	);
+	if (options.filename) {
+		url.searchParams.set("filename", options.filename);
+	}
+	const body =
+		file instanceof Blob
+			? await file.arrayBuffer()
+			: file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
+
+	const response = await fetch(url.toString(), {
+		method: "POST",
+		headers: {
+			Authorization: `Bearer ${token}`,
+			"Content-Type": contentType,
+		},
+		body: body as ArrayBuffer,
 	});
+	if (!response.ok) {
+		throw new Error(`Sanity image upload failed (${response.status})`);
+	}
+	const payload = (await response.json()) as { document?: { _id?: string } };
+	const assetId = payload?.document?._id;
+	if (!assetId) {
+		throw new Error("Sanity image upload response missing document._id");
+	}
 
 	return {
 		_type: "image",
 		asset: {
-			_ref: asset._id,
+			_ref: assetId,
 			_type: "reference",
 		},
 	};

@@ -130,8 +130,8 @@ export function ImageUpload({
 					sx={{
 						minWidth: { xs: 44, md: 34 },
 						width: { xs: 44, md: 34 },
-						height: { xs: 44, md: 34 },
-						minHeight: { xs: 44, md: 34 },
+						height: { xs: 32, md: 30 },
+						minHeight: { xs: 32, md: 30 },
 						p: 0,
 						flex: "0 0 auto",
 						borderColor: "#55565f",
@@ -161,8 +161,8 @@ export function ImageUpload({
 						title="Dán ảnh từ bộ nhớ tạm vào mặt trước"
 						sx={{
 							minWidth: { xs: 44, md: "auto" },
-							height: { xs: 44, md: 34 },
-							minHeight: { xs: 44, md: 34 },
+							height: { xs: 32, md: 30 },
+							minHeight: { xs: 32, md: 30 },
 							px: { xs: 1.1, md: 0.9 },
 							flex: "0 0 auto",
 							borderColor: "#55565f",
@@ -184,8 +184,8 @@ export function ImageUpload({
 						sx={{
 							minWidth: { xs: 44, md: 32 },
 							width: { xs: 44, md: 32 },
-							height: { xs: 44, md: 34 },
-							minHeight: { xs: 44, md: 34 },
+							height: { xs: 32, md: 30 },
+							minHeight: { xs: 32, md: 30 },
 							p: 0,
 							flex: "0 0 auto",
 							color: "#d0d2dc",
@@ -210,8 +210,8 @@ export function ImageUpload({
 								aria-pressed={active}
 								onClick={() => onSelectSample(sample.url)}
 								sx={{
-									minHeight: { xs: 44, md: 28 },
-									height: { xs: 44, md: 28 },
+									minHeight: { xs: 30, md: 26 },
+									height: { xs: 30, md: 26 },
 									minWidth: { xs: 44, md: "auto" },
 									px: { xs: 1.1, md: 0.85 },
 									py: 0,
@@ -241,14 +241,24 @@ export function ImageUpload({
 						onClick={onOpenSolidBg}
 						data-open-solid-bg-panel="true"
 						sx={{
-							minHeight: { xs: 44, md: 28 },
+							minWidth: 0,
+							minHeight: 26,
+							height: 26,
+							py: 0,
 							px: 1,
-							borderColor: "#f47a28",
+							borderRadius: 1.1,
+							borderColor: "#3e404e",
+							bgcolor: "#22242d",
 							color: "#ffbe8c",
-							fontSize: { xs: 11.5, md: 10.5 },
+							fontSize: 11.5,
 							fontWeight: 600,
 							textTransform: "none",
-							"&:hover": { borderColor: "#ff8a36", bgcolor: "rgba(244, 122, 40, 0.12)" },
+							boxShadow: "none",
+							"&:hover": {
+								borderColor: "#f47a28",
+								bgcolor: "rgba(244, 122, 40, 0.12)",
+								boxShadow: "none",
+							},
 						}}
 					>
 						{hasProcessedSolidBg ? "Chỉnh tách nền" : "Tách nền"}
@@ -263,7 +273,7 @@ export function ImageUpload({
 							variant="outlined"
 							onClick={onRecrop}
 							sx={{
-								minHeight: { xs: 44, md: 28 },
+								minHeight: { xs: 30, md: 26 },
 								px: 1,
 								borderColor: "#55565f",
 								color: "#f3f4f6",
@@ -282,7 +292,7 @@ export function ImageUpload({
 							variant="outlined"
 							onClick={onUndoCrop}
 							sx={{
-								minHeight: { xs: 44, md: 28 },
+								minHeight: { xs: 30, md: 26 },
 								px: 1,
 								borderColor: "#55565f",
 								color: "#ffbe8c",

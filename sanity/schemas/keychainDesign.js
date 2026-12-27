@@ -80,8 +80,88 @@ export default {
 	title: "Keychain Design Snapshot",
 	type: "document",
 	readOnly: true,
-	description: "Snapshot thiết kế móc khóa được tạo khi người dùng xuất ảnh.",
+	description: "Snapshot thiết kế móc khóa được tạo từ builder.",
 	fields: [
+		{
+			name: "exported",
+			title: "Đã xuất ảnh",
+			type: "boolean",
+			initialValue: false,
+			readOnly: true,
+			description: "true nếu người dùng đã xuất PNG hoặc tải bản duyệt 2 mặt; false nếu chỉ mới tải ảnh lên.",
+		},
+		{
+			name: "exportDetails",
+			title: "Tùy chọn xuất ảnh",
+			type: "object",
+			readOnly: true,
+			hidden: ({ document }) => !document?.exported && !document?.exportDetails,
+			options: { collapsible: true, collapsed: false, columns: 2 },
+			fields: [
+				{
+					name: "format",
+					title: "Loại xuất",
+					type: "string",
+					options: {
+						list: [
+							{ title: "Xuất ảnh PNG", value: "png" },
+							{ title: "Bản duyệt 2 mặt", value: "customer-proof" },
+						],
+					},
+				},
+				{
+					name: "faceMode",
+					title: "Mặt xuất",
+					type: "string",
+					options: {
+						list: [
+							{ title: "Mặt trước", value: "front" },
+							{ title: "Mặt sau", value: "back" },
+							{ title: "Cả 2 mặt", value: "both" },
+							{ title: "Đường viền cắt", value: "cutline" },
+						],
+					},
+				},
+				{
+					name: "scope",
+					title: "Phạm vi",
+					type: "string",
+					options: {
+						list: [
+							{ title: "Kèm khoen", value: "full-keychain" },
+							{ title: "Chỉ miếng mica", value: "charm-only" },
+						],
+					},
+				},
+				{
+					name: "scale",
+					title: "Hệ số phân giải",
+					type: "number",
+				},
+				{
+					name: "pxPerCm",
+					title: "Độ phân giải (px/cm)",
+					type: "number",
+				},
+				{
+					name: "proofTheme",
+					title: "Nền bản duyệt",
+					type: "string",
+					options: {
+						list: [
+							{ title: "Sáng", value: "light" },
+							{ title: "Trung tính", value: "neutral" },
+							{ title: "Tối", value: "dark" },
+						],
+					},
+				},
+				{
+					name: "exportedAt",
+					title: "Thời điểm xuất",
+					type: "datetime",
+				},
+			],
+		},
 		{
 			name: "builderQuickOpen",
 			title: "Link mở nhanh thiết kế",
@@ -224,6 +304,7 @@ export default {
 	],
 	preview: {
 		select: {
+			exported: "exported",
 			shapeType: "config.shape.type",
 			frameId: "config.shape.frameId",
 			sizeCm: "config.sizeCm",
@@ -236,6 +317,7 @@ export default {
 			createdAt: "_createdAt",
 		},
 		prepare: ({
+			exported,
 			shapeType,
 			frameId,
 			sizeCm,
@@ -249,7 +331,9 @@ export default {
 		}) => {
 			const frameTitle = FRAME_OPTIONS.find((item) => item.value === frameId)?.title || "Thiết kế";
 			const acrylicTitle = ACRYLIC_OPTIONS.find((item) => item.value === acrylicId)?.title || acrylicId;
+			const exportStatusLabel = exported === false ? "Chưa xuất" : "Đã xuất";
 			const subtitleParts = [
+				exportStatusLabel,
 				sizeCm ? `${sizeCm}cm` : null,
 				acrylicTitle || null,
 				thicknessMm ? `${thicknessMm}mm` : null,

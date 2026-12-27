@@ -392,7 +392,20 @@ The builder SHALL provide individually toggleable 2D technical inspection overla
 The builder SHALL run a deterministic technical preflight engine bound to the active profile revision, design revision, geometry revision, and active variant that surfaces structured Vietnamese issues with severities and remediations, while keeping technical preflight strictly non-blocking for all customer preview, showcase PNG, dual-face customer proof, share-link, and A/B comparison flows.
 
 #### Scenario: Preflight reports structured Vietnamese issues tied to the active design revision
-- **GIVEN** designs exercising missing artwork, demo sample, pending or failed die-cut geometry, opaque artwork, low source DPI, lug clearance discrepancy, hole-to-artwork collision, dual-face orientation, or empty/semi-transparent white mask
+- **GIVEN** designs exercising missing artwork, demo sample, pending or failed die-cut geometry, opaque artwork, low source DPI, lug clearance discrepancy, hole-to-artwork collision, dual-face orientation, or empty
+
+### Requirement: Automatic non-destructive import recovery, compact mobile UX, and sales-ready exports
+On `/builder/keychain`, uploading a real image in die-cut mode SHALL automatically apply non-destructive solid-background removal when perimeter color agreement is uniform and non-destructive Smart Crop when disconnected artwork has a clear dominant subject (preserving 1-click Undo and manual re-edit without loops). The builder UI SHALL prioritize preview area with the INUT logo header, compact controls, a merged 2:1 `Chọn ảnh | Dán` row, a swipeable mobile bottom drawer, and compact top-right auto-fading toasts. The `Xuất ảnh` dialog SHALL open fullscreen on mobile with `Mặt trước | Mặt sau | Cả 2 mặt | Đường viền cắt` (cutline-only PNG with `Kèm khoen` disabled) and `200 / 300 (default) / 400 / 600 px/cm` presets, while the 2-sided proof dialog SHALL offer `Sáng / Trung tính / Tối` themes with sales-friendly copy free of internal technical codes and background-collection notices.
+
+#### Scenario: Opaque solid-background and disconnected PNG imports preview immediately with non-destructive undo
+- **WHEN** a guest imports an opaque solid-background image (such as a yellow-background illustration) or a transparent PNG with distant stray captions/page numbers
+- **THEN** the builder automatically removes the uniform perimeter background or crops to the clear dominant subject so the 2D and 3D keychain preview renders immediately without hiding the keychain
+- **AND** the guest retains full original artwork for manual `Chỉnh tách nền`, `Dùng ảnh gốc`, `Cắt lại`, or `Hoàn tác cắt` without re-triggering automatic recovery loops
+
+#### Scenario: Export PNG and 2-sided proof dialogs optimize mobile ergonomics and sales presentation
+- **WHEN** a guest opens `Xuất ảnh` or `Bản duyệt mẫu 2 mặt` on mobile or desktop
+- **THEN** `Xuất ảnh` opens fullscreen on mobile with a top-right close icon, single-row scrollable `Mặt xuất` (`Mặt trước`, `Mặt sau`, `Cả 2 mặt`, `Đường viền cắt` drawing only pixel-aligned outer cutline and Ø4 mm hole with `Kèm khoen` disabled), `200/300/400/600 px/cm` buttons, and a compact dark success bar
+- **AND** `Bản duyệt mẫu 2 mặt` supports `Sáng`, `Trung tính`, and `Tối` themes, places the color-shift note in the header, omits internal `B02`/`LOCAL-` codes and footer clutter, and maximizes front/back keychain preview area/semi-transparent white mask
 - **WHEN** technical preflight runs for the active design revision
 - **THEN** it returns structured issues referencing the active profile revision, design revision, geometry revision, and active variant using the defined Phase 4 issue codes (`PROFILE_UNAPPROVED`, `UNAPPROVED_CATALOG_VARIANT`, `DEMO_SAMPLE_ACTIVE`, `ART_MISSING`, `GEOMETRY_PENDING`, `CONTOUR_DEGENERATE`, `ART_OPAQUE_DIECUT`, `SOURCE_DPI_LOW`, `HOLE_CLEARANCE`, `HOLE_ART_COLLISION`, `BACK_ORIENTATION_UNCONFIRMED`, `WHITE_MASK_EMPTY`) with Vietnamese explanations, remediation hints, and actual-versus-threshold values where applicable
 

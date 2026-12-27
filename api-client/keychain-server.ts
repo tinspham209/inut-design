@@ -19,8 +19,24 @@ export function fingerprint(value: unknown) {
 }
 export const keychainSnapshotRepository: SnapshotRepository = {
 	readDirect: async (id) => getKeychainServerClient().getDocument(id),
-	createIfAbsent: async (id, config) => {
-		const doc = { _id: id, _type: "keychainDesign", config };
+	createIfAbsent: async (id, config, exported = true, exportDetails) => {
+		const doc = {
+			_id: id,
+			_type: "keychainDesign",
+			config,
+			exported,
+			...(exportDetails ? { exportDetails } : {}),
+		};
 		await getKeychainServerClient().mutate([{ createIfNotExists: doc }], { returnDocuments: false, visibility: "sync" });
+	},
+	markExported: async (id, config, exportDetails) => {
+		await getKeychainServerClient()
+			.patch(id)
+			.set({
+				config,
+				exported: true,
+				...(exportDetails ? { exportDetails } : {}),
+			})
+			.commit({ returnDocuments: false, visibility: "sync" });
 	},
 };

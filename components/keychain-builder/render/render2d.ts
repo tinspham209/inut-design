@@ -330,6 +330,54 @@ export async function renderKeychain2d(
 	return canvas;
 }
 
+/** Render ONLY the laser cutline contour and Ø4 mm hanging hole, pixel-aligned with renderKeychain2d. */
+export async function renderCutline2d(
+	canvas: HTMLCanvasElement,
+	frame: FrameSvgData,
+	config: KeychainConfig
+) {
+	const ctx = canvas.getContext("2d");
+	if (!ctx) throw new Error("Thiết bị không hỗ trợ Canvas 2D");
+	const inset = Math.min(24, canvas.width * 0.06, canvas.height * 0.06);
+	const layout = computeKeychain2dLayout(
+		canvas.width,
+		canvas.height,
+		frame,
+		config,
+		undefined,
+		{ isTexture: false, inset, side: "front" }
+	);
+	const { mmPerUnit, pxPerUnit, frameX, frameY, holeX, holeY } = layout;
+
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+	const strokePx = Math.max(2, canvas.width / 320);
+
+	// Outer cutline contour (exact match to mica boundary)
+	ctx.save();
+	ctx.translate(frameX, frameY);
+	ctx.scale(pxPerUnit, pxPerUnit);
+	const cut = new Path2D(frame.cutPath);
+	ctx.lineJoin = "round";
+	ctx.lineCap = "round";
+	ctx.strokeStyle = "#ff453a";
+	ctx.lineWidth = strokePx / pxPerUnit;
+	ctx.stroke(cut);
+	ctx.restore();
+
+	// Inner Ø4 mm hanging hole cutline
+	const holeRadiusPx = (frame.hole.radiusMm / mmPerUnit) * pxPerUnit;
+	ctx.save();
+	ctx.beginPath();
+	ctx.arc(holeX, holeY, holeRadiusPx, 0, Math.PI * 2);
+	ctx.strokeStyle = "#ff453a";
+	ctx.lineWidth = strokePx;
+	ctx.stroke();
+	ctx.restore();
+
+	return canvas;
+}
+
 export function getFullKeychainHeight(frame: FrameSvgData, config: KeychainConfig, ring?: CanvasImageSource & { width: number; height: number }) {
 	const sourceWidth = frame.viewBox[2];
 	const bodyBelowHole = frame.viewBox[1] + frame.viewBox[3] - frame.hole.cy;

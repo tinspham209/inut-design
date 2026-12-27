@@ -5,18 +5,13 @@ import {
 	buildProofMetadata,
 	computeProofLayout,
 	normalizeConfigForProof,
-	PROOF_ACCENT_COLOR,
-	PROOF_BACKGROUND_COLOR,
-	PROOF_BORDER_COLOR,
 	PROOF_CANVAS_HEIGHT,
 	PROOF_CANVAS_WIDTH,
-	PROOF_CARD_STAGE_COLOR,
-	PROOF_SURFACE_COLOR,
-	PROOF_TEXT_MUTED,
-	PROOF_TEXT_PRIMARY,
-	PROOF_TEXT_SECONDARY,
+	PROOF_THEMES,
 	type ProofMetadata,
 	type ProofRect,
+	type ProofThemeId,
+	type ProofThemePalette,
 } from "./proofMetadata";
 import { renderKeychain2d, type ConnectorAssets } from "./render2d";
 
@@ -29,6 +24,7 @@ export type RenderCustomerProofOptions = {
 	backImage?: CanvasImageSource;
 	activeVariantLabel?: string;
 	createdAt?: Date;
+	theme?: ProofThemeId;
 };
 
 export type RenderedCustomerProof = {
@@ -84,17 +80,17 @@ function wrapTextLines(
 	return lines;
 }
 
-function drawStageDots(ctx: CanvasRenderingContext2D, rect: ProofRect) {
+function drawStageDots(ctx: CanvasRenderingContext2D, rect: ProofRect, palette: ProofThemePalette) {
 	ctx.save();
 	drawRoundedRect(ctx, rect, 12);
-	ctx.fillStyle = PROOF_CARD_STAGE_COLOR;
+	ctx.fillStyle = palette.stageBg;
 	ctx.fill();
-	ctx.strokeStyle = "#cbd5e1";
+	ctx.strokeStyle = palette.stageBorder;
 	ctx.lineWidth = 1.5;
 	ctx.stroke();
 	ctx.clip();
 
-	ctx.fillStyle = "rgba(100, 116, 139, 0.22)";
+	ctx.fillStyle = palette.stageDot;
 	const step = 24;
 	for (let y = rect.y + step / 2; y < rect.y + rect.height; y += step) {
 		for (let x = rect.x + step / 2; x < rect.x + rect.width; x += step) {
@@ -145,7 +141,8 @@ function drawPillBadge(
 export async function renderCustomerProofPng(
 	options: RenderCustomerProofOptions
 ): Promise<RenderedCustomerProof> {
-	const { frame, config, frontImage, backImage, activeVariantLabel, createdAt } = options;
+	const { frame, config, frontImage, backImage, activeVariantLabel, createdAt, theme = "light" } = options;
+	const palette = PROOF_THEMES[theme] ?? PROOF_THEMES.light;
 	const normalizedConfig = normalizeConfigForProof(config);
 	const metadata = buildProofMetadata(config, { activeVariantLabel, createdAt });
 	const layout = computeProofLayout(PROOF_CANVAS_WIDTH, PROOF_CANVAS_HEIGHT);
@@ -226,15 +223,15 @@ export async function renderCustomerProofPng(
 			throw new Error("Thiết bị không hỗ trợ Canvas 2D để tạo bản duyệt.");
 		}
 
-		// Light neutral background stage
-		ctx.fillStyle = PROOF_BACKGROUND_COLOR;
+		// Themed background stage
+		ctx.fillStyle = palette.canvasBg;
 		ctx.fillRect(0, 0, layout.width, layout.height);
 
 		// Header card (outside artwork)
 		drawRoundedRect(ctx, layout.headerRect, 14);
-		ctx.fillStyle = PROOF_SURFACE_COLOR;
+		ctx.fillStyle = palette.surfaceBg;
 		ctx.fill();
-		ctx.strokeStyle = PROOF_BORDER_COLOR;
+		ctx.strokeStyle = palette.borderColor;
 		ctx.lineWidth = 2;
 		ctx.stroke();
 
@@ -246,8 +243,8 @@ export async function renderCustomerProofPng(
 		);
 		ctx.fill();
 
-		ctx.fillStyle = PROOF_TEXT_PRIMARY;
-		ctx.font = `800 30px ${FONT_STACK}`;
+		ctx.fillStyle = palette.textPrimary;
+		ctx.font = `800 28px ${FONT_STACK}`;
 		ctx.textAlign = "left";
 		ctx.textBaseline = "middle";
 		ctx.fillText(
@@ -258,49 +255,27 @@ export async function renderCustomerProofPng(
 
 		let rightCursor = layout.headerRect.x + layout.headerRect.width - 22;
 		const headerCenterY = layout.headerRect.y + layout.headerRect.height / 2;
-		const refWidth = drawPillBadge(
-			ctx,
-			metadata.localReference,
-			rightCursor,
-			headerCenterY,
-			"#e2e8f0",
-			PROOF_TEXT_PRIMARY,
-			19,
-			18,
-			40
-		);
-		rightCursor -= refWidth + 12;
 		if (metadata.activeVariantLabel) {
-			drawPillBadge(
+			const pillW = drawPillBadge(
 				ctx,
 				metadata.activeVariantLabel,
 				rightCursor,
 				headerCenterY,
 				"#f47a28",
 				"#111217",
-				19,
 				18,
-				40
+				16,
+				36
 			);
+			rightCursor -= pillW + 16;
 		}
 
-		// Simulation disclaimer banner (prominent, strictly outside artwork)
-		drawRoundedRect(ctx, layout.disclaimerRect, 12);
-		ctx.fillStyle = "#fff7ed";
-		ctx.fill();
-		ctx.strokeStyle = "#f47a28";
-		ctx.lineWidth = 2.5;
-		ctx.stroke();
-
-		ctx.fillStyle = "#9a3412";
-		ctx.font = `800 22px ${FONT_STACK}`;
-		ctx.textAlign = "center";
+		// Color-shift note right inside the header (no separate warning banner)
+		ctx.fillStyle = palette.textMuted;
+		ctx.font = `600 18px ${FONT_STACK}`;
+		ctx.textAlign = "right";
 		ctx.textBaseline = "middle";
-		ctx.fillText(
-			metadata.disclaimer,
-			layout.disclaimerRect.x + layout.disclaimerRect.width / 2,
-			layout.disclaimerRect.y + layout.disclaimerRect.height / 2 + 1
-		);
+		ctx.fillText(metadata.disclaimer, rightCursor, headerCenterY + 1);
 
 		// Render front & back preview cards side by side at identical scale
 		const cards: Array<{
@@ -328,13 +303,13 @@ export async function renderCustomerProofPng(
 
 		for (const item of cards) {
 			drawRoundedRect(ctx, item.card, 16);
-			ctx.fillStyle = PROOF_SURFACE_COLOR;
+			ctx.fillStyle = palette.surfaceBg;
 			ctx.fill();
-			ctx.strokeStyle = PROOF_BORDER_COLOR;
+			ctx.strokeStyle = palette.borderColor;
 			ctx.lineWidth = 2;
 			ctx.stroke();
 
-			ctx.fillStyle = PROOF_TEXT_PRIMARY;
+			ctx.fillStyle = palette.textPrimary;
 			ctx.font = `800 26px ${FONT_STACK}`;
 			ctx.textAlign = "left";
 			ctx.textBaseline = "middle";
@@ -345,18 +320,18 @@ export async function renderCustomerProofPng(
 				item.badge,
 				item.card.x + item.card.width - 20,
 				item.card.y + 32,
-				"#eef1f5",
-				PROOF_TEXT_SECONDARY,
+				palette.badgeBg,
+				palette.textSecondary,
 				15,
 				12,
 				30
 			);
 
-			drawStageDots(ctx, item.stage);
+			drawStageDots(ctx, item.stage, palette);
 
 			// Composite charm with soft drop shadow outside silhouette (never alters artwork pixels)
 			ctx.save();
-			ctx.shadowColor = "rgba(17, 18, 23, 0.16)";
+			ctx.shadowColor = palette.shadowColor;
 			ctx.shadowBlur = 18;
 			ctx.shadowOffsetX = 0;
 			ctx.shadowOffsetY = 6;
@@ -366,9 +341,9 @@ export async function renderCustomerProofPng(
 
 		// Right-hand specification panel
 		drawRoundedRect(ctx, layout.specPanelRect, 16);
-		ctx.fillStyle = PROOF_SURFACE_COLOR;
+		ctx.fillStyle = palette.surfaceBg;
 		ctx.fill();
-		ctx.strokeStyle = PROOF_BORDER_COLOR;
+		ctx.strokeStyle = palette.borderColor;
 		ctx.lineWidth = 2;
 		ctx.stroke();
 
@@ -376,70 +351,58 @@ export async function renderCustomerProofPng(
 		const specContentWidth = layout.specPanelRect.width - specPadX * 2;
 		let cursorY = layout.specPanelRect.y + 34;
 
-		ctx.fillStyle = PROOF_TEXT_MUTED;
+		ctx.fillStyle = palette.textMuted;
 		ctx.font = `800 18px ${FONT_STACK}`;
 		ctx.textAlign = "left";
 		ctx.textBaseline = "top";
-		ctx.fillText("THÔNG SỐ DUYỆT MẪU", layout.specPanelRect.x + specPadX, cursorY);
+		ctx.fillText("THÔNG SỐ MẪU", layout.specPanelRect.x + specPadX, cursorY);
 		cursorY += 34;
 
-		ctx.strokeStyle = "#e2e8f0";
+		ctx.strokeStyle = palette.dividerColor;
 		ctx.lineWidth = 2;
 		ctx.beginPath();
 		ctx.moveTo(layout.specPanelRect.x + specPadX, cursorY);
 		ctx.lineTo(layout.specPanelRect.x + layout.specPanelRect.width - specPadX, cursorY);
 		ctx.stroke();
-		cursorY += 16;
+		cursorY += 18;
 
 		for (let i = 0; i < metadata.rows.length; i += 1) {
 			const row = metadata.rows[i];
-			const isSize = row.id === "size";
 
-			ctx.fillStyle = PROOF_TEXT_MUTED;
+			ctx.fillStyle = palette.textMuted;
 			ctx.font = `700 16px ${FONT_STACK}`;
 			ctx.fillText(row.label, layout.specPanelRect.x + specPadX, cursorY);
-			cursorY += 22;
+			cursorY += 23;
 
-			ctx.fillStyle = PROOF_TEXT_PRIMARY;
+			ctx.fillStyle = palette.textPrimary;
 			ctx.font = `800 22px ${FONT_STACK}`;
 			const valueLines = wrapTextLines(ctx, row.value, specContentWidth);
 			for (const line of valueLines) {
 				ctx.fillText(line, layout.specPanelRect.x + specPadX, cursorY);
-				cursorY += 27;
+				cursorY += 28;
 			}
 
 			if (row.note) {
-				ctx.fillStyle = isSize ? PROOF_ACCENT_COLOR : PROOF_TEXT_SECONDARY;
-				ctx.font = `${isSize ? "700" : "500"} 16px ${FONT_STACK}`;
+				ctx.fillStyle = palette.textSecondary;
+				ctx.font = `500 16px ${FONT_STACK}`;
 				const noteLines = wrapTextLines(ctx, row.note, specContentWidth);
 				for (const line of noteLines) {
 					ctx.fillText(line, layout.specPanelRect.x + specPadX, cursorY);
-					cursorY += 21;
+					cursorY += 22;
 				}
 			}
 
 			if (i < metadata.rows.length - 1) {
-				cursorY += 8;
-				ctx.strokeStyle = "#eef1f5";
+				cursorY += 10;
+				ctx.strokeStyle = palette.dividerColor;
 				ctx.lineWidth = 1.5;
 				ctx.beginPath();
 				ctx.moveTo(layout.specPanelRect.x + specPadX, cursorY);
 				ctx.lineTo(layout.specPanelRect.x + layout.specPanelRect.width - specPadX, cursorY);
 				ctx.stroke();
-				cursorY += 12;
+				cursorY += 14;
 			}
 		}
-
-		// Footer note
-		ctx.fillStyle = PROOF_TEXT_MUTED;
-		ctx.font = `600 17px ${FONT_STACK}`;
-		ctx.textAlign = "center";
-		ctx.textBaseline = "middle";
-		ctx.fillText(
-			metadata.footerNote,
-			layout.footerRect.x + layout.footerRect.width / 2,
-			layout.footerRect.y + layout.footerRect.height / 2
-		);
 
 		const blob = await new Promise<Blob | null>((resolve) =>
 			sheetCanvas.toBlob(resolve, "image/png")

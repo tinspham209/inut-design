@@ -40,7 +40,7 @@ export function AppearanceControls({
 							sx={{
 								px: { xs: 1, md: 0.9 },
 								minWidth: { xs: 44, md: 38 },
-								minHeight: { xs: 44, md: 32 },
+								minHeight: { xs: 32, md: 28 },
 								border: "1px solid",
 								borderColor: active ? "#f47a28" : "#3a3c48",
 								color: active ? "#101116" : "#e6e7ee",
@@ -87,7 +87,7 @@ export function AppearanceControls({
 							onClick={() => onRing(ring.id)}
 							sx={{
 								minWidth: 0,
-								minHeight: { xs: 48, md: 42 },
+								minHeight: { xs: 40, md: 38 },
 								p: 0.5,
 								bgcolor: active ? "rgba(244, 122, 40, 0.16)" : "#22232a",
 								border: "2px solid",
@@ -158,7 +158,7 @@ export function AppearanceControls({
 								}
 								sx={{
 									minWidth: 0,
-									minHeight: { xs: 44, md: 36 },
+									minHeight: { xs: 32, md: 30 },
 									px: 1,
 									display: "flex",
 									flexDirection: "row",
@@ -211,7 +211,7 @@ export function AppearanceControls({
 								onClick={() => onMaterial({ thicknessMm })}
 								sx={{
 									minWidth: { xs: 68, md: 58 },
-									minHeight: { xs: 44, md: 34 },
+									minHeight: { xs: 32, md: 30 },
 									px: 1.25,
 									border: "1px solid",
 									borderColor: active ? "#f47a28" : "#3a3c48",

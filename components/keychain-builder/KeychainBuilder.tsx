@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+	type PointerEvent as ReactPointerEvent,
+} from "react";
 import {
 	Alert,
 	Box,
@@ -10,6 +17,7 @@ import {
 	DialogContent,
 	DialogTitle,
 	Drawer,
+	Fade,
 	Paper,
 	Snackbar,
 	Stack,
@@ -40,7 +48,8 @@ import { ImageUpload } from "@/components/keychain-builder/controls/ImageUpload"
 import { ExportDialog } from "@/components/keychain-builder/ExportDialog";
 import { ExportChoiceSheet } from "@/components/keychain-builder/ExportChoiceSheet";
 import { CustomerProofDialog } from "@/components/keychain-builder/CustomerProofDialog";
-import { useExportDesign } from "@/components/keychain-builder/hooks/useExportDesign";
+import { saveKeychainSnapshot } from "@/api-client/keychain";
+import { createKeychainUuid, useExportDesign } from "@/components/keychain-builder/hooks/useExportDesign";
 import {
 	dieCutFrameSvg,
 	loadFrameSvg,
@@ -56,10 +65,14 @@ import {
 	loadSanityImage,
 } from "@/components/keychain-builder/image/loadSanityImage";
 import {
+	renderCutlineShowcasePng,
+	renderDualFaceShowcasePng,
 	renderShowcasePng,
+	type PngFaceMode,
 	type PngScale,
 	type PngScope,
 } from "@/components/keychain-builder/render/renderPng";
+import type { ProofThemeId } from "@/components/keychain-builder/render/proofMetadata";
 import { renderCustomerProofPng } from "@/components/keychain-builder/render/renderProof";
 import { useLoadDesign } from "@/components/keychain-builder/hooks/useLoadDesign";
 import { trackKeychainAction } from "@/utils/keychainAnalytics";
@@ -142,7 +155,13 @@ import {
 	decodeBlobToRgba,
 	detectPerimeterBackground,
 	hasRgbaTransparency,
+	runSolidBackgroundRemoval,
 } from "@/components/keychain-builder/image/removeSolidBackground";
+import {
+	encodeCroppedImageToPng,
+	isFullCropRect,
+	suggestSmartCropFromImage,
+} from "@/components/keychain-builder/image/smartCrop";
 import {
 	deriveKeychainPrimaryAction,
 	type KeychainPrimaryActionId,
@@ -249,6 +268,83 @@ export function KeychainBuilder() {
 	const dieCutFrameCacheRef = useRef<Map<string, FrameSvgData>>(new Map());
 	const [activeTab, setActiveTab] = useState<BuilderTabId>("image");
 	const [mobileSheetExpanded, setMobileSheetExpanded] = useState(false);
+	const [mobileSheetDragHeight, setMobileSheetDragHeight] = useState<number | null>(null);
+	const mobileSheetDragRef = useRef<{
+		pointerId: number;
+		startY: number;
+		startHeight: number;
+		maxHeight: number;
+		startTime: number;
+		dragged: boolean;
+	} | null>(null);
+	const suppressSheetClickRef = useRef(false);
+	const handleMobileSheetPointerDown = useCallback(
+		(event: ReactPointerEvent<HTMLButtonElement>) => {
+			if (event.button !== 0 && event.pointerType === "mouse") return;
+			const maxHeight =
+				typeof window !== "undefined" ? Math.max(160, Math.round(window.innerHeight * 0.32)) : 240;
+			mobileSheetDragRef.current = {
+				pointerId: event.pointerId,
+				startY: event.clientY,
+				startHeight: mobileSheetExpanded ? maxHeight : 0,
+				maxHeight,
+				startTime: performance.now(),
+				dragged: false,
+			};
+			try {
+				event.currentTarget.setPointerCapture(event.pointerId);
+			} catch {
+				// Ignore synthetic pointer events without active capture
+			}
+		},
+		[mobileSheetExpanded]
+	);
+	const handleMobileSheetPointerMove = useCallback(
+		(event: ReactPointerEvent<HTMLButtonElement>) => {
+			const drag = mobileSheetDragRef.current;
+			if (!drag || drag.pointerId !== event.pointerId) return;
+			const dy = event.clientY - drag.startY;
+			if (!drag.dragged && Math.abs(dy) < 6) return;
+			drag.dragged = true;
+			const nextHeight = Math.max(0, Math.min(drag.maxHeight, drag.startHeight - dy));
+			setMobileSheetDragHeight(nextHeight);
+		},
+		[]
+	);
+	const finishMobileSheetDrag = useCallback(
+		(event: ReactPointerEvent<HTMLButtonElement>, cancelled = false) => {
+			const drag = mobileSheetDragRef.current;
+			if (!drag || drag.pointerId !== event.pointerId) return;
+			mobileSheetDragRef.current = null;
+			try {
+				if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+					event.currentTarget.releasePointerCapture(event.pointerId);
+				}
+			} catch {
+				// Ignore capture release errors
+			}
+			if (!drag.dragged) {
+				setMobileSheetDragHeight(null);
+				return;
+			}
+			suppressSheetClickRef.current = true;
+			if (!cancelled) {
+				const dy = event.clientY - drag.startY;
+				const elapsed = Math.max(1, performance.now() - drag.startTime);
+				const velocityY = dy / elapsed;
+				const finalHeight = Math.max(0, Math.min(drag.maxHeight, drag.startHeight - dy));
+				if (velocityY < -0.35) {
+					setMobileSheetExpanded(true);
+				} else if (velocityY > 0.35) {
+					setMobileSheetExpanded(false);
+				} else {
+					setMobileSheetExpanded(finalHeight >= drag.maxHeight * 0.42);
+				}
+			}
+			setMobileSheetDragHeight(null);
+		},
+		[]
+	);
 	const [exportChooserOpen, setExportChooserOpen] = useState(false);
 	const [webglFallbackReason, setWebglFallbackReason] = useState<string | null>(null);
 	const [preview3dRetryKey, setPreview3dRetryKey] = useState(0);
@@ -272,6 +368,50 @@ export function KeychainBuilder() {
 	preCropFrontRef.current = preCropFront;
 	const [smartCropOpen, setSmartCropOpen] = useState(false);
 	const [smartCropSourceUrl, setSmartCropSourceUrl] = useState<string | undefined>(undefined);
+	const [autoCropping, setAutoCropping] = useState(false);
+	const autoCropAttemptedUrlsRef = useRef<Set<string>>(new Set());
+	const bgRecordIdBySourceUrlRef = useRef<Map<string, string>>(new Map());
+	const bgCollectAttemptedUrlsRef = useRef<Set<string>>(new Set());
+	const getActiveBgRecordId = useCallback(
+		(cfg: KeychainConfig, preCrop?: PreCropFrontState): string | undefined => {
+			const frontUrl = cfg.front.url;
+			if (frontUrl) {
+				const direct = bgRecordIdBySourceUrlRef.current.get(frontUrl);
+				if (direct) return direct;
+			}
+			const preUrl = preCrop?.face.url;
+			if (preUrl) {
+				const fromPreCrop = bgRecordIdBySourceUrlRef.current.get(preUrl);
+				if (fromPreCrop) return fromPreCrop;
+			}
+			return undefined;
+		},
+		[]
+	);
+	const collectUploadInBackground = useCallback(
+		(uploadedUrl: string, snapshotConfig: KeychainConfig) => {
+			if (!uploadedUrl || isDemoSampleUrl(uploadedUrl)) return;
+			if (bgCollectAttemptedUrlsRef.current.has(uploadedUrl)) return;
+			const frontUrl = snapshotConfig.front.url;
+			if (!frontUrl || isDemoSampleUrl(frontUrl)) return;
+			bgCollectAttemptedUrlsRef.current.add(uploadedUrl);
+			const existingRecordId = bgRecordIdBySourceUrlRef.current.get(frontUrl);
+			const recordId = existingRecordId || createKeychainUuid();
+			if (!existingRecordId) {
+				bgRecordIdBySourceUrlRef.current.set(frontUrl, recordId);
+			}
+			const frozenConfig = cloneKeychainConfig(snapshotConfig);
+			void (async () => {
+				try {
+					const persistedConfig = await resolveConfigForExport(frozenConfig, mediaStore);
+					await saveKeychainSnapshot(persistedConfig, recordId, { exported: false });
+				} catch {
+					// Silent background collection: never disturb user UI on failure
+				}
+			})();
+		},
+		[mediaStore]
+	);
 	const smartCropRequestIdRef = useRef(0);
 	const smartCropSessionRef = useRef<RecoverySessionSnapshot | null>(null);
 	const smartCropReturnFocusRef = useRef<HTMLElement | null>(null);
@@ -421,9 +561,11 @@ export function KeychainBuilder() {
 	const backRemovalError = backgroundRemovalStates.backCustom.error;
 	const backgroundRemovalEnabled =
 		process.env.NEXT_PUBLIC_KEYCHAIN_BACKGROUND_REMOVAL_ENABLED === "true";
+	const effectiveDieCutStatus = autoCropping ? ("processing" as const) : dieCut.status;
 	const uploadOrProcessingBusy =
 		[frontRemovalStatus, backRemovalStatus].some((status) => status === "processing") ||
-		dieCutSourceStatus === "processing";
+		dieCutSourceStatus === "processing" ||
+		autoCropping;
 	const exportBlocker = getExportBlocker({
 		loading: isLoadingDesign,
 		isDemoSample,
@@ -432,7 +574,7 @@ export function KeychainBuilder() {
 		hasLocalBlob: (url) => mediaStore.has(url),
 		uploadOrProcessingBusy,
 		dieCutReady,
-		dieCutStatus: dieCut.status,
+		dieCutStatus: effectiveDieCutStatus,
 		dieCutSourceStatus,
 		dieCutError: dieCutSourceError || dieCut.error,
 	});
@@ -495,7 +637,7 @@ export function KeychainBuilder() {
 	}, []);
 	const [exportOpen, setExportOpen] = useState(false);
 	const [proofOpen, setProofOpen] = useState(false);
-	const [lastExportedFace, setLastExportedFace] = useState<"front" | "back" | null>(null);
+	const [lastExportedFace, setLastExportedFace] = useState<PngFaceMode | null>(null);
 	const {
 		exportDesign,
 		seedSnapshot,
@@ -520,6 +662,8 @@ export function KeychainBuilder() {
 				if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
 				setSmartCropOpen(false);
 				setSmartCropSourceUrl(undefined);
+				setAutoCropping(false);
+				autoCropAttemptedUrlsRef.current.clear();
 				if (solidBgSessionRef.current) solidBgSessionRef.current.cancelled = true;
 				setSolidBgOpen(false);
 				setSolidBgSourceUrl(undefined);
@@ -584,7 +728,7 @@ export function KeychainBuilder() {
 			setPreCropFront(slotB.preCropFront);
 			dispatch({ type: "load", config: cloneKeychainConfig(slotB.config) });
 		}
-		notify("Đã tạo Phương án B từ cấu hình hiện tại.", "info");
+		notify("Đã tạo Phương án B", "info");
 	}, [cancelBackgroundRemoval, dispatch, getLatestVariantState, notify]);
 	const handleSwitchVariant = useCallback(
 		(targetId: VariantSlotId) => {
@@ -684,6 +828,7 @@ export function KeychainBuilder() {
 	const imageUrl = getFaceImageUrl(config.front) || null;
 	const hasActiveDieCutError =
 		config.shape.type === "die-cut" &&
+		!autoCropping &&
 		(dieCutSourceStatus === "error" ||
 			(dieCut.status === "error" && dieCut.revision === session.revisions.geometry));
 	const frontGuidanceText = isDemoSample
@@ -691,7 +836,9 @@ export function KeychainBuilder() {
 		: hasActiveDieCutError
 			? null
 			: imageUrl
-				? getImageAlphaGuidance(frontAlphaKind)
+				? config.front.useProcessed && config.front.processedUrl
+					? "Đang dùng ảnh đã tách nền — bạn có thể Chỉnh tách nền hoặc quay lại ảnh gốc bất cứ lúc nào."
+					: getImageAlphaGuidance(frontAlphaKind)
 				: null;
 	const selectTab = useCallback((tab: BuilderTabId, expandMobile = true) => {
 		setActiveTab(tab);
@@ -767,7 +914,7 @@ export function KeychainBuilder() {
 				nextConfig,
 				{ value: undefined }
 			);
-			notify(`Đã nạp ảnh mẫu ${resolvedSample.label} để xem trước.`, "info");
+			notify(`Đã nạp mẫu ${resolvedSample.label}`, "info");
 		},
 		[cancelBackgroundRemoval, dispatch, notify, revokeIfUnused]
 	);
@@ -797,6 +944,8 @@ export function KeychainBuilder() {
 				if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
 				setSmartCropOpen(false);
 				setSmartCropSourceUrl(undefined);
+				setAutoCropping(false);
+				autoCropAttemptedUrlsRef.current.clear();
 				if (solidBgSessionRef.current) solidBgSessionRef.current.cancelled = true;
 				setSolidBgOpen(false);
 				setSolidBgSourceUrl(undefined);
@@ -872,6 +1021,67 @@ export function KeychainBuilder() {
 				frontAlphaKindRef.current = "opaque";
 				setFrontAlphaKind("opaque");
 				const perimeter = detectPerimeterBackground(decoded.data, decoded.width, decoded.height);
+				if (perimeter.isUniformSuggestion) {
+					try {
+						const removed = await runSolidBackgroundRemoval(source, {
+							targetColor: perimeter.color,
+						});
+						if (
+							!active ||
+							configRef.current.shape.type !== "die-cut" ||
+							getFrontSourceStateKey(configRef.current.front) !== sourceKey
+						) {
+							return;
+						}
+						if (
+							removed.status === "removed" &&
+							removed.analysis.canApply &&
+							!removed.analysis.isEmpty &&
+							!removed.analysis.isUnchanged &&
+							!removed.analysis.warnings.includes("low-coverage") &&
+							!removed.analysis.warnings.includes("high-coverage") &&
+							!removed.analysis.warnings.includes("low-uniformity")
+						) {
+							const localUrl = mediaStore.register(
+								removed.blob,
+								"keychain-front-background-removed.png",
+								{
+									width: removed.width,
+									height: removed.height,
+									alphaKind: "transparent",
+									mime: "image/png",
+								}
+							);
+							const latestFront = configRef.current.front;
+							const previousProcessedUrl = latestFront.processedUrl;
+							const nextFront = {
+								...latestFront,
+								processedImage: undefined,
+								processedUrl: localUrl,
+								useProcessed: true,
+							};
+							const nextConfig = { ...configRef.current, front: nextFront };
+							dispatch({
+								type: "set-face",
+								face: "front",
+								value: nextFront,
+							});
+							if (previousProcessedUrl && previousProcessedUrl !== localUrl) {
+								revokeIfUnused([previousProcessedUrl], nextConfig);
+							}
+							notify("Đã tự động tách nền", "info");
+							return;
+						}
+					} catch {
+						if (
+							!active ||
+							configRef.current.shape.type !== "die-cut" ||
+							getFrontSourceStateKey(configRef.current.front) !== sourceKey
+						) {
+							return;
+						}
+					}
+				}
 				const message = perimeter.isUniformSuggestion
 					? "Ảnh có nền màu đồng nhất — bấm “Tách nền” để xem trước và xác nhận, hoặc giữ nền trong khung."
 					: "Ảnh có nền đặc chưa đều màu — bấm “Tách nền” để chấm màu thủ công hoặc giữ nền trong khung.";
@@ -885,7 +1095,105 @@ export function KeychainBuilder() {
 		return () => {
 			active = false;
 		};
-	}, [config.shape.type, config.front.url, dieCutSourceRetryToken, frontAlphaKind, frontSourceStateKey, isDemoSample, mediaStore]);
+	}, [config.shape.type, config.front.url, dieCutSourceRetryToken, dispatch, frontAlphaKind, frontSourceStateKey, isDemoSample, mediaStore, notify, revokeIfUnused]);
+	useEffect(() => {
+		if (
+			config.shape.type !== "die-cut" ||
+			dieCut.status !== "error" ||
+			dieCut.errorCode !== "DISCONNECTED_COMPONENTS" ||
+			dieCut.revision !== session.revisions.geometry ||
+			isDemoSample ||
+			smartCropOpen ||
+			solidBgOpen ||
+			preCropFront
+		) {
+			return;
+		}
+		const effectiveUrl = getFaceImageUrl(config.front);
+		if (
+			!effectiveUrl ||
+			isDemoSampleUrl(effectiveUrl) ||
+			autoCropAttemptedUrlsRef.current.has(effectiveUrl)
+		) {
+			return;
+		}
+		autoCropAttemptedUrlsRef.current.add(effectiveUrl);
+		const capturedVariantId = variantStateRef.current.activeId;
+		const capturedRevision = session.revisions.geometry;
+		let active = true;
+		setAutoCropping(true);
+		void (async () => {
+			try {
+				const img = await loadSanityImage(getAlphaSafeSanityCdnUrl(effectiveUrl));
+				if (
+					!active ||
+					variantStateRef.current.activeId !== capturedVariantId ||
+					configRef.current.shape.type !== "die-cut" ||
+					getFaceImageUrl(configRef.current.front) !== effectiveUrl
+				) {
+					return;
+				}
+				const suggestion = suggestSmartCropFromImage(img);
+				if (!suggestion.hasSuggestion || isFullCropRect(suggestion.rect, img.width, img.height)) {
+					return;
+				}
+				const encoded = await encodeCroppedImageToPng(img, suggestion.rect);
+				if (
+					!active ||
+					variantStateRef.current.activeId !== capturedVariantId ||
+					configRef.current.shape.type !== "die-cut" ||
+					getFaceImageUrl(configRef.current.front) !== effectiveUrl ||
+					dieCut.revision !== capturedRevision
+				) {
+					return;
+				}
+				const croppedUrl = mediaStore.register(encoded.blob, "keychain-front-cropped.png");
+				const previousFront = configRef.current.front;
+				const retainedPreCrop: PreCropFrontState = {
+					face: cloneImageFace(previousFront),
+					alphaKind: frontAlphaKindRef.current,
+				};
+				const nextFront = {
+					url: croppedUrl,
+					transform: { ...previousFront.transform },
+				};
+				preCropFrontRef.current = retainedPreCrop;
+				setPreCropFront(retainedPreCrop);
+				frontAlphaKindRef.current = "transparent";
+				setFrontAlphaKind("transparent");
+				dispatch({
+					type: "set-face",
+					face: "front",
+					value: nextFront,
+				});
+				notify("Đã tự động chọn vùng cắt chính", "info");
+			} catch {
+				// Leave the manual Smart Crop recovery UI active on failure
+			} finally {
+				if (active) {
+					setAutoCropping(false);
+				}
+			}
+		})();
+		return () => {
+			active = false;
+			setAutoCropping(false);
+		};
+	}, [
+		config.front,
+		config.shape.type,
+		dieCut.errorCode,
+		dieCut.revision,
+		dieCut.status,
+		dispatch,
+		isDemoSample,
+		mediaStore,
+		notify,
+		preCropFront,
+		session.revisions.geometry,
+		smartCropOpen,
+		solidBgOpen,
+	]);
 	useEffect(() => {
 		if (exportError) notify(exportError, "error");
 	}, [exportError, notify]);
@@ -999,6 +1307,7 @@ export function KeychainBuilder() {
 				);
 				trackKeychainAction(analyticsName, { result: "success" });
 				if (notice) notify(notice, "info");
+				collectUploadInBackground(url, nextConfig);
 			} catch (reason) {
 				const current = captureSelectionSnapshot(face);
 				if (
@@ -1016,7 +1325,7 @@ export function KeychainBuilder() {
 				trackKeychainAction(analyticsName, { result: "error" });
 			}
 		},
-		[cancelBackgroundRemoval, captureSelectionSnapshot, dispatch, mediaStore, notify, revokeIfUnused]
+		[cancelBackgroundRemoval, captureSelectionSnapshot, collectUploadInBackground, dispatch, mediaStore, notify, revokeIfUnused]
 	);
 	const handleGlobalImageInput = useCallback(
 		(file: File, isEditable: boolean) => {
@@ -1309,7 +1618,7 @@ export function KeychainBuilder() {
 			setSmartCropOpen(false);
 			setSmartCropSourceUrl(undefined);
 			restoreSmartCropFocus();
-			notify("Đã áp dụng vùng cắt cho mặt trước.", "success");
+			notify("Đã áp dụng vùng cắt", "success");
 		},
 		[dispatch, mediaStore, notify, restoreSmartCropFocus, revokeIfUnused, session.revisions.config]
 	);
@@ -1347,7 +1656,7 @@ export function KeychainBuilder() {
 			nextConfig,
 			{ value: undefined }
 		);
-		notify("Đã hoàn tác về ảnh mặt trước ban đầu.", "info");
+		notify("Đã hoàn tác về ảnh gốc", "info");
 	}, [dispatch, notify, revokeIfUnused]);
 	const handleUseFrameFromSmartCrop = useCallback(() => {
 		if (smartCropSessionRef.current) {
@@ -1445,7 +1754,7 @@ export function KeychainBuilder() {
 			setSolidBgOpen(false);
 			setSolidBgSourceUrl(undefined);
 			restoreSolidBgFocus();
-			notify("Đã tách nền mặt trước. Bạn có thể chọn Dùng ảnh gốc bất cứ lúc nào.", "success");
+			notify("Đã tách nền mặt trước", "success");
 		},
 		[dispatch, mediaStore, notify, restoreSolidBgFocus, revokeIfUnused, session.revisions.config]
 	);
@@ -1507,20 +1816,40 @@ export function KeychainBuilder() {
 		const fallbackFrameSource = frameRecord?.src;
 		if (!frameOverride && !fallbackFrameSource) throw new Error("Chưa có khung để dựng ảnh.");
 		const frame = frameOverride || (await loadFrameSvg(fallbackFrameSource as string));
-		const url = getFaceImageUrl(
-			session.view === "back" && config.backMode === "custom" ? config.backCustom : config.front
-		);
-		const image = url ? await loadSanityImage(url) : undefined;
-		return { frame, image };
-	}, [config, exportBlocker?.message, exportReady, frameOverride, session.view]);
-	const renderExportPreview = useCallback(
-		async (scope: PngScope) => {
-			const { frame, image } = await getExportInputs();
-			return renderShowcasePng(frame, config, image, 1, scope, session.view);
+		const frontUrl = getFaceImageUrl(config.front);
+		const backUrl =
+			config.acrylicId === "clear" && config.backMode === "custom"
+				? getFaceImageUrl(config.backCustom)
+				: undefined;
+		const [frontImage, backImage] = await Promise.all([
+			frontUrl ? loadSanityImage(frontUrl) : Promise.resolve(undefined),
+			backUrl ? loadSanityImage(backUrl) : Promise.resolve(undefined),
+		]);
+		return { frame, frontImage, backImage };
+	}, [config, exportBlocker?.message, exportReady, frameOverride]);
+	const renderExportByFaceMode = useCallback(
+		async (scope: PngScope, scale: PngScale, faceMode: PngFaceMode) => {
+			const { frame, frontImage, backImage } = await getExportInputs();
+			if (faceMode === "both") {
+				return renderDualFaceShowcasePng(frame, config, frontImage, backImage, scale, scope);
+			}
+			if (faceMode === "cutline") {
+				return renderCutlineShowcasePng(frame, config, scale);
+			}
+			const sideImage =
+				faceMode === "back" && config.acrylicId === "clear" && config.backMode === "custom"
+					? backImage
+					: frontImage;
+			return renderShowcasePng(frame, config, sideImage, scale, scope, faceMode);
 		},
-		[config, getExportInputs, session.view]
+		[config, getExportInputs]
 	);
-	const renderCustomerProof = useCallback(async () => {
+	const renderExportPreview = useCallback(
+		async (scope: PngScope, faceMode: PngFaceMode) =>
+			renderExportByFaceMode(scope, 2, faceMode),
+		[renderExportByFaceMode]
+	);
+	const renderCustomerProof = useCallback(async (theme: ProofThemeId = "light") => {
 		if (!exportReady || isDemoSampleRef.current) {
 			throw new Error(exportBlocker?.message || "Chưa sẵn sàng để tạo bản duyệt 2 mặt.");
 		}
@@ -1547,12 +1876,42 @@ export function KeychainBuilder() {
 			frontImage,
 			backImage,
 			activeVariantLabel,
+			theme,
 		});
 	}, [activeVariantLabel, config, exportBlocker?.message, exportReady, frameOverride]);
-	const handleProofDownloadComplete = useCallback((result: "success" | "error") => {
-		if (isDemoSampleRef.current) return;
-		trackKeychainAction("keychain_export", { variant: "customer-proof", result });
-	}, []);
+	const handleProofDownloadComplete = useCallback(
+		(result: "success" | "error", _metadata?: unknown, proofTheme: ProofThemeId = "light") => {
+			if (isDemoSampleRef.current) return;
+			trackKeychainAction("keychain_export", { variant: "customer-proof", result });
+			if (result !== "success") return;
+			const latestConfig = cloneKeychainConfig(configRef.current);
+			const frontUrl = latestConfig.front.url;
+			if (!frontUrl || isDemoSampleUrl(frontUrl)) return;
+			const existingId = getActiveBgRecordId(latestConfig, preCropFrontRef.current);
+			const recordId = existingId || createKeychainUuid();
+			if (!existingId) {
+				bgRecordIdBySourceUrlRef.current.set(frontUrl, recordId);
+			}
+			void (async () => {
+				try {
+					const persistedConfig = await resolveConfigForExport(latestConfig, mediaStore);
+					await saveKeychainSnapshot(persistedConfig, recordId, {
+						exported: true,
+						exportDetails: {
+							format: "customer-proof",
+							faceMode: "both",
+							scope: "full-keychain",
+							proofTheme,
+							exportedAt: new Date().toISOString(),
+						},
+					});
+				} catch {
+					// Silent background sync: never disturb user proof download
+				}
+			})();
+		},
+		[getActiveBgRecordId, mediaStore]
+	);
 	const resolvePilotInputs = useCallback(async () => {
 		const latestConfig = configRef.current;
 		const selectedFrameId =
@@ -1816,18 +2175,19 @@ export function KeychainBuilder() {
 				hasLocalBlob: (url) => mediaStore.has(url),
 				uploadOrProcessingBusy,
 				dieCutReady,
-				dieCutStatus: dieCut.status,
+				dieCutStatus: effectiveDieCutStatus,
 				dieCutSourceStatus,
 				dieCutError: dieCutSourceError || dieCut.error,
-				dieCutErrorCode: dieCut.errorCode,
+				dieCutErrorCode: autoCropping ? undefined : dieCut.errorCode,
 				frontAlphaKind,
 				exportBusy: exportStatus === "pending",
 			}),
 		[
+			autoCropping,
 			config,
 			dieCut.error,
 			dieCut.errorCode,
-			dieCut.status,
+			effectiveDieCutStatus,
 			dieCutReady,
 			dieCutSourceError,
 			dieCutSourceStatus,
@@ -1948,22 +2308,30 @@ export function KeychainBuilder() {
 		},
 		[dispatch, router, triggerFrontPicker]
 	);
-	const onExport = async (scope: PngScope, scale: PngScale) => {
+	const onExport = async (scope: PngScope, scale: PngScale, faceMode: PngFaceMode) => {
 		if (!exportReady || isDemoSample) {
 			notify(exportBlocker?.message || "Chưa sẵn sàng để xuất PNG.", "warning");
 			return;
 		}
 		try {
+			const preferredRecordId = getActiveBgRecordId(config, preCropFront);
+			const effectiveScope: PngScope = faceMode === "cutline" ? "charm-only" : scope;
 			const outcome = await exportDesign(
 				config,
-				async () => {
-					const { frame, image } = await getExportInputs();
-					return renderShowcasePng(frame, config, image, scale, scope, session.view);
-				},
-				(draft) => resolveConfigForExport(draft, mediaStore)
+				() => renderExportByFaceMode(effectiveScope, scale, faceMode),
+				(draft) => resolveConfigForExport(draft, mediaStore),
+				preferredRecordId,
+				{
+					format: "png",
+					faceMode,
+					scope: effectiveScope,
+					scale,
+					pxPerCm: scale * 100,
+					exportedAt: new Date().toISOString(),
+				}
 			);
 			if (outcome.status === "completed") {
-				setLastExportedFace(session.view);
+				setLastExportedFace(faceMode);
 				trackKeychainAction("keychain_export", { variant: scope, scale, result: "success" });
 			}
 		} catch {
@@ -2153,12 +2521,12 @@ export function KeychainBuilder() {
 			primaryActionState.kind === "empty-or-sample" && clipboardReadSupported;
 		return (
 			<Stack
-				spacing={0.75}
+				spacing={0.5}
 				data-primary-action-bar={surface}
 				sx={{
-					px: isMobile ? 1.25 : 1.5,
-					pt: isMobile ? 0.75 : 1.1,
-					pb: isMobile ? "calc(10px + env(safe-area-inset-bottom))" : 1.25,
+					px: isMobile ? 1 : 1.25,
+					pt: isMobile ? 0.5 : 0.75,
+					pb: isMobile ? "calc(6px + env(safe-area-inset-bottom))" : 0.9,
 					borderTop: "1px solid #2b2d37",
 					bgcolor: "#191a20",
 					flexShrink: 0,
@@ -2167,15 +2535,15 @@ export function KeychainBuilder() {
 				{primaryActionState.isWaiting ? (
 					<Stack
 						direction="row"
-						spacing={1}
+						spacing={0.75}
 						alignItems="center"
 						justifyContent="center"
 						role="status"
 						data-primary-progress="true"
-						sx={{ minHeight: isMobile ? 48 : 44, px: 1 }}
+						sx={{ minHeight: isMobile ? 36 : 34, px: 0.75 }}
 					>
-						<CircularProgress size={18} sx={{ color: "#f47a28" }} />
-						<Typography variant="body2" sx={{ color: "#f0f1f6", fontWeight: 600, fontSize: 13 }}>
+						<CircularProgress size={16} sx={{ color: "#f47a28" }} />
+						<Typography variant="body2" sx={{ color: "#f0f1f6", fontWeight: 600, fontSize: 12.5 }}>
 							{primaryActionState.statusLabel}
 						</Typography>
 					</Stack>
@@ -2186,34 +2554,153 @@ export function KeychainBuilder() {
 							role="status"
 							sx={{
 								color: primaryActionState.canExport ? "#a7e3b3" : "#ffcb9a",
-								fontSize: 12,
-								lineHeight: 1.35,
+								fontSize: 11.5,
+								lineHeight: 1.3,
 							}}
 						>
 							{primaryActionState.statusLabel}
 						</Typography>
-						{primaryAction && (
-							<Button
-								ref={isMobile ? mobilePrimaryCtaRef : desktopPrimaryCtaRef}
-								fullWidth
-								variant="contained"
-								data-primary-cta={primaryAction.id}
-								onClick={() => handlePrimaryAction(primaryAction.id)}
+						{primaryAction && showPasteSecondary ? (
+							<Box
 								sx={{
-									minHeight: isMobile ? 48 : 44,
-									borderRadius: 1.5,
-									bgcolor: "#f47a28",
-									color: "#101116",
-									fontSize: 14,
-									fontWeight: 750,
-									textTransform: "none",
-									boxShadow: "none",
-									"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
-									"&:focus-visible": { outline: "2px solid #ffffff", outlineOffset: 2 },
+									display: "grid",
+									gridTemplateColumns: "2fr 1fr",
+									gap: 0.75,
+									width: "100%",
 								}}
 							>
-								{primaryAction.label}
-							</Button>
+								<Button
+									ref={isMobile ? mobilePrimaryCtaRef : desktopPrimaryCtaRef}
+									variant="contained"
+									data-primary-cta={primaryAction.id}
+									onClick={() => handlePrimaryAction(primaryAction.id)}
+									startIcon={
+										<svg
+											width="15"
+											height="15"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2.2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+											<polyline points="17 8 12 3 7 8" />
+											<line x1="12" y1="3" x2="12" y2="15" />
+										</svg>
+									}
+									sx={{
+										minWidth: 0,
+										minHeight: isMobile ? 36 : 36,
+										height: 36,
+										px: 1.25,
+										borderRadius: 1.25,
+										bgcolor: "#f47a28",
+										color: "#101116",
+										fontSize: 13,
+										fontWeight: 750,
+										textTransform: "none",
+										whiteSpace: "nowrap",
+										boxShadow: "none",
+										"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+										"&:focus-visible": { outline: "2px solid #ffffff", outlineOffset: 2 },
+									}}
+								>
+									{primaryAction.label}
+								</Button>
+								<Button
+									variant="outlined"
+									data-secondary-cta="paste-front"
+									aria-label="Dán ảnh"
+									title="Dán ảnh từ bộ nhớ tạm"
+									onClick={() => void readClipboardImageForFace("front")}
+									startIcon={
+										<svg
+											width="14"
+											height="14"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="2"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											aria-hidden="true"
+										>
+											<rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+											<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+										</svg>
+									}
+									sx={{
+										minWidth: 0,
+										minHeight: 36,
+										height: 36,
+										px: 0.75,
+										borderRadius: 1.25,
+										borderColor: "#4b4e5a",
+										color: "#e8e9f0",
+										fontSize: 12.5,
+										fontWeight: 600,
+										textTransform: "none",
+										whiteSpace: "nowrap",
+										"& .MuiButton-startIcon": { mr: 0.5 },
+										"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+										"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
+									}}
+								>
+									Dán
+								</Button>
+							</Box>
+						) : (
+							<>
+								{primaryAction && (
+									<Button
+										ref={isMobile ? mobilePrimaryCtaRef : desktopPrimaryCtaRef}
+										fullWidth
+										variant="contained"
+										data-primary-cta={primaryAction.id}
+										onClick={() => handlePrimaryAction(primaryAction.id)}
+										sx={{
+											minHeight: 36,
+											height: 36,
+											borderRadius: 1.25,
+											bgcolor: "#f47a28",
+											color: "#101116",
+											fontSize: 13,
+											fontWeight: 750,
+											textTransform: "none",
+											boxShadow: "none",
+											"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+											"&:focus-visible": { outline: "2px solid #ffffff", outlineOffset: 2 },
+										}}
+									>
+										{primaryAction.label}
+									</Button>
+								)}
+								{showPasteSecondary && (
+									<Button
+										fullWidth
+										variant="outlined"
+										data-secondary-cta="paste-front"
+										onClick={() => void readClipboardImageForFace("front")}
+										sx={{
+											minHeight: 32,
+											height: 32,
+											borderRadius: 1.25,
+											borderColor: "#4b4e5a",
+											color: "#e8e9f0",
+											fontSize: 12.5,
+											fontWeight: 600,
+											textTransform: "none",
+											"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+											"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
+										}}
+									>
+										Dán ảnh
+									</Button>
+								)}
+							</>
 						)}
 						{secondaryAction && (
 							<Button
@@ -2222,11 +2709,12 @@ export function KeychainBuilder() {
 								data-secondary-cta={secondaryAction.id}
 								onClick={() => handleSecondaryAction(secondaryAction.id)}
 								sx={{
-									minHeight: isMobile ? 44 : 36,
-									borderRadius: 1.5,
+									minHeight: 32,
+									height: 32,
+									borderRadius: 1.25,
 									borderColor: "#4b4e5a",
 									color: "#e8e9f0",
-									fontSize: 13,
+									fontSize: 12.5,
 									fontWeight: 600,
 									textTransform: "none",
 									"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
@@ -2234,27 +2722,6 @@ export function KeychainBuilder() {
 								}}
 							>
 								{secondaryAction.label}
-							</Button>
-						)}
-						{showPasteSecondary && (
-							<Button
-								fullWidth
-								variant="outlined"
-								data-secondary-cta="paste-front"
-								onClick={() => void readClipboardImageForFace("front")}
-								sx={{
-									minHeight: isMobile ? 44 : 36,
-									borderRadius: 1.5,
-									borderColor: "#4b4e5a",
-									color: "#e8e9f0",
-									fontSize: 13,
-									fontWeight: 600,
-									textTransform: "none",
-									"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
-									"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
-								}}
-							>
-								Dán ảnh
 							</Button>
 						)}
 					</>
@@ -2429,12 +2896,12 @@ export function KeychainBuilder() {
 					minHeight: 0,
 					display: { xs: "flex", md: "grid" },
 					flexDirection: { xs: "column" },
-					gridTemplateColumns: { md: "minmax(0, 1.85fr) minmax(350px, 420px)" },
+					gridTemplateColumns: { md: "minmax(0, 1fr) minmax(300px, 350px)" },
 					gridTemplateRows: {
 						md: inspectionEnabled ? "minmax(0, 1fr) auto" : "minmax(0, 1fr)",
 					},
-					gap: { xs: 0, md: 1 },
-					p: { xs: 0, md: 1 },
+					gap: { xs: 0, md: 0.75 },
+					p: { xs: 0, md: 0.75 },
 					overflow: "hidden",
 				}}
 			>
@@ -2471,7 +2938,7 @@ export function KeychainBuilder() {
 						overflow: "hidden",
 						bgcolor: "#15161c",
 						color: "inherit",
-						p: { xs: 0.65, md: 0.85 },
+						p: { xs: 0.4, md: 0.6 },
 						border: { xs: 0, md: "1px solid" },
 						borderColor: stageDragOver ? "#f47a28" : "#2c2d34",
 						borderRadius: { xs: 0, md: 2 },
@@ -2491,9 +2958,9 @@ export function KeychainBuilder() {
 							webglFallbackReason={webglFallbackReason}
 							onRetry3D={handleRetry3D}
 							frameOverride={frameOverride}
-							geometryStatus={dieCut.status}
-							geometryError={dieCut.error}
-							geometryErrorCode={dieCut.errorCode}
+							geometryStatus={effectiveDieCutStatus}
+							geometryError={autoCropping ? undefined : dieCut.error}
+							geometryErrorCode={autoCropping ? undefined : dieCut.errorCode}
 							onRetryDieCut={handleRetryDieCut}
 							onReplaceFrontImage={triggerFrontPicker}
 							onOpenSmartCrop={handleOpenSmartCrop}
@@ -2533,9 +3000,9 @@ export function KeychainBuilder() {
 								onNotify={notifyPreviewError}
 								onWebglFallback={handleWebglFallback}
 								frameOverride={frameOverride}
-								geometryStatus={dieCut.status}
-								geometryError={dieCut.error}
-								geometryErrorCode={dieCut.errorCode}
+								geometryStatus={effectiveDieCutStatus}
+								geometryError={autoCropping ? undefined : dieCut.error}
+								geometryErrorCode={autoCropping ? undefined : dieCut.errorCode}
 								onRetryDieCut={handleRetryDieCut}
 								onReplaceFrontImage={triggerFrontPicker}
 								onOpenSmartCrop={handleOpenSmartCrop}
@@ -2607,19 +3074,32 @@ export function KeychainBuilder() {
 						data-mobile-sheet-toggle="true"
 						aria-expanded={mobileSheetExpanded}
 						aria-label={mobileSheetExpanded ? "Thu gọn bảng tùy chỉnh" : "Mở bảng tùy chỉnh"}
-						onClick={() => setMobileSheetExpanded((current) => !current)}
+						onPointerDown={handleMobileSheetPointerDown}
+						onPointerMove={handleMobileSheetPointerMove}
+						onPointerUp={(event) => finishMobileSheetDrag(event, false)}
+						onPointerCancel={(event) => finishMobileSheetDrag(event, true)}
+						onClick={() => {
+							if (suppressSheetClickRef.current) {
+								suppressSheetClickRef.current = false;
+								return;
+							}
+							setMobileSheetExpanded((current) => !current);
+						}}
 						sx={{
-							minHeight: 44,
-							height: 44,
+							minHeight: 28,
+							height: 28,
 							py: 0,
 							borderRadius: 0,
 							color: "#b7bac8",
 							display: "flex",
-							flexDirection: "column",
+							flexDirection: "row",
 							alignItems: "center",
 							justifyContent: "center",
-							gap: 0.4,
+							gap: 0.6,
 							textTransform: "none",
+							touchAction: "none",
+							userSelect: "none",
+							cursor: mobileSheetDragHeight !== null ? "grabbing" : "grab",
 							"&:hover": { bgcolor: "rgba(255,255,255,0.04)" },
 							"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: -2 },
 						}}
@@ -2627,14 +3107,15 @@ export function KeychainBuilder() {
 						<Box
 							aria-hidden="true"
 							sx={{
-								width: 38,
+								width: 34,
 								height: 4,
 								borderRadius: 999,
-								bgcolor: "#565968",
+								bgcolor: mobileSheetDragHeight !== null ? "#f47a28" : "#5e6273",
+								transition: "background-color 150ms ease",
 							}}
 						/>
-						<Typography variant="caption" sx={{ fontSize: 11, color: "#c2c5d2", lineHeight: 1 }}>
-							{mobileSheetExpanded ? "Thu gọn tùy chỉnh" : "Mở tùy chỉnh"}
+						<Typography variant="caption" sx={{ fontSize: 10.5, color: "#c2c5d2", lineHeight: 1 }}>
+							{mobileSheetExpanded ? "Thu gọn" : "Tùy chỉnh"}
 						</Typography>
 					</Button>
 
@@ -2644,9 +3125,9 @@ export function KeychainBuilder() {
 						sx={{
 							display: "flex",
 							flexDirection: "row",
-							gap: 0.5,
-							px: 1,
-							pb: 0.65,
+							gap: 0.4,
+							px: 0.85,
+							pb: 0.5,
 							overflowX: "auto",
 							scrollbarWidth: "none",
 							"&::-webkit-scrollbar": { display: "none" },
@@ -2662,18 +3143,18 @@ export function KeychainBuilder() {
 									data-builder-tab={tab.id}
 									onClick={() => selectTab(tab.id, true)}
 									sx={{
-										minWidth: 44,
-										minHeight: 44,
-										height: 44,
-										px: 1.25,
-										borderRadius: 1.5,
+										minWidth: 0,
+										minHeight: 30,
+										height: 30,
+										px: 1,
+										borderRadius: 1.25,
 										flexShrink: 0,
 										whiteSpace: "nowrap",
 										border: "1px solid",
 										borderColor: selected ? "#f47a28" : "#343642",
 										bgcolor: selected ? "#f47a28" : "#22242d",
 										color: selected ? "#101116" : "#e8e9f0",
-										fontSize: 12.5,
+										fontSize: 11.5,
 										fontWeight: selected ? 750 : 600,
 										textTransform: "none",
 										"&:hover": { bgcolor: selected ? "#ff8a36" : "#2b2d38" },
@@ -2686,22 +3167,39 @@ export function KeychainBuilder() {
 						})}
 					</Box>
 
-					{mobileSheetExpanded && (
-						<Box
-							role="tabpanel"
-							aria-label={BUILDER_TABS.find((t) => t.id === activeTab)?.title}
-							data-mobile-sheet-body="true"
-							sx={{
-								maxHeight: "30dvh",
-								overflowY: "auto",
-								px: 1.25,
-								py: 1,
-								borderTop: "1px solid #262831",
-							}}
-						>
-							{renderTabContent(activeTab)}
-						</Box>
-					)}
+					<Box
+						role="tabpanel"
+						aria-label={BUILDER_TABS.find((t) => t.id === activeTab)?.title}
+						aria-hidden={!mobileSheetExpanded && mobileSheetDragHeight === null}
+						data-mobile-sheet-body="true"
+						sx={{
+							maxHeight:
+								mobileSheetDragHeight !== null
+									? `${mobileSheetDragHeight}px`
+									: mobileSheetExpanded
+										? "32dvh"
+										: "0px",
+							opacity:
+								mobileSheetDragHeight !== null
+									? Math.min(1, mobileSheetDragHeight / 80)
+									: mobileSheetExpanded
+										? 1
+										: 0,
+							overflowY: mobileSheetExpanded && mobileSheetDragHeight === null ? "auto" : "hidden",
+							px: 1.25,
+							py: mobileSheetExpanded || mobileSheetDragHeight !== null ? 0.85 : 0,
+							borderTop:
+								mobileSheetExpanded || mobileSheetDragHeight !== null
+									? "1px solid #262831"
+									: "0px solid transparent",
+							transition:
+								mobileSheetDragHeight !== null
+									? "none"
+									: "max-height 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, padding 180ms ease",
+						}}
+					>
+						{(mobileSheetExpanded || mobileSheetDragHeight !== null) && renderTabContent(activeTab)}
+					</Box>
 
 					{renderPrimaryActionFooter("mobile")}
 				</Paper>
@@ -2731,8 +3229,8 @@ export function KeychainBuilder() {
 						sx={{
 							display: "flex",
 							flexWrap: "wrap",
-							gap: 0.5,
-							p: 1,
+							gap: 0.4,
+							p: 0.75,
 							borderBottom: "1px solid #282a34",
 							flexShrink: 0,
 						}}
@@ -2748,9 +3246,10 @@ export function KeychainBuilder() {
 									onClick={() => setActiveTab(tab.id)}
 									sx={{
 										flex: "1 1 auto",
-										minWidth: 64,
-										minHeight: 36,
-										px: 1,
+										minWidth: 52,
+										minHeight: 30,
+										height: 30,
+										px: 0.75,
 										borderRadius: 1.25,
 										whiteSpace: "nowrap",
 										border: "1px solid",
@@ -2939,7 +3438,7 @@ export function KeychainBuilder() {
 				link={exportLink}
 				onClose={() => setExportOpen(false)}
 				onExited={focusVisiblePrimaryOrFallback}
-				onExport={(scope, scale) => void onExport(scope, scale)}
+				onExport={(scope, scale, faceMode) => void onExport(scope, scale, faceMode)}
 				canExport={exportReady}
 				renderPreview={renderExportPreview}
 			/>
@@ -3045,17 +3544,47 @@ export function KeychainBuilder() {
 			)}
 			<Snackbar
 				open={Boolean(toast)}
-				autoHideDuration={4500}
-				onClose={() => setToast(null)}
-				anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-				transitionDuration={0}
-				sx={{ bottom: { xs: "calc(16px + env(safe-area-inset-bottom))", md: 24 } }}
+				autoHideDuration={2600}
+				onClose={(_, reason) => {
+					if (reason === "clickaway") return;
+					setToast(null);
+				}}
+				anchorOrigin={{ vertical: "top", horizontal: "right" }}
+				TransitionComponent={Fade}
+				transitionDuration={{ enter: 180, exit: 260 }}
+				sx={{
+					top: { xs: "46px !important", md: "50px !important" },
+					right: { xs: "8px !important", md: "14px !important" },
+					left: "auto !important",
+					maxWidth: { xs: "calc(100vw - 16px)", sm: 320 },
+					pointerEvents: "none",
+				}}
 			>
 				<Alert
 					onClose={() => setToast(null)}
 					severity={toast?.severity || "info"}
 					variant="filled"
-					sx={{ width: "100%", "& .MuiAlert-action > button": { minWidth: 44, minHeight: 44 } }}
+					sx={{
+						pointerEvents: "auto",
+						py: 0.35,
+						px: 1.1,
+						alignItems: "center",
+						borderRadius: 1.5,
+						fontSize: 12,
+						lineHeight: 1.35,
+						boxShadow: "0 6px 20px rgba(0, 0, 0, 0.35)",
+						"& .MuiAlert-icon": { py: 0, mr: 0.75, fontSize: 16 },
+						"& .MuiAlert-message": { py: 0.15 },
+						"& .MuiAlert-action": { py: 0, pl: 0.5, mr: -0.5 },
+						"& .MuiAlert-action > button": {
+							width: 24,
+							height: 24,
+							minWidth: 24,
+							minHeight: 24,
+							p: 0,
+							"& svg": { fontSize: 15 },
+						},
+					}}
 				>
 					{toast?.message}
 				</Alert>

@@ -75,3 +75,14 @@ When exporting a valid local image exceeding server dimensions (`2048 px` per si
 - **WHEN** the guest reopens a saved link containing a resized or processed image with faint edges, EXIF orientation or a custom back
 - **THEN** preview and export preserve face identity, transparency, orientation, contour validity and registration within existing geometry tolerances
 - **AND** a failed alpha-safe load offers recovery without silently substituting a flattened JPEG, and unchanged re-export reuses the saved snapshot
+
+### Requirement: Silent background intake collection and cross-runtime Sanity asset upload
+When a user selects a real non-demo image on `/builder/keychain`, the builder SHALL silently upload the image via `mediaStore` (reusing the cached asset reference on later exports) and persist a background `keychainDesign` record with `exported: false` without displaying upload UI, spinners, or errors to the user; upon PNG export or 2-sided proof download, the builder SHALL upgrade the same record to `exported: true` with `exportDetails`. Server-side Sanity image uploads (`uploadImageAssetToSanity`) SHALL use Web-standard `fetch()` with `ArrayBuffer` bodies so uploads work identically across Next.js (Node.js) and Vinext (Cloudflare Workers).
+
+#### Scenario: User uploads a real image and later exports PNG or 2-sided proof
+- **WHEN** a user uploads a valid non-demo image and later exports PNG or downloads a 2-sided customer proof
+- **THEN** the initial upload silently creates one `keychainDesign` record (`exported: false`), cached media references prevent duplicate asset uploads, and exporting upgrades that same record in place to `exported: true` with `exportDetails` while keeping demo samples isolated from server writes
+
+#### Scenario: Asset upload succeeds identically on Next.js and Vinext
+- **WHEN** `/api/keychain/uploads` invokes `uploadImageAssetToSanity` with a `Blob` or `Uint8Array`
+- **THEN** the helper posts an `ArrayBuffer` directly to Sanity's Image Assets REST API via Web `fetch()` without relying on Node-only `Buffer` or `@sanity/client` `get-it` transport adapters

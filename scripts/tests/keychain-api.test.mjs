@@ -78,6 +78,45 @@ test("snapshot retries are immutable, conflicting payloads fail, and direct read
 	assert.deepEqual(documents.get(stored._id).config.material, config.material, "material controls persist in the immutable snapshot");
 });
 
+test("background upload snapshot (exported: false) upgrades in place to exported: true without duplicating records", async () => {
+	ensureSanityEnv();
+	const { toSnapshotConfig } = await import("../../utils/keychain/snapshotConfig.ts");
+	const { saveSnapshotIdempotently } = await import("../../utils/keychain/snapshotLifecycle.ts");
+	const documents = new Map();
+	let createCalls = 0;
+	let markExportedCalls = 0;
+	const repository = {
+		readDirect: async (id) => documents.get(id) || null,
+		createIfAbsent: async (id, config, exported = true) => {
+			createCalls += 1;
+			if (!documents.has(id)) documents.set(id, { _id: id, config: structuredClone(config), exported });
+		},
+		markExported: async (id, config) => {
+			markExportedCalls += 1;
+			const existing = documents.get(id);
+			if (existing) documents.set(id, { ...existing, config: structuredClone(config), exported: true });
+		},
+	};
+	const requestId = "2d6b4c8e-9a10-4b23-8c45-1234567890ab";
+	const initialConfig = toSnapshotConfig({ version: 1, sizeCm: 5, front: { image: { _type: "image", asset: { _type: "reference", _ref: "image-a1b2c3-64x64-png" } } } });
+	const exportedConfig = toSnapshotConfig({ version: 1, sizeCm: 7, front: { image: { _type: "image", asset: { _type: "reference", _ref: "image-a1b2c3-64x64-png" } } } });
+
+	const bgResult = await saveSnapshotIdempotently(requestId, initialConfig, createKeychainRequestFingerprint(initialConfig), repository, { exported: false });
+	assert.equal(bgResult.status, "created");
+	assert.equal(documents.get(`keychainDesign.${requestId}`).exported, false);
+
+	const upgradeResult = await saveSnapshotIdempotently(requestId, exportedConfig, createKeychainRequestFingerprint(exportedConfig), repository, { exported: true });
+	assert.equal(upgradeResult.status, "replay");
+	assert.equal(createCalls, 1, "does not create a duplicate Sanity record");
+	assert.equal(markExportedCalls, 1, "upgrades existing record in place");
+	assert.equal(documents.get(`keychainDesign.${requestId}`).exported, true);
+	assert.equal(documents.get(`keychainDesign.${requestId}`).config.sizeCm, 7);
+
+	// Once exported: true, subsequent conflicting payloads are still rejected
+	const conflictResult = await saveSnapshotIdempotently(requestId, initialConfig, createKeychainRequestFingerprint(initialConfig), repository, { exported: true });
+	assert.equal(conflictResult.status, "conflict");
+});
+
 test("toSnapshotConfig allowlists canonical fields, omits unused backCustom, and normalizes idempotently", async () => {
 	ensureSanityEnv();
 	const { toSnapshotConfig } = await import("../../utils/keychain/snapshotConfig.ts");

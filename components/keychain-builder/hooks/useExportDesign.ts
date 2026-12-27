@@ -2,15 +2,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { saveKeychainSnapshot, type KeychainSnapshotResponse } from "@/api-client/keychain";
 import { createKeychainRequestFingerprint } from "@/utils/keychain/requestFingerprint";
 import { toSnapshotConfig } from "@/utils/keychain/snapshotConfig";
+import type { KeychainExportDetails } from "@/utils/keychain/snapshotLifecycle";
 import type { KeychainConfig } from "../types";
 
-function uuid() {
-	if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+export function createKeychainUuid(): string {
+	if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
 	const bytes = crypto.getRandomValues(new Uint8Array(16));
 	bytes[6] = (bytes[6] & 0x0f) | 0x40;
 	bytes[8] = (bytes[8] & 0x3f) | 0x80;
 	const hex = Array.from(bytes, (value) => value.toString(16).padStart(2, "0")).join("");
 	return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+function uuid() {
+	return createKeychainUuid();
 }
 
 type CachedSnapshotEntry = { id: string; url?: string };
@@ -24,6 +29,8 @@ export type SessionExportManager = {
 		resolveConfig: (draft: KeychainConfig) => Promise<KeychainConfig>;
 		saveSnapshot?: (config: unknown, requestId: string) => Promise<KeychainSnapshotResponse>;
 		onDownload?: (png: Blob, snapshot: KeychainSnapshotResponse) => void;
+		preferredRequestId?: string;
+		forceSyncMetadata?: boolean;
 	}) => Promise<KeychainSnapshotResponse>;
 };
 
@@ -38,15 +45,17 @@ export function createSessionExportManager(): SessionExportManager {
 
 	const saveResolvedSnapshot = async (
 		persistedConfig: KeychainConfig,
-		saveSnapshot: (config: unknown, requestId: string) => Promise<KeychainSnapshotResponse>
+		saveSnapshot: (config: unknown, requestId: string) => Promise<KeychainSnapshotResponse>,
+		preferredRequestId?: string,
+		forceSyncMetadata = false
 	): Promise<KeychainSnapshotResponse> => {
 		const fingerprint = createKeychainRequestFingerprint(toSnapshotConfig(persistedConfig));
 		const existing = snapshots.get(fingerprint);
-		if (existing?.url) {
+		if (existing?.url && !forceSyncMetadata) {
 			return { id: existing.id, url: existing.url };
 		}
 
-		const requestId = existing?.id || uuid();
+		const requestId = existing?.id || preferredRequestId || uuid();
 		if (!existing) {
 			snapshots.set(fingerprint, { id: requestId });
 		}
@@ -62,10 +71,17 @@ export function createSessionExportManager(): SessionExportManager {
 		resolveConfig,
 		saveSnapshot = saveKeychainSnapshot,
 		onDownload,
+		preferredRequestId,
+		forceSyncMetadata = false,
 	}) => {
 		const png = await render();
 		const persistedConfig = await resolveConfig(config);
-		const snapshot = await saveResolvedSnapshot(persistedConfig, saveSnapshot);
+		const snapshot = await saveResolvedSnapshot(
+			persistedConfig,
+			saveSnapshot,
+			preferredRequestId,
+			forceSyncMetadata
+		);
 		onDownload?.(png, snapshot);
 		return snapshot;
 	};
@@ -137,7 +153,9 @@ export function useExportDesign(configRevision?: number) {
 		async (
 			config: KeychainConfig,
 			render: () => Promise<Blob>,
-			resolveConfig: (draft: KeychainConfig) => Promise<KeychainConfig>
+			resolveConfig: (draft: KeychainConfig) => Promise<KeychainConfig>,
+			preferredRequestId?: string,
+			exportDetails?: KeychainExportDetails
 		): Promise<ExportDesignOutcome> => {
 			const token = guard.start();
 
@@ -148,6 +166,13 @@ export function useExportDesign(configRevision?: number) {
 					config,
 					render,
 					resolveConfig,
+					preferredRequestId,
+					forceSyncMetadata: Boolean(exportDetails),
+					saveSnapshot: (persistedConfig, requestId) =>
+						saveKeychainSnapshot(persistedConfig, requestId, {
+							exported: true,
+							exportDetails,
+						}),
 					onDownload: (png, saved) => {
 						if (!token.isCurrent()) return;
 						const objectUrl = URL.createObjectURL(png);

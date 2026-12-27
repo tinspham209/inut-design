@@ -26,20 +26,44 @@ export function RemoveBackground({
 }: Props) {
 	const busy = state.status === "processing";
 	if (!enabled && !hasProcessed) return null;
+	const toggleButtonSx = (active: boolean) => ({
+		minWidth: 0,
+		minHeight: 26,
+		height: 26,
+		py: 0,
+		px: 1,
+		borderRadius: 1.1,
+		border: "1px solid",
+		borderColor: active ? "#f47a28" : "#343642",
+		bgcolor: active ? "#f47a28" : "#22242d",
+		color: active ? "#101116" : "#e8e9f0",
+		fontSize: 11.5,
+		fontWeight: active ? 700 : 600,
+		textTransform: "none",
+		boxShadow: "none",
+		whiteSpace: "nowrap",
+		"&:hover": {
+			bgcolor: active ? "#ff8a36" : "#2b2d38",
+			borderColor: "#f47a28",
+			boxShadow: "none",
+		},
+		"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 1 },
+	});
+
 	return (
-		<Stack spacing={0.75} sx={{ mt: 1 }}>
-			<Typography variant="caption" color="grey.400">
+		<Stack spacing={0.5} sx={{ mt: 0.5 }}>
+			<Typography variant="caption" sx={{ color: "#9fa3b2", fontSize: 11 }}>
 				Xóa nền · {label}
 			</Typography>
 			{(enabled || hasProcessed) && (
-				<Stack direction="row" flexWrap="wrap" gap={0.75}>
+				<Stack direction="row" flexWrap="wrap" gap={0.5}>
 					{enabled && (
 						<Button
 							size="small"
 							variant="outlined"
 							disabled={!hasImage || busy}
 							onClick={onRemove}
-							sx={{ borderColor: "#55565f" }}
+							sx={toggleButtonSx(false)}
 						>
 							{busy ? "Đang tách nền…" : state.status === "error" ? "Thử tách lại" : "Tách nền"}
 						</Button>
@@ -51,6 +75,7 @@ export function RemoveBackground({
 								aria-pressed={!useProcessed}
 								variant={!useProcessed ? "contained" : "outlined"}
 								onClick={onUseOriginal}
+								sx={toggleButtonSx(!useProcessed)}
 							>
 								Dùng ảnh gốc
 							</Button>
@@ -59,6 +84,7 @@ export function RemoveBackground({
 								aria-pressed={useProcessed}
 								variant={useProcessed ? "contained" : "outlined"}
 								onClick={onUseProcessed}
+								sx={toggleButtonSx(useProcessed)}
 							>
 								Dùng ảnh đã tách
 							</Button>

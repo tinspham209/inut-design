@@ -13,7 +13,6 @@ import {
 	Button,
 	CircularProgress,
 	Dialog,
-	DialogActions,
 	DialogContent,
 	DialogTitle,
 	Slider,
@@ -610,20 +609,29 @@ export function SolidBgRemovalEditor({
 			<DialogTitle
 				id="solid-bg-editor-title"
 				sx={{
-					px: { xs: 1.5, sm: 2.25 },
-					py: { xs: 1.25, sm: 1.5 },
+					px: { xs: 1.25, sm: 1.75 },
+					py: { xs: 0.75, sm: 1 },
 					borderBottom: "1px solid #2b2d37",
 					display: "flex",
 					alignItems: "center",
 					justifyContent: "space-between",
 					gap: 1,
+					flexShrink: 0,
 				}}
 			>
-				<Box>
-					<Typography variant="subtitle1" fontWeight={700} sx={{ fontSize: { xs: 15, sm: 16.5 } }}>
+				<Box sx={{ minWidth: 0 }}>
+					<Typography variant="subtitle1" fontWeight={700} noWrap sx={{ fontSize: { xs: 14, sm: 15.5 }, lineHeight: 1.25 }}>
 						Tách nền màu đơn sắc
 					</Typography>
-					<Typography variant="caption" sx={{ color: "#b5b8c5", display: "block" }}>
+					<Typography
+						variant="caption"
+						sx={{
+							color: "#a8abb8",
+							display: { xs: "none", sm: "block" },
+							fontSize: 11.5,
+							lineHeight: 1.3,
+						}}
+					>
 						Chỉ tách nền nối từ biên ảnh · giữ nguyên chi tiết kín bên trong và ảnh gốc để hoàn tác.
 					</Typography>
 				</Box>
@@ -631,10 +639,16 @@ export function SolidBgRemovalEditor({
 					onClick={onClose}
 					aria-label="Đóng trình tách nền"
 					sx={{
-						minWidth: 44,
-						minHeight: 44,
+						minWidth: 30,
+						minHeight: 30,
+						height: 30,
+						px: 1,
 						color: "#d4d6e0",
+						fontSize: 12,
 						fontWeight: 600,
+						borderRadius: 1,
+						flexShrink: 0,
+						"&:hover": { bgcolor: "#262834" },
 					}}
 				>
 					Đóng
@@ -643,25 +657,34 @@ export function SolidBgRemovalEditor({
 
 			<DialogContent
 				sx={{
-					px: { xs: 1.5, sm: 2.25 },
-					py: { xs: 1.25, sm: 1.5 },
+					px: { xs: 1.25, sm: 1.75 },
+					pb: { xs: 1, sm: 1.25 },
+					"&.MuiDialogContent-root": {
+						pt: { xs: 1.5, sm: 1.75 },
+					},
 					display: "flex",
 					flexDirection: "column",
-					gap: 1.25,
+					gap: { xs: 0.85, sm: 1 },
 					overflowY: "auto",
 					flex: 1,
 					minHeight: 0,
 				}}
 			>
-				{/* Top preview controls: view mode, backdrop contrast, zoom */}
+				{/* Top preview controls: single compact row */}
 				<Stack
 					direction="row"
-					flexWrap="wrap"
+					flexWrap="nowrap"
 					alignItems="center"
 					justifyContent="space-between"
-					gap={0.75}
+					gap={0.5}
+					sx={{
+						overflowX: "auto",
+						flexShrink: 0,
+						scrollbarWidth: "none",
+						"&::-webkit-scrollbar": { display: "none" },
+					}}
 				>
-					<Stack direction="row" spacing={0.5} role="group" aria-label="Chế độ xem tách nền">
+					<Stack direction="row" spacing={0.35} flexShrink={0} role="group" aria-label="Chế độ xem tách nền">
 						{(
 							[
 								{ id: "cutout", label: "Sau tách" },
@@ -675,15 +698,21 @@ export function SolidBgRemovalEditor({
 								aria-pressed={viewMode === mode.id}
 								onClick={() => setViewMode(mode.id)}
 								sx={{
-									minHeight: { xs: 44, sm: 34 },
-									px: 1.25,
-									fontSize: 12,
-									fontWeight: 600,
+									minWidth: 0,
+									minHeight: 26,
+									height: 26,
+									px: 0.85,
+									borderRadius: 1,
+									fontSize: 11.5,
+									fontWeight: viewMode === mode.id ? 700 : 600,
+									whiteSpace: "nowrap",
+									boxShadow: "none",
 									bgcolor: viewMode === mode.id ? "#f47a28" : "transparent",
 									color: viewMode === mode.id ? "#111217" : "#e2e4ec",
-									borderColor: viewMode === mode.id ? "#f47a28" : "#4b4e5e",
+									borderColor: viewMode === mode.id ? "#f47a28" : "#3e404e",
 									"&:hover": {
 										bgcolor: viewMode === mode.id ? "#ff8a36" : "#262834",
+										boxShadow: "none",
 									},
 								}}
 							>
@@ -692,7 +721,7 @@ export function SolidBgRemovalEditor({
 						))}
 					</Stack>
 
-					<Stack direction="row" spacing={0.5} role="group" aria-label="Nền kiểm tra">
+					<Stack direction="row" spacing={0.35} flexShrink={0} role="group" aria-label="Nền kiểm tra">
 						{(
 							[
 								{ id: "checkerboard", label: "Kẻ ô" },
@@ -707,14 +736,19 @@ export function SolidBgRemovalEditor({
 								aria-pressed={backdrop === item.id}
 								onClick={() => setBackdrop(item.id)}
 								sx={{
-									minHeight: { xs: 44, sm: 34 },
-									minWidth: { xs: 44, sm: 52 },
-									px: 1,
-									fontSize: 12,
+									minWidth: 0,
+									minHeight: 26,
+									height: 26,
+									px: 0.75,
+									borderRadius: 1,
+									fontSize: 11.5,
 									fontWeight: 600,
+									whiteSpace: "nowrap",
+									boxShadow: "none",
 									bgcolor: backdrop === item.id ? "#333645" : "transparent",
 									color: "#f4f5f8",
-									borderColor: backdrop === item.id ? "#f47a28" : "#4b4e5e",
+									borderColor: backdrop === item.id ? "#f47a28" : "#3e404e",
+									"&:hover": { boxShadow: "none" },
 								}}
 							>
 								{item.label}
@@ -722,7 +756,7 @@ export function SolidBgRemovalEditor({
 						))}
 					</Stack>
 
-					<Stack direction="row" spacing={0.5} alignItems="center" role="group" aria-label="Phóng to kiểm tra">
+					<Stack direction="row" spacing={0.35} flexShrink={0} alignItems="center" role="group" aria-label="Phóng to kiểm tra">
 						{([1, 2] as const).map((level) => (
 							<Button
 								key={level}
@@ -731,14 +765,19 @@ export function SolidBgRemovalEditor({
 								aria-pressed={zoom === level}
 								onClick={() => setZoom(level)}
 								sx={{
-									minHeight: { xs: 44, sm: 34 },
-									minWidth: 44,
-									px: 1,
-									fontSize: 12,
+									minWidth: 28,
+									minHeight: 26,
+									height: 26,
+									px: 0.65,
+									borderRadius: 1,
+									fontSize: 11.5,
 									fontWeight: 700,
+									whiteSpace: "nowrap",
+									boxShadow: "none",
 									bgcolor: zoom === level ? "#333645" : "transparent",
 									color: "#f4f5f8",
-									borderColor: zoom === level ? "#f47a28" : "#4b4e5e",
+									borderColor: zoom === level ? "#f47a28" : "#3e404e",
+									"&:hover": { boxShadow: "none" },
 								}}
 							>
 								{level}×
@@ -760,14 +799,15 @@ export function SolidBgRemovalEditor({
 					sx={{
 						position: "relative",
 						width: "100%",
-						height: { xs: "36vh", sm: 340 },
-						minHeight: { xs: 220, sm: 280 },
-						borderRadius: 1.5,
+						flex: { xs: "1 1 240px", sm: "0 0 auto" },
+						height: { xs: "auto", sm: 340 },
+						minHeight: { xs: 200, sm: 280 },
+						borderRadius: 1.25,
 						border: "1px solid #353846",
 						overflow: "auto",
 						background: stageBackground,
 						display: "flex",
-						p: 1,
+						p: 0.75,
 						outline: "none",
 						"&:focus-visible": {
 							outline: "2px solid #f47a28",
@@ -777,7 +817,7 @@ export function SolidBgRemovalEditor({
 				>
 					{loadingSource ? (
 						<Stack spacing={1} alignItems="center" sx={{ m: "auto" }}>
-							<CircularProgress size={28} sx={{ color: "#f47a28" }} />
+							<CircularProgress size={24} sx={{ color: "#f47a28" }} />
 							<Typography variant="caption" sx={{ color: backdrop === "light" ? "#222" : "#eee" }}>
 								Đang phân tích viền ảnh…
 							</Typography>
@@ -832,44 +872,47 @@ export function SolidBgRemovalEditor({
 					)}
 				</Box>
 
-				{/* Color swatch + Sensitivity slider + status */}
+				{/* Color swatch + Sensitivity slider + status + inline secondary actions */}
 				<Stack
-					spacing={1.25}
+					spacing={0.75}
 					sx={{
-						p: 1.25,
-						borderRadius: 1.5,
+						p: { xs: 0.9, sm: 1.1 },
+						borderRadius: 1.25,
 						bgcolor: "#21232c",
 						border: "1px solid #303340",
+						flexShrink: 0,
 					}}
 				>
 					<Stack
-						direction={{ xs: "column", sm: "row" }}
-						spacing={1.25}
-						alignItems={{ xs: "stretch", sm: "center" }}
+						direction="row"
+						spacing={0.75}
+						alignItems="center"
 						justifyContent="space-between"
+						flexWrap="wrap"
+						useFlexGap
 					>
-						<Stack direction="row" spacing={1} alignItems="center">
+						<Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 0 }}>
 							<Box
 								data-solid-bg-swatch="true"
 								aria-label={`Màu nền đang chọn ${targetColor ? rgbToHex(targetColor) : ""}`}
 								sx={{
-									width: 32,
-									height: 32,
-									borderRadius: 1,
-									border: "2px solid #e2e4ec",
+									width: 24,
+									height: 24,
+									borderRadius: 0.75,
+									border: "1.5px solid #e2e4ec",
 									bgcolor: targetColor ? rgbToHex(targetColor) : "transparent",
 									flexShrink: 0,
 								}}
 							/>
-							<Box>
-								<Typography variant="body2" fontWeight={700} sx={{ fontSize: 13 }}>
-									{isManualColor ? "Màu đã chấm" : "Màu viền gợi ý"}:{" "}
+							<Box sx={{ minWidth: 0 }}>
+								<Typography variant="body2" fontWeight={700} sx={{ fontSize: 12, lineHeight: 1.2 }}>
+									{isManualColor ? "Màu chấm" : "Màu viền"}:{" "}
 									<Box component="span" sx={{ fontFamily: "monospace", color: "#ffbe8c" }}>
 										{targetColor ? rgbToHex(targetColor) : "—"}
 									</Box>
 								</Typography>
-								<Typography variant="caption" sx={{ color: "#b5b8c5", display: "block" }}>
-									Chạm trực tiếp vào ảnh để đổi màu tham chiếu (luôn chỉ tách từ biên).
+								<Typography variant="caption" sx={{ color: "#a8abb8", display: "block", fontSize: 10.5, lineHeight: 1.25 }}>
+									Chạm ảnh để đổi màu nền
 								</Typography>
 							</Box>
 						</Stack>
@@ -878,26 +921,26 @@ export function SolidBgRemovalEditor({
 							variant="caption"
 							role="status"
 							data-solid-bg-coverage="true"
-							sx={{ color: "#d5d7e0", fontWeight: 600, whiteSpace: "nowrap" }}
+							sx={{ color: "#d5d7e0", fontWeight: 600, fontSize: 11, whiteSpace: "nowrap" }}
 						>
 							{finalState.status === "verifying"
-								? "Đang kiểm tra ở độ phân giải gốc…"
+								? "Đang kiểm tra…"
 								: `Đã tách: ${removedPctLabel}${
 										isFinalCurrent && finalState.geometry
-											? " · Đường cắt hợp lệ"
+											? " · Hợp lệ"
 											: ""
 								  }`}
 						</Typography>
 					</Stack>
 
-					<Box sx={{ px: 0.5 }}>
+					<Box sx={{ px: 0.25 }}>
 						<Stack direction="row" justifyContent="space-between" alignItems="center">
 							<Typography
 								component="label"
 								htmlFor="solid-bg-sensitivity-slider"
 								variant="body2"
 								fontWeight={600}
-								sx={{ fontSize: 13 }}
+								sx={{ fontSize: 12 }}
 							>
 								Độ nhạy
 							</Typography>
@@ -905,7 +948,7 @@ export function SolidBgRemovalEditor({
 								variant="body2"
 								fontWeight={700}
 								data-solid-bg-sensitivity-value="true"
-								sx={{ color: "#ffbe8c", fontVariantNumeric: "tabular-nums" }}
+								sx={{ color: "#ffbe8c", fontSize: 12, fontVariantNumeric: "tabular-nums" }}
 							>
 								{sensitivity}
 							</Typography>
@@ -923,14 +966,56 @@ export function SolidBgRemovalEditor({
 							}}
 							sx={{
 								color: "#f47a28",
-								py: { xs: 1.5, sm: 1 },
+								py: 0.65,
 								"& .MuiSlider-thumb": {
-									width: 22,
-									height: 22,
+									width: 18,
+									height: 18,
 								},
 							}}
 						/>
 					</Box>
+
+					<Stack direction="row" spacing={0.6} justifyContent="space-between" alignItems="center">
+						<Button
+							size="small"
+							variant="outlined"
+							onClick={onKeepBackgroundInFrame}
+							sx={{
+								minWidth: 0,
+								minHeight: 28,
+								height: 28,
+								px: 1,
+								borderRadius: 1,
+								borderColor: "#4b4e5e",
+								color: "#e2e4ec",
+								fontSize: 11.5,
+								fontWeight: 600,
+								"&:hover": { borderColor: "#f47a28", bgcolor: "#262834" },
+							}}
+						>
+							Giữ nền trong khung
+						</Button>
+						<Button
+							size="small"
+							variant="outlined"
+							onClick={handleReset}
+							disabled={loadingSource || applying}
+							sx={{
+								minWidth: 0,
+								minHeight: 28,
+								height: 28,
+								px: 1,
+								borderRadius: 1,
+								borderColor: "#4b4e5e",
+								color: "#d4d6e0",
+								fontSize: 11.5,
+								fontWeight: 600,
+								"&:hover": { borderColor: "#f47a28", bgcolor: "#262834" },
+							}}
+						>
+							Đặt lại
+						</Button>
+					</Stack>
 				</Stack>
 
 				{warningBanner && (
@@ -939,104 +1024,77 @@ export function SolidBgRemovalEditor({
 						variant="filled"
 						data-solid-bg-warning="true"
 						sx={{
-							py: 0.5,
-							fontSize: 12.5,
-							"& .MuiAlert-message": { py: 0.25 },
+							py: 0.35,
+							fontSize: 11.5,
+							flexShrink: 0,
+							"& .MuiAlert-message": { py: 0.15 },
 						}}
 					>
 						{warningBanner.text}
 					</Alert>
 				)}
-			</DialogContent>
 
-			<DialogActions
-				sx={{
-					px: { xs: 1.5, sm: 2.25 },
-					py: { xs: 1.25, sm: 1.5 },
-					borderTop: "1px solid #2b2d37",
-					flexDirection: { xs: "column-reverse", sm: "row" },
-					justifyContent: "space-between",
-					gap: 1,
-					"& > :not(style) ~ :not(style)": { ml: { xs: 0, sm: 1 } },
-				}}
-			>
-				<Stack
-					direction={{ xs: "column", sm: "row" }}
-					spacing={0.75}
-					sx={{ width: { xs: "100%", sm: "auto" } }}
+				{/* Non-sticky compact action row at the bottom of flow */}
+				<Box
+					sx={{
+						display: "grid",
+						gridTemplateColumns: { xs: "1fr 2fr", sm: "auto auto" },
+						justifyContent: { sm: "flex-end" },
+						gap: 0.75,
+						pt: 0.25,
+						pb: { xs: "calc(4px + env(safe-area-inset-bottom))", sm: 0.25 },
+						flexShrink: 0,
+					}}
 				>
 					<Button
 						variant="outlined"
-						onClick={onKeepBackgroundInFrame}
+						onClick={onClose}
+						disabled={applying}
 						sx={{
-							minHeight: 44,
-							borderColor: "#5c5f6e",
-							color: "#f4f5f8",
+							minWidth: { xs: 0, sm: 88 },
+							minHeight: 36,
+							height: 36,
+							borderRadius: 1.25,
+							borderColor: "#4b4e5e",
+							color: "#e2e4ec",
+							fontSize: 12.5,
 							fontWeight: 600,
-							width: { xs: "100%", sm: "auto" },
 							"&:hover": { borderColor: "#f47a28", bgcolor: "#262834" },
 						}}
 					>
-						Giữ nền trong khung
+						Huỷ
 					</Button>
-					<Stack direction="row" spacing={0.75} sx={{ width: { xs: "100%", sm: "auto" } }}>
-						<Button
-							variant="outlined"
-							onClick={handleReset}
-							disabled={loadingSource || applying}
-							sx={{
-								minHeight: 44,
-								flex: { xs: 1, sm: "none" },
-								borderColor: "#4b4e5e",
-								color: "#d4d6e0",
-								fontWeight: 600,
-							}}
-						>
-							Đặt lại
-						</Button>
-						<Button
-							variant="outlined"
-							onClick={onClose}
-							disabled={applying}
-							sx={{
-								minHeight: 44,
-								flex: { xs: 1, sm: "none" },
-								borderColor: "#4b4e5e",
-								color: "#d4d6e0",
-								fontWeight: 600,
-							}}
-						>
-							Huỷ
-						</Button>
-					</Stack>
-				</Stack>
-
-				<Button
-					variant="contained"
-					disabled={!canConfirm}
-					onClick={() => void handleConfirm()}
-					data-solid-bg-confirm="true"
-					sx={{
-						minHeight: 44,
-						px: 2.5,
-						width: { xs: "100%", sm: "auto" },
-						bgcolor: "#f47a28",
-						color: "#111217",
-						fontWeight: 700,
-						"&:hover": { bgcolor: "#ff8a36" },
-						"&.Mui-disabled": {
-							bgcolor: "#383a47",
-							color: "#9a9dab",
-						},
-					}}
-				>
-					{applying
-						? "Đang áp dụng…"
-						: finalState.status === "verifying"
-							? "Đang kiểm tra…"
-							: "Dùng ảnh này"}
-				</Button>
-			</DialogActions>
+					<Button
+						variant="contained"
+						disabled={!canConfirm}
+						onClick={() => void handleConfirm()}
+						data-solid-bg-confirm="true"
+						sx={{
+							minWidth: { xs: 0, sm: 148 },
+							minHeight: 36,
+							height: 36,
+							px: 2,
+							borderRadius: 1.25,
+							bgcolor: "#f47a28",
+							color: "#111217",
+							fontSize: 13,
+							fontWeight: 700,
+							boxShadow: "none",
+							"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+							"&.Mui-disabled": {
+								bgcolor: "#383a47",
+								color: "#9a9dab",
+							},
+						}}
+					>
+						{applying
+							? "Đang áp dụng…"
+							: finalState.status === "verifying"
+								? "Đang kiểm tra…"
+								: "Dùng ảnh này"}
+					</Button>
+				</Box>
+			</DialogContent>
 		</Dialog>
 	);
 }

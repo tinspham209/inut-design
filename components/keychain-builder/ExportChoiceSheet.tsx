@@ -84,10 +84,10 @@ export function ExportChoiceSheet({
 						}}
 					>
 						<Typography variant="subtitle2" fontWeight={750} sx={{ color: "#101116", lineHeight: 1.25 }}>
-							Tải ảnh PNG giới thiệu
+							Xuất ảnh
 						</Typography>
 						<Typography variant="caption" sx={{ color: "#231a12", fontSize: 12, lineHeight: 1.35 }}>
-							Xuất ảnh PNG theo mặt đang xem kèm tùy chọn lưu liên kết chia sẻ.
+							Xuất ảnh PNG sắc nét theo mặt đang xem kèm liên kết chia sẻ.
 						</Typography>
 					</Button>
 
@@ -116,7 +116,7 @@ export function ExportChoiceSheet({
 							Tải bản duyệt 2 mặt
 						</Typography>
 						<Typography variant="caption" sx={{ color: "#c2c5d2", fontSize: 12, lineHeight: 1.35 }}>
-							Tạo ảnh đối chiếu mặt trước &amp; mặt sau cục bộ trên máy, không tải lên máy chủ.
+							Tạo ảnh đối chiếu mặt trước &amp; mặt sau trên cùng một trang.
 						</Typography>
 					</Button>
 				</Stack>

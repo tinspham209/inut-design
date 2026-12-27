@@ -63,4 +63,11 @@ The CMS workspace SHALL hide `keychainDesign` from manual new-document creation 
 
 #### Scenario: Studio operator browses and manages snapshot records
 - **WHEN** an operator views `keychainDesign` in the CMS Desk tool or global create menu
-- **THEN** manual creation of `keychainDesign` documents is unavailable, opened snapshot records expose only manual deletion among document actions, and each list item preview shows the active front artwork (`processedImage` when `useProcessed` is `true`, otherwise `image`) with a subtitle summarizing size in cm, localized acrylic color, thickness in mm, print sides, and Vietnamese creation timestamp
+- **THEN** manual creation of `keychainDesign` documents is unavailable, opened snapshot records expose only manual deletion among document actions, and each list item preview shows the active front artwork (`processedImage` when `useProcessed` is `true`, otherwise `image`) with a subtitle summarizing export status (`Đã xuất` / `Chưa xuất`), size in cm, localized acrylic color, thickness in mm, print sides, and Vietnamese creation timestamp
+
+### Requirement: Background upload collection flag and export options metadata
+The `keychainDesign` schema and snapshot persistence endpoint SHALL support a read-only top-level `exported` boolean (`false` for silent background image-intake collection, `true` when the user exports PNG or downloads a 2-sided proof) and a sanitized top-level `exportDetails` object (`format`, `faceMode`, `scope`, `scale`, `pxPerCm`, `proofTheme`, `exportedAt`) without mutating canonical `config` or creating duplicate records for the same uploaded session image.
+
+#### Scenario: Background-collected upload upgrades in place on export without duplicating records
+- **WHEN** a user uploads a real image (creating `keychainDesign.<requestId>` with `exported: false`) and later exports a PNG or downloads a 2-sided proof using the same session `requestId`
+- **THEN** the save endpoint patches the existing document in place with the latest canonical `config`, `exported: true`, and sanitized `exportDetails` while keeping already-exported (`exported: true`) snapshots immutable against conflicting configs (`409`)

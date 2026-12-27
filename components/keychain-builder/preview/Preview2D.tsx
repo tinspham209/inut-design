@@ -297,18 +297,18 @@ export function Preview2D({
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 44, md: 34 },
-					minHeight: { xs: 44, md: 34 },
-					flex: { xs: "0 0 44px", md: "0 0 34px" },
+					height: { xs: 32, md: 30 },
+					minHeight: { xs: 32, md: 30 },
+					flex: { xs: "0 0 32px", md: "0 0 30px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 44, md: 30 },
-						minHeight: { xs: 44, md: 30 },
-						minWidth: { xs: 44, md: 36 },
+						height: { xs: 28, md: 26 },
+						minHeight: { xs: 28, md: 26 },
+						minWidth: { xs: 34, md: 32 },
 						py: 0,
 						flexShrink: 0,
 						textTransform: "none",
@@ -320,13 +320,13 @@ export function Preview2D({
 					role="group"
 					aria-label="Chọn mặt xem"
 					direction="row"
-					spacing={0.25}
+					spacing={0.2}
 					flexShrink={0}
 					sx={{
-						p: 0.2,
+						p: 0.15,
 						bgcolor: "#22232a",
 						border: "1px solid #36373e",
-						borderRadius: 1.5,
+						borderRadius: 1.25,
 					}}
 				>
 					{(["front", "back"] as const).map((face) => (
@@ -337,13 +337,13 @@ export function Preview2D({
 							variant={view === face ? "contained" : "text"}
 							onClick={() => dispatch({ type: "set-view", view: face })}
 							sx={{
-								minWidth: { xs: 44, md: 68 },
-								px: { xs: 1.1, md: 1.2 },
-								fontSize: { xs: 12.5, md: 12 },
+								minWidth: { xs: 56, md: 60 },
+								px: { xs: 0.85, md: 1 },
+								fontSize: 11.5,
 								fontWeight: view === face ? 750 : 600,
 								whiteSpace: "nowrap",
 								lineHeight: 1,
-								borderRadius: 1.15,
+								borderRadius: 1,
 								bgcolor: view === face ? "#f47a28" : "transparent",
 								color: view === face ? "#101116" : "#e8e9f0",
 								boxShadow: "none",
@@ -354,7 +354,7 @@ export function Preview2D({
 						</Button>
 					))}
 				</Stack>
-				<Stack direction="row" spacing={0.4} alignItems="center" flexShrink={0}>
+				<Stack direction="row" spacing={0.35} alignItems="center" flexShrink={0}>
 					{showBackdropControl && (
 						<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
 					)}
@@ -362,13 +362,13 @@ export function Preview2D({
 						role="group"
 						aria-label="Chế độ xem"
 						direction="row"
-						spacing={0.25}
+						spacing={0.2}
 						flexShrink={0}
 						sx={{
-							p: 0.2,
+							p: 0.15,
 							bgcolor: "#22232a",
 							border: "1px solid #36373e",
-							borderRadius: 1.5,
+							borderRadius: 1.25,
 						}}
 					>
 						<Button
@@ -379,9 +379,9 @@ export function Preview2D({
 								bgcolor: "#f47a28",
 								color: "#101116",
 								fontWeight: 750,
-								borderRadius: 1.15,
-								px: { xs: 1, md: 0.9 },
-								fontSize: { xs: 12.5, md: 12 },
+								borderRadius: 1,
+								px: 0.8,
+								fontSize: 11.5,
 								boxShadow: "none",
 								"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
 							}}
@@ -396,9 +396,9 @@ export function Preview2D({
 								sx={{
 									color: "#e8e9f0",
 									fontWeight: 600,
-									borderRadius: 1.15,
-									px: { xs: 1, md: 0.9 },
-									fontSize: { xs: 12.5, md: 12 },
+									borderRadius: 1,
+									px: 0.8,
+									fontSize: 11.5,
 									"&:hover": { bgcolor: "#303139" },
 								}}
 							>

@@ -61,7 +61,7 @@ export function BackControls({
 						sx={{
 							flex: "1 1 calc(50% - 6px)",
 							minWidth: 0,
-							minHeight: { xs: 44, md: 34 },
+							minHeight: { xs: 32, md: 30 },
 							justifyContent: "flex-start",
 							alignItems: "flex-start",
 							flexDirection: "column",
@@ -115,7 +115,7 @@ export function BackControls({
 							component="label"
 							variant="outlined"
 							disabled={!clear}
-							sx={{ alignSelf: "flex-start", minHeight: { xs: 44, md: 28 }, borderColor: "#55565f" }}
+							sx={{ alignSelf: "flex-start", minHeight: { xs: 30, md: 26 }, borderColor: "#55565f" }}
 						>
 							{hasCustomImage ? "Thay ảnh mặt sau" : "＋ Tải ảnh mặt sau"}
 							<input
@@ -137,7 +137,7 @@ export function BackControls({
 								onClick={onPasteFromClipboard}
 								aria-label="Dán ảnh mặt sau"
 								sx={{
-									minHeight: { xs: 44, md: 28 },
+									minHeight: { xs: 30, md: 26 },
 									borderColor: "#55565f",
 									color: "#e2e3ea",
 									textTransform: "none",

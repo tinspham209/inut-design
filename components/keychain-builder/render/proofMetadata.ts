@@ -2,6 +2,98 @@ import { ACRYLICS, FRAMES, RINGS } from "@/data/keychain/catalog";
 import { getEffectiveDieCutBorderMm } from "../geometry/borderPolicy";
 import type { BackMode, KeychainConfig } from "../types";
 
+export type ProofThemeId = "light" | "neutral" | "dark";
+
+export type ProofThemePalette = {
+	id: ProofThemeId;
+	label: string;
+	canvasBg: string;
+	surfaceBg: string;
+	stageBg: string;
+	stageBorder: string;
+	stageDot: string;
+	borderColor: string;
+	dividerColor: string;
+	badgeBg: string;
+	textPrimary: string;
+	textSecondary: string;
+	textMuted: string;
+	accentColor: string;
+	bannerBg: string;
+	bannerBorder: string;
+	bannerText: string;
+	shadowColor: string;
+};
+
+export const PROOF_THEMES: Record<ProofThemeId, ProofThemePalette> = {
+	light: {
+		id: "light",
+		label: "Sáng",
+		canvasBg: "#f8fafc",
+		surfaceBg: "#ffffff",
+		stageBg: "#f1f5f9",
+		stageBorder: "#e2e8f0",
+		stageDot: "rgba(100, 116, 139, 0.16)",
+		borderColor: "#e2e8f0",
+		dividerColor: "#eef2f6",
+		badgeBg: "#f1f5f9",
+		textPrimary: "#111217",
+		textSecondary: "#475569",
+		textMuted: "#64748b",
+		accentColor: "#c2410c",
+		bannerBg: "#fff7ed",
+		bannerBorder: "#fdba74",
+		bannerText: "#9a3412",
+		shadowColor: "rgba(17, 18, 23, 0.14)",
+	},
+	neutral: {
+		id: "neutral",
+		label: "Trung tính",
+		canvasBg: "#dfe4ec",
+		surfaceBg: "#eef1f5",
+		stageBg: "#d5dce6",
+		stageBorder: "#bfc8d6",
+		stageDot: "rgba(71, 85, 105, 0.2)",
+		borderColor: "#c5cedb",
+		dividerColor: "#d5dce6",
+		badgeBg: "#dce2eb",
+		textPrimary: "#111217",
+		textSecondary: "#334155",
+		textMuted: "#525866",
+		accentColor: "#c2410c",
+		bannerBg: "#fef3e6",
+		bannerBorder: "#f47a28",
+		bannerText: "#9a3412",
+		shadowColor: "rgba(17, 18, 23, 0.18)",
+	},
+	dark: {
+		id: "dark",
+		label: "Tối",
+		canvasBg: "#121318",
+		surfaceBg: "#1b1d24",
+		stageBg: "#232630",
+		stageBorder: "#343846",
+		stageDot: "rgba(148, 163, 184, 0.16)",
+		borderColor: "#2e313d",
+		dividerColor: "#2a2d38",
+		badgeBg: "#272a36",
+		textPrimary: "#f4f5f8",
+		textSecondary: "#cbd5e1",
+		textMuted: "#94a3b8",
+		accentColor: "#ff9a52",
+		bannerBg: "rgba(244, 122, 40, 0.14)",
+		bannerBorder: "#f47a28",
+		bannerText: "#fdba74",
+		shadowColor: "rgba(0, 0, 0, 0.45)",
+	},
+};
+
+export const PROOF_THEME_OPTIONS: ProofThemePalette[] = [
+	PROOF_THEMES.light,
+	PROOF_THEMES.neutral,
+	PROOF_THEMES.dark,
+];
+
 export const PROOF_CANVAS_WIDTH = 1600;
 export const PROOF_CANVAS_HEIGHT = 1080;
 export const PROOF_BACKGROUND_COLOR = "#eef1f5";
@@ -12,33 +104,33 @@ export const PROOF_TEXT_PRIMARY = "#111217";
 export const PROOF_TEXT_SECONDARY = "#34353d";
 export const PROOF_TEXT_MUTED = "#525866";
 export const PROOF_ACCENT_COLOR = "#c2410c";
-export const PROOF_HEADER_TEXT = "INUT Design · Bản duyệt mẫu 2 mặt";
+export const PROOF_HEADER_TEXT = "INUT Design · Bản duyệt mẫu";
 export const PROOF_DISCLAIMER_TEXT =
-	"ẢNH MÔ PHỎNG TRAO ĐỔI MẪU — KHÔNG DÙNG LÀM FILE IN / CẮT MÁY";
-export const PROOF_SIZE_HONESTY_NOTE = "tham khảo, chưa chốt chuẩn thành phẩm B02";
+	"Màu sắc thực tế có thể chênh lệch nhẹ so với màn hình";
+export const PROOF_SIZE_HONESTY_NOTE = "Kích thước tham khảo";
 export const PROOF_LOCAL_ONLY_NOTICE =
-	"Bản duyệt được tạo trực tiếp trên trình duyệt — không tải ảnh lên máy chủ và không tự tạo liên kết ?design=<id>. Nếu cần liên kết xem lại, hãy dùng nút “Xuất PNG”.";
+	"Ảnh mô phỏng dùng để trao đổi và chốt mẫu với khách hàng.";
 
 export const PROOF_BACK_MODE_LABELS: Record<BackMode, { label: string; detail: string }> = {
 	"through-acrylic": {
 		label: "Nhìn xuyên mica",
-		detail: "In 1 mặt, nhìn xuyên sang mặt sau",
+		detail: "In 1 mặt",
 	},
 	"mirror-front": {
-		label: "In đối xứng mặt trước",
-		detail: "In 2 mặt, mặt sau lật đối xứng",
+		label: "In đối xứng",
+		detail: "In 2 mặt",
 	},
 	custom: {
 		label: "Ảnh mặt sau riêng",
-		detail: "In 2 mặt, dùng artwork mặt sau riêng",
+		detail: "In 2 mặt",
 	},
 	white: {
 		label: "Phủ trắng",
-		detail: "In 1 mặt, lớp lót trắng phía sau",
+		detail: "In 1 mặt · lót trắng",
 	},
 	material: {
 		label: "Màu mica đặc",
-		detail: "In 1 mặt, mặt sau theo màu mica",
+		detail: "In 1 mặt",
 	},
 };
 
@@ -187,10 +279,10 @@ export function buildProofMetadata(
 			: "Cắt theo ảnh";
 	const shapeNote =
 		shape.type === "frame"
-			? `Viền cắt ${Math.round(Math.max(0, Math.min(80, config.cutBorderPx ?? 20)))} px`
-			: `Viền cắt ${getEffectiveDieCutBorderMm(config).toFixed(1)} mm`;
+			? undefined
+			: `Viền ${getEffectiveDieCutBorderMm(config).toFixed(1)} mm`;
 	const acrylicLabel = acrylic?.label || config.acrylicId;
-	const ringLabel = `${ring?.label || config.ringId} (minh họa)`;
+	const ringLabel = ring?.label || config.ringId;
 	const localReference = buildLocalProofReference(config, activeVariantLabel);
 	const timestampLabel = formatProofTimestamp(createdAt);
 
@@ -205,26 +297,25 @@ export function buildProofMetadata(
 	rows.push(
 		{
 			id: "shape",
-			label: "Hình dáng",
+			label: "Kiểu cắt",
 			value: shapeLabel,
-			note: shapeNote,
+			...(shapeNote ? { note: shapeNote } : {}),
 		},
 		{
 			id: "size",
-			label: "Cỡ chọn",
+			label: "Kích thước",
 			value: `${config.sizeCm} cm`,
 			note: PROOF_SIZE_HONESTY_NOTE,
 		},
 		{
 			id: "material",
-			label: "Chất liệu & độ dày",
+			label: "Chất liệu",
 			value: `Mica ${acrylicLabel} · ${config.material.thicknessMm} mm`,
 		},
 		{
 			id: "ring",
 			label: "Khoen móc",
 			value: ringLabel,
-			note: "Hình móc dùng để minh họa trao đổi mẫu",
 		},
 		{
 			id: "backMode",
@@ -233,13 +324,8 @@ export function buildProofMetadata(
 			note: backModeInfo.detail,
 		},
 		{
-			id: "reference",
-			label: "Mã tham chiếu cục bộ",
-			value: localReference,
-		},
-		{
 			id: "timestamp",
-			label: "Thời điểm tạo",
+			label: "Ngày tạo",
 			value: timestampLabel,
 		}
 	);
@@ -257,8 +343,7 @@ export function buildProofMetadata(
 		timestampLabel,
 		filename: buildProofFilename(localReference, activeVariantLabel),
 		rows,
-		footerNote:
-			"Hai mặt hiển thị cùng tỷ lệ trên nền sáng trung tính · Tạo trực tiếp trên trình duyệt.",
+		footerNote: "",
 	};
 }
 
@@ -271,29 +356,27 @@ export function computeProofLayout(
 	width = PROOF_CANVAS_WIDTH,
 	height = PROOF_CANVAS_HEIGHT
 ): ProofLayout {
-	const padX = 48;
-	const headerHeight = 76;
-	const disclaimerHeight = 52;
-	const footerHeight = 46;
+	const padX = 36;
+	const headerHeight = 72;
 	const headerRect: ProofRect = {
 		x: padX,
-		y: 26,
+		y: 22,
 		width: width - padX * 2,
 		height: headerHeight,
 	};
 	const disclaimerRect: ProofRect = {
 		x: padX,
-		y: headerRect.y + headerRect.height + 12,
-		width: width - padX * 2,
-		height: disclaimerHeight,
+		y: headerRect.y,
+		width: headerRect.width,
+		height: 0,
 	};
-	const bodyTop = disclaimerRect.y + disclaimerRect.height + 24;
-	const footerY = height - footerHeight - 20;
-	const bodyHeight = footerY - bodyTop - 16;
+	const bodyTop = headerRect.y + headerRect.height + 16;
+	const bodyBottomPad = 24;
+	const bodyHeight = height - bodyTop - bodyBottomPad;
 
-	const specWidth = 420;
-	const cardsGap = 24;
-	const specGap = 28;
+	const specWidth = 390;
+	const cardsGap = 20;
+	const specGap = 22;
 	const cardsAreaWidth = width - padX * 2 - specWidth - specGap;
 	const cardWidth = Math.floor((cardsAreaWidth - cardsGap) / 2);
 
@@ -310,9 +393,9 @@ export function computeProofLayout(
 		height: bodyHeight,
 	};
 
-	const cardPadX = 20;
-	const cardHeaderH = 62;
-	const cardBottomPad = 24;
+	const cardPadX = 16;
+	const cardHeaderH = 56;
+	const cardBottomPad = 18;
 	const stageWidth = cardWidth - cardPadX * 2;
 	const stageHeight = bodyHeight - cardHeaderH - cardBottomPad;
 
@@ -337,9 +420,9 @@ export function computeProofLayout(
 	};
 	const footerRect: ProofRect = {
 		x: padX,
-		y: footerY,
+		y: height - 8,
 		width: width - padX * 2,
-		height: footerHeight,
+		height: 0,
 	};
 
 	return {

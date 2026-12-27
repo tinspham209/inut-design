@@ -1,9 +1,22 @@
+import type { KeychainExportDetails } from "@/utils/keychain/snapshotLifecycle";
+
 export type KeychainImage = { _type: "image"; asset: { _ref: string; _type: "reference" } };
 export type KeychainUploadResponse = { image: KeychainImage; url: string };
 export type KeychainSnapshotResponse = { id: string; url: string };
 
-export async function saveKeychainSnapshot(config: unknown, requestId: string): Promise<KeychainSnapshotResponse> {
-	const response = await fetch("/api/keychain/designs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestId, config }) });
+export async function saveKeychainSnapshot(
+	config: unknown,
+	requestId: string,
+	options?: { exported?: boolean; exportDetails?: KeychainExportDetails }
+): Promise<KeychainSnapshotResponse> {
+	const body: Record<string, unknown> = { requestId, config };
+	if (typeof options?.exported === "boolean") {
+		body.exported = options.exported;
+	}
+	if (options?.exportDetails) {
+		body.exportDetails = options.exportDetails;
+	}
+	const response = await fetch("/api/keychain/designs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 	const payload: unknown = await response.json();
 	if (!response.ok) throw new Error(
 		typeof (payload as { error?: unknown })?.error === "string"
