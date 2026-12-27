@@ -280,9 +280,35 @@ export function getImageAlphaGuidance(alphaKind?: ImageAlphaKind): string | null
 		return "Ảnh có nền trong suốt — phù hợp chọn “Cắt theo ảnh” để cắt sát đường viền.";
 	}
 	if (alphaKind === "opaque") {
-		return "Ảnh có nền đặc — khung cố định giữ nguyên nền; nếu nền trắng/đen đều, bạn có thể thử “Cắt theo ảnh”.";
+		return "Ảnh có nền đặc — khung cố định giữ nguyên nền; nếu nền đồng màu, chọn “Cắt theo ảnh” rồi bấm “Tách nền”.";
 	}
 	return null;
+}
+
+/**
+ * Determine whether the current front face requires interactive solid-color background review
+ * instead of passing directly to die-cut geometry extraction.
+ * Transparent originals, demo samples, fixed frames, and explicit original/processed choices bypass review.
+ */
+export function shouldPromptSolidBgReview(input: {
+	shapeType: KeychainConfig["shape"]["type"];
+	front: KeychainConfig["front"];
+	isDemoSample?: boolean;
+	frontAlphaKind?: ImageAlphaKind;
+}): boolean {
+	if (input.shapeType !== "die-cut") return false;
+	const sourceUrl = input.front.url;
+	if (!sourceUrl) return false;
+	if (input.isDemoSample || isDemoSampleUrl(sourceUrl)) return false;
+	if (input.frontAlphaKind === "transparent") return false;
+	if (input.front.useProcessed && input.front.processedUrl) return false;
+	if (input.front.processedUrl && input.front.useProcessed === false) return false;
+	return true;
+}
+
+/** Build a stable key representing the effective front source choice so status invalidates when processedUrl/useProcessed changes even if front.url stays constant. */
+export function getFrontSourceStateKey(front: KeychainConfig["front"]): string {
+	return `${front.url ?? ""}|${front.processedUrl ?? ""}|${front.useProcessed ? "1" : "0"}`;
 }
 
 /** Return true only when retrying a failed die-cut/source step can plausibly succeed. */

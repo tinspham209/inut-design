@@ -115,6 +115,7 @@ export function Preview3D({
 	onRetryDieCut,
 	onReplaceFrontImage,
 	onOpenSmartCrop,
+	onOpenSolidBg,
 	onCameraPresetChange,
 }: {
 	config: KeychainConfig;
@@ -131,6 +132,7 @@ export function Preview3D({
 	onRetryDieCut?: () => void;
 	onReplaceFrontImage?: () => void;
 	onOpenSmartCrop?: () => void;
+	onOpenSolidBg?: () => void;
 	onCameraPresetChange?: (preset: CameraViewPreset | null) => void;
 }) {
 	const [frame, setFrame] = useState<FrameSvgData | null>(null);
@@ -655,7 +657,25 @@ export function Preview3D({
 														Chọn vùng cắt
 													</Button>
 												)}
-												{onRetryDieCut && isRetryableDieCutError(geometryErrorCode) && (
+												{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
+													<Button
+														size="small"
+														variant="contained"
+														onClick={onOpenSolidBg}
+														data-open-solid-bg-stage="true"
+														sx={{
+															minHeight: { xs: 44, md: 32 },
+															bgcolor: "#f47a28",
+															color: "#111217",
+															fontWeight: 700,
+														}}
+													>
+														Tách nền
+													</Button>
+												)}
+												{onRetryDieCut &&
+													isRetryableDieCutError(geometryErrorCode) &&
+													!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
 													<Button
 														size="small"
 														variant="contained"

@@ -103,7 +103,23 @@ test("removeSolidBackground preserves transparent padded PNGs and opaque white e
 	assert.equal(blackRemoved.data[3], 0);
 	assert.equal(blackRemoved.data[(40 * 80 + 40) * 4 + 3], 255);
 
-	// 4. Non-uniform colorful opaque background -> throws actionable Vietnamese error
-	const colorful = makeOpaqueBg([40, 140, 210]);
-	assert.throws(() => processSolidBackgroundRgba(colorful.data, colorful.w, colorful.h), /PNG trong suốt|đen\/trắng/);
+	// 4. Uniform colorful opaque background (e.g., blue) -> also removed cleanly via perimeter sampling
+	const colorfulUniform = makeOpaqueBg([40, 140, 210]);
+	const blueRemoved = processSolidBackgroundRgba(colorfulUniform.data, colorfulUniform.w, colorfulUniform.h);
+	assert.equal(blueRemoved.status, "removed");
+	assert.equal(blueRemoved.data[3], 0);
+	assert.equal(blueRemoved.data[(40 * 80 + 40) * 4 + 3], 255);
+
+	// 5. Non-uniform colorful gradient opaque background -> throws actionable Vietnamese error
+	const gradient = new Uint8ClampedArray(80 * 80 * 4);
+	for (let y = 0; y < 80; y += 1) {
+		for (let x = 0; x < 80; x += 1) {
+			const o = (y * 80 + x) * 4;
+			gradient[o] = Math.round((x / 79) * 255);
+			gradient[o + 1] = Math.round((y / 79) * 255);
+			gradient[o + 2] = 255 - Math.round((x / 79) * 200);
+			gradient[o + 3] = 255;
+		}
+	}
+	assert.throws(() => processSolidBackgroundRgba(gradient, 80, 80), /đồng màu|khung/);
 });

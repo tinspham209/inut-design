@@ -37,6 +37,7 @@ type Props = {
 	onRetryDieCut?: () => void;
 	onReplaceFrontImage?: () => void;
 	onOpenSmartCrop?: () => void;
+	onOpenSolidBg?: () => void;
 	technicalOverlay?: Preview2DTechnicalOverlay;
 };
 const demoImages = new Map<string, Promise<HTMLImageElement>>();
@@ -68,6 +69,7 @@ export function Preview2D({
 	onRetryDieCut,
 	onReplaceFrontImage,
 	onOpenSmartCrop,
+	onOpenSolidBg,
 	technicalOverlay,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -495,7 +497,26 @@ export function Preview2D({
 												Chọn vùng cắt
 											</Button>
 										)}
-										{onRetryDieCut && isRetryableDieCutError(geometryErrorCode) && (
+										{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
+											<Button
+												size="small"
+												variant="contained"
+												onClick={onOpenSolidBg}
+												data-open-solid-bg-stage="true"
+												sx={{
+													minHeight: { xs: 44, md: 32 },
+													bgcolor: "#f47a28",
+													color: "#111217",
+													fontWeight: 700,
+													"&:hover": { bgcolor: "#ff8a36" },
+												}}
+											>
+												Tách nền
+											</Button>
+										)}
+										{onRetryDieCut &&
+											isRetryableDieCutError(geometryErrorCode) &&
+											!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
 											<Button
 												size="small"
 												variant="contained"

@@ -8,6 +8,8 @@ type Props = {
 	isDemoSample?: boolean;
 	guidanceText?: string | null;
 	hasPreCropFront?: boolean;
+	canSolidBgRemove?: boolean;
+	hasProcessedSolidBg?: boolean;
 	onSelect: (file: File) => void;
 	onPasteFromClipboard?: () => void;
 	onSelectSample?: (sampleUrl: string) => void;
@@ -15,6 +17,7 @@ type Props = {
 	onRemove: () => void;
 	onUndoCrop?: () => void;
 	onRecrop?: () => void;
+	onOpenSolidBg?: () => void;
 };
 
 export function ImageUpload({
@@ -23,6 +26,8 @@ export function ImageUpload({
 	isDemoSample = false,
 	guidanceText,
 	hasPreCropFront = false,
+	canSolidBgRemove = false,
+	hasProcessedSolidBg = false,
 	onSelect,
 	onPasteFromClipboard,
 	onSelectSample,
@@ -30,6 +35,7 @@ export function ImageUpload({
 	onRemove,
 	onUndoCrop,
 	onRecrop,
+	onOpenSolidBg,
 }: Props) {
 	const [dragOver, setDragOver] = useState(false);
 
@@ -220,6 +226,28 @@ export function ImageUpload({
 							</Button>
 						);
 					})}
+				</Stack>
+			)}
+			{canSolidBgRemove && !isDemoSample && !hasPreCropFront && onOpenSolidBg && (
+				<Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap" useFlexGap>
+					<Button
+						size="small"
+						variant="outlined"
+						onClick={onOpenSolidBg}
+						data-open-solid-bg-panel="true"
+						sx={{
+							minHeight: { xs: 44, md: 28 },
+							px: 1,
+							borderColor: "#f47a28",
+							color: "#ffbe8c",
+							fontSize: { xs: 11.5, md: 10.5 },
+							fontWeight: 600,
+							textTransform: "none",
+							"&:hover": { borderColor: "#ff8a36", bgcolor: "rgba(244, 122, 40, 0.12)" },
+						}}
+					>
+						{hasProcessedSolidBg ? "Chỉnh tách nền" : "Tách nền"}
+					</Button>
 				</Stack>
 			)}
 			{hasPreCropFront && !isDemoSample && (onUndoCrop || onRecrop) && (
