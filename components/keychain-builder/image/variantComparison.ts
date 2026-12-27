@@ -5,11 +5,17 @@ import type { ImageAlphaKind } from "./inputSelection";
 
 export type VariantSlotId = "A" | "B";
 
+export type PreCropFrontState = {
+	face: ImageFace;
+	alphaKind?: ImageAlphaKind;
+};
+
 export type KeychainVariantSlot = {
 	id: VariantSlotId;
 	config: KeychainConfig;
 	isDemoSample: boolean;
 	frontAlphaKind?: ImageAlphaKind;
+	preCropFront?: PreCropFrontState;
 };
 
 export type VariantComparisonState = {
@@ -45,7 +51,7 @@ function cloneImageRef(
 	};
 }
 
-function cloneImageFace(face: ImageFace): ImageFace {
+export function cloneImageFace(face: ImageFace): ImageFace {
 	const cloned: ImageFace = {
 		transform: {
 			xMm: face.transform.xMm,
@@ -92,12 +98,25 @@ export function cloneKeychainConfig(config: KeychainConfig): KeychainConfig {
 	return cloned;
 }
 
+function clonePreCropFront(
+	preCrop: PreCropFrontState | undefined
+): PreCropFrontState | undefined {
+	if (!preCrop) return undefined;
+	return {
+		face: cloneImageFace(preCrop.face),
+		...(preCrop.alphaKind !== undefined ? { alphaKind: preCrop.alphaKind } : {}),
+	};
+}
+
 function cloneSlot(slot: KeychainVariantSlot, id: VariantSlotId = slot.id): KeychainVariantSlot {
 	return {
 		id,
 		config: cloneKeychainConfig(slot.config),
 		isDemoSample: slot.isDemoSample,
 		...(slot.frontAlphaKind !== undefined ? { frontAlphaKind: slot.frontAlphaKind } : {}),
+		...(slot.preCropFront !== undefined
+			? { preCropFront: clonePreCropFront(slot.preCropFront) }
+			: {}),
 	};
 }
 
@@ -206,6 +225,7 @@ export function collectReferencedBlobUrls(state: VariantComparisonState): Set<st
 		if (!slot) continue;
 		collectFaceBlobUrls(slot.config.front, urls);
 		collectFaceBlobUrls(slot.config.backCustom, urls);
+		collectFaceBlobUrls(slot.preCropFront?.face, urls);
 	}
 	return urls;
 }

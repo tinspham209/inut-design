@@ -7,11 +7,14 @@ type Props = {
 	imageUrl?: string | null;
 	isDemoSample?: boolean;
 	guidanceText?: string | null;
+	hasPreCropFront?: boolean;
 	onSelect: (file: File) => void;
 	onPasteFromClipboard?: () => void;
 	onSelectSample?: (sampleUrl: string) => void;
 	onMultipleFiles?: (message: string) => void;
 	onRemove: () => void;
+	onUndoCrop?: () => void;
+	onRecrop?: () => void;
 };
 
 export function ImageUpload({
@@ -19,11 +22,14 @@ export function ImageUpload({
 	imageUrl,
 	isDemoSample = false,
 	guidanceText,
+	hasPreCropFront = false,
 	onSelect,
 	onPasteFromClipboard,
 	onSelectSample,
 	onMultipleFiles,
 	onRemove,
+	onUndoCrop,
+	onRecrop,
 }: Props) {
 	const [dragOver, setDragOver] = useState(false);
 
@@ -214,6 +220,48 @@ export function ImageUpload({
 							</Button>
 						);
 					})}
+				</Stack>
+			)}
+			{hasPreCropFront && !isDemoSample && (onUndoCrop || onRecrop) && (
+				<Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap" useFlexGap>
+					{onRecrop && (
+						<Button
+							size="small"
+							variant="outlined"
+							onClick={onRecrop}
+							sx={{
+								minHeight: { xs: 44, md: 28 },
+								px: 1,
+								borderColor: "#55565f",
+								color: "#f3f4f6",
+								fontSize: { xs: 11.5, md: 10.5 },
+								fontWeight: 600,
+								textTransform: "none",
+								"&:hover": { borderColor: "#f47a28" },
+							}}
+						>
+							Cắt lại
+						</Button>
+					)}
+					{onUndoCrop && (
+						<Button
+							size="small"
+							variant="outlined"
+							onClick={onUndoCrop}
+							sx={{
+								minHeight: { xs: 44, md: 28 },
+								px: 1,
+								borderColor: "#55565f",
+								color: "#ffbe8c",
+								fontSize: { xs: 11.5, md: 10.5 },
+								fontWeight: 600,
+								textTransform: "none",
+								"&:hover": { borderColor: "#f47a28" },
+							}}
+						>
+							Hoàn tác cắt
+						</Button>
+					)}
 				</Stack>
 			)}
 			{guidanceText && (

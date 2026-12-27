@@ -36,6 +36,7 @@ type Props = {
 	geometryErrorCode?: DieCutErrorCode;
 	onRetryDieCut?: () => void;
 	onReplaceFrontImage?: () => void;
+	onOpenSmartCrop?: () => void;
 	technicalOverlay?: Preview2DTechnicalOverlay;
 };
 const demoImages = new Map<string, Promise<HTMLImageElement>>();
@@ -66,6 +67,7 @@ export function Preview2D({
 	geometryErrorCode,
 	onRetryDieCut,
 	onReplaceFrontImage,
+	onOpenSmartCrop,
 	technicalOverlay,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -468,13 +470,31 @@ export function Preview2D({
 										lineHeight: 1.4,
 									}}
 								>
-									{geometryError ||
-										(geometryStatus === "processing"
-											? "Đang phân tích viền ảnh mặt trước…"
-											: "Chọn ảnh mặt trước để tạo đường cắt.")}
+									{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
+										? "Có chi tiết nằm xa hình chính"
+										: geometryError ||
+											(geometryStatus === "processing"
+												? "Đang phân tích viền ảnh mặt trước…"
+												: "Chọn ảnh mặt trước để tạo đường cắt.")}
 								</Typography>
 								{geometryStatus === "error" && Boolean(config.front.url) && (
 									<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
+										{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+											<Button
+												size="small"
+												variant="contained"
+												onClick={onOpenSmartCrop}
+												sx={{
+													minHeight: { xs: 44, md: 32 },
+													bgcolor: "#f47a28",
+													color: "#111217",
+													fontWeight: 700,
+													"&:hover": { bgcolor: "#ff8a36" },
+												}}
+											>
+												Chọn vùng cắt
+											</Button>
+										)}
 										{onRetryDieCut && isRetryableDieCutError(geometryErrorCode) && (
 											<Button
 												size="small"

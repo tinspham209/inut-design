@@ -340,3 +340,85 @@ test("same-source A/B die-cut orientations stay isolated in comparison cache and
 	assert.equal(isLatestGeometryRevision(11, currentRevision), false);
 	assert.equal(isLatestGeometryRevision(12, currentRevision), true);
 });
+
+
+test("2.3 variant-local preCropFront survives A/B clone, switch, delete A, and protects retained blobs while releasing orphans", () => {
+	const mock = installMockObjectUrls();
+	try {
+		const store = createLocalMediaStore();
+		const sheetUrl = store.register(new Blob(["sheet"], { type: "image/png" }), "sheet.png");
+		const cropBUrl = store.register(new Blob(["crop-b"], { type: "image/png" }), "crop-b.png");
+		const replacementUrl = store.register(new Blob(["new"], { type: "image/png" }), "new.png");
+
+		// Start with Variant A using original uncropped sheet, then clone to Variant B
+		let state = createInitialVariantState(
+			{
+				...initialKeychainConfig,
+				shape: { type: "die-cut", paddingMm: 2, smoothness: 4 },
+				front: { url: sheetUrl, transform: { ...initialKeychainConfig.front.transform } },
+			},
+			false,
+			"transparent"
+		);
+		state = createVariantBFromActive(state);
+		assert.equal(state.activeId, "B");
+
+		// Crop Variant B: B gets cropBUrl and retains sheetUrl in preCropFront; A stays uncropped
+		const beforeCrop = state;
+		state = updateActiveVariant(state, (slot) => ({
+			...slot,
+			preCropFront: {
+				face: { ...slot.config.front, transform: { ...slot.config.front.transform } },
+				alphaKind: slot.frontAlphaKind,
+			},
+			config: {
+				...slot.config,
+				front: { url: cropBUrl, transform: { ...slot.config.front.transform } },
+			},
+		}));
+		assert.equal(state.slots.A.config.front.url, sheetUrl);
+		assert.equal(state.slots.A.preCropFront, undefined);
+		assert.equal(state.slots.B.config.front.url, cropBUrl);
+		assert.equal(state.slots.B.preCropFront?.face.url, sheetUrl);
+		assert.deepEqual(getOrphanedBlobUrls(beforeCrop, state), []);
+
+		// Switch A <-> B preserves each variant's preCropFront independently
+		state = switchActiveVariant(state, "A");
+		assert.equal(state.slots.A.preCropFront, undefined);
+		state = switchActiveVariant(state, "B");
+		assert.equal(state.slots.B.preCropFront?.face.url, sheetUrl);
+
+		// Delete Variant A: B becomes A and STILL retains sheetUrl in preCropFront!
+		const beforeDeleteA = state;
+		const afterDeleteA = deleteVariant(state, "A");
+		assert.equal(afterDeleteA.slots.A.config.front.url, cropBUrl);
+		assert.equal(afterDeleteA.slots.A.preCropFront?.face.url, sheetUrl);
+		const orphanedAfterDeleteA = getOrphanedBlobUrls(beforeDeleteA, afterDeleteA);
+		assert.deepEqual(orphanedAfterDeleteA, []);
+		revokeUnusedLocalUrls(store, orphanedAfterDeleteA, collectReferencedBlobUrls(afterDeleteA));
+		assert.equal(store.has(sheetUrl), true, "retained preCropFront blob must survive deleting A");
+		assert.equal(store.has(cropBUrl), true);
+
+		// Replace front image on surviving slot A: clears preCropFront and releases both cropBUrl and sheetUrl
+		const afterReplace = updateActiveVariant(afterDeleteA, (slot) => ({
+			...slot,
+			preCropFront: undefined,
+			config: {
+				...slot.config,
+				front: { url: replacementUrl, transform: { ...slot.config.front.transform } },
+			},
+		}));
+		const orphanedAfterReplace = getOrphanedBlobUrls(afterDeleteA, afterReplace);
+		assert.deepEqual(new Set(orphanedAfterReplace), new Set([sheetUrl, cropBUrl]));
+		revokeUnusedLocalUrls(store, orphanedAfterReplace, collectReferencedBlobUrls(afterReplace));
+		assert.equal(store.has(sheetUrl), false);
+		assert.equal(store.has(cropBUrl), false);
+		assert.equal(store.has(replacementUrl), true);
+
+		// Unmount / reset releases remaining URLs cleanly
+		store.clear();
+		assert.equal(store.has(replacementUrl), false);
+	} finally {
+		mock.restore();
+	}
+});

@@ -62,6 +62,7 @@ import { renderCustomerProofPng } from "@/components/keychain-builder/render/ren
 import { useLoadDesign } from "@/components/keychain-builder/hooks/useLoadDesign";
 import { trackKeychainAction } from "@/utils/keychainAnalytics";
 import { ShapeControls } from "@/components/keychain-builder/controls/ShapeControls";
+import { SmartCropEditor } from "@/components/keychain-builder/controls/SmartCropEditor";
 import { RemoveBackground } from "@/components/keychain-builder/controls/RemoveBackground";
 import { VariantCompareBar } from "@/components/keychain-builder/controls/VariantCompareBar";
 import { VariantCompareDialog } from "@/components/keychain-builder/controls/VariantCompareDialog";
@@ -92,6 +93,7 @@ import {
 	type LocalMediaStore,
 } from "@/components/keychain-builder/image/deferredUpload";
 import {
+	cloneImageFace,
 	cloneKeychainConfig,
 	collectReferencedBlobUrls,
 	createInitialVariantState,
@@ -103,6 +105,7 @@ import {
 	switchActiveVariant,
 	updateActiveVariant,
 	type KeychainVariantSlot,
+	type PreCropFrontState,
 	type VariantComparisonState,
 	type VariantSlotId,
 } from "@/components/keychain-builder/image/variantComparison";
@@ -120,10 +123,12 @@ import {
 	isClipboardReadSupported,
 	isDemoSampleUrl,
 	isEditableTarget,
+	isRecoverySessionCurrent,
 	isSelectionIntentCurrent,
 	resolveGlobalImageInputTarget,
 	type GlobalImageTargetResolution,
 	type ImageAlphaKind,
+	type RecoverySessionSnapshot,
 	type SelectionIntentSnapshot,
 } from "@/components/keychain-builder/image/inputSelection";
 import { removeSolidBackground } from "@/components/keychain-builder/image/removeSolidBackground";
@@ -222,6 +227,14 @@ export function KeychainBuilder() {
 	const [frontAlphaKind, setFrontAlphaKind] = useState<ImageAlphaKind | undefined>(DEMO_SAMPLE_ALPHA_KIND);
 	const frontAlphaKindRef = useRef(frontAlphaKind);
 	frontAlphaKindRef.current = frontAlphaKind;
+	const [preCropFront, setPreCropFront] = useState<PreCropFrontState | undefined>(undefined);
+	const preCropFrontRef = useRef<PreCropFrontState | undefined>(preCropFront);
+	preCropFrontRef.current = preCropFront;
+	const [smartCropOpen, setSmartCropOpen] = useState(false);
+	const [smartCropSourceUrl, setSmartCropSourceUrl] = useState<string | undefined>(undefined);
+	const smartCropRequestIdRef = useRef(0);
+	const smartCropSessionRef = useRef<RecoverySessionSnapshot | null>(null);
+	const smartCropReturnFocusRef = useRef<HTMLElement | null>(null);
 	const [variantState, setVariantState] = useState<VariantComparisonState>(() =>
 		createInitialVariantState(config, true, DEMO_SAMPLE_ALPHA_KIND)
 	);
@@ -234,14 +247,24 @@ export function KeychainBuilder() {
 			config: configRef.current,
 			isDemoSample: isDemoSampleRef.current,
 			frontAlphaKind: frontAlphaKindRef.current,
+			preCropFront: preCropFrontRef.current,
 		}));
 	}, []);
 	const revokeIfUnused = useCallback(
-		(candidates: Array<string | undefined>, nextActiveConfig?: KeychainConfig) => {
+		(
+			candidates: Array<string | undefined>,
+			nextActiveConfig?: KeychainConfig,
+			nextPreCropOverride?: { value: PreCropFrontState | undefined }
+		) => {
 			const latest = getLatestVariantState();
-			const merged = nextActiveConfig
-				? updateActiveVariant(latest, (slot) => ({ ...slot, config: nextActiveConfig }))
-				: latest;
+			const merged =
+				nextActiveConfig || nextPreCropOverride
+					? updateActiveVariant(latest, (slot) => ({
+							...slot,
+							...(nextActiveConfig ? { config: nextActiveConfig } : {}),
+							...(nextPreCropOverride ? { preCropFront: nextPreCropOverride.value } : {}),
+					  }))
+					: latest;
 			const retained = collectReferencedBlobUrls(merged);
 			revokeUnusedLocalUrls(mediaStore, candidates, retained);
 		},
@@ -358,6 +381,7 @@ export function KeychainBuilder() {
 	const exportBlocker = getExportBlocker({
 		loading: isLoadingDesign,
 		isDemoSample,
+		recoveryEditorActive: smartCropOpen,
 		config,
 		hasLocalBlob: (url) => mediaStore.has(url),
 		uploadOrProcessingBusy,
@@ -442,6 +466,11 @@ export function KeychainBuilder() {
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
 				setPendingReplaceConfirm(null);
+				if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+				setSmartCropOpen(false);
+				setSmartCropSourceUrl(undefined);
+				preCropFrontRef.current = undefined;
+				setPreCropFront(undefined);
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
@@ -483,6 +512,9 @@ export function KeychainBuilder() {
 		cancelBackgroundRemoval("front");
 		cancelBackgroundRemoval("backCustom");
 		setPendingReplaceConfirm(null);
+		if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
 		const slotB = next.slots.B;
 		variantStateRef.current = next;
 		setVariantState(next);
@@ -491,6 +523,8 @@ export function KeychainBuilder() {
 			setIsDemoSample(slotB.isDemoSample);
 			frontAlphaKindRef.current = slotB.frontAlphaKind;
 			setFrontAlphaKind(slotB.frontAlphaKind);
+			preCropFrontRef.current = slotB.preCropFront;
+			setPreCropFront(slotB.preCropFront);
 			dispatch({ type: "load", config: cloneKeychainConfig(slotB.config) });
 		}
 		notify("Đã tạo Phương án B từ cấu hình hiện tại.", "info");
@@ -508,6 +542,9 @@ export function KeychainBuilder() {
 			cancelBackgroundRemoval("front");
 			cancelBackgroundRemoval("backCustom");
 			setPendingReplaceConfirm(null);
+			if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+			setSmartCropOpen(false);
+			setSmartCropSourceUrl(undefined);
 			setDieCutAdjustmentNotice(null);
 			variantStateRef.current = next;
 			setVariantState(next);
@@ -515,6 +552,8 @@ export function KeychainBuilder() {
 			setIsDemoSample(targetSlot.isDemoSample);
 			frontAlphaKindRef.current = targetSlot.frontAlphaKind;
 			setFrontAlphaKind(targetSlot.frontAlphaKind);
+			preCropFrontRef.current = targetSlot.preCropFront;
+			setPreCropFront(targetSlot.preCropFront);
 			dispatch({ type: "load", config: cloneKeychainConfig(targetSlot.config) });
 		},
 		[cancelBackgroundRemoval, dispatch, getLatestVariantState]
@@ -535,6 +574,9 @@ export function KeychainBuilder() {
 		cancelBackgroundRemoval("front");
 		cancelBackgroundRemoval("backCustom");
 		setPendingReplaceConfirm(null);
+		if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
 		setCompareOpen(false);
 		setDieCutAdjustmentNotice(null);
 		variantStateRef.current = next;
@@ -543,6 +585,8 @@ export function KeychainBuilder() {
 		setIsDemoSample(survivor.isDemoSample);
 		frontAlphaKindRef.current = survivor.frontAlphaKind;
 		setFrontAlphaKind(survivor.frontAlphaKind);
+		preCropFrontRef.current = survivor.preCropFront;
+		setPreCropFront(survivor.preCropFront);
 		dispatch({ type: "load", config: cloneKeychainConfig(survivor.config) });
 		revokeUnusedLocalUrls(mediaStore, orphaned, collectReferencedBlobUrls(next));
 		notify(`Đã xóa ${deletedLabel} · Đang giữ ${keptLabel}.`, "info");
@@ -565,8 +609,9 @@ export function KeychainBuilder() {
 				config,
 				isDemoSample,
 				frontAlphaKind,
+				preCropFront,
 			})),
-		[config, frontAlphaKind, isDemoSample, variantState]
+		[config, frontAlphaKind, isDemoSample, preCropFront, variantState]
 	);
 	const imageUrl = getFaceImageUrl(config.front) || null;
 	const hasActiveDieCutError =
@@ -613,6 +658,12 @@ export function KeychainBuilder() {
 			faceSelectionRevisions.current.front += 1;
 			cancelBackgroundRemoval("front");
 			const previous = configRef.current.front;
+			const previousPreCrop = preCropFrontRef.current;
+			if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+			setSmartCropOpen(false);
+			setSmartCropSourceUrl(undefined);
+			preCropFrontRef.current = undefined;
+			setPreCropFront(undefined);
 			const nextFront = { url: resolvedSample.url, transform: defaultImageTransform };
 			const nextConfig = { ...configRef.current, front: nextFront };
 			isDemoSampleRef.current = true;
@@ -628,8 +679,13 @@ export function KeychainBuilder() {
 				[
 					previous?.url && !isDemoSampleUrl(previous.url) ? previous.url : undefined,
 					previous?.processedUrl,
+					previousPreCrop?.face.url && !isDemoSampleUrl(previousPreCrop.face.url)
+						? previousPreCrop.face.url
+						: undefined,
+					previousPreCrop?.face.processedUrl,
 				],
-				nextConfig
+				nextConfig,
+				{ value: undefined }
 			);
 			notify(`Đã nạp ảnh mẫu ${resolvedSample.label} để xem trước.`, "info");
 		},
@@ -658,6 +714,11 @@ export function KeychainBuilder() {
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
 				setPendingReplaceConfirm(null);
+				if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+				setSmartCropOpen(false);
+				setSmartCropSourceUrl(undefined);
+				preCropFrontRef.current = undefined;
+				setPreCropFront(undefined);
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
@@ -816,7 +877,13 @@ export function KeychainBuilder() {
 				}
 				const previousFace =
 					face === "front" ? configRef.current.front : configRef.current.backCustom;
+				const previousPreCrop = face === "front" ? preCropFrontRef.current : undefined;
 				if (face === "front") {
+					if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+					setSmartCropOpen(false);
+					setSmartCropSourceUrl(undefined);
+					preCropFrontRef.current = undefined;
+					setPreCropFront(undefined);
 					isDemoSampleRef.current = false;
 					setIsDemoSample(false);
 					frontAlphaKindRef.current = alphaKind;
@@ -842,8 +909,17 @@ export function KeychainBuilder() {
 						previousFace?.processedUrl && previousFace.processedUrl !== url
 							? previousFace.processedUrl
 							: undefined,
+						previousPreCrop?.face.url &&
+						previousPreCrop.face.url !== url &&
+						!isDemoSampleUrl(previousPreCrop.face.url)
+							? previousPreCrop.face.url
+							: undefined,
+						previousPreCrop?.face.processedUrl && previousPreCrop.face.processedUrl !== url
+							? previousPreCrop.face.processedUrl
+							: undefined,
 					],
-					nextConfig
+					nextConfig,
+					face === "front" ? { value: undefined } : undefined
 				);
 				trackKeychainAction(analyticsName, { result: "success" });
 				if (notice) notify(notice, "info");
@@ -874,6 +950,7 @@ export function KeychainBuilder() {
 				compareOpen ||
 				pilotDialogOpen ||
 				inspectionSheetOpen ||
+				smartCropOpen ||
 				Boolean(pendingAcrylic) ||
 				Boolean(pendingReplaceConfirm);
 			const target = resolveGlobalImageInputTarget({
@@ -906,6 +983,7 @@ export function KeychainBuilder() {
 			proofOpen,
 			selectLocalFaceImage,
 			session.preview,
+			smartCropOpen,
 		]
 	);
 	const readClipboardImageForFace = useCallback(
@@ -980,6 +1058,7 @@ export function KeychainBuilder() {
 				compareOpen ||
 				pilotDialogOpen ||
 				inspectionSheetOpen ||
+				smartCropOpen ||
 				Boolean(pendingAcrylic) ||
 				Boolean(pendingReplaceConfirm);
 			if (isEditable || modalOpen) return;
@@ -1007,6 +1086,7 @@ export function KeychainBuilder() {
 		pendingReplaceConfirm,
 		pilotDialogOpen,
 		proofOpen,
+		smartCropOpen,
 	]);
 	const removeBackImage = () => {
 		faceSelectionRevisions.current.backCustom += 1;
@@ -1021,6 +1101,12 @@ export function KeychainBuilder() {
 		faceSelectionRevisions.current.front += 1;
 		cancelBackgroundRemoval("front");
 		const previous = configRef.current.front;
+		const previousPreCrop = preCropFrontRef.current;
+		if (smartCropSessionRef.current) smartCropSessionRef.current.cancelled = true;
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
+		preCropFrontRef.current = undefined;
+		setPreCropFront(undefined);
 		isDemoSampleRef.current = false;
 		setIsDemoSample(false);
 		frontAlphaKindRef.current = undefined;
@@ -1036,10 +1122,163 @@ export function KeychainBuilder() {
 			[
 				previous?.url && !isDemoSampleUrl(previous.url) ? previous.url : undefined,
 				previous?.processedUrl,
+				previousPreCrop?.face.url && !isDemoSampleUrl(previousPreCrop.face.url)
+					? previousPreCrop.face.url
+					: undefined,
+				previousPreCrop?.face.processedUrl,
 			],
-			nextConfig
+			nextConfig,
+			{ value: undefined }
 		);
 	};
+	const restoreSmartCropFocus = useCallback(() => {
+		const target = smartCropReturnFocusRef.current;
+		smartCropReturnFocusRef.current = null;
+		if (!target || typeof window === "undefined") return;
+		window.requestAnimationFrame(() => {
+			if (target.isConnected) target.focus();
+		});
+	}, []);
+	const handleOpenSmartCrop = useCallback(() => {
+		const sourceFace = preCropFrontRef.current?.face ?? configRef.current.front;
+		const sourceUrl = getFaceImageUrl(sourceFace);
+		if (!sourceUrl) return;
+		smartCropReturnFocusRef.current =
+			typeof document !== "undefined" && document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
+		const requestId = ++smartCropRequestIdRef.current;
+		smartCropSessionRef.current = {
+			variantId: variantStateRef.current.activeId,
+			face: "front",
+			sourceUrl,
+			configRevision: session.revisions.config,
+			faceSelectionRevision: faceSelectionRevisions.current.front,
+			requestId,
+			cancelled: false,
+		};
+		setSmartCropSourceUrl(sourceUrl);
+		setSmartCropOpen(true);
+	}, [session.revisions.config]);
+	const handleCloseSmartCrop = useCallback(() => {
+		if (smartCropSessionRef.current) {
+			smartCropSessionRef.current.cancelled = true;
+		}
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
+		restoreSmartCropFocus();
+	}, [restoreSmartCropFocus]);
+	const handleConfirmSmartCrop = useCallback(
+		({ blob }: { blob: Blob }) => {
+			const captured = smartCropSessionRef.current;
+			if (!captured) return;
+			const currentSourceFace = preCropFrontRef.current?.face ?? configRef.current.front;
+			const current = {
+				variantId: variantStateRef.current.activeId,
+				face: "front" as const,
+				sourceUrl: getFaceImageUrl(currentSourceFace),
+				configRevision: session.revisions.config,
+				faceSelectionRevision: faceSelectionRevisions.current.front,
+				requestId: smartCropRequestIdRef.current,
+			};
+			if (!isRecoverySessionCurrent(captured, current)) {
+				return;
+			}
+			const croppedUrl = mediaStore.register(blob, "keychain-front-cropped.png");
+			const previousFront = configRef.current.front;
+			const retainedPreCrop: PreCropFrontState = preCropFrontRef.current ?? {
+				face: cloneImageFace(previousFront),
+				alphaKind: frontAlphaKindRef.current,
+			};
+			const nextFront = {
+				url: croppedUrl,
+				transform: { ...previousFront.transform },
+			};
+			const nextConfig = { ...configRef.current, front: nextFront };
+			preCropFrontRef.current = retainedPreCrop;
+			setPreCropFront(retainedPreCrop);
+			frontAlphaKindRef.current = "transparent";
+			setFrontAlphaKind("transparent");
+			dispatch({
+				type: "set-face",
+				face: "front",
+				value: nextFront,
+			});
+			revokeIfUnused(
+				[
+					previousFront.url &&
+					previousFront.url !== croppedUrl &&
+					!isDemoSampleUrl(previousFront.url)
+						? previousFront.url
+						: undefined,
+					previousFront.processedUrl && previousFront.processedUrl !== croppedUrl
+						? previousFront.processedUrl
+						: undefined,
+				],
+				nextConfig,
+				{ value: retainedPreCrop }
+			);
+			smartCropSessionRef.current = null;
+			setSmartCropOpen(false);
+			setSmartCropSourceUrl(undefined);
+			restoreSmartCropFocus();
+			notify("Đã áp dụng vùng cắt cho mặt trước.", "success");
+		},
+		[dispatch, mediaStore, notify, restoreSmartCropFocus, revokeIfUnused, session.revisions.config]
+	);
+	const handleUndoSmartCrop = useCallback(() => {
+		const restored = preCropFrontRef.current;
+		if (!restored) return;
+		if (smartCropSessionRef.current) {
+			smartCropSessionRef.current.cancelled = true;
+		}
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
+		const previousFront = configRef.current.front;
+		const nextFront = cloneImageFace(restored.face);
+		const nextConfig = { ...configRef.current, front: nextFront };
+		preCropFrontRef.current = undefined;
+		setPreCropFront(undefined);
+		frontAlphaKindRef.current = restored.alphaKind;
+		setFrontAlphaKind(restored.alphaKind);
+		dispatch({
+			type: "set-face",
+			face: "front",
+			value: nextFront,
+		});
+		revokeIfUnused(
+			[
+				previousFront.url &&
+				previousFront.url !== nextFront.url &&
+				!isDemoSampleUrl(previousFront.url)
+					? previousFront.url
+					: undefined,
+				previousFront.processedUrl && previousFront.processedUrl !== nextFront.processedUrl
+					? previousFront.processedUrl
+					: undefined,
+			],
+			nextConfig,
+			{ value: undefined }
+		);
+		notify("Đã hoàn tác về ảnh mặt trước ban đầu.", "info");
+	}, [dispatch, notify, revokeIfUnused]);
+	const handleUseFrameFromSmartCrop = useCallback(() => {
+		if (smartCropSessionRef.current) {
+			smartCropSessionRef.current.cancelled = true;
+		}
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
+		dispatch({ type: "select-frame", frameId: "heart" });
+		restoreSmartCropFocus();
+	}, [dispatch, restoreSmartCropFocus]);
+	const handleReplaceFrontFromSmartCrop = useCallback(() => {
+		if (smartCropSessionRef.current) {
+			smartCropSessionRef.current.cancelled = true;
+		}
+		setSmartCropOpen(false);
+		setSmartCropSourceUrl(undefined);
+		triggerFrontPicker();
+	}, [triggerFrontPicker]);
 	const removeFaceBackground = async (face: BackgroundRemovalFace) => {
 		const value = face === "front" ? config.front : config.backCustom;
 		const processed = await removeBackground(face, value?.url);
@@ -1432,6 +1671,7 @@ export function KeychainBuilder() {
 				imageUrl={imageUrl}
 				isDemoSample={isDemoSample}
 				guidanceText={frontGuidanceText}
+				hasPreCropFront={Boolean(preCropFront)}
 				onSelect={onImage}
 				onPasteFromClipboard={
 					clipboardReadSupported ? () => void readClipboardImageForFace("front") : undefined
@@ -1439,6 +1679,8 @@ export function KeychainBuilder() {
 				onSelectSample={onTrySample}
 				onMultipleFiles={handleMultipleFiles}
 				onRemove={removeFrontImage}
+				onUndoCrop={handleUndoSmartCrop}
+				onRecrop={handleOpenSmartCrop}
 			/>
 			<RemoveBackground
 				label="mặt trước"
@@ -1720,6 +1962,7 @@ export function KeychainBuilder() {
 									geometryErrorCode={dieCut.errorCode}
 									onRetryDieCut={handleRetryDieCut}
 									onReplaceFrontImage={triggerFrontPicker}
+									onOpenSmartCrop={handleOpenSmartCrop}
 									onNotify={notifyPreviewError}
 									technicalOverlay={
 										inspectionEnabled
@@ -1755,6 +1998,7 @@ export function KeychainBuilder() {
 										geometryErrorCode={dieCut.errorCode}
 										onRetryDieCut={handleRetryDieCut}
 										onReplaceFrontImage={triggerFrontPicker}
+										onOpenSmartCrop={handleOpenSmartCrop}
 										onCameraPresetChange={handleCameraPreset3dChange}
 										onBack={() => {
 											dispatch({ type: "set-preview", preview: "2d" });
@@ -2162,6 +2406,15 @@ export function KeychainBuilder() {
 					</Box>
 				</Drawer>
 
+				<SmartCropEditor
+					open={smartCropOpen}
+					sourceUrl={smartCropSourceUrl}
+					config={config}
+					onClose={handleCloseSmartCrop}
+					onConfirm={handleConfirmSmartCrop}
+					onUseFrame={handleUseFrameFromSmartCrop}
+					onReplaceImage={handleReplaceFrontFromSmartCrop}
+				/>
 				<OpaqueAcrylicDialog
 					acrylicId={pendingAcrylic}
 					onCancel={() => setPendingAcrylic(null)}
