@@ -91,15 +91,15 @@ async function makeWebp(width, height, alpha = 1) {
 		.toBuffer();
 }
 
-test("1.1 fresh and saved-link entry default to 2D while explicit 3D toggle still opens 3D", () => {
-	assert.equal(initialKeychainSession.preview, "2d");
+test("1.1 fresh and saved-link entry default to 3D while explicit 2D toggle still opens 2D", () => {
+	assert.equal(initialKeychainSession.preview, "3d");
 	const loaded = sessionReducer(initialKeychainSession, {
 		type: "load",
 		config: initialKeychainConfig,
 	});
-	assert.equal(loaded.preview, "2d");
-	const opened3d = sessionReducer(loaded, { type: "set-preview", preview: "3d" });
-	assert.equal(opened3d.preview, "3d");
+	assert.equal(loaded.preview, "3d");
+	const opened2d = sessionReducer(loaded, { type: "set-preview", preview: "2d" });
+	assert.equal(opened2d.preview, "2d");
 });
 
 test("1.2 magic-byte sniffing handles empty/alias/uppercase MIME, rejects spoofed/conflicting/corrupt/oversized inputs, and parses EXIF 6 & mirrored", async () => {

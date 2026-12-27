@@ -83,7 +83,7 @@ export function keychainReducer(state: KeychainConfig, action: KeychainAction): 
 export const initialKeychainSession: KeychainSession = {
 	config: initialKeychainConfig,
 	view: "front",
-	preview: "2d",
+	preview: "3d",
 	revisions: { config: 0, frontImage: 0, backImage: 0, geometry: 0 },
 };
 

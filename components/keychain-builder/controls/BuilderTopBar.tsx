@@ -1,6 +1,7 @@
 import { useState, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import {
 	Box,
 	Button,
@@ -48,11 +49,31 @@ export function BuilderTopBar({
 	onToggleInspection,
 	onResetDesign,
 }: Props) {
+	const router = useRouter();
 	const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 	const menuOpen = Boolean(menuAnchor);
 	const activeLabel = getVariantLabel(activeId);
 
 	const closeMenu = () => setMenuAnchor(null);
+	const handleGoBack = () => {
+		if (typeof window !== "undefined") {
+			const hasClientHistory =
+				typeof window.history.state?.idx === "number" && window.history.state.idx > 0;
+			let hasSameOriginReferrer = false;
+			if (document.referrer) {
+				try {
+					hasSameOriginReferrer = new URL(document.referrer).origin === window.location.origin;
+				} catch {
+					hasSameOriginReferrer = false;
+				}
+			}
+			if (hasClientHistory || (window.history.length > 1 && hasSameOriginReferrer)) {
+				router.back();
+				return;
+			}
+		}
+		void router.push("/builder");
+	};
 
 	return (
 		<Box
@@ -74,9 +95,9 @@ export function BuilderTopBar({
 		>
 			<Stack direction="row" spacing={0.4} alignItems="center" sx={{ minWidth: 0, flex: "1 1 auto" }}>
 				<Button
-					component={Link}
-					href="/"
-					aria-label="Quay lại trang chủ INUT Design"
+					type="button"
+					onClick={handleGoBack}
+					aria-label="Quay lại"
 					sx={{
 						minWidth: 32,
 						width: 32,
