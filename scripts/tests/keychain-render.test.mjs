@@ -221,10 +221,10 @@ test("empty stage keeps preview clean and exposes own-image upload and isolated 
 	const { initialKeychainSession } = await import("../../components/keychain-builder/hooks/useKeychainState.ts");
 	const { DEMO_SAMPLES, DEMO_SAMPLE_URL } = await import("../../components/keychain-builder/image/inputSelection.ts");
 
-	// Default builder configuration: die-cut, 3D preview, ring-06 first, INUT-RGB sample
+	// Default builder configuration: die-cut, 2D preview, ring-06 first, INUT-RGB sample
 	assert.equal(initialKeychainConfig.shape.type, "die-cut");
 	assert.equal(initialKeychainConfig.ringId, "ring-06");
-	assert.equal(initialKeychainSession.preview, "3d");
+	assert.equal(initialKeychainSession.preview, "2d");
 	assert.deepEqual(RINGS.slice(0, 3).map((r) => r.id), ["ring-06", "ring-03", "ring-07"]);
 	assert.equal(RINGS.length, 10);
 	assert.equal(DEMO_SAMPLE_URL, "/keychain/samples/INUT-RGB.png");
@@ -277,7 +277,7 @@ test("input upload, back controls, and export dialog expose drop/paste guidance,
 	assert.match(back, /onDrop=/);
 	assert.match(back, /multiple/);
 	assert.match(builder, /addEventListener\("paste", onPaste\)/);
-	assert.match(builder, /resolvePasteTargetFace/);
+	assert.match(builder, /resolveGlobalImageInputTarget/);
 	assert.match(builder, /handleExportButtonClick/);
 	assert.match(builder, /outcome\.status === "completed"/);
 	assert.match(dialog, /Mặt đang xuất: \{activeFaceLabel\}/);

@@ -8,6 +8,7 @@ type Props = {
 	isDemoSample?: boolean;
 	guidanceText?: string | null;
 	onSelect: (file: File) => void;
+	onPasteFromClipboard?: () => void;
 	onSelectSample?: (sampleUrl: string) => void;
 	onMultipleFiles?: (message: string) => void;
 	onRemove: () => void;
@@ -19,6 +20,7 @@ export function ImageUpload({
 	isDemoSample = false,
 	guidanceText,
 	onSelect,
+	onPasteFromClipboard,
 	onSelectSample,
 	onMultipleFiles,
 	onRemove,
@@ -136,6 +138,29 @@ export function ImageUpload({
 						}}
 					/>
 				</Button>
+				{onPasteFromClipboard && (
+					<Button
+						variant="outlined"
+						size="small"
+						onClick={onPasteFromClipboard}
+						aria-label="Dán ảnh mặt trước"
+						title="Dán ảnh từ bộ nhớ tạm vào mặt trước"
+						sx={{
+							minWidth: "auto",
+							height: { xs: 34, md: 28 },
+							minHeight: { xs: 34, md: 28 },
+							px: { xs: 0.85, md: 0.65 },
+							flex: "0 0 auto",
+							borderColor: "#55565f",
+							color: "#e2e3ea",
+							fontSize: { xs: 11, md: 10 },
+							whiteSpace: "nowrap",
+							textTransform: "none",
+						}}
+					>
+						Dán ảnh
+					</Button>
+				)}
 				{hasImage && (
 					<Button
 						onClick={onRemove}

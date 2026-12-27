@@ -1,4 +1,6 @@
 import type { BackMode, KeychainConfig } from "../types";
+import type { DieCutErrorCode } from "../geometry/dieCut";
+import type { CameraViewPreset } from "../preview/stageView";
 import { getDraftExportImageIssue, type LocalBlobCheck } from "./exportReadiness";
 
 export type ImageAlphaKind = "transparent" | "opaque";
@@ -18,9 +20,26 @@ export const DEMO_SAMPLE_URL = DEMO_SAMPLES[0].url;
 export const DEMO_SAMPLE_ALPHA_KIND: ImageAlphaKind = "transparent";
 export const MULTI_FILE_REJECTION_MESSAGE = "Mỗi lần chọn một ảnh cho mặt này.";
 export const PASTE_FRONT_NOTICE_MESSAGE = "Đã cập nhật ảnh mặt trước.";
+export const PASTE_BACK_NOTICE_MESSAGE = "Đã cập nhật ảnh mặt sau.";
+export const CONFIRM_REPLACE_FRONT_TITLE = "Thay ảnh mặt trước?";
+export const CONFIRM_REPLACE_BACK_TITLE = "Thay ảnh mặt sau?";
+export const CLIPBOARD_FALLBACK_GUIDANCE =
+	"Không đọc được ảnh từ bộ nhớ tạm. Hãy dùng Ctrl/Cmd+V hoặc bấm Chọn ảnh.";
+
+const PREFERRED_CLIPBOARD_IMAGE_TYPES = [
+	"image/png",
+	"image/webp",
+	"image/jpeg",
+	"image/jpg",
+] as const;
 
 export function isDemoSampleUrl(url?: string | null): boolean {
 	return Boolean(url && DEMO_SAMPLES.some((sample) => sample.url === url));
+}
+
+export function isClipboardReadSupported(nav?: { clipboard?: { read?: unknown } }): boolean {
+	const target = nav ?? (typeof navigator !== "undefined" ? navigator : undefined);
+	return Boolean(target?.clipboard && typeof target.clipboard.read === "function");
 }
 
 type DataTransferItemLike = {
@@ -32,6 +51,11 @@ type DataTransferItemLike = {
 export type FileSelectionInput = {
 	files?: ArrayLike<File> | null;
 	items?: ArrayLike<DataTransferItemLike> | null;
+};
+
+export type ClipboardItemLike = {
+	types: readonly string[];
+	getType: (type: string) => Promise<Blob>;
 };
 
 export type SingleFileExtraction =
@@ -73,6 +97,52 @@ export function extractSingleImageFile(
 	return { status: "none" };
 }
 
+/**
+ * Extract one supported image from `navigator.clipboard.read()` items.
+ * One ClipboardItem with multiple image encodings yields one File (preferring alpha-safe PNG/WebP);
+ * multiple image items yield one rejection; text/HTML-only items return `none` without fetching URLs.
+ */
+export async function extractSingleClipboardImage(
+	clipboardItems: readonly ClipboardItemLike[] | null | undefined
+): Promise<SingleFileExtraction> {
+	if (!clipboardItems || clipboardItems.length === 0) return { status: "none" };
+
+	const matched: Array<{ item: ClipboardItemLike; type: string }> = [];
+	for (const item of clipboardItems) {
+		if (!item || !Array.isArray(item.types)) continue;
+		const normalizedTypes = item.types.map((t) => t.toLowerCase());
+		let chosen: string | undefined;
+		for (const preferred of PREFERRED_CLIPBOARD_IMAGE_TYPES) {
+			const idx = normalizedTypes.indexOf(preferred);
+			if (idx >= 0) {
+				chosen = item.types[idx];
+				break;
+			}
+		}
+		if (chosen) {
+			matched.push({ item, type: chosen });
+		}
+	}
+
+	if (matched.length === 0) return { status: "none" };
+	if (matched.length > 1) {
+		return { status: "multiple", message: MULTI_FILE_REJECTION_MESSAGE };
+	}
+
+	const { item, type } = matched[0];
+	const blob = await item.getType(type);
+	const ext = type.toLowerCase().includes("png")
+		? "png"
+		: type.toLowerCase().includes("webp")
+			? "webp"
+			: "jpg";
+	const file =
+		blob instanceof File
+			? blob
+			: new File([blob], `pasted-image.${ext}`, { type: blob.type || type });
+	return { status: "single", file };
+}
+
 type EditableTargetLike = {
 	tagName?: string;
 	isContentEditable?: boolean;
@@ -91,13 +161,100 @@ export function isEditableTarget(target: unknown): boolean {
 	if (contentEditable === "" || contentEditable === "true" || contentEditable === "plaintext-only") {
 		return true;
 	}
+	const role = el.getAttribute?.("role");
+	if (role === "textbox" || role === "searchbox" || role === "combobox") return true;
 	if (
 		typeof el.closest === "function" &&
-		el.closest("input, textarea, select, [contenteditable='true'], [contenteditable='']")
+		el.closest(
+			"input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
+		)
 	) {
 		return true;
 	}
 	return false;
+}
+
+export type GlobalImageTargetResolution = {
+	face: "front" | "backCustom";
+	targetLabel: string;
+	notice?: string;
+	requiresConfirmation: boolean;
+	confirmTitle?: string;
+	confirmDescription?: string;
+};
+
+/**
+ * Resolve which face receives a global paste or stage drop and whether confirmation is required.
+ * A 3D camera preset never changes the active editing face; redirected non-custom back drops/pastes
+ * and ambiguous 3D camera angles request explicit confirmation before replacing artwork.
+ */
+export function resolveGlobalImageInputTarget(input: {
+	view: "front" | "back";
+	backMode: BackMode;
+	preview?: "2d" | "3d";
+	cameraPreset3d?: CameraViewPreset | null;
+	hasFrontImage?: boolean;
+	hasBackCustomImage?: boolean;
+	isEditable: boolean;
+	modalOpen: boolean;
+}): GlobalImageTargetResolution | null {
+	if (input.isEditable || input.modalOpen) return null;
+
+	const isCustomBack = input.view === "back" && input.backMode === "custom";
+	const face: "front" | "backCustom" = isCustomBack ? "backCustom" : "front";
+	const targetLabel = face === "backCustom" ? "Mặt sau" : "Mặt trước";
+	const isRedirectedFromNonCustomBack = input.view === "back" && input.backMode !== "custom";
+	const isAmbiguous3d =
+		input.preview === "3d" &&
+		input.cameraPreset3d !== undefined &&
+		input.cameraPreset3d !== input.view;
+
+	if (isRedirectedFromNonCustomBack) {
+		const shouldConfirm = input.hasFrontImage !== false;
+		return {
+			face: "front",
+			targetLabel: "Mặt trước",
+			notice: PASTE_FRONT_NOTICE_MESSAGE,
+			requiresConfirmation: shouldConfirm,
+			...(shouldConfirm
+				? {
+						confirmTitle: CONFIRM_REPLACE_FRONT_TITLE,
+						confirmDescription:
+							"Bạn đang xem mặt sau (không dùng ảnh riêng). Xác nhận để thay ảnh mặt trước bằng ảnh này.",
+				  }
+				: {}),
+		};
+	}
+
+	if (isAmbiguous3d) {
+		const targetHasArt =
+			face === "backCustom"
+				? input.hasBackCustomImage !== false
+				: input.hasFrontImage !== false;
+		if (targetHasArt) {
+			return {
+				face,
+				targetLabel,
+				notice: face === "backCustom" ? PASTE_BACK_NOTICE_MESSAGE : PASTE_FRONT_NOTICE_MESSAGE,
+				requiresConfirmation: true,
+				confirmTitle:
+					face === "backCustom" ? CONFIRM_REPLACE_BACK_TITLE : CONFIRM_REPLACE_FRONT_TITLE,
+				confirmDescription:
+					face === "backCustom"
+						? "Góc nhìn 3D hiện tại có thể không hiển thị thẳng mặt sau. Xác nhận để thay ảnh mặt sau."
+						: "Góc nhìn 3D hiện tại có thể không hiển thị thẳng mặt trước. Xác nhận để thay ảnh mặt trước.",
+			};
+		}
+	}
+
+	return {
+		face,
+		targetLabel,
+		...(face === "backCustom"
+			? { notice: PASTE_BACK_NOTICE_MESSAGE }
+			: {}),
+		requiresConfirmation: false,
+	};
 }
 
 /** Resolve which face receives a clipboard paste, skipping editable inputs and open modal dialogs. */
@@ -128,6 +285,62 @@ export function getImageAlphaGuidance(alphaKind?: ImageAlphaKind): string | null
 	return null;
 }
 
+/** Return true only when retrying a failed die-cut/source step can plausibly succeed. */
+export function isRetryableDieCutError(code?: DieCutErrorCode): boolean {
+	if (!code) return true;
+	return code !== "DISCONNECTED_COMPONENTS" && code !== "EMPTY_ARTWORK";
+}
+
+export type SelectionIntentSnapshot = {
+	variantId: string;
+	face: "front" | "backCustom";
+	backMode: BackMode;
+	view: "front" | "back";
+	selectionRevision: number;
+	sessionGeneration: number;
+};
+
+/** Return true only when every captured targeting/session field still matches the current builder state. */
+export function isSelectionIntentCurrent(
+	captured: SelectionIntentSnapshot,
+	current: SelectionIntentSnapshot
+): boolean {
+	return (
+		captured.variantId === current.variantId &&
+		captured.face === current.face &&
+		captured.backMode === current.backMode &&
+		captured.view === current.view &&
+		captured.selectionRevision === current.selectionRevision &&
+		captured.sessionGeneration === current.sessionGeneration
+	);
+}
+
+export type RecoverySessionSnapshot = {
+	variantId: string;
+	face: "front" | "backCustom";
+	sourceUrl?: string;
+	configRevision: number;
+	faceSelectionRevision: number;
+	requestId: number;
+	cancelled: boolean;
+};
+
+/** Return true only when a local recovery operation has not been cancelled or superseded. */
+export function isRecoverySessionCurrent(
+	captured: RecoverySessionSnapshot,
+	current: Omit<RecoverySessionSnapshot, "cancelled">
+): boolean {
+	if (captured.cancelled) return false;
+	return (
+		captured.variantId === current.variantId &&
+		captured.face === current.face &&
+		captured.sourceUrl === current.sourceUrl &&
+		captured.configRevision === current.configRevision &&
+		captured.faceSelectionRevision === current.faceSelectionRevision &&
+		captured.requestId === current.requestId
+	);
+}
+
 export type ExportBlockerAction = "pick-front" | "open-back" | "open-shape" | "wait";
 
 export type ExportBlocker = {
@@ -136,6 +349,7 @@ export type ExportBlocker = {
 		| "demo-sample"
 		| "missing-front"
 		| "missing-back"
+		| "recovery-active"
 		| "processing"
 		| "die-cut-error"
 		| "image-issue";
@@ -147,6 +361,7 @@ export type ExportBlocker = {
 export function getExportBlocker(input: {
 	loading?: boolean;
 	isDemoSample?: boolean;
+	recoveryEditorActive?: boolean;
 	config: KeychainConfig;
 	hasLocalBlob: LocalBlobCheck;
 	uploadOrProcessingBusy?: boolean;
@@ -158,6 +373,7 @@ export function getExportBlocker(input: {
 	const {
 		loading = false,
 		isDemoSample = false,
+		recoveryEditorActive = false,
 		config,
 		hasLocalBlob,
 		uploadOrProcessingBusy = false,
@@ -171,6 +387,14 @@ export function getExportBlocker(input: {
 		return {
 			code: "loading",
 			message: "Đang tải thiết kế…",
+			action: "wait",
+		};
+	}
+
+	if (recoveryEditorActive) {
+		return {
+			code: "recovery-active",
+			message: "Hoàn tất hoặc hủy bước chỉnh ảnh trước khi xuất PNG.",
 			action: "wait",
 		};
 	}

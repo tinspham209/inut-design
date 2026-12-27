@@ -1,15 +1,30 @@
 import { useEffect, useRef, useState } from "react";
-import { loadSanityImage } from "@/components/keychain-builder/image/loadSanityImage";
+import {
+	getAlphaSafeSanityCdnUrl,
+	loadSanityImage,
+} from "@/components/keychain-builder/image/loadSanityImage";
 import { extractImageAlpha } from "@/components/keychain-builder/geometry/imageAlpha";
 import {
 	normalizeDieCutBorderPx,
 	normalizeRotationDeg,
 } from "@/components/keychain-builder/geometry/borderPolicy";
-import { isLatestGeometryRevision, type DieCutGeometry } from "@/components/keychain-builder/geometry/dieCut";
+import {
+	isLatestGeometryRevision,
+	type DieCutErrorCode,
+	type DieCutGeometry,
+} from "@/components/keychain-builder/geometry/dieCut";
 import type { KeychainConfig } from "@/components/keychain-builder/types";
 import { getFaceImageUrl } from "@/components/keychain-builder/image/imageFace";
 
 export type DieCutStatus = "idle" | "processing" | "ready" | "error";
+
+export type DieCutHookResult = {
+	status: DieCutStatus;
+	revision: number;
+	geometry?: DieCutGeometry;
+	error?: string;
+	errorCode?: DieCutErrorCode;
+};
 
 export function useDieCutGeometry(
 	config: KeychainConfig,
@@ -17,13 +32,9 @@ export function useDieCutGeometry(
 	sourceStatus: "ready" | "processing" | "error" = "ready",
 	sourceError?: string,
 	retryToken = 0,
-) {
-	const [result, setResult] = useState<{
-		status: DieCutStatus;
-		revision: number;
-		geometry?: DieCutGeometry;
-		error?: string;
-	}>({ status: "idle", revision });
+	sourceErrorCode?: DieCutErrorCode,
+): DieCutHookResult {
+	const [result, setResult] = useState<DieCutHookResult>({ status: "idle", revision });
 	const latest = useRef(0);
 	const face = config.front;
 	const faceUrl = getFaceImageUrl(face);
@@ -50,6 +61,7 @@ export function useDieCutGeometry(
 				status: "error",
 				revision,
 				error: sourceError || "Không thể tách nền ảnh để tạo đường cắt.",
+				errorCode: sourceErrorCode || "SOURCE_REMOVAL_FAILED",
 			});
 			return;
 		}
@@ -58,6 +70,7 @@ export function useDieCutGeometry(
 				status: "error",
 				revision,
 				error: "Tải ảnh mặt trước để tạo đường cắt theo viền ảnh.",
+				errorCode: "EMPTY_ARTWORK",
 			});
 			return;
 		}
@@ -66,7 +79,8 @@ export function useDieCutGeometry(
 		let active = true;
 		// Clear stale geometry immediately so an outdated contour can never render or export as current.
 		setResult({ status: "processing", revision });
-		void loadSanityImage(faceUrl)
+		const traceUrl = getAlphaSafeSanityCdnUrl(faceUrl);
+		void loadSanityImage(traceUrl)
 			.then((image) => {
 				if (!active || current !== latest.current) return;
 				const mask = extractImageAlpha(image, 2048, 16, {
@@ -77,7 +91,12 @@ export function useDieCutGeometry(
 					type: "module",
 				});
 				worker.onmessage = (
-					event: MessageEvent<{ revision: number; geometry?: DieCutGeometry; error?: string }>,
+					event: MessageEvent<{
+						revision: number;
+						geometry?: DieCutGeometry;
+						error?: string;
+						errorCode?: DieCutErrorCode;
+					}>,
 				) => {
 					if (
 						!active ||
@@ -95,6 +114,7 @@ export function useDieCutGeometry(
 									status: "error",
 									revision,
 									error: event.data.error || "Không thể tạo đường cắt.",
+									errorCode: event.data.errorCode || "GENERIC_GEOMETRY_ERROR",
 								},
 					);
 				};
@@ -106,6 +126,7 @@ export function useDieCutGeometry(
 						status: "error",
 						revision,
 						error: "Bộ xử lý đường cắt không khả dụng. Hãy thử lại hoặc chọn khung cố định.",
+						errorCode: "WORKER_FAILED",
 					});
 				};
 				timeout = setTimeout(() => {
@@ -115,6 +136,7 @@ export function useDieCutGeometry(
 						status: "error",
 						revision,
 						error: "Tạo đường cắt mất quá nhiều thời gian. Hãy chọn ảnh nhỏ hơn hoặc thử lại.",
+						errorCode: "WORKER_TIMEOUT",
 					});
 				}, 20_000);
 				worker.postMessage(
@@ -138,6 +160,7 @@ export function useDieCutGeometry(
 						revision,
 						error:
 							error instanceof Error ? error.message : "Không tải được ảnh để tạo đường cắt.",
+						errorCode: "IMAGE_DECODE_FAILED",
 					});
 				}
 			});
@@ -157,6 +180,7 @@ export function useDieCutGeometry(
 		revision,
 		sourceStatus,
 		sourceError,
+		sourceErrorCode,
 		retryToken,
 	]);
 	return result;

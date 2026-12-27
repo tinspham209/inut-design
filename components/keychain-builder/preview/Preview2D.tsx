@@ -6,7 +6,9 @@ import { loadFrameSvg, type FrameSvgData } from "../geometry/frameSvg";
 import { loadSanityImage } from "../image/loadSanityImage";
 import { renderKeychain2d, type ConnectorAssets } from "../render/render2d";
 import type { DieCutStatus } from "../hooks/useDieCutGeometry";
+import type { DieCutErrorCode } from "../geometry/dieCut";
 import { getFaceImageUrl } from "../image/imageFace";
+import { isRetryableDieCutError } from "../image/inputSelection";
 import { PreviewToolbar } from "./PreviewToolbar";
 import { PreviewBackdropControl } from "./PreviewBackdropControl";
 import { getStageBackdropPalette, type StageBackdropId } from "./stageView";
@@ -31,7 +33,9 @@ type Props = {
 	frameOverride?: FrameSvgData;
 	geometryStatus?: DieCutStatus;
 	geometryError?: string;
+	geometryErrorCode?: DieCutErrorCode;
 	onRetryDieCut?: () => void;
+	onReplaceFrontImage?: () => void;
 	technicalOverlay?: Preview2DTechnicalOverlay;
 };
 const demoImages = new Map<string, Promise<HTMLImageElement>>();
@@ -59,7 +63,9 @@ export function Preview2D({
 	frameOverride,
 	geometryStatus,
 	geometryError,
+	geometryErrorCode,
 	onRetryDieCut,
+	onReplaceFrontImage,
 	technicalOverlay,
 }: Props) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -395,42 +401,130 @@ export function Preview2D({
 					}}
 				>
 					{config.shape.type === "die-cut" && !frameOverride ? (
-						<Stack spacing={1.25} alignItems="center" sx={{ px: 2, maxWidth: 380 }}>
-							<Typography
-								role="status"
+						<Box
+							data-diecut-recovery-stage="true"
+							sx={{
+								position: "relative",
+								width: "100%",
+								height: "100%",
+								display: "flex",
+								flexDirection: "column",
+								alignItems: "center",
+								justifyContent: "center",
+								p: 1.5,
+								gap: 1.25,
+								minHeight: 0,
+							}}
+						>
+							{getFaceImageUrl(config.front) && (
+								<Box
+									component="img"
+									data-diecut-fallback-artwork="true"
+									src={getFaceImageUrl(config.front)}
+									alt="Ảnh mặt trước đang hiển thị"
+									sx={{
+										flex: "1 1 auto",
+										minHeight: 0,
+										maxWidth: "88%",
+										maxHeight: "58%",
+										objectFit: "contain",
+										borderRadius: 1,
+									}}
+								/>
+							)}
+							<Stack
+								spacing={1}
+								alignItems="center"
 								sx={{
-									textAlign: "center",
-									color: geometryStatus === "error" ? palette.errorText : palette.statusText,
+									px: 1.75,
+									py: 1.25,
+									maxWidth: 420,
+									width: "100%",
+									borderRadius: 1.5,
+									bgcolor: palette.chipBg,
+									border: `1px solid ${palette.chipBorder}`,
 								}}
 							>
-								{geometryError ||
-									(geometryStatus === "processing"
-										? "Đang tạo đường cắt…"
-										: "Chọn ảnh mặt trước để tạo đường cắt.")}
-							</Typography>
-							{geometryStatus === "error" && Boolean(config.front.url) && (
-								<Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="center">
-									{onRetryDieCut && (
+								<Typography
+									variant="caption"
+									fontWeight={700}
+									sx={{ color: palette.statusText, letterSpacing: 0.2 }}
+								>
+									Mặt trước ·{" "}
+									{geometryStatus === "error"
+										? "Cần xử lý đường cắt"
+										: geometryStatus === "processing"
+											? "Đang tạo đường cắt…"
+											: "Chưa có đường cắt"}
+								</Typography>
+								<Typography
+									role={geometryStatus === "error" ? "alert" : "status"}
+									variant="body2"
+									sx={{
+										textAlign: "center",
+										color:
+											geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
+										fontSize: 12.5,
+										lineHeight: 1.4,
+									}}
+								>
+									{geometryError ||
+										(geometryStatus === "processing"
+											? "Đang phân tích viền ảnh mặt trước…"
+											: "Chọn ảnh mặt trước để tạo đường cắt.")}
+								</Typography>
+								{geometryStatus === "error" && Boolean(config.front.url) && (
+									<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
+										{onRetryDieCut && isRetryableDieCutError(geometryErrorCode) && (
+											<Button
+												size="small"
+												variant="contained"
+												onClick={onRetryDieCut}
+												sx={{
+													minHeight: { xs: 44, md: 32 },
+													bgcolor: "#f47a28",
+													color: "#111217",
+													fontWeight: 700,
+													"&:hover": { bgcolor: "#ff8a36" },
+												}}
+											>
+												Thử lại
+											</Button>
+										)}
 										<Button
 											size="small"
 											variant="contained"
-											onClick={onRetryDieCut}
-											sx={{ minHeight: { xs: 44, md: 32 }, bgcolor: "#f47a28", color: "#fff", fontWeight: 700 }}
+											onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
+											sx={{
+												minHeight: { xs: 44, md: 32 },
+												bgcolor: "#2d303b",
+												color: "#ffffff",
+												border: "1px solid #5c5f6e",
+												fontWeight: 600,
+												"&:hover": { bgcolor: "#3a3e4c" },
+											}}
 										>
-											Thử lại
+											Dùng khung có sẵn
 										</Button>
-									)}
-									<Button
-										size="small"
-										variant="outlined"
-										onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
-										sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#5c5d66", color: palette.statusText }}
-									>
-										Dùng khung có sẵn
-									</Button>
-								</Stack>
-							)}
-						</Stack>
+										{onReplaceFrontImage && (
+											<Button
+												size="small"
+												variant="outlined"
+												onClick={onReplaceFrontImage}
+												sx={{
+													minHeight: { xs: 44, md: 32 },
+													borderColor: "#75788a",
+													color: palette.statusText,
+													fontWeight: 600,
+												}}
+											>
+												Chọn ảnh khác
+											</Button>
+										)}
+									</Stack>
+								)}
+							</Stack>
+						</Box>
 					) : (
 						<Box
 							sx={{

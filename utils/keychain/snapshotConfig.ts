@@ -140,6 +140,22 @@ export function toSnapshotConfig(config: SnapshotConfig) {
 	};
 }
 
+function deriveAlphaSafeDesignUrl(image: SnapshotImageRef | undefined): string | undefined {
+	if (!image) return undefined;
+	const ref = image.asset?._ref;
+	const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+	const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+	if (typeof ref === "string" && projectId && dataset) {
+		const match = ref.match(/^image-([a-f0-9]+)-(\d+x\d+)-(png|jpe?g|webp)$/i);
+		if (match) {
+			const [, hash, dims, ext] = match;
+			const normalizedExt = ext.toLowerCase() === "jpeg" ? "jpg" : ext.toLowerCase();
+			return `https://cdn.sanity.io/images/${projectId}/${dataset}/${hash}-${dims}.${normalizedExt}`;
+		}
+	}
+	return sanityImageUrl(image, "design");
+}
+
 /** Add derived Sanity CDN preview URLs expected by canvas renderers. */
 export function hydrateSnapshotConfig(config: SnapshotConfig) {
 	const hydrated = { ...config };
@@ -148,9 +164,9 @@ export function hydrateSnapshotConfig(config: SnapshotConfig) {
 		if (!face) continue;
 		hydrated[key] = {
 			...face,
-			...(face.image ? { url: sanityImageUrl(face.image, "design") } : {}),
+			...(face.image ? { url: deriveAlphaSafeDesignUrl(face.image) } : {}),
 			...(face.processedImage
-				? { processedUrl: sanityImageUrl(face.processedImage, "design") }
+				? { processedUrl: deriveAlphaSafeDesignUrl(face.processedImage) }
 				: {}),
 		};
 	}

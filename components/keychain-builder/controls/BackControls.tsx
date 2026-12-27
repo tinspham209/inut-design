@@ -12,6 +12,7 @@ type Props = {
 	frameAspect: number;
 	onModeChange: (mode: Exclude<BackMode, "material">) => void;
 	onUpload: (file?: File) => void;
+	onPasteFromClipboard?: () => void;
 	onMultipleFiles?: (message: string) => void;
 	onDiscard: () => void;
 };
@@ -24,6 +25,7 @@ export function BackControls({
 	frameAspect,
 	onModeChange,
 	onUpload,
+	onPasteFromClipboard,
 	onMultipleFiles,
 	onDiscard,
 }: Props) {
@@ -108,25 +110,43 @@ export function BackControls({
 						bgcolor: dragOver ? "#2a221d" : "transparent",
 					}}
 				>
-					<Button
-						component="label"
-						variant="outlined"
-						disabled={!clear}
-						sx={{ alignSelf: "flex-start", minHeight: { xs: 44, md: 28 }, borderColor: "#55565f" }}
-					>
-						{hasCustomImage ? "Thay ảnh mặt sau" : "＋ Tải ảnh mặt sau"}
-						<input
-							hidden
-							multiple
-							aria-label="Tải ảnh mặt sau"
-							type="file"
-							accept="image/png,image/jpeg,image/webp"
-							onChange={(event) => {
-								handleSelection(event.target.files);
-								event.target.value = "";
-							}}
-						/>
-					</Button>
+					<Stack direction="row" spacing={0.5} alignItems="center" flexWrap="wrap">
+						<Button
+							component="label"
+							variant="outlined"
+							disabled={!clear}
+							sx={{ alignSelf: "flex-start", minHeight: { xs: 44, md: 28 }, borderColor: "#55565f" }}
+						>
+							{hasCustomImage ? "Thay ảnh mặt sau" : "＋ Tải ảnh mặt sau"}
+							<input
+								hidden
+								multiple
+								aria-label="Tải ảnh mặt sau"
+								type="file"
+								accept="image/png,image/jpeg,image/webp"
+								onChange={(event) => {
+									handleSelection(event.target.files);
+									event.target.value = "";
+								}}
+							/>
+						</Button>
+						{onPasteFromClipboard && (
+							<Button
+								variant="outlined"
+								disabled={!clear}
+								onClick={onPasteFromClipboard}
+								aria-label="Dán ảnh mặt sau"
+								sx={{
+									minHeight: { xs: 44, md: 28 },
+									borderColor: "#55565f",
+									color: "#e2e3ea",
+									textTransform: "none",
+								}}
+							>
+								Dán ảnh
+							</Button>
+						)}
+					</Stack>
 					<BackImageStatus face={face} frameAspect={frameAspect} onDiscard={onDiscard} />
 				</Stack>
 			)}

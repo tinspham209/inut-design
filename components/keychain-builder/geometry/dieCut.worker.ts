@@ -1,4 +1,9 @@
-import { createDieCutGeometry, type DieCutGeometry } from "./dieCut";
+import {
+	createDieCutGeometry,
+	getDieCutErrorCode,
+	type DieCutErrorCode,
+	type DieCutGeometry,
+} from "./dieCut";
 import type { AlphaSourcePlacement } from "./imageAlpha";
 
 type Request = {
@@ -11,7 +16,13 @@ type Request = {
 	tolerancePx: number;
 	paddingPx: number;
 };
-type Response = { revision: number; geometry?: DieCutGeometry; error?: string };
+
+type Response = {
+	revision: number;
+	geometry?: DieCutGeometry;
+	error?: string;
+	errorCode?: DieCutErrorCode;
+};
 
 self.onmessage = (event: MessageEvent<Request>) => {
 	const request = event.data;
@@ -30,6 +41,7 @@ self.onmessage = (event: MessageEvent<Request>) => {
 		const response: Response = {
 			revision: request.revision,
 			error: error instanceof Error ? error.message : "Không thể tạo đường cắt.",
+			errorCode: getDieCutErrorCode(error),
 		};
 		self.postMessage(response);
 	}

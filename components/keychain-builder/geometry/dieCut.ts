@@ -50,6 +50,44 @@ export type DieCutGeometry = ContourResult & {
 	};
 };
 
+export type DieCutErrorCode =
+	| "DISCONNECTED_COMPONENTS"
+	| "EMPTY_ARTWORK"
+	| "SOURCE_REMOVAL_FAILED"
+	| "IMAGE_DECODE_FAILED"
+	| "WORKER_TIMEOUT"
+	| "WORKER_FAILED"
+	| "GENERIC_GEOMETRY_ERROR";
+
+export class DieCutGeometryError extends Error {
+	readonly code: DieCutErrorCode;
+
+	constructor(code: DieCutErrorCode, message: string) {
+		super(message);
+		this.name = "DieCutGeometryError";
+		this.code = code;
+	}
+}
+
+export function getDieCutErrorCode(error: unknown): DieCutErrorCode {
+	if (error instanceof DieCutGeometryError) return error.code;
+	if (error && typeof error === "object" && "code" in error) {
+		const code = (error as { code?: unknown }).code;
+		if (
+			code === "DISCONNECTED_COMPONENTS" ||
+			code === "EMPTY_ARTWORK" ||
+			code === "SOURCE_REMOVAL_FAILED" ||
+			code === "IMAGE_DECODE_FAILED" ||
+			code === "WORKER_TIMEOUT" ||
+			code === "WORKER_FAILED" ||
+			code === "GENERIC_GEOMETRY_ERROR"
+		) {
+			return code;
+		}
+	}
+	return "GENERIC_GEOMETRY_ERROR";
+}
+
 export const DIE_CUT_ALGORITHM_REVISION = "die-cut-offset-cubic-r4-v2";
 export const DIE_CUT_LUG_RADIUS_MM = 4;
 export const DIE_CUT_HOLE_RADIUS_MM = 2;
@@ -959,8 +997,11 @@ export function traceDieCut(mask: AlphaMask, sizeCm: number, tolerancePx = 1.5):
 		tolerancePx < 0
 	)
 		throw new Error("Kích thước đường viền không hợp lệ");
-	if (countComponents(mask) !== 1)
-		throw new Error("Ảnh rỗng hoặc có nhiều mảnh rời; hãy chọn ảnh liền khối");
+	const componentCount = countComponents(mask);
+	if (componentCount === 0)
+		throw new DieCutGeometryError("EMPTY_ARTWORK", "Ảnh rỗng (không có vùng hình hiển thị); hãy chọn ảnh rõ nét hơn.");
+	if (componentCount > 1)
+		throw new DieCutGeometryError("DISCONNECTED_COMPONENTS", "Ảnh có nhiều mảnh rời; hãy chọn ảnh liền khối hoặc chuyển sang khung cố định.");
 	const loops = boundaryLoops(mask).sort(
 		(a, b) => Math.abs(signedArea(b)) - Math.abs(signedArea(a)),
 	);
@@ -1093,7 +1134,8 @@ export function createDieCutGeometry(
 	}
 
 	if (maxX < minX || maxY < minY) {
-		throw new Error(
+		throw new DieCutGeometryError(
+			"EMPTY_ARTWORK",
 			"Ảnh rỗng (không có vùng hình hiển thị). Hãy chọn ảnh PNG rõ nét hoặc chuyển sang khung có sẵn.",
 		);
 	}
@@ -1270,8 +1312,9 @@ export function createDieCutGeometry(
 		}
 
 		if (compInfo.count !== 1) {
-			throw new Error(
-				"Ảnh có nhiều mảnh rời quá xa nhau (khoảng hở sau viền cắt > 1.0 mm) nên không tạo được 1 đường cắt liền khối. Hãy tăng viền cắt, chọn cỡ lớn hơn, dùng ảnh liền khối hoặc chuyển sang khung có sẵn.",
+			throw new DieCutGeometryError(
+				"DISCONNECTED_COMPONENTS",
+				"Ảnh có nhiều mảnh rời nên không tạo được 1 đường cắt liền khối. Hãy chọn ảnh liền khối hoặc chuyển sang khung có sẵn.",
 			);
 		}
 
@@ -1329,8 +1372,9 @@ export function createDieCutGeometry(
 			bodyOutEdtCells = computeEdt(offsetMask, gw, gh, 1);
 			// Verify still 1 positive-width component after narrow-channel filling
 			if (labelComponents4(offsetMask, gw, gh).count !== 1) {
-				throw new Error(
-					"Không thể nối đường cắt thành một khối liền mạch. Hãy tăng viền cắt hoặc chuyển sang khung có sẵn.",
+				throw new DieCutGeometryError(
+					"DISCONNECTED_COMPONENTS",
+					"Không thể nối đường cắt thành một khối liền mạch. Hãy chọn ảnh liền khối hoặc chuyển sang khung có sẵn.",
 				);
 			}
 		}

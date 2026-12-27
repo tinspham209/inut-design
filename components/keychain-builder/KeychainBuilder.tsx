@@ -4,6 +4,10 @@ import {
 	Box,
 	Button,
 	Container,
+	Dialog,
+	DialogActions,
+	DialogContent,
+	DialogTitle,
 	Drawer,
 	Paper,
 	Snackbar,
@@ -19,7 +23,10 @@ import {
 } from "@/data/keychain/workshopRollout";
 import { Preview2D } from "@/components/keychain-builder/preview/Preview2D";
 import { Preview3DLoading, StageBackdropContext } from "@/components/keychain-builder/preview/Preview3DLoading";
-import type { StageBackdropId } from "@/components/keychain-builder/preview/stageView";
+import type {
+	CameraViewPreset,
+	StageBackdropId,
+} from "@/components/keychain-builder/preview/stageView";
 import {
 	initialKeychainConfig,
 	initialKeychainSession,
@@ -41,7 +48,11 @@ import {
 	getDieCutGeometryCacheKey,
 	normalizeDieCutDraftConfig,
 } from "@/components/keychain-builder/geometry/borderPolicy";
-import { loadSanityImage } from "@/components/keychain-builder/image/loadSanityImage";
+import {
+	evictCachedSanityImage,
+	getAlphaSafeSanityCdnUrl,
+	loadSanityImage,
+} from "@/components/keychain-builder/image/loadSanityImage";
 import {
 	renderShowcasePng,
 	type PngScale,
@@ -73,6 +84,7 @@ import {
 import { getFaceImageUrl } from "@/components/keychain-builder/image/imageFace";
 import {
 	createLocalMediaStore,
+	doesConfigRequireExportResize,
 	readKeychainSourceBlob,
 	resolveConfigForExport,
 	revokeUnusedLocalUrls,
@@ -95,16 +107,24 @@ import {
 	type VariantSlotId,
 } from "@/components/keychain-builder/image/variantComparison";
 import {
+	CLIPBOARD_FALLBACK_GUIDANCE,
 	DEMO_SAMPLES,
 	DEMO_SAMPLE_ALPHA_KIND,
 	DEMO_SAMPLE_URL,
+	PASTE_BACK_NOTICE_MESSAGE,
+	PASTE_FRONT_NOTICE_MESSAGE,
+	extractSingleClipboardImage,
 	extractSingleImageFile,
 	getExportBlocker,
 	getImageAlphaGuidance,
+	isClipboardReadSupported,
 	isDemoSampleUrl,
 	isEditableTarget,
-	resolvePasteTargetFace,
+	isSelectionIntentCurrent,
+	resolveGlobalImageInputTarget,
+	type GlobalImageTargetResolution,
 	type ImageAlphaKind,
+	type SelectionIntentSnapshot,
 } from "@/components/keychain-builder/image/inputSelection";
 import { removeSolidBackground } from "@/components/keychain-builder/image/removeSolidBackground";
 import type { KeychainAction, KeychainConfig } from "@/components/keychain-builder/types";
@@ -162,6 +182,22 @@ export function KeychainBuilder() {
 		front: 0,
 		backCustom: 0,
 	});
+	const sessionGenerationRef = useRef(0);
+	const viewRef = useRef(session.view);
+	viewRef.current = session.view;
+	const cameraPreset3dRef = useRef<CameraViewPreset | null>(session.view);
+	const [clipboardReadSupported, setClipboardReadSupported] = useState(false);
+	const [pendingReplaceConfirm, setPendingReplaceConfirm] = useState<{
+		file: File;
+		target: GlobalImageTargetResolution;
+		snapshot: SelectionIntentSnapshot;
+	} | null>(null);
+	useEffect(() => {
+		setClipboardReadSupported(isClipboardReadSupported());
+	}, []);
+	const handleCameraPreset3dChange = useCallback((preset: CameraViewPreset | null) => {
+		cameraPreset3dRef.current = preset;
+	}, []);
 	const hiddenFrontInputRef = useRef<HTMLInputElement | null>(null);
 	const launcherRefs = useRef<Partial<Record<MobileSheetGroup, HTMLButtonElement | null>>>({});
 	const lastLauncherRef = useRef<MobileSheetGroup | null>(null);
@@ -214,6 +250,7 @@ export function KeychainBuilder() {
 	const twoVariantsActive = hasTwoVariants(variantState);
 	const activeVariantLabel = twoVariantsActive ? getVariantLabel(variantState.activeId) : undefined;
 	const [dieCutRetryToken, setDieCutRetryToken] = useState(0);
+	const [dieCutSourceRetryToken, setDieCutSourceRetryToken] = useState(0);
 	const [dieCutAdjustmentNotice, setDieCutAdjustmentNotice] = useState<string | null>(null);
 	const [dieCutSource, setDieCutSource] = useState<{
 		status: "ready" | "processing" | "error";
@@ -233,7 +270,8 @@ export function KeychainBuilder() {
 		session.revisions.geometry,
 		dieCutSourceStatus,
 		dieCutSourceError,
-		dieCutRetryToken
+		dieCutRetryToken,
+		dieCutSourceStatus === "error" ? "SOURCE_REMOVAL_FAILED" : undefined
 	);
 	const dieCutReady =
 		config.shape.type === "frame" ||
@@ -396,12 +434,14 @@ export function KeychainBuilder() {
 	const dispatchAction = useCallback(
 		(action: KeychainAction) => {
 			if (action.type === "reset") {
+				sessionGenerationRef.current += 1;
 				faceSelectionRevisions.current.front += 1;
 				faceSelectionRevisions.current.backCustom += 1;
 				cancelBackgroundRemoval("front");
 				cancelBackgroundRemoval("backCustom");
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
+				setPendingReplaceConfirm(null);
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
@@ -437,10 +477,12 @@ export function KeychainBuilder() {
 		const latest = getLatestVariantState();
 		const next = createVariantBFromActive(latest);
 		if (next === latest) return;
+		sessionGenerationRef.current += 1;
 		faceSelectionRevisions.current.front += 1;
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("front");
 		cancelBackgroundRemoval("backCustom");
+		setPendingReplaceConfirm(null);
 		const slotB = next.slots.B;
 		variantStateRef.current = next;
 		setVariantState(next);
@@ -460,10 +502,12 @@ export function KeychainBuilder() {
 			if (next === latest) return;
 			const targetSlot = next.slots[next.activeId];
 			if (!targetSlot) return;
+			sessionGenerationRef.current += 1;
 			faceSelectionRevisions.current.front += 1;
 			faceSelectionRevisions.current.backCustom += 1;
 			cancelBackgroundRemoval("front");
 			cancelBackgroundRemoval("backCustom");
+			setPendingReplaceConfirm(null);
 			setDieCutAdjustmentNotice(null);
 			variantStateRef.current = next;
 			setVariantState(next);
@@ -485,10 +529,12 @@ export function KeychainBuilder() {
 		const survivor = next.slots.A;
 		const orphaned = getOrphanedBlobUrls(latest, next);
 
+		sessionGenerationRef.current += 1;
 		faceSelectionRevisions.current.front += 1;
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("front");
 		cancelBackgroundRemoval("backCustom");
+		setPendingReplaceConfirm(null);
 		setCompareOpen(false);
 		setDieCutAdjustmentNotice(null);
 		variantStateRef.current = next;
@@ -523,11 +569,17 @@ export function KeychainBuilder() {
 		[config, frontAlphaKind, isDemoSample, variantState]
 	);
 	const imageUrl = getFaceImageUrl(config.front) || null;
+	const hasActiveDieCutError =
+		config.shape.type === "die-cut" &&
+		(dieCutSourceStatus === "error" ||
+			(dieCut.status === "error" && dieCut.revision === session.revisions.geometry));
 	const frontGuidanceText = isDemoSample
 		? "Đang xem ảnh mẫu cục bộ. Tải ảnh của bạn để lưu liên kết và xuất PNG."
-		: imageUrl
-			? getImageAlphaGuidance(frontAlphaKind)
-			: null;
+		: hasActiveDieCutError
+			? null
+			: imageUrl
+				? getImageAlphaGuidance(frontAlphaKind)
+				: null;
 	const openSheet = useCallback((group: MobileSheetGroup) => {
 		lastLauncherRef.current = group;
 		restoreFocusOnExitRef.current = true;
@@ -598,12 +650,14 @@ export function KeychainBuilder() {
 	useEffect(() => {
 		if (router.isReady && typeof designId === "string") {
 			void load(designId, dispatch, (loadedId, loadedConfig) => {
+				sessionGenerationRef.current += 1;
 				faceSelectionRevisions.current.front += 1;
 				faceSelectionRevisions.current.backCustom += 1;
 				cancelBackgroundRemoval("front");
 				cancelBackgroundRemoval("backCustom");
 				mediaStore.clear();
 				dieCutFrameCacheRef.current.clear();
+				setPendingReplaceConfirm(null);
 				setCompareOpen(false);
 				setProofOpen(false);
 				setPilotDialogOpen(false);
@@ -692,35 +746,15 @@ export function KeychainBuilder() {
 				if (!active || configRef.current.front.url !== sourceUrl) return;
 				const message = reason instanceof Error ? reason.message : "Không thể tách nền ảnh.";
 				setDieCutSource({ status: "error", sourceUrl, error: message });
-				notify(message, "error");
 			}
 		})();
 		return () => {
 			active = false;
 		};
-	}, [config.shape.type, config.front.url, dispatch, frontAlphaKind, isDemoSample, mediaStore, notify, revokeIfUnused]);
+	}, [config.shape.type, config.front.url, dieCutSourceRetryToken, dispatch, frontAlphaKind, isDemoSample, mediaStore, revokeIfUnused]);
 	useEffect(() => {
 		if (exportError) notify(exportError, "error");
 	}, [exportError, notify]);
-	useEffect(() => {
-		if (
-			dieCut.status === "error" &&
-			dieCut.revision === session.revisions.geometry &&
-			dieCutSourceStatus !== "processing" &&
-			dieCutSourceStatus !== "error"
-		)
-			notify(
-				dieCut.error || "Không tạo được đường cắt. Chọn ảnh khác hoặc dùng khung cố định.",
-				"warning"
-			);
-	}, [
-		dieCut.error,
-		dieCut.revision,
-		dieCut.status,
-		dieCutSourceStatus,
-		notify,
-		session.revisions.geometry,
-	]);
 	useEffect(() => {
 		if (frontRemovalStatus === "error" || frontRemovalStatus === "unsupported")
 			notify(
@@ -741,6 +775,7 @@ export function KeychainBuilder() {
 	}, [cancelBackgroundRemoval, config.backCustom?.url]);
 	useEffect(
 		() => () => {
+			sessionGenerationRef.current += 1;
 			faceSelectionRevisions.current.front += 1;
 			faceSelectionRevisions.current.backCustom += 1;
 			cancelBackgroundRemoval("front");
@@ -749,15 +784,33 @@ export function KeychainBuilder() {
 		},
 		[cancelBackgroundRemoval, mediaStore]
 	);
+	const captureSelectionSnapshot = useCallback(
+		(face: "front" | "backCustom", revisionOverride?: number): SelectionIntentSnapshot => ({
+			variantId: variantStateRef.current.activeId,
+			face,
+			backMode: configRef.current.backMode,
+			view: viewRef.current,
+			selectionRevision: revisionOverride ?? faceSelectionRevisions.current[face],
+			sessionGeneration: sessionGenerationRef.current,
+		}),
+		[]
+	);
 	const selectLocalFaceImage = useCallback(
 		async (face: "front" | "backCustom", file?: File, notice?: string) => {
 			if (!file) return;
 			const revision = ++faceSelectionRevisions.current[face];
+			const captured = captureSelectionSnapshot(face, revision);
 			cancelBackgroundRemoval(face);
 			const analyticsName = face === "front" ? "keychain_image_upload" : "keychain_custom_back";
 			try {
 				const { url, alphaKind } = await validateAndRegisterLocalImage(file, mediaStore);
-				if (faceSelectionRevisions.current[face] !== revision) {
+				const current = captureSelectionSnapshot(face);
+				if (
+					!isSelectionIntentCurrent(captured, current) &&
+					(current.variantId !== captured.variantId ||
+						current.selectionRevision !== captured.selectionRevision ||
+						current.sessionGeneration !== captured.sessionGeneration)
+				) {
 					revokeIfUnused([url]);
 					return;
 				}
@@ -795,7 +848,14 @@ export function KeychainBuilder() {
 				trackKeychainAction(analyticsName, { result: "success" });
 				if (notice) notify(notice, "info");
 			} catch (reason) {
-				if (faceSelectionRevisions.current[face] !== revision) return;
+				const current = captureSelectionSnapshot(face);
+				if (
+					current.variantId !== captured.variantId ||
+					current.selectionRevision !== captured.selectionRevision ||
+					current.sessionGeneration !== captured.sessionGeneration
+				) {
+					return;
+				}
 				const message =
 					reason instanceof Error
 						? reason.message
@@ -804,8 +864,94 @@ export function KeychainBuilder() {
 				trackKeychainAction(analyticsName, { result: "error" });
 			}
 		},
-		[cancelBackgroundRemoval, dispatch, mediaStore, notify, revokeIfUnused]
+		[cancelBackgroundRemoval, captureSelectionSnapshot, dispatch, mediaStore, notify, revokeIfUnused]
 	);
+	const handleGlobalImageInput = useCallback(
+		(file: File, isEditable: boolean) => {
+			const modalOpen =
+				exportOpen ||
+				proofOpen ||
+				compareOpen ||
+				pilotDialogOpen ||
+				inspectionSheetOpen ||
+				Boolean(pendingAcrylic) ||
+				Boolean(pendingReplaceConfirm);
+			const target = resolveGlobalImageInputTarget({
+				view: viewRef.current,
+				backMode: configRef.current.backMode,
+				preview: session.preview,
+				cameraPreset3d: session.preview === "3d" ? cameraPreset3dRef.current : undefined,
+				hasFrontImage: Boolean(configRef.current.front.url),
+				hasBackCustomImage: Boolean(configRef.current.backCustom?.url),
+				isEditable,
+				modalOpen,
+			});
+			if (!target) return false;
+			if (target.requiresConfirmation) {
+				const snapshot = captureSelectionSnapshot(target.face);
+				setPendingReplaceConfirm({ file, target, snapshot });
+				return true;
+			}
+			void selectLocalFaceImage(target.face, file, target.notice);
+			return true;
+		},
+		[
+			captureSelectionSnapshot,
+			compareOpen,
+			exportOpen,
+			inspectionSheetOpen,
+			pendingAcrylic,
+			pendingReplaceConfirm,
+			pilotDialogOpen,
+			proofOpen,
+			selectLocalFaceImage,
+			session.preview,
+		]
+	);
+	const readClipboardImageForFace = useCallback(
+		async (face: "front" | "backCustom") => {
+			if (!isClipboardReadSupported()) {
+				notify(CLIPBOARD_FALLBACK_GUIDANCE, "info");
+				return;
+			}
+			const captured = captureSelectionSnapshot(face);
+			try {
+				const items = await navigator.clipboard.read();
+				const current = captureSelectionSnapshot(face);
+				if (!isSelectionIntentCurrent(captured, current)) return;
+				const extracted = await extractSingleClipboardImage(items);
+				const afterExtract = captureSelectionSnapshot(face);
+				if (!isSelectionIntentCurrent(captured, afterExtract)) return;
+				if (extracted.status === "multiple") {
+					notify(extracted.message, "warning");
+					return;
+				}
+				if (extracted.status === "none") {
+					notify(CLIPBOARD_FALLBACK_GUIDANCE, "info");
+					return;
+				}
+				const notice =
+					face === "backCustom" ? PASTE_BACK_NOTICE_MESSAGE : PASTE_FRONT_NOTICE_MESSAGE;
+				void selectLocalFaceImage(face, extracted.file, notice);
+			} catch {
+				const current = captureSelectionSnapshot(face);
+				if (!isSelectionIntentCurrent(captured, current)) return;
+				notify(CLIPBOARD_FALLBACK_GUIDANCE, "info");
+			}
+		},
+		[captureSelectionSnapshot, notify, selectLocalFaceImage]
+	);
+	const handleConfirmPendingReplace = useCallback(() => {
+		const pending = pendingReplaceConfirm;
+		setPendingReplaceConfirm(null);
+		if (!pending) return;
+		const current = captureSelectionSnapshot(pending.target.face);
+		if (!isSelectionIntentCurrent(pending.snapshot, current)) return;
+		void selectLocalFaceImage(pending.target.face, pending.file, pending.target.notice);
+	}, [captureSelectionSnapshot, pendingReplaceConfirm, selectLocalFaceImage]);
+	const handleCancelPendingReplace = useCallback(() => {
+		setPendingReplaceConfirm(null);
+	}, []);
 	const onImage = useCallback(
 		(file?: File) => {
 			void selectLocalFaceImage("front", file);
@@ -827,14 +973,16 @@ export function KeychainBuilder() {
 	useEffect(() => {
 		if (typeof window === "undefined") return;
 		const onPaste = (event: ClipboardEvent) => {
-			const target = resolvePasteTargetFace({
-				view: session.view,
-				backMode: configRef.current.backMode,
-				isEditable: isEditableTarget(event.target),
-				modalOpen:
-					exportOpen || proofOpen || compareOpen || pilotDialogOpen || Boolean(pendingAcrylic),
-			});
-			if (!target) return;
+			const isEditable = isEditableTarget(event.target);
+			const modalOpen =
+				exportOpen ||
+				proofOpen ||
+				compareOpen ||
+				pilotDialogOpen ||
+				inspectionSheetOpen ||
+				Boolean(pendingAcrylic) ||
+				Boolean(pendingReplaceConfirm);
+			if (isEditable || modalOpen) return;
 			const extracted = extractSingleImageFile({
 				files: event.clipboardData?.files,
 				items: event.clipboardData?.items,
@@ -845,11 +993,21 @@ export function KeychainBuilder() {
 				notify(extracted.message, "warning");
 				return;
 			}
-			void selectLocalFaceImage(target.face, extracted.file, target.notice);
+			handleGlobalImageInput(extracted.file, false);
 		};
 		window.addEventListener("paste", onPaste);
 		return () => window.removeEventListener("paste", onPaste);
-	}, [compareOpen, exportOpen, notify, pendingAcrylic, pilotDialogOpen, proofOpen, selectLocalFaceImage, session.view]);
+	}, [
+		compareOpen,
+		exportOpen,
+		handleGlobalImageInput,
+		inspectionSheetOpen,
+		notify,
+		pendingAcrylic,
+		pendingReplaceConfirm,
+		pilotDialogOpen,
+		proofOpen,
+	]);
 	const removeBackImage = () => {
 		faceSelectionRevisions.current.backCustom += 1;
 		cancelBackgroundRemoval("backCustom");
@@ -1275,6 +1433,9 @@ export function KeychainBuilder() {
 				isDemoSample={isDemoSample}
 				guidanceText={frontGuidanceText}
 				onSelect={onImage}
+				onPasteFromClipboard={
+					clipboardReadSupported ? () => void readClipboardImageForFace("front") : undefined
+				}
 				onSelectSample={onTrySample}
 				onMultipleFiles={handleMultipleFiles}
 				onRemove={removeFrontImage}
@@ -1311,8 +1472,19 @@ export function KeychainBuilder() {
 		[dispatch, notify]
 	);
 	const handleRetryDieCut = useCallback(() => {
+		if (dieCutSourceStatus === "error") {
+			setDieCutSourceRetryToken((current) => current + 1);
+			return;
+		}
+		if (dieCut.errorCode === "IMAGE_DECODE_FAILED") {
+			const frontUrl = getFaceImageUrl(configRef.current.front);
+			if (frontUrl) {
+				evictCachedSanityImage(frontUrl);
+				evictCachedSanityImage(getAlphaSafeSanityCdnUrl(frontUrl));
+			}
+		}
 		setDieCutRetryToken((current) => current + 1);
-	}, []);
+	}, [dieCut.errorCode, dieCutSourceStatus]);
 	const renderShapeContent = () => (
 		<>
 			<ShapeControls
@@ -1371,6 +1543,9 @@ export function KeychainBuilder() {
 					});
 				}}
 				onUpload={onBackImage}
+				onPasteFromClipboard={
+					clipboardReadSupported ? () => void readClipboardImageForFace("backCustom") : undefined
+				}
 				onMultipleFiles={handleMultipleFiles}
 				onDiscard={removeBackImage}
 			/>
@@ -1512,17 +1687,7 @@ export function KeychainBuilder() {
 									return;
 								}
 								if (extracted.status === "single") {
-									const targetFace =
-										session.view === "back" && config.backMode === "custom"
-											? "backCustom"
-											: "front";
-									void selectLocalFaceImage(
-										targetFace,
-										extracted.file,
-										targetFace === "front" && session.view === "back"
-											? "Đã cập nhật ảnh mặt trước."
-											: undefined
-									);
+									handleGlobalImageInput(extracted.file, false);
 								}
 							}}
 							sx={{
@@ -1552,7 +1717,9 @@ export function KeychainBuilder() {
 									frameOverride={frameOverride}
 									geometryStatus={dieCut.status}
 									geometryError={dieCut.error}
+									geometryErrorCode={dieCut.errorCode}
 									onRetryDieCut={handleRetryDieCut}
+									onReplaceFrontImage={triggerFrontPicker}
 									onNotify={notifyPreviewError}
 									technicalOverlay={
 										inspectionEnabled
@@ -1585,7 +1752,10 @@ export function KeychainBuilder() {
 										frameOverride={frameOverride}
 										geometryStatus={dieCut.status}
 										geometryError={dieCut.error}
+										geometryErrorCode={dieCut.errorCode}
 										onRetryDieCut={handleRetryDieCut}
+										onReplaceFrontImage={triggerFrontPicker}
+										onCameraPresetChange={handleCameraPreset3dChange}
 										onBack={() => {
 											dispatch({ type: "set-preview", preview: "2d" });
 											trackKeychainAction("keychain_view_change", { mode: "2d" });
@@ -2011,6 +2181,11 @@ export function KeychainBuilder() {
 					activeView={session.view}
 					activeVariantLabel={activeVariantLabel}
 					exportedFace={lastExportedFace}
+					resizeDisclosure={
+						doesConfigRequireExportResize(config, mediaStore)
+							? "Ảnh độ phân giải lớn (>2048 px) sẽ được thu gọn về tối đa 2048 px khi lưu liên kết (giữ nguyên nền trong suốt); bản xem trước trên máy vẫn giữ độ phân giải gốc."
+							: null
+					}
 					error={exportBlocker ? exportBlocker.message : exportError}
 					link={exportLink}
 					onClose={() => setExportOpen(false)}
@@ -2018,6 +2193,59 @@ export function KeychainBuilder() {
 					canExport={exportReady}
 					renderPreview={renderExportPreview}
 				/>
+				<Dialog
+					open={Boolean(pendingReplaceConfirm)}
+					onClose={handleCancelPendingReplace}
+					maxWidth="xs"
+					fullWidth
+					PaperProps={{
+						sx: {
+							bgcolor: "#191a20",
+							color: "#fff",
+							border: "1px solid #34353d",
+							borderRadius: 2,
+							"& button": { textTransform: "none", minHeight: 44 },
+						},
+					}}
+				>
+					<DialogTitle sx={{ fontWeight: 700, fontSize: 16 }}>
+						{pendingReplaceConfirm?.target.confirmTitle || "Thay ảnh mặt trước?"}
+					</DialogTitle>
+					<DialogContent>
+						<Typography variant="body2" sx={{ color: "#d5d7e0", lineHeight: 1.5 }}>
+							{pendingReplaceConfirm?.target.confirmDescription ||
+								"Xác nhận để thay ảnh hiện tại bằng ảnh vừa chọn."}
+						</Typography>
+					</DialogContent>
+					<DialogActions
+						sx={{
+							px: 2.5,
+							pb: 2,
+							flexDirection: { xs: "column-reverse", sm: "row" },
+							gap: 1,
+						}}
+					>
+						<Button
+							onClick={handleCancelPendingReplace}
+							sx={{ width: { xs: "100%", sm: "auto" }, color: "#c5c6ce" }}
+						>
+							Hủy
+						</Button>
+						<Button
+							variant="contained"
+							onClick={handleConfirmPendingReplace}
+							sx={{
+								width: { xs: "100%", sm: "auto" },
+								bgcolor: "#f47a28",
+								color: "#111217",
+								fontWeight: 700,
+								"&:hover": { bgcolor: "#ff8a36" },
+							}}
+						>
+							Thay ảnh {pendingReplaceConfirm?.target.targetLabel.toLowerCase() || "mặt trước"}
+						</Button>
+					</DialogActions>
+				</Dialog>
 				<CustomerProofDialog
 					open={proofOpen}
 					designRevision={session.revisions.config}

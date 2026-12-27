@@ -133,7 +133,11 @@ test("classifyDecodedImageAlpha detects JPEG opaque, PNG transparent, and PNG op
 		undefined
 	);
 
-	const png = new File(["png"], "cat.png", { type: "image/png" });
+	const sharp = (await import("sharp")).default;
+	const validPngBytes = await sharp({
+		create: { width: 16, height: 16, channels: 4, background: { r: 255, g: 0, b: 0, alpha: 0.5 } },
+	}).png().toBuffer();
+	const png = new File([validPngBytes], "cat.png", { type: "image/png" });
 	const registered = await validateAndRegisterLocalImage(
 		png,
 		store,

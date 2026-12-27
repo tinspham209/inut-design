@@ -25,6 +25,7 @@ type Props = {
 	activeView?: "front" | "back";
 	activeVariantLabel?: string;
 	exportedFace?: "front" | "back" | null;
+	resizeDisclosure?: string | null;
 	error?: string | null;
 	link?: string | null;
 	onClose: () => void;
@@ -39,6 +40,7 @@ export function ExportDialog({
 	activeView = "front",
 	activeVariantLabel,
 	exportedFace = null,
+	resizeDisclosure = null,
 	error,
 	link,
 	onClose,
@@ -241,6 +243,11 @@ export function ExportDialog({
 							Khi bấm Xuất PNG, INUT lưu ảnh đang dùng và cấu hình để tạo liên kết xem lại. Người có
 							liên kết có thể xem mẫu này.
 						</Typography>
+						{resizeDisclosure && (
+							<Alert severity="info" data-export-resize-disclosure="true" sx={{ py: 0.25 }}>
+								{resizeDisclosure}
+							</Alert>
+						)}
 						<Typography variant="caption" color="grey.500">
 							Ảnh mô phỏng để trao đổi với INUT, chưa phải file cắt/in sản xuất.
 						</Typography>

@@ -330,6 +330,10 @@ test("draft export readiness accepts registered local blobs and hybrid Sanity + 
 });
 
 test("local image validator enforces mime, size, decode, and 40MP limits and revokes failed candidates", async () => {
+	const sharp = (await import("sharp")).default;
+	const validPngBytes = await sharp({
+		create: { width: 16, height: 16, channels: 4, background: { r: 244, g: 122, b: 40, alpha: 1 } },
+	}).png().toBuffer();
 	const store = createLocalMediaStore();
 	try {
 		await assert.rejects(
@@ -346,19 +350,19 @@ test("local image validator enforces mime, size, decode, and 40MP limits and rev
 		assert.equal(store.entries.size, 0);
 
 		await assert.rejects(
-			() => validateAndRegisterLocalImage(new File(["img"], "41mp.png", { type: "image/png" }), store, async () => ({ width: 7000, height: 6000 })),
+			() => validateAndRegisterLocalImage(new File([validPngBytes], "41mp.png", { type: "image/png" }), store, async () => ({ width: 7000, height: 6000 })),
 			/40 MP/
 		);
 		assert.equal(store.entries.size, 0);
 
 		await assert.rejects(
-			() => validateAndRegisterLocalImage(new File(["corrupt"], "corrupt.png", { type: "image/png" }), store, async () => { throw new Error("decode failed"); }),
+			() => validateAndRegisterLocalImage(new File([validPngBytes], "corrupt.png", { type: "image/png" }), store, async () => { throw new Error("decode failed"); }),
 			/decode failed/
 		);
 		assert.equal(store.entries.size, 0);
 
 		const valid = await validateAndRegisterLocalImage(
-			new File(["ok"], "ok.png", { type: "image/png" }),
+			new File([validPngBytes], "ok.png", { type: "image/png" }),
 			store,
 			async () => ({ width: 800, height: 600 })
 		);
