@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "eca9db17ea2df20747b8db632cac921777c40ace717816916bb1355c56425257",
-  "generatedAt": "2026-12-27T06:53:21.101Z",
-  "sourceCommit": "646da3692dcc51aa2ee3df21ed828a69d49c179b",
-  "documentCount": 702,
-  "documentsHash": "eca9db17ea2df20747b8db632cac921777c40ace717816916bb1355c56425257",
+  "version": "634fe11ab9549bb885471149681592854cf573da81545844714d529448fb9abc",
+  "generatedAt": "2026-12-27T14:31:25.001Z",
+  "sourceCommit": "771ab13d46b8cadcb81a1b4936ea26c8dc925d8a",
+  "documentCount": 703,
+  "documentsHash": "634fe11ab9549bb885471149681592854cf573da81545844714d529448fb9abc",
   "fieldAllowList": [
     "id",
     "kind",
@@ -824,6 +824,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "ee16ffc7ad99b8509fcfd2fbda65040b55207800ab48b3d185404c8a3a5002f9",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:dan-skin-macbook-co-che-duoc-vet-xuoc",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Dán Skin MacBook Có Che Được Vết Xước Và Vết Móp Không?",
+      "url": "/blog/dan-skin-macbook-co-che-duoc-vet-xuoc",
+      "summary": "\nVết xước dăm, vết xước sâu hay vết móp góc đều cần cách đánh giá khác nhau. Kiểm tra vị trí và tình trạng vỏ trước khi chọn skin MacBook.\n\n",
+      "keywords": "dan skin macbook co che duoc vet xuoc va vet mop khong? blog dan-skin-macbook-co-che-duoc-vet-xuoc vet xuoc dam, vet xuoc sau hay vet mop goc deu can cach danh gia khac nhau. kiem tra vi tri va tinh trang vo truoc khi chon skin macbook. vet xuoc dam, vet xuoc sau hay vet mop goc deu can cach danh gia khac nhau. kiem tra vi tri va tinh trang vo truoc khi chon skin macbook. skin thay doi dien mao phan vo duoc phu, nhung khong lap day vet xuoc hay sua lai hinh dang vo. kha nang che mau phu thuoc vao tinh trang may, vung dan va mau skin ban chon. ba tinh trang vo can phan biet vet bac mau hoac xuoc dam tren mat con phang: skin khong trong suot co the che phan mau tuong phan tai noi duoc phu. tuy vay, mau sac, hoa tiet va anh sang khi nhin deu anh huong den cam nhan. hay xac nhan mau va vung phu truoc khi dat, thay vi mac dinh moi vet deu bien mat. vet xuoc sau hoac co go: mang dan mong di theo hinh dang be mat nen duong go hoac ranh co the van lo khi nhin nghieng. dung tu cao, cha, dung nhiet hoac dan chong de lam phang vet xuoc. neu can xu ly phan vo, hay nho ky thuat kiem tra truoc. vet mop, nut, khe bat thuong hoac may van hanh khong dung: skin khong chinh hinh vo va khong nen dung de che di hu hong. apple khuyen cao khong su dung macbook bi hu hong va lien he dich vu ky thuat khi may bi hong hoac hoat dong sai. hay kiem tra may truoc khi can nhac trang tri. vi tri vet xuoc anh huong den lua chon mat dan vet bac nam giua mat lung con phang co the nam trong vung phu cua mot mau skin khong trong suot. nguoc lai, mot cho lom sat goc co the vua con thay hinh dang, vua nam ngoai vung dan. hai truong hop nay khong nen duoc danh gia giong nhau chi vi cung la vet tren vo. hay chon mau theo dung model va xac nhan ban muon dan mat lung hay mat day. tuy mau, logo co the duoc khoet; mep, goc va cac khe khong mac dinh duoc phu. khong dan len man hinh, che khe hoac cong ket noi, va khong ep nap may khi co vat can. bai viet co nen dan decal laptop giup ban can nhac them uu diem va nhung luu y chung truoc khi chon. gui gi de duoc tu van mau phu hop? chuan bi ten model may, khong can gui so se-ri. chup mot anh toan mat muon dan va mot anh goc xien gan vi tri xuoc de the hien vi tri, muc do go cua be mat. ban cung nen noi ro muc tieu: muon giam su tuong phan cua vet bac hay don gian la doi hoa tiet. anh ho tro trao doi ban dau nhung khong bao dam co the che kin khuyet diem khi dan thuc te. gui model may va anh vi tri vet xuoc de inut kiem tra kha nang lam skin phu hop . https://inutdesign.com/services/ca-nhan-hoa/skin-laptop-customize thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9757da68d5248595bc92dd41853851264b1a8e113c6ccdebf0a7f44c4ed64e00",
       "sourcePrecedence": 20
     },
     {
