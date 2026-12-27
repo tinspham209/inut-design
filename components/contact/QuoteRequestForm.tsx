@@ -44,57 +44,48 @@ import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
 const USAGE_PURPOSE_OPTIONS = [
-	{ title: "Sticker", value: UsagePurposeValue.STICKER },
-	{ title: "Sticker sheet", value: UsagePurposeValue.STICKER_SHEET },
-	{ title: "Sticker magnet", value: UsagePurposeValue.STICKER_MAGNET },
-	{ title: "Sticker diecut", value: UsagePurposeValue.STICKER_DIECUT },
-	{ title: "Sticker kisscut", value: UsagePurposeValue.STICKER_KISSCUT },
-
 	{ title: "Móc khóa mica", value: UsagePurposeValue.MOC_KHOA_MICA },
+	{ title: "Sticker sheet", value: UsagePurposeValue.STICKER_SHEET },
+	{ title: "Sticker", value: UsagePurposeValue.STICKER },
+	{ title: "Sticker diecut", value: UsagePurposeValue.STICKER_DIECUT },
 	{ title: "Pin cài áo mica", value: UsagePurposeValue.PIN_CAI_AO_MICA },
+	{ title: "Sticker magnet", value: UsagePurposeValue.STICKER_MAGNET },
 	{ title: "Acrylic magnet", value: UsagePurposeValue.ACRYLIC_MAGNET },
-
-	{ title: "Bật lửa custom theo yêu cầu", value: UsagePurposeValue.LIGHTER_CUSTOMIZE },
-	{ title: "Skin laptop custom theo yêu cầu", value: UsagePurposeValue.LAPTOP_CUSTOMIZE },
-	{ title: "Nút phím custom theo yêu cầu", value: UsagePurposeValue.MACNUT_CUSTOMIZE },
-	{ title: "Skin phone custom theo yêu cầu", value: UsagePurposeValue.PHONE_CUSTOMIZE },
-
+	{ title: "Banner & Standee", value: UsagePurposeValue.BANNER_STANDEE },
+	{ title: "Hashtag Cầm Tay", value: UsagePurposeValue.HASHTAG_CAM_TAY },
+	{ title: "Hộp Sản Phẩm", value: UsagePurposeValue.HOP_SAN_PHAM },
+	{ title: "Huy chương", value: UsagePurposeValue.HUY_CHUONG },
+	{ title: "Sticker kisscut", value: UsagePurposeValue.STICKER_KISSCUT },
+	{ title: "Decal Nhãn Mác", value: UsagePurposeValue.DECAL_NHAN_MAC },
 	{
 		title: "Thiết kế in ấn cửa hàng trọn gói",
 		value: UsagePurposeValue.THIET_KE_IN_AN_CUA_HANG_TRON_GOI,
 	},
-	{ title: "Sự Kiện Trọn Gói", value: UsagePurposeValue.SU_KIEN_TRON_GOI },
-
-	{ title: "Banner & Standee", value: UsagePurposeValue.BANNER_STANDEE },
-	{ title: "Poster & Decal", value: UsagePurposeValue.POSTER_DECAL },
-	{ title: "Hashtag Cầm Tay", value: UsagePurposeValue.HASHTAG_CAM_TAY },
-
-	{ title: "Thiết Kế & In Menu", value: UsagePurposeValue.THIET_KE_IN_MENU },
-	{ title: "Decal Nhãn Mác", value: UsagePurposeValue.DECAL_NHAN_MAC },
-	{ title: "Hộp Sản Phẩm", value: UsagePurposeValue.HOP_SAN_PHAM },
 	{ title: "Tem Bảo Hành", value: UsagePurposeValue.TEM_BAO_HANH },
 	{ title: "Nhãn dán bao bì", value: UsagePurposeValue.NHAN_DAN_BAO_BI },
-
-	{ title: "In Card Visit", value: UsagePurposeValue.IN_CARD_VISIT },
-	{ title: "In Catalogue, Brochure", value: UsagePurposeValue.CATALOGUE_BROCHURE },
 	{
 		title: "In Voucher, Vé Mời, Thẻ Tích Điểm, Tờ Rơi",
 		value: UsagePurposeValue.IN_VOUCHER_VE_MOI_SU_KIEN_THE_TICH_DIEM,
 	},
-	{ title: "In Bì Thư", value: UsagePurposeValue.IN_BI_THU },
 	{ title: "Giấy Khen & Giấy Chứng Nhận", value: UsagePurposeValue.GIAY_KHEN_GIAY_CHUNG_NHAN },
-	{ title: "In ảnh", value: UsagePurposeValue.IN_ANH },
 	{ title: "In Postcard", value: UsagePurposeValue.IN_POSTCARD },
-	{ title: "Thank Card & Gift Card", value: UsagePurposeValue.THANK_CARD_GIFT_CARD },
-	{ title: "Huy chương", value: UsagePurposeValue.HUY_CHUONG },
 	{ title: "Sản Phẩm Decor", value: UsagePurposeValue.SAN_PHAM_DECOR },
+	{ title: "Sổ Tay, Kỷ Yếu & Sổ Bấm Ghim", value: UsagePurposeValue.SO_TAY_KY_YEU_SO_BAM_GHIM },
+	{ title: "Sự Kiện Trọn Gói", value: UsagePurposeValue.SU_KIEN_TRON_GOI },
+	{ title: "Poster & Decal", value: UsagePurposeValue.POSTER_DECAL },
+	{ title: "Thiết Kế & In Menu", value: UsagePurposeValue.THIET_KE_IN_MENU },
+	{ title: "In Card Visit", value: UsagePurposeValue.IN_CARD_VISIT },
+	{ title: "In Catalogue, Brochure", value: UsagePurposeValue.CATALOGUE_BROCHURE },
+	{ title: "In Bì Thư", value: UsagePurposeValue.IN_BI_THU },
+	{ title: "In ảnh", value: UsagePurposeValue.IN_ANH },
+	{ title: "Thank Card & Gift Card", value: UsagePurposeValue.THANK_CARD_GIFT_CARD },
 	{ title: "Tấm Lót Bàn Ăn", value: UsagePurposeValue.TAM_LOT_BAN_AN },
 	{ title: "Phiếu, Vé & Hóa Đơn GTGT", value: UsagePurposeValue.PHIEU_VE_HOA_DON_GTGT },
-	{ title: "Sổ Tay, Kỷ Yếu & Sổ Bấm Ghim", value: UsagePurposeValue.SO_TAY_KY_YEU_SO_BAM_GHIM },
 	{ title: "Bảng cứng in thông tin", value: UsagePurposeValue.BANG_CUNG_IN_THONG_TIN },
-
-	// { title: "Kinh doanh", value: UsagePurposeValue.KINH_DOANH },
-	// { title: "Cá nhân", value: UsagePurposeValue.CA_NHAN },
+	{ title: "Bật lửa custom theo yêu cầu", value: UsagePurposeValue.LIGHTER_CUSTOMIZE },
+	{ title: "Skin laptop custom theo yêu cầu", value: UsagePurposeValue.LAPTOP_CUSTOMIZE },
+	{ title: "Nút phím custom theo yêu cầu", value: UsagePurposeValue.MACNUT_CUSTOMIZE },
+	{ title: "Skin phone custom theo yêu cầu", value: UsagePurposeValue.PHONE_CUSTOMIZE },
 	{ title: "Khác", value: UsagePurposeValue.OTHER },
 ];
 
@@ -120,7 +111,6 @@ export default function QuoteRequestFormComponent() {
 	const [submitSuccess, setSubmitSuccess] = React.useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [manualLighterHelp, setManualLighterHelp] = useState(false);
-	const [showOptionalDetails, setShowOptionalDetails] = useState(false);
 	const quantityEditedRef = useRef(false);
 
 	const router = useRouter();
@@ -146,7 +136,7 @@ export default function QuoteRequestFormComponent() {
 			deviceModel: "",
 			receiveQuoteChannel: "zalo",
 			receiveQuoteChannelOtherDetail: "",
-			designStatus: undefined,
+			designStatus: DesignStatusValue.HAVE_DESIGN,
 			priorityLevel: PriorityLevelValue.BINH_THUONG,
 			urgentDate: "",
 			notes: "",
@@ -187,7 +177,6 @@ export default function QuoteRequestFormComponent() {
 				setValue("quantity", initialQuoteQuantity(fromQuery as UsagePurposeValue));
 		}
 		if (typeof noteQuery === "string" && noteQuery) {
-			setShowOptionalDetails(true);
 			setValue("notes", noteQuery, { shouldValidate: true });
 		}
 	}, [fromQuery, noteQuery, setValue]);
@@ -294,7 +283,6 @@ export default function QuoteRequestFormComponent() {
 			window.scrollTo(0, 0);
 			setManualLighterHelp(false);
 			quantityEditedRef.current = false;
-			setShowOptionalDetails(false);
 			reset();
 		} catch (error) {
 			if (!requestSucceeded) journeyRef.current.submitFailure(data.usagePurpose, error);
@@ -604,6 +592,17 @@ export default function QuoteRequestFormComponent() {
 							/>
 						</Grid>
 
+						{/* Company/Brand */}
+						<Grid item xs={12}>
+							<Controller
+								name="companyBrand"
+								control={control}
+								render={({ field }) => (
+									<TextField {...field} fullWidth label="Tên Công ty hoặc Brand (nếu có)" />
+								)}
+							/>
+						</Grid>
+
 						{/* Phone */}
 						<Grid item xs={12} md={6}>
 							<Controller
@@ -645,7 +644,6 @@ export default function QuoteRequestFormComponent() {
 										<RadioGroup {...field} row>
 											<FormControlLabel value="zalo" control={<Radio />} label="Zalo" />
 											<FormControlLabel value="phone" control={<Radio />} label="Số điện thoại" />
-											<FormControlLabel value="other" control={<Radio />} label="Khác" />
 										</RadioGroup>
 									)}
 								/>
@@ -662,53 +660,6 @@ export default function QuoteRequestFormComponent() {
 								)}
 							</FormControl>
 						</Grid>
-
-						{/* Other Receive Quote Channel Detail */}
-						{receiveQuoteChannel === "other" && (
-							<Grid item xs={12}>
-								<Controller
-									name="receiveQuoteChannelOtherDetail"
-									control={control}
-									rules={{ required: "Vui lòng nhập nền tảng nhận báo giá" }}
-									render={({ field }) => (
-										<TextField
-											{...field}
-											fullWidth
-											label="Vui lòng nhập link profile của nền tảng *"
-											error={!!errors.receiveQuoteChannelOtherDetail}
-											helperText={errors.receiveQuoteChannelOtherDetail?.message}
-										/>
-									)}
-								/>
-							</Grid>
-						)}
-
-						{/* Email */}
-						{receiveQuoteChannel === "email" && (
-							<Grid item xs={12} md={6}>
-								<Controller
-									name="email"
-									control={control}
-									rules={{
-										required: "Vui lòng nhập email",
-										pattern: {
-											value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-											message: "Email không hợp lệ",
-										},
-									}}
-									render={({ field }) => (
-										<TextField
-											{...field}
-											fullWidth
-											label="Email *"
-											type="email"
-											error={!!errors.email}
-											helperText={errors.email?.message}
-										/>
-									)}
-								/>
-							</Grid>
-						)}
 
 						{/* Priority Level */}
 						<Grid item xs={12}>
@@ -768,74 +719,42 @@ export default function QuoteRequestFormComponent() {
 							</Grid>
 						)}
 
+						{/* Notes */}
 						<Grid item xs={12}>
-							<Button
-								type="button"
-								aria-expanded={showOptionalDetails}
-								aria-controls="quote-optional-details"
-								onClick={() => setShowOptionalDetails((visible) => !visible)}
-							>
-								{showOptionalDetails
-									? "Ẩn thông tin bổ sung"
-									: "+ Thêm công ty / ghi chú (không bắt buộc)"}
-							</Button>
-						</Grid>
-						<Grid
-							item
-							xs={12}
-							id="quote-optional-details"
-							sx={{ display: showOptionalDetails ? "block" : "none" }}
-						>
-							<Grid container spacing={1.5}>
-								{/* Company/Brand */}
-								<Grid item xs={12} md={6}>
-									<Controller
-										name="companyBrand"
-										control={control}
-										render={({ field }) => (
-											<TextField {...field} fullWidth label="Tên Công ty hoặc Brand (nếu có)" />
-										)}
+							<Typography variant="body2" sx={{ color: COLOR_CODE.TEXT_MUTED, mb: 1 }}>
+								Ghi chú thêm
+							</Typography>
+							<Controller
+								name="notes"
+								control={control}
+								render={({ field }) => (
+									<TextareaAutosize
+										{...field}
+										minRows={3}
+										placeholder="Nhập ghi chú của bạn càng chi tiết INUT báo giá càng nhanh"
+										style={{
+											width: "100%",
+											padding: "12px",
+											fontSize: "1rem",
+											fontFamily: "inherit",
+											borderRadius: "4px",
+											border: `1px solid rgba(0,0,0,0.23)`,
+											resize: "vertical",
+											backgroundColor: "transparent",
+											color: "inherit",
+										}}
+										onFocus={(e) => {
+											e.target.style.outlineColor = COLOR_CODE.PRIMARY;
+										}}
+										onBlur={(e) => {
+											e.target.style.outlineColor = "rgba(0,0,0,0.23";
+										}}
 									/>
-								</Grid>
-
-								{/* Notes */}
-								<Grid item xs={12}>
-									<Typography variant="body2" sx={{ color: COLOR_CODE.TEXT_MUTED, mb: 1 }}>
-										Ghi chú thêm
-									</Typography>
-									<Controller
-										name="notes"
-										control={control}
-										render={({ field }) => (
-											<TextareaAutosize
-												{...field}
-												minRows={3}
-												placeholder="Nhập ghi chú của bạn càng chi tiết INUT báo giá càng nhanh"
-												style={{
-													width: "100%",
-													padding: "12px",
-													fontSize: "1rem",
-													fontFamily: "inherit",
-													borderRadius: "4px",
-													border: `1px solid rgba(0,0,0,0.23)`,
-													resize: "vertical",
-													backgroundColor: "transparent",
-													color: "inherit",
-												}}
-												onFocus={(e) => {
-													e.target.style.outlineColor = COLOR_CODE.PRIMARY;
-												}}
-												onBlur={(e) => {
-													e.target.style.outlineColor = "rgba(0,0,0,0.23";
-												}}
-											/>
-										)}
-									/>
-									<Typography variant="body2">
-										Nếu muốn báo giá nhiều sản phẩm, vui lòng điền vào ghi chú thêm cho INUT nha
-									</Typography>
-								</Grid>
-							</Grid>
+								)}
+							/>
+							<Typography variant="body2">
+								Nếu muốn báo giá nhiều sản phẩm, vui lòng điền vào ghi chú thêm cho INUT nha
+							</Typography>
 						</Grid>
 
 						{/* Submit Button */}
@@ -851,9 +770,7 @@ export default function QuoteRequestFormComponent() {
 								}
 								startIcon={isSubmitting || isLoading ? <CircularProgress size={20} /> : null}
 							>
-								{isSubmitting || isLoading
-									? "Đang gửi..."
-									: "Gửi yêu cầu báo giá - Phản hồi trong 15 phút"}
+								{isSubmitting || isLoading ? "Đang gửi..." : "Gửi yêu cầu báo giá"}
 							</Button>
 						</Grid>
 					</Grid>
