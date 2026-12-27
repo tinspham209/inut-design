@@ -29,6 +29,7 @@ type Props = {
 	error?: string | null;
 	link?: string | null;
 	onClose: () => void;
+	onExited?: () => void;
 	onExport: (scope: PngScope, scale: PngScale) => void;
 	canExport?: boolean;
 	renderPreview: (scope: PngScope) => Promise<Blob>;
@@ -44,6 +45,7 @@ export function ExportDialog({
 	error,
 	link,
 	onClose,
+	onExited,
 	onExport,
 	canExport = true,
 	renderPreview,
@@ -115,6 +117,8 @@ export function ExportDialog({
 		<Dialog
 			open={open}
 			onClose={busy ? undefined : onClose}
+			disableRestoreFocus={Boolean(onExited)}
+			TransitionProps={{ onExited }}
 			fullWidth
 			maxWidth="sm"
 			PaperProps={{

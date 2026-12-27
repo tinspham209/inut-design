@@ -105,8 +105,11 @@ export function Preview3D({
 	view,
 	backdrop = "dark",
 	onBackdropChange,
+	showBackdropControl = false,
+	delegateRecoveryActions = false,
 	dispatch,
 	onBack,
+	onWebglFallback,
 	onNotify,
 	frameOverride,
 	geometryStatus,
@@ -122,8 +125,11 @@ export function Preview3D({
 	view: "front" | "back";
 	backdrop?: StageBackdropId;
 	onBackdropChange?: (backdrop: StageBackdropId) => void;
+	showBackdropControl?: boolean;
+	delegateRecoveryActions?: boolean;
 	dispatch: (action: KeychainAction) => void;
 	onBack: () => void;
+	onWebglFallback?: (reason: string) => void;
 	onNotify?: (message: string) => void;
 	frameOverride?: FrameSvgData;
 	geometryStatus?: DieCutStatus;
@@ -234,7 +240,17 @@ export function Preview3D({
 		const value = editableFace === "backCustom" ? config.backCustom : config.front;
 		if (value) dispatch({ type: "set-face", face: editableFace, value: { ...value, transform: transformUpdate(value.transform) } });
 	};
-	const onError = useCallback((message: string) => setError(message || "Thiết bị không hỗ trợ WebGL"), []);
+	const onError = useCallback(
+		(message: string) => {
+			const resolved = message || "Thiết bị không hỗ trợ WebGL. Đã chuyển về chế độ 2D.";
+			if (onWebglFallback) {
+				onWebglFallback(resolved);
+				return;
+			}
+			setError(resolved);
+		},
+		[onWebglFallback]
+	);
 	const artworkLabel = editableFace === "backCustom" ? "ảnh mặt sau" : "ảnh mặt trước";
 	const activeFaceHint = editableFace === "backCustom" ? "Mặt sau" : "Mặt trước";
 	const updateArtworkRotation = () => updateArtwork((transform) => ({ ...transform, rotation: (transform.rotation + 90) % 360 }));
@@ -263,25 +279,27 @@ export function Preview3D({
 			<Stack
 				className="keychain-preview-header"
 				direction="row"
-				spacing={0.4}
+				spacing={0.5}
 				alignItems="center"
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 32, md: 28 },
-					minHeight: { xs: 32, md: 28 },
-					flex: { xs: "0 0 32px", md: "0 0 28px" },
+					height: { xs: 44, md: 34 },
+					minHeight: { xs: 44, md: 34 },
+					flex: { xs: "0 0 44px", md: "0 0 34px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 28, md: 24 },
-						minHeight: { xs: 28, md: 24 },
-						minWidth: { xs: 28, md: 24 },
+						height: { xs: 44, md: 30 },
+						minHeight: { xs: 44, md: 30 },
+						minWidth: { xs: 44, md: 36 },
 						py: 0,
 						flexShrink: 0,
+						textTransform: "none",
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 1 },
 					},
 				}}
 			>
@@ -289,9 +307,9 @@ export function Preview3D({
 					role="group"
 					aria-label="Góc nhìn 3D"
 					direction="row"
-					spacing={0.2}
+					spacing={0.25}
 					flexShrink={0}
-					sx={{ p: 0, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1 }}
+					sx={{ p: 0.2, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1.5 }}
 				>
 					{CAMERA_VIEW_PRESETS.map((preset) => {
 						const active = cameraPreset === preset.id;
@@ -305,15 +323,17 @@ export function Preview3D({
 								variant={active ? "contained" : "text"}
 								onClick={() => selectCameraPreset(preset.id)}
 								sx={{
-									minWidth: 0,
-									px: { xs: 0.75, md: 0.7 },
-									fontSize: 11,
+									minWidth: { xs: 44, md: 56 },
+									px: { xs: 0.9, md: 1 },
+									fontSize: { xs: 12, md: 12 },
+									fontWeight: active ? 750 : 600,
 									whiteSpace: "nowrap",
 									lineHeight: 1,
-									borderRadius: "7px",
+									borderRadius: 1.15,
 									bgcolor: active ? "#f47a28" : "transparent",
-									color: "#fff",
-									"&:hover": { bgcolor: active ? "#ff8a36" : "#303139" },
+									color: active ? "#101116" : "#e8e9f0",
+									boxShadow: "none",
+									"&:hover": { bgcolor: active ? "#ff8a36" : "#303139", boxShadow: "none" },
 								}}
 							>
 								{preset.label}
@@ -321,11 +341,49 @@ export function Preview3D({
 						);
 					})}
 				</Stack>
-				<Stack direction="row" spacing={0.35} alignItems="center" flexShrink={0}>
-					<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
-					<Stack role="group" aria-label="Chế độ xem" direction="row" spacing={0.2} flexShrink={0}>
-						<Button size="small" onClick={onBack} sx={{ color: "#c5c6ce", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}>2D</Button>
-						<Button size="small" variant="outlined" aria-current="true" sx={{ borderColor: "#45464e", color: "#c5c6ce", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}>3D</Button>
+				<Stack direction="row" spacing={0.4} alignItems="center" flexShrink={0}>
+					{showBackdropControl && (
+						<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
+					)}
+					<Stack
+						role="group"
+						aria-label="Chế độ xem"
+						direction="row"
+						spacing={0.25}
+						flexShrink={0}
+						sx={{ p: 0.2, bgcolor: "#22232a", border: "1px solid #36373e", borderRadius: 1.5 }}
+					>
+						<Button
+							size="small"
+							onClick={onBack}
+							sx={{
+								color: "#e8e9f0",
+								fontWeight: 600,
+								borderRadius: 1.15,
+								px: { xs: 1, md: 0.9 },
+								fontSize: { xs: 12.5, md: 12 },
+								"&:hover": { bgcolor: "#303139" },
+							}}
+						>
+							2D
+						</Button>
+						<Button
+							size="small"
+							variant="contained"
+							aria-current="true"
+							sx={{
+								bgcolor: "#f47a28",
+								color: "#101116",
+								fontWeight: 750,
+								borderRadius: 1.15,
+								px: { xs: 1, md: 0.9 },
+								fontSize: { xs: 12.5, md: 12 },
+								boxShadow: "none",
+								"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+							}}
+						>
+							3D
+						</Button>
 					</Stack>
 				</Stack>
 			</Stack>
@@ -404,119 +462,164 @@ export function Preview3D({
 										flex: "1 1 auto",
 										minHeight: 0,
 										maxWidth: "88%",
-										maxHeight: "54%",
+										maxHeight: delegateRecoveryActions ? "82%" : "54%",
 										objectFit: "contain",
 										borderRadius: 1,
 									}}
 								/>
 							)}
-							<Stack
-								spacing={1}
-								alignItems="center"
-								sx={{
-									px: 1.75,
-									py: 1.25,
-									maxWidth: 420,
-									width: "100%",
-									borderRadius: 1.5,
-									bgcolor: palette.chipBg,
-									border: `1px solid ${palette.chipBorder}`,
-								}}
-							>
-								<Typography variant="caption" fontWeight={700} sx={{ color: palette.statusText }}>
-									Mặt trước ·{" "}
-									{geometryStatus === "error"
-										? "Cần xử lý đường cắt"
-										: geometryStatus === "processing"
-											? "Đang tạo đường cắt…"
-											: "Chưa có đường cắt"}
-								</Typography>
-								<Typography
-									role={geometryStatus === "error" ? "alert" : "status"}
-									variant="body2"
+							{delegateRecoveryActions ? (
+								<Box
+									data-diecut-stage-context="true"
 									sx={{
-										textAlign: "center",
-										color: geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
-										fontSize: 12.5,
-										lineHeight: 1.4,
+										px: 1.25,
+										py: 0.45,
+										borderRadius: 999,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
 									}}
 								>
-									{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
-										? "Có chi tiết nằm xa hình chính"
-										: geometryError ||
-											(geometryStatus === "processing"
-												? "Đang phân tích viền ảnh mặt trước…"
-												: "Chọn ảnh mặt trước để tạo đường cắt.")}
-								</Typography>
-								{geometryStatus === "error" && Boolean(config.front.url) && (
-									<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
-										{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+									<Typography
+										variant="caption"
+										fontWeight={600}
+										sx={{ color: palette.statusText, fontSize: 11.5 }}
+									>
+										Ảnh gốc · Mặt trước
+									</Typography>
+								</Box>
+							) : (
+								<Stack
+									spacing={1}
+									alignItems="center"
+									sx={{
+										px: 1.75,
+										py: 1.25,
+										maxWidth: 420,
+										width: "100%",
+										borderRadius: 1.5,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
+									}}
+								>
+									<Typography variant="caption" fontWeight={700} sx={{ color: palette.statusText }}>
+										Mặt trước ·{" "}
+										{geometryStatus === "error"
+											? "Cần xử lý đường cắt"
+											: geometryStatus === "processing"
+												? "Đang tạo đường cắt…"
+												: "Chưa có đường cắt"}
+									</Typography>
+									<Typography
+										role={geometryStatus === "error" ? "alert" : "status"}
+										variant="body2"
+										sx={{
+											textAlign: "center",
+											color: geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
+											fontSize: 12.5,
+											lineHeight: 1.4,
+										}}
+									>
+										{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
+											? "Có chi tiết nằm xa hình chính"
+											: geometryError ||
+												(geometryStatus === "processing"
+													? "Đang phân tích viền ảnh mặt trước…"
+													: "Chọn ảnh mặt trước để tạo đường cắt.")}
+									</Typography>
+									{geometryStatus === "error" && Boolean(config.front.url) && (
+										<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
+											{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onOpenSmartCrop}
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+														"&:hover": { bgcolor: "#ff8a36" },
+													}}
+												>
+													Chọn vùng cắt
+												</Button>
+											)}
+											{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onOpenSolidBg}
+													data-open-solid-bg-stage="true"
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+													}}
+												>
+													Tách nền
+												</Button>
+											)}
+											{onRetryDieCut &&
+												isRetryableDieCutError(geometryErrorCode) &&
+												!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onRetryDieCut}
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+														"&:hover": { bgcolor: "#ff8a36" },
+													}}
+												>
+													Thử lại
+												</Button>
+											)}
 											<Button
 												size="small"
 												variant="contained"
-												onClick={onOpenSmartCrop}
+												onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
 												sx={{
 													minHeight: { xs: 44, md: 32 },
-													bgcolor: "#f47a28",
-													color: "#111217",
-													fontWeight: 700,
-													"&:hover": { bgcolor: "#ff8a36" },
+													bgcolor: "#2d303b",
+													color: "#ffffff",
+													border: "1px solid #5c5f6e",
+													fontWeight: 600,
+													textTransform: "none",
 												}}
 											>
-												Chọn vùng cắt
+												{geometryErrorCode === "SOURCE_REMOVAL_FAILED"
+													? "Giữ nền trong khung"
+													: "Dùng khung có sẵn"}
 											</Button>
-										)}
-										{onRetryDieCut && isRetryableDieCutError(geometryErrorCode) && (
-											<Button
-												size="small"
-												variant="contained"
-												onClick={onRetryDieCut}
-												sx={{
-													minHeight: { xs: 44, md: 32 },
-													bgcolor: "#f47a28",
-													color: "#111217",
-													fontWeight: 700,
-													"&:hover": { bgcolor: "#ff8a36" },
-												}}
-											>
-												Thử lại
-											</Button>
-										)}
-										<Button
-											size="small"
-											variant="contained"
-											onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
-											sx={{
-												minHeight: { xs: 44, md: 32 },
-												bgcolor: "#2d303b",
-												color: "#ffffff",
-												border: "1px solid #5c5f6e",
-												fontWeight: 600,
-											}}
-										>
-											Dùng khung có sẵn
-										</Button>
-										{onReplaceFrontImage && (
+											{onReplaceFrontImage && (
+												<Button
+													size="small"
+													variant="outlined"
+													onClick={onReplaceFrontImage}
+													sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText, textTransform: "none" }}
+												>
+													Chọn ảnh khác
+												</Button>
+											)}
 											<Button
 												size="small"
 												variant="outlined"
-												onClick={onReplaceFrontImage}
-												sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText }}
+												onClick={onBack}
+												sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText, textTransform: "none" }}
 											>
-												Chọn ảnh khác
+												Quay lại 2D
 											</Button>
-										)}
-										<Button
-											size="small"
-											variant="outlined"
-											onClick={onBack}
-											sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText }}
-										>
-											Quay lại 2D
-										</Button>
-									</Stack>
-								)}
-							</Stack>
+										</Stack>
+									)}
+								</Stack>
+							)}
 						</Box>
 					) : !frame || !textures ? (
 						<Typography role="status" sx={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: geometryStatus === "error" ? palette.errorText : palette.statusText }}>
@@ -596,135 +699,162 @@ export function Preview3D({
 												flex: "1 1 auto",
 												minHeight: 0,
 												maxWidth: "88%",
-												maxHeight: "54%",
+												maxHeight: delegateRecoveryActions ? "82%" : "54%",
 												objectFit: "contain",
 												borderRadius: 1,
 											}}
 										/>
 									)}
-									<Stack
-										spacing={1}
-										alignItems="center"
-										sx={{
-											px: 1.75,
-											py: 1.25,
-											maxWidth: 420,
-											width: "100%",
-											borderRadius: 1.5,
-											bgcolor: palette.chipBg,
-											border: `1px solid ${palette.chipBorder}`,
-										}}
-									>
-										<Typography variant="caption" fontWeight={700} sx={{ color: palette.statusText }}>
-											Mặt trước ·{" "}
-											{geometryStatus === "error"
-												? "Cần xử lý đường cắt"
-												: geometryStatus === "processing"
-													? "Đang tạo đường cắt…"
-													: "Chưa có đường cắt"}
-										</Typography>
-										<Typography
-											role={geometryStatus === "error" ? "alert" : "status"}
-											variant="body2"
+									{delegateRecoveryActions ? (
+										<Box
+											data-diecut-stage-context="true"
 											sx={{
-												textAlign: "center",
-												color: geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
-												fontSize: 12.5,
-												lineHeight: 1.4,
+												px: 1.25,
+												py: 0.45,
+												borderRadius: 999,
+												bgcolor: palette.chipBg,
+												border: `1px solid ${palette.chipBorder}`,
 											}}
 										>
-											{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
-												? "Có chi tiết nằm xa hình chính"
-												: geometryError ||
-													(geometryStatus === "processing"
-														? "Đang phân tích viền ảnh mặt trước…"
-														: "Chọn ảnh mặt trước để tạo đường cắt.")}
-										</Typography>
-										{geometryStatus === "error" && Boolean(config.front.url) && (
-											<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
-												{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+											<Typography
+												variant="caption"
+												fontWeight={600}
+												sx={{ color: palette.statusText, fontSize: 11.5 }}
+											>
+												Ảnh gốc · Mặt trước
+											</Typography>
+										</Box>
+									) : (
+										<Stack
+											spacing={1}
+											alignItems="center"
+											sx={{
+												px: 1.75,
+												py: 1.25,
+												maxWidth: 420,
+												width: "100%",
+												borderRadius: 1.5,
+												bgcolor: palette.chipBg,
+												border: `1px solid ${palette.chipBorder}`,
+											}}
+										>
+											<Typography variant="caption" fontWeight={700} sx={{ color: palette.statusText }}>
+												Mặt trước ·{" "}
+												{geometryStatus === "error"
+													? "Cần xử lý đường cắt"
+													: geometryStatus === "processing"
+														? "Đang tạo đường cắt…"
+														: "Chưa có đường cắt"}
+											</Typography>
+											<Typography
+												role={geometryStatus === "error" ? "alert" : "status"}
+												variant="body2"
+												sx={{
+													textAlign: "center",
+													color: geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
+													fontSize: 12.5,
+													lineHeight: 1.4,
+												}}
+											>
+												{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
+													? "Có chi tiết nằm xa hình chính"
+													: geometryError ||
+														(geometryStatus === "processing"
+															? "Đang phân tích viền ảnh mặt trước…"
+															: "Chọn ảnh mặt trước để tạo đường cắt.")}
+											</Typography>
+											{geometryStatus === "error" && Boolean(config.front.url) && (
+												<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
+													{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+														<Button
+															size="small"
+															variant="contained"
+															onClick={onOpenSmartCrop}
+															sx={{
+																minHeight: { xs: 44, md: 32 },
+																bgcolor: "#f47a28",
+																color: "#111217",
+																fontWeight: 700,
+																textTransform: "none",
+															}}
+														>
+															Chọn vùng cắt
+														</Button>
+													)}
+													{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
+														<Button
+															size="small"
+															variant="contained"
+															onClick={onOpenSolidBg}
+															data-open-solid-bg-stage="true"
+															sx={{
+																minHeight: { xs: 44, md: 32 },
+																bgcolor: "#f47a28",
+																color: "#111217",
+																fontWeight: 700,
+																textTransform: "none",
+															}}
+														>
+															Tách nền
+														</Button>
+													)}
+													{onRetryDieCut &&
+														isRetryableDieCutError(geometryErrorCode) &&
+														!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
+														<Button
+															size="small"
+															variant="contained"
+															onClick={onRetryDieCut}
+															sx={{
+																minHeight: { xs: 44, md: 32 },
+																bgcolor: "#f47a28",
+																color: "#111217",
+																fontWeight: 700,
+																textTransform: "none",
+															}}
+														>
+															Thử lại
+														</Button>
+													)}
 													<Button
 														size="small"
 														variant="contained"
-														onClick={onOpenSmartCrop}
+														onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
 														sx={{
 															minHeight: { xs: 44, md: 32 },
-															bgcolor: "#f47a28",
-															color: "#111217",
-															fontWeight: 700,
+															bgcolor: "#2d303b",
+															color: "#ffffff",
+															border: "1px solid #5c5f6e",
+															fontWeight: 600,
+															textTransform: "none",
 														}}
 													>
-														Chọn vùng cắt
+														{geometryErrorCode === "SOURCE_REMOVAL_FAILED"
+															? "Giữ nền trong khung"
+															: "Dùng khung có sẵn"}
 													</Button>
-												)}
-												{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
-													<Button
-														size="small"
-														variant="contained"
-														onClick={onOpenSolidBg}
-														data-open-solid-bg-stage="true"
-														sx={{
-															minHeight: { xs: 44, md: 32 },
-															bgcolor: "#f47a28",
-															color: "#111217",
-															fontWeight: 700,
-														}}
-													>
-														Tách nền
-													</Button>
-												)}
-												{onRetryDieCut &&
-													isRetryableDieCutError(geometryErrorCode) &&
-													!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
-													<Button
-														size="small"
-														variant="contained"
-														onClick={onRetryDieCut}
-														sx={{
-															minHeight: { xs: 44, md: 32 },
-															bgcolor: "#f47a28",
-															color: "#111217",
-															fontWeight: 700,
-														}}
-													>
-														Thử lại
-													</Button>
-												)}
-												<Button
-													size="small"
-													variant="contained"
-													onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
-													sx={{
-														minHeight: { xs: 44, md: 32 },
-														bgcolor: "#2d303b",
-														color: "#ffffff",
-														border: "1px solid #5c5f6e",
-														fontWeight: 600,
-													}}
-												>
-													Dùng khung có sẵn
-												</Button>
-												{onReplaceFrontImage && (
+													{onReplaceFrontImage && (
+														<Button
+															size="small"
+															variant="outlined"
+															onClick={onReplaceFrontImage}
+															sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText, textTransform: "none" }}
+														>
+															Chọn ảnh khác
+														</Button>
+													)}
 													<Button
 														size="small"
 														variant="outlined"
-														onClick={onReplaceFrontImage}
-														sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText }}
+														onClick={onBack}
+														sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText, textTransform: "none" }}
 													>
-														Chọn ảnh khác
+														Quay lại 2D
 													</Button>
-												)}
-												<Button
-													size="small"
-													variant="outlined"
-													onClick={onBack}
-													sx={{ minHeight: { xs: 44, md: 32 }, borderColor: "#75788a", color: palette.statusText }}
-												>
-													Quay lại 2D
-												</Button>
-											</Stack>
-										)}
-									</Stack>
+												</Stack>
+											)}
+										</Stack>
+									)}
 								</Box>
 							)}
 						</SceneBoundary>

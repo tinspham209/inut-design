@@ -61,26 +61,27 @@ export function PreviewToolbar({
 	];
 	const shortFaceBadge = artworkLabel.includes("sau") ? "Mặt sau" : "Mặt trước";
 	const buttonSx = {
-		color: "#c5c6ce",
-		border: "1px solid #34353d",
+		color: "#e2e4ec",
+		border: "1px solid #3c3e4a",
 		bgcolor: "#22232a",
-		borderRadius: 1,
-		width: { xs: 32, md: 26 },
-		minWidth: { xs: 32, md: 26 },
-		height: { xs: 32, md: 26 },
-		minHeight: { xs: 32, md: 26 },
-		maxHeight: { xs: 32, md: 26 },
+		borderRadius: 1.25,
+		width: { xs: 44, md: 28 },
+		minWidth: { xs: 44, md: 28 },
+		height: { xs: 44, md: 28 },
+		minHeight: { xs: 44, md: 28 },
+		maxHeight: { xs: 44, md: 28 },
 		p: 0,
 		flexShrink: 0,
-		"&:hover": { bgcolor: "#303139", borderColor: "#4d4f5c" },
+		"&:hover": { bgcolor: "#303139", borderColor: "#f47a28" },
+		"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 	};
 
 	return (
 		<Box
 			sx={{
 				position: "relative",
-				width: { xs: "100%", md: 28 },
-				flex: { xs: "0 0 auto", md: "0 0 28px" },
+				width: { xs: "100%", md: 30 },
+				flex: { xs: "0 0 auto", md: "0 0 30px" },
 				minWidth: 0,
 				flexShrink: 0,
 			}}
@@ -88,16 +89,16 @@ export function PreviewToolbar({
 		<Box
 			className="keychain-preview-toolbar"
 			sx={{
-				width: { xs: "100%", md: 28 },
-				flex: { xs: "0 0 auto", md: "0 0 28px" },
-				py: { xs: 0, md: 0.15 },
+				width: { xs: "100%", md: 30 },
+				flex: { xs: "0 0 auto", md: "0 0 30px" },
+				py: { xs: 0.15, md: 0.15 },
 				pr: { xs: 1.5, md: 0 },
 				display: "flex",
 				flexDirection: { xs: "row", md: "column" },
 				flexWrap: "nowrap",
 				alignItems: "center",
 				justifyContent: { xs: "flex-start", md: "flex-start" },
-				gap: 0.35,
+				gap: 0.4,
 				minWidth: 0,
 				overflowX: { xs: "auto", md: "visible" },
 				overflowY: { xs: "hidden", md: "auto" },

@@ -25,6 +25,7 @@ type Props = {
 	activeVariantLabel?: string;
 	blockerMessage?: string | null;
 	onClose: () => void;
+	onExited?: () => void;
 	renderProof: () => Promise<RenderedCustomerProof>;
 	onDownloadComplete: (result: "success" | "error", metadata: ProofMetadata | null) => void;
 };
@@ -49,6 +50,7 @@ export function CustomerProofDialog({
 	activeVariantLabel,
 	blockerMessage = null,
 	onClose,
+	onExited,
 	renderProof,
 	onDownloadComplete,
 }: Props) {
@@ -181,6 +183,8 @@ export function CustomerProofDialog({
 		<Dialog
 			open={open}
 			onClose={downloading ? undefined : onClose}
+			disableRestoreFocus={Boolean(onExited)}
+			TransitionProps={{ onExited }}
 			fullWidth
 			maxWidth="md"
 			aria-labelledby="customer-proof-dialog-title"

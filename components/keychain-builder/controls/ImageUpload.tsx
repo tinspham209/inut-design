@@ -128,14 +128,16 @@ export function ImageUpload({
 					aria-label={hasImage && !isDemoSample ? "Thay ảnh mặt trước" : "Tải ảnh mặt trước"}
 					title={hasImage && !isDemoSample ? "Thay ảnh" : "Tải ảnh"}
 					sx={{
-						minWidth: { xs: 34, md: 28 },
-						width: { xs: 34, md: 28 },
-						height: { xs: 34, md: 28 },
-						minHeight: { xs: 34, md: 28 },
+						minWidth: { xs: 44, md: 34 },
+						width: { xs: 44, md: 34 },
+						height: { xs: 44, md: 34 },
+						minHeight: { xs: 44, md: 34 },
 						p: 0,
 						flex: "0 0 auto",
 						borderColor: "#55565f",
+						color: "#f3f4f6",
 						whiteSpace: "nowrap",
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 					}}
 				>
 					↑
@@ -158,16 +160,17 @@ export function ImageUpload({
 						aria-label="Dán ảnh mặt trước"
 						title="Dán ảnh từ bộ nhớ tạm vào mặt trước"
 						sx={{
-							minWidth: "auto",
-							height: { xs: 34, md: 28 },
-							minHeight: { xs: 34, md: 28 },
-							px: { xs: 0.85, md: 0.65 },
+							minWidth: { xs: 44, md: "auto" },
+							height: { xs: 44, md: 34 },
+							minHeight: { xs: 44, md: 34 },
+							px: { xs: 1.1, md: 0.9 },
 							flex: "0 0 auto",
 							borderColor: "#55565f",
 							color: "#e2e3ea",
-							fontSize: { xs: 11, md: 10 },
+							fontSize: { xs: 12, md: 11.5 },
 							whiteSpace: "nowrap",
 							textTransform: "none",
+							"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 						}}
 					>
 						Dán ảnh
@@ -179,13 +182,14 @@ export function ImageUpload({
 						aria-label="Xóa ảnh mặt trước"
 						title="Xóa ảnh"
 						sx={{
-							minWidth: { xs: 34, md: 26 },
-							width: { xs: 34, md: 26 },
-							height: { xs: 34, md: 28 },
-							minHeight: { xs: 34, md: 28 },
+							minWidth: { xs: 44, md: 32 },
+							width: { xs: 44, md: 32 },
+							height: { xs: 44, md: 34 },
+							minHeight: { xs: 44, md: 34 },
 							p: 0,
 							flex: "0 0 auto",
-							color: "grey.400",
+							color: "#d0d2dc",
+							"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 						}}
 					>
 						×
@@ -206,20 +210,21 @@ export function ImageUpload({
 								aria-pressed={active}
 								onClick={() => onSelectSample(sample.url)}
 								sx={{
-									minHeight: { xs: 28, md: 22 },
-									height: { xs: 28, md: 22 },
-									minWidth: "auto",
-									px: 0.75,
+									minHeight: { xs: 44, md: 28 },
+									height: { xs: 44, md: 28 },
+									minWidth: { xs: 44, md: "auto" },
+									px: { xs: 1.1, md: 0.85 },
 									py: 0,
-									borderRadius: 1,
-									fontSize: 10,
+									borderRadius: 1.25,
+									fontSize: { xs: 12, md: 11 },
 									fontWeight: active ? 700 : 500,
 									border: "1px solid",
 									borderColor: active ? "#f47a28" : "#36373e",
 									bgcolor: active ? "rgba(244, 122, 40, 0.16)" : "#22232a",
-									color: active ? "#ffbe8c" : "#c5c6ce",
+									color: active ? "#ffddb8" : "#d0d2dc",
 									textTransform: "none",
 									"&:hover": { borderColor: "#f47a28", bgcolor: "#2a2b34" },
+									"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 								}}
 							>
 								{sample.label}

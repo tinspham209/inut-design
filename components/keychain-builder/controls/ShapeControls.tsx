@@ -60,15 +60,21 @@ export function ShapeControls({
 					sx={{
 						flex: "1 1 0",
 						minWidth: 0,
-						minHeight: { xs: 34, md: 26 },
-						px: { xs: 0.5, md: 0.65 },
+						minHeight: { xs: 44, md: 32 },
+						px: { xs: 0.75, md: 0.85 },
 						justifyContent: "center",
 						whiteSpace: "nowrap",
-						fontSize: { xs: 11.5, md: 11.5 },
+						fontSize: { xs: 12.5, md: 12 },
+						fontWeight: config.shape.type === "frame" ? 700 : 500,
 						lineHeight: 1.1,
 						borderColor: config.shape.type === "frame" ? "#f47a28" : "#41424a",
-						color: "white",
-						bgcolor: "#202127",
+						color: config.shape.type === "frame" ? "#101116" : "#f3f4f6",
+						bgcolor: config.shape.type === "frame" ? "#f47a28" : "#202127",
+						"&:hover": {
+							bgcolor: config.shape.type === "frame" ? "#ff8a36" : "#2a2b34",
+							borderColor: "#f47a28",
+						},
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 					}}
 				>
 					▱ &nbsp; Khung có sẵn
@@ -82,15 +88,21 @@ export function ShapeControls({
 					sx={{
 						flex: "1 1 0",
 						minWidth: 0,
-						minHeight: { xs: 34, md: 26 },
-						px: { xs: 0.5, md: 0.65 },
+						minHeight: { xs: 44, md: 32 },
+						px: { xs: 0.75, md: 0.85 },
 						justifyContent: "center",
 						whiteSpace: "nowrap",
-						fontSize: { xs: 11.5, md: 11.5 },
+						fontSize: { xs: 12.5, md: 12 },
+						fontWeight: isDieCut ? 700 : 500,
 						lineHeight: 1.1,
 						borderColor: isDieCut ? "#f47a28" : "#41424a",
-						color: "white",
-						bgcolor: "#202127",
+						color: isDieCut ? "#101116" : "#f3f4f6",
+						bgcolor: isDieCut ? "#f47a28" : "#202127",
+						"&:hover": {
+							bgcolor: isDieCut ? "#ff8a36" : "#2a2b34",
+							borderColor: "#f47a28",
+						},
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
 					}}
 				>
 					✧ &nbsp; Cắt theo ảnh
@@ -138,10 +150,10 @@ export function ShapeControls({
 					</Box>
 				</>
 			)}
-			<Stack spacing={{ xs: 0.25, md: 0.1 }} sx={{ mt: { xs: 0.5, md: 0.25 } }}>
+			<Stack spacing={{ xs: 0.5, md: 0.25 }} sx={{ mt: { xs: 0.75, md: 0.4 } }}>
 				<Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
-					<Typography variant="caption" color="grey.300">
-						{isDieCut ? "Viền cắt" : "Cut border"}
+					<Typography variant="caption" sx={{ color: "#d5d7e0", fontSize: 12, fontWeight: 600 }}>
+						Viền cắt
 					</Typography>
 					<Stack direction="row" alignItems="center" spacing={0.5}>
 						{isDieCut ? (
@@ -158,13 +170,13 @@ export function ShapeControls({
 										"aria-label": "Viền cắt (mm)",
 									}}
 									sx={{
-										width: 70,
-										"& .MuiInputBase-root": { height: { xs: 44, md: 30 } },
-										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white" },
+										width: 72,
+										"& .MuiInputBase-root": { height: { xs: 44, md: 32 } },
+										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white", fontSize: 13 },
 										".MuiOutlinedInput-notchedOutline": { borderColor: "#41424a" },
 									}}
 								/>
-								<Typography variant="caption" color="grey.400">
+								<Typography variant="caption" sx={{ color: "#c5c8d4", fontSize: 12, fontWeight: 600 }}>
 									mm
 								</Typography>
 							</>
@@ -175,15 +187,15 @@ export function ShapeControls({
 									type="number"
 									value={Math.min(cutBorderPx, maxCutBorderPx)}
 									onChange={(event) => setFrameCutBorderPx(Number(event.target.value))}
-									inputProps={{ min: 0, max: maxCutBorderPx, step: 1, "aria-label": "Cut border" }}
+									inputProps={{ min: 0, max: maxCutBorderPx, step: 1, "aria-label": "Viền cắt (px)" }}
 									sx={{
-										width: 66,
-										"& .MuiInputBase-root": { height: { xs: 44, md: 30 } },
-										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white" },
+										width: 68,
+										"& .MuiInputBase-root": { height: { xs: 44, md: 32 } },
+										"& input": { py: 0.25, px: 0.5, textAlign: "center", color: "white", fontSize: 13 },
 										".MuiOutlinedInput-notchedOutline": { borderColor: "#41424a" },
 									}}
 								/>
-								<Typography variant="caption" color="grey.400">
+								<Typography variant="caption" sx={{ color: "#c5c8d4", fontSize: 12, fontWeight: 600 }}>
 									px
 								</Typography>
 							</>
@@ -201,14 +213,14 @@ export function ShapeControls({
 						sx={{
 							color: "#f47a28",
 							py: 0.5,
-							height: 3,
+							height: 4,
 							"& .MuiSlider-thumb": {
-								width: { xs: 44, md: 14 },
-								height: { xs: 44, md: 14 },
+								width: { xs: 44, md: 16 },
+								height: { xs: 44, md: 16 },
 								bgcolor: { xs: "transparent", md: "#f47a28" },
 								"&:before": {
-									width: { xs: 14, md: "auto" },
-									height: { xs: 14, md: "auto" },
+									width: { xs: 16, md: "auto" },
+									height: { xs: 16, md: "auto" },
 									borderRadius: "50%",
 									bgcolor: { xs: "#f47a28", md: "transparent" },
 									boxShadow: "none",
@@ -219,7 +231,7 @@ export function ShapeControls({
 					/>
 				) : (
 					<Slider
-						aria-label="Cut border"
+						aria-label="Viền cắt (px)"
 						value={Math.min(cutBorderPx, maxCutBorderPx)}
 						min={0}
 						max={maxCutBorderPx}
@@ -228,14 +240,14 @@ export function ShapeControls({
 						sx={{
 							color: "#f47a28",
 							py: 0.5,
-							height: 3,
+							height: 4,
 							"& .MuiSlider-thumb": {
-								width: { xs: 44, md: 14 },
-								height: { xs: 44, md: 14 },
+								width: { xs: 44, md: 16 },
+								height: { xs: 44, md: 16 },
 								bgcolor: { xs: "transparent", md: "#f47a28" },
 								"&:before": {
-									width: { xs: 14, md: "auto" },
-									height: { xs: 14, md: "auto" },
+									width: { xs: 16, md: "auto" },
+									height: { xs: 16, md: "auto" },
 									borderRadius: "50%",
 									bgcolor: { xs: "#f47a28", md: "transparent" },
 									boxShadow: "none",

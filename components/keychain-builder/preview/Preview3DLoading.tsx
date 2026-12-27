@@ -21,23 +21,23 @@ export function Preview3DLoading({ backdrop }: { backdrop?: StageBackdropId }) {
 			<Stack
 				className="keychain-preview-header"
 				direction="row"
-				spacing={0.4}
+				spacing={0.5}
 				alignItems="center"
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 32, md: 28 },
-					minHeight: { xs: 32, md: 28 },
-					flex: { xs: "0 0 32px", md: "0 0 28px" },
+					height: { xs: 44, md: 34 },
+					minHeight: { xs: 44, md: 34 },
+					flex: { xs: "0 0 44px", md: "0 0 34px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 28, md: 24 },
-						minHeight: { xs: 28, md: 24 },
-						minWidth: { xs: 28, md: 24 },
+						height: { xs: 44, md: 30 },
+						minHeight: { xs: 44, md: 30 },
+						minWidth: { xs: 44, md: 36 },
 						py: 0,
 						flexShrink: 0,
 					},

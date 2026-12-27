@@ -3,6 +3,7 @@ import {
 	Alert,
 	Box,
 	Button,
+	CircularProgress,
 	Container,
 	Dialog,
 	DialogActions,
@@ -37,6 +38,7 @@ import { OpaqueAcrylicDialog } from "@/components/keychain-builder/controls/Opaq
 import { AppearanceControls } from "@/components/keychain-builder/controls/AppearanceControls";
 import { ImageUpload } from "@/components/keychain-builder/controls/ImageUpload";
 import { ExportDialog } from "@/components/keychain-builder/ExportDialog";
+import { ExportChoiceSheet } from "@/components/keychain-builder/ExportChoiceSheet";
 import { CustomerProofDialog } from "@/components/keychain-builder/CustomerProofDialog";
 import { useExportDesign } from "@/components/keychain-builder/hooks/useExportDesign";
 import {
@@ -68,7 +70,7 @@ import {
 	type SolidBgConfirmPayload,
 } from "@/components/keychain-builder/controls/SolidBgRemovalEditor";
 import { RemoveBackground } from "@/components/keychain-builder/controls/RemoveBackground";
-import { VariantCompareBar } from "@/components/keychain-builder/controls/VariantCompareBar";
+import { BuilderTopBar } from "@/components/keychain-builder/controls/BuilderTopBar";
 import { VariantCompareDialog } from "@/components/keychain-builder/controls/VariantCompareDialog";
 import {
 	computeEffectiveSourceDpi,
@@ -141,6 +143,11 @@ import {
 	detectPerimeterBackground,
 	hasRgbaTransparency,
 } from "@/components/keychain-builder/image/removeSolidBackground";
+import {
+	deriveKeychainPrimaryAction,
+	type KeychainPrimaryActionId,
+	type KeychainSecondaryActionId,
+} from "@/components/keychain-builder/image/builderActions";
 import type { KeychainAction, KeychainConfig } from "@/components/keychain-builder/types";
 import type {
 	PilotBuildStage,
@@ -169,13 +176,14 @@ const initialBuilderSession = {
 	},
 };
 
-type MobileSheetGroup = "front" | "shape" | "back" | "material";
+type BuilderTabId = "image" | "cut" | "ring" | "back" | "mica";
 
-const MOBILE_SHEET_GROUPS: Array<{ id: MobileSheetGroup; shortLabel: string; title: string }> = [
-	{ id: "front", shortLabel: "Ảnh", title: "Ảnh mặt trước" },
-	{ id: "shape", shortLabel: "Dáng & móc", title: "Hình dáng & móc" },
-	{ id: "back", shortLabel: "Mặt sau", title: "Mặt sau" },
-	{ id: "material", shortLabel: "Chất liệu", title: "Chất liệu" },
+const BUILDER_TABS: Array<{ id: BuilderTabId; label: string; title: string }> = [
+	{ id: "image", label: "Ảnh", title: "Ảnh thiết kế" },
+	{ id: "cut", label: "Kiểu cắt", title: "Kiểu cắt & kích thước" },
+	{ id: "ring", label: "Khoen", title: "Kiểu khoen" },
+	{ id: "back", label: "Mặt sau", title: "Mặt sau" },
+	{ id: "mica", label: "Mica", title: "Màu & độ dày mica" },
 ];
 
 export function KeychainBuilder() {
@@ -213,15 +221,38 @@ export function KeychainBuilder() {
 		cameraPreset3dRef.current = preset;
 	}, []);
 	const hiddenFrontInputRef = useRef<HTMLInputElement | null>(null);
-	const launcherRefs = useRef<Partial<Record<MobileSheetGroup, HTMLButtonElement | null>>>({});
-	const lastLauncherRef = useRef<MobileSheetGroup | null>(null);
-	const restoreFocusOnExitRef = useRef(false);
-	const compareButtonRef = useRef<HTMLButtonElement | null>(null);
+	const moreButtonRef = useRef<HTMLButtonElement | null>(null);
+	const mobilePrimaryCtaRef = useRef<HTMLButtonElement | null>(null);
+	const desktopPrimaryCtaRef = useRef<HTMLButtonElement | null>(null);
+	const focusVisiblePrimaryOrFallback = useCallback(() => {
+		if (typeof window === "undefined") return;
+		window.requestAnimationFrame(() => {
+			const candidates: Array<HTMLElement | null> = [
+				mobilePrimaryCtaRef.current,
+				desktopPrimaryCtaRef.current,
+				moreButtonRef.current,
+			];
+			for (const el of candidates) {
+				if (!el || !el.isConnected) continue;
+				const rect = el.getBoundingClientRect();
+				if (rect.width > 0 && rect.height > 0) {
+					el.focus();
+					return;
+				}
+			}
+		});
+	}, []);
 	const restoreCompareFocusRef = useRef(false);
-	const inspectionButtonRef = useRef<HTMLButtonElement | null>(null);
 	const restoreInspectionFocusRef = useRef(false);
+	const pendingExportChoiceRef = useRef<"showcase" | "proof" | null>(null);
+	const restoreExportFocusRef = useRef(false);
 	const dieCutFrameCacheRef = useRef<Map<string, FrameSvgData>>(new Map());
-	const [activeSheet, setActiveSheet] = useState<MobileSheetGroup | null>(null);
+	const [activeTab, setActiveTab] = useState<BuilderTabId>("image");
+	const [mobileSheetExpanded, setMobileSheetExpanded] = useState(false);
+	const [exportChooserOpen, setExportChooserOpen] = useState(false);
+	const [webglFallbackReason, setWebglFallbackReason] = useState<string | null>(null);
+	const [preview3dRetryKey, setPreview3dRetryKey] = useState(0);
+	const [loadRetryToken, setLoadRetryToken] = useState(0);
 	const [compareOpen, setCompareOpen] = useState(false);
 	const [inspectionEnabled, setInspectionEnabled] = useState(false);
 	const [inspectionSheetOpen, setInspectionSheetOpen] = useState(false);
@@ -432,7 +463,7 @@ export function KeychainBuilder() {
 		if (isMobileViewport) {
 			restoreInspectionFocusRef.current = true;
 			setInspectionEnabled(true);
-			setActiveSheet(null);
+			setMobileSheetExpanded(false);
 			setInspectionSheetOpen(true);
 			return;
 		}
@@ -447,6 +478,11 @@ export function KeychainBuilder() {
 		setInspectionSheetOpen(false);
 		setPilotDialogOpen(false);
 		setInspectionEnabled(false);
+		if (typeof window !== "undefined") {
+			window.requestAnimationFrame(() => {
+				moreButtonRef.current?.focus();
+			});
+		}
 	}, []);
 	const handleOpenPilotExport = useCallback(() => {
 		if (!pilotModeEnabled) return;
@@ -617,6 +653,11 @@ export function KeychainBuilder() {
 		dispatch({ type: "load", config: cloneKeychainConfig(survivor.config) });
 		revokeUnusedLocalUrls(mediaStore, orphaned, collectReferencedBlobUrls(next));
 		notify(`Đã xóa ${deletedLabel} · Đang giữ ${keptLabel}.`, "info");
+		if (typeof window !== "undefined") {
+			window.requestAnimationFrame(() => {
+				moreButtonRef.current?.focus();
+			});
+		}
 	}, [cancelBackgroundRemoval, dispatch, getLatestVariantState, mediaStore, notify]);
 	const handleOpenCompare = useCallback(() => {
 		const latest = getLatestVariantState();
@@ -652,22 +693,18 @@ export function KeychainBuilder() {
 			: imageUrl
 				? getImageAlphaGuidance(frontAlphaKind)
 				: null;
-	const openSheet = useCallback((group: MobileSheetGroup) => {
-		lastLauncherRef.current = group;
-		restoreFocusOnExitRef.current = true;
-		setActiveSheet(group);
-	}, []);
-	const closeSheet = useCallback((restoreFocus = true) => {
-		restoreFocusOnExitRef.current = restoreFocus;
-		setActiveSheet(null);
+	const selectTab = useCallback((tab: BuilderTabId, expandMobile = true) => {
+		setActiveTab(tab);
+		if (expandMobile) {
+			setMobileSheetExpanded(true);
+		}
 	}, []);
 	useEffect(() => {
 		if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
 		const mq = window.matchMedia("(min-width: 900px)");
 		const onChange = (event: MediaQueryListEvent) => {
 			if (event.matches) {
-				restoreFocusOnExitRef.current = false;
-				setActiveSheet(null);
+				setMobileSheetExpanded(false);
 				restoreInspectionFocusRef.current = false;
 				setInspectionSheetOpen(false);
 			}
@@ -675,6 +712,19 @@ export function KeychainBuilder() {
 		mq.addEventListener?.("change", onChange);
 		return () => mq.removeEventListener?.("change", onChange);
 	}, []);
+	const handleWebglFallback = useCallback(
+		(reason: string) => {
+			setWebglFallbackReason(reason);
+			dispatch({ type: "set-preview", preview: "2d" });
+		},
+		[dispatch]
+	);
+	const handleRetry3D = useCallback(() => {
+		setWebglFallbackReason(null);
+		setPreview3dRetryKey((current) => current + 1);
+		dispatch({ type: "set-preview", preview: "3d" });
+		trackKeychainAction("keychain_view_change", { mode: "3d" });
+	}, [dispatch]);
 	const triggerFrontPicker = useCallback(() => {
 		hiddenFrontInputRef.current?.click();
 	}, []);
@@ -771,7 +821,7 @@ export function KeychainBuilder() {
 				}
 			});
 		}
-	}, [cancelBackgroundRemoval, designId, dispatch, load, mediaStore, notify, router.isReady, seedSnapshot]);
+	}, [cancelBackgroundRemoval, designId, dispatch, load, loadRetryToken, mediaStore, notify, router.isReady, seedSnapshot]);
 	useEffect(() => {
 		const sourceKey = frontSourceStateKey;
 		if (config.shape.type !== "die-cut") {
@@ -972,6 +1022,7 @@ export function KeychainBuilder() {
 		(file: File, isEditable: boolean) => {
 			const modalOpen =
 				exportOpen ||
+				exportChooserOpen ||
 				proofOpen ||
 				compareOpen ||
 				pilotDialogOpen ||
@@ -1002,6 +1053,7 @@ export function KeychainBuilder() {
 		[
 			captureSelectionSnapshot,
 			compareOpen,
+			exportChooserOpen,
 			exportOpen,
 			inspectionSheetOpen,
 			pendingAcrylic,
@@ -1082,6 +1134,7 @@ export function KeychainBuilder() {
 			const isEditable = isEditableTarget(event.target);
 			const modalOpen =
 				exportOpen ||
+				exportChooserOpen ||
 				proofOpen ||
 				compareOpen ||
 				pilotDialogOpen ||
@@ -1107,6 +1160,7 @@ export function KeychainBuilder() {
 		return () => window.removeEventListener("paste", onPaste);
 	}, [
 		compareOpen,
+		exportChooserOpen,
 		exportOpen,
 		handleGlobalImageInput,
 		inspectionSheetOpen,
@@ -1729,35 +1783,19 @@ export function KeychainBuilder() {
 	const routeToExportBlocker = useCallback(() => {
 		if (!exportBlocker) return false;
 		notify(exportBlocker.message, exportBlocker.action === "wait" ? "info" : "warning");
-		const isMobileViewport =
-			typeof window !== "undefined" &&
-			typeof window.matchMedia === "function" &&
-			window.matchMedia("(max-width: 899.95px)").matches;
 		if (exportBlocker.action === "pick-front") {
 			triggerFrontPicker();
 			return true;
 		}
 		if (exportBlocker.action === "open-back") {
-			if (isMobileViewport) {
-				openSheet("back");
-			} else if (typeof document !== "undefined") {
-				document
-					.getElementById("keychain-panel-back")
-					?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-			}
+			selectTab("back", true);
 			return true;
 		}
 		if (exportBlocker.action === "open-shape") {
-			if (isMobileViewport) {
-				openSheet("shape");
-			} else if (typeof document !== "undefined") {
-				document
-					.getElementById("keychain-panel-shape")
-					?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-			}
+			selectTab("cut", true);
 		}
 		return true;
-	}, [exportBlocker, notify, openSheet, triggerFrontPicker]);
+	}, [exportBlocker, notify, selectTab, triggerFrontPicker]);
 	const handleExportButtonClick = useCallback(() => {
 		if (routeToExportBlocker()) return;
 		setExportOpen(true);
@@ -1766,6 +1804,150 @@ export function KeychainBuilder() {
 		if (routeToExportBlocker()) return;
 		setProofOpen(true);
 	}, [routeToExportBlocker]);
+	const primaryActionState = useMemo(
+		() =>
+			deriveKeychainPrimaryAction({
+				loadingDesign: isLoadingDesign,
+				loadError,
+				smartCropOpen,
+				solidBgOpen,
+				isDemoSample,
+				config,
+				hasLocalBlob: (url) => mediaStore.has(url),
+				uploadOrProcessingBusy,
+				dieCutReady,
+				dieCutStatus: dieCut.status,
+				dieCutSourceStatus,
+				dieCutError: dieCutSourceError || dieCut.error,
+				dieCutErrorCode: dieCut.errorCode,
+				frontAlphaKind,
+				exportBusy: exportStatus === "pending",
+			}),
+		[
+			config,
+			dieCut.error,
+			dieCut.errorCode,
+			dieCut.status,
+			dieCutReady,
+			dieCutSourceError,
+			dieCutSourceStatus,
+			exportStatus,
+			frontAlphaKind,
+			isDemoSample,
+			isLoadingDesign,
+			loadError,
+			mediaStore,
+			smartCropOpen,
+			solidBgOpen,
+			uploadOrProcessingBusy,
+		]
+	);
+	const handleOpenExportChooser = useCallback(() => {
+		if (routeToExportBlocker()) return;
+		pendingExportChoiceRef.current = null;
+		restoreExportFocusRef.current = true;
+		setExportChooserOpen(true);
+	}, [routeToExportBlocker]);
+	const handleChooseShowcaseFromSheet = useCallback(() => {
+		pendingExportChoiceRef.current = "showcase";
+		restoreExportFocusRef.current = false;
+		setExportChooserOpen(false);
+	}, []);
+	const handleChooseProofFromSheet = useCallback(() => {
+		pendingExportChoiceRef.current = "proof";
+		restoreExportFocusRef.current = false;
+		setExportChooserOpen(false);
+	}, []);
+	const handleExportChooserExited = useCallback(() => {
+		const choice = pendingExportChoiceRef.current;
+		pendingExportChoiceRef.current = null;
+		if (choice === "showcase") {
+			handleExportButtonClick();
+			return;
+		}
+		if (choice === "proof") {
+			handleProofButtonClick();
+			return;
+		}
+		if (restoreExportFocusRef.current) {
+			restoreExportFocusRef.current = false;
+			focusVisiblePrimaryOrFallback();
+		}
+	}, [focusVisiblePrimaryOrFallback, handleExportButtonClick, handleProofButtonClick]);
+	const handleRetryDieCut = useCallback(() => {
+		if (dieCutSourceStatus === "error") {
+			setDieCutSourceRetryToken((current) => current + 1);
+			return;
+		}
+		if (dieCut.errorCode === "IMAGE_DECODE_FAILED") {
+			const frontUrl = getFaceImageUrl(configRef.current.front);
+			if (frontUrl) {
+				evictCachedSanityImage(frontUrl);
+				evictCachedSanityImage(getAlphaSafeSanityCdnUrl(frontUrl));
+			}
+		}
+		setDieCutRetryToken((current) => current + 1);
+	}, [dieCut.errorCode, dieCutSourceStatus]);
+	const handlePrimaryAction = useCallback(
+		(actionId: KeychainPrimaryActionId) => {
+			switch (actionId) {
+				case "retry-load":
+					setLoadRetryToken((current) => current + 1);
+					break;
+				case "pick-front":
+					triggerFrontPicker();
+					break;
+				case "open-solid-bg":
+					handleOpenSolidBg();
+					break;
+				case "open-smart-crop":
+					handleOpenSmartCrop();
+					break;
+				case "open-back":
+					selectTab("back", true);
+					break;
+				case "retry-die-cut":
+					handleRetryDieCut();
+					break;
+				case "use-frame":
+					dispatch({ type: "select-frame", frameId: "heart" });
+					break;
+				case "open-export-chooser":
+					handleOpenExportChooser();
+					break;
+				default:
+					break;
+			}
+		},
+		[
+			dispatch,
+			handleOpenExportChooser,
+			handleOpenSmartCrop,
+			handleOpenSolidBg,
+			handleRetryDieCut,
+			selectTab,
+			triggerFrontPicker,
+		]
+	);
+	const handleSecondaryAction = useCallback(
+		(actionId: KeychainSecondaryActionId) => {
+			switch (actionId) {
+				case "fresh-start":
+					void router.replace("/builder/keychain");
+					break;
+				case "use-frame":
+				case "keep-in-frame":
+					dispatch({ type: "select-frame", frameId: "heart" });
+					break;
+				case "pick-front":
+					triggerFrontPicker();
+					break;
+				default:
+					break;
+			}
+		},
+		[dispatch, router, triggerFrontPicker]
+	);
 	const onExport = async (scope: PngScope, scale: PngScale) => {
 		if (!exportReady || isDemoSample) {
 			notify(exportBlocker?.message || "Chưa sẵn sàng để xuất PNG.", "warning");
@@ -1797,7 +1979,11 @@ export function KeychainBuilder() {
 				isDemoSample={isDemoSample}
 				guidanceText={frontGuidanceText}
 				hasPreCropFront={Boolean(preCropFront)}
-				canSolidBgRemove={Boolean(config.front.url) && frontAlphaKind !== "transparent"}
+				canSolidBgRemove={
+					Boolean(config.front.url) &&
+					frontAlphaKind !== "transparent" &&
+					primaryActionState.kind !== "needs-solid-bg"
+				}
 				hasProcessedSolidBg={Boolean(config.front.processedUrl)}
 				onSelect={onImage}
 				onPasteFromClipboard={
@@ -1841,22 +2027,8 @@ export function KeychainBuilder() {
 		},
 		[dispatch, notify]
 	);
-	const handleRetryDieCut = useCallback(() => {
-		if (dieCutSourceStatus === "error") {
-			setDieCutSourceRetryToken((current) => current + 1);
-			return;
-		}
-		if (dieCut.errorCode === "IMAGE_DECODE_FAILED") {
-			const frontUrl = getFaceImageUrl(configRef.current.front);
-			if (frontUrl) {
-				evictCachedSanityImage(frontUrl);
-				evictCachedSanityImage(getAlphaSafeSanityCdnUrl(frontUrl));
-			}
-		}
-		setDieCutRetryToken((current) => current + 1);
-	}, [dieCut.errorCode, dieCutSourceStatus]);
-	const renderShapeContent = () => (
-		<>
+	const renderCutContent = () => (
+		<Stack spacing={1.25}>
 			<ShapeControls
 				config={config}
 				adjustmentNotice={dieCutAdjustmentNotice}
@@ -1886,7 +2058,7 @@ export function KeychainBuilder() {
 				}}
 			/>
 			<AppearanceControls
-				section="shape"
+				section="size"
 				config={config}
 				onRing={onRing}
 				onFrame={onFrame}
@@ -1895,7 +2067,19 @@ export function KeychainBuilder() {
 				onOpaque={setPendingAcrylic}
 				onMaterial={(material) => dispatch({ type: "set-material", material })}
 			/>
-		</>
+		</Stack>
+	);
+	const renderRingContent = () => (
+		<AppearanceControls
+			section="ring"
+			config={config}
+			onRing={onRing}
+			onFrame={onFrame}
+			onSize={handleSizeChange}
+			onAcrylic={onAcrylic}
+			onOpaque={setPendingAcrylic}
+			onMaterial={(material) => dispatch({ type: "set-material", material })}
+		/>
 	);
 	const renderBackContent = () => (
 		<>
@@ -1946,45 +2130,259 @@ export function KeychainBuilder() {
 			onMaterial={(material) => dispatch({ type: "set-material", material })}
 		/>
 	);
-	const activeSheetMeta = activeSheet
-		? MOBILE_SHEET_GROUPS.find((item) => item.id === activeSheet)
-		: null;
+	const renderTabContent = (tab: BuilderTabId) => {
+		switch (tab) {
+			case "image":
+				return renderFrontContent();
+			case "cut":
+				return renderCutContent();
+			case "ring":
+				return renderRingContent();
+			case "back":
+				return renderBackContent();
+			case "mica":
+				return renderMaterialContent();
+		}
+	};
+
+	const renderPrimaryActionFooter = (surface: "mobile" | "desktop") => {
+		const isMobile = surface === "mobile";
+		const primaryAction = primaryActionState.primaryAction;
+		const secondaryAction = primaryActionState.secondaryAction;
+		const showPasteSecondary =
+			primaryActionState.kind === "empty-or-sample" && clipboardReadSupported;
+		return (
+			<Stack
+				spacing={0.75}
+				data-primary-action-bar={surface}
+				sx={{
+					px: isMobile ? 1.25 : 1.5,
+					pt: isMobile ? 0.75 : 1.1,
+					pb: isMobile ? "calc(10px + env(safe-area-inset-bottom))" : 1.25,
+					borderTop: "1px solid #2b2d37",
+					bgcolor: "#191a20",
+					flexShrink: 0,
+				}}
+			>
+				{primaryActionState.isWaiting ? (
+					<Stack
+						direction="row"
+						spacing={1}
+						alignItems="center"
+						justifyContent="center"
+						role="status"
+						data-primary-progress="true"
+						sx={{ minHeight: isMobile ? 48 : 44, px: 1 }}
+					>
+						<CircularProgress size={18} sx={{ color: "#f47a28" }} />
+						<Typography variant="body2" sx={{ color: "#f0f1f6", fontWeight: 600, fontSize: 13 }}>
+							{primaryActionState.statusLabel}
+						</Typography>
+					</Stack>
+				) : (
+					<>
+						<Typography
+							variant="caption"
+							role="status"
+							sx={{
+								color: primaryActionState.canExport ? "#a7e3b3" : "#ffcb9a",
+								fontSize: 12,
+								lineHeight: 1.35,
+							}}
+						>
+							{primaryActionState.statusLabel}
+						</Typography>
+						{primaryAction && (
+							<Button
+								ref={isMobile ? mobilePrimaryCtaRef : desktopPrimaryCtaRef}
+								fullWidth
+								variant="contained"
+								data-primary-cta={primaryAction.id}
+								onClick={() => handlePrimaryAction(primaryAction.id)}
+								sx={{
+									minHeight: isMobile ? 48 : 44,
+									borderRadius: 1.5,
+									bgcolor: "#f47a28",
+									color: "#101116",
+									fontSize: 14,
+									fontWeight: 750,
+									textTransform: "none",
+									boxShadow: "none",
+									"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+									"&:focus-visible": { outline: "2px solid #ffffff", outlineOffset: 2 },
+								}}
+							>
+								{primaryAction.label}
+							</Button>
+						)}
+						{secondaryAction && (
+							<Button
+								fullWidth
+								variant="outlined"
+								data-secondary-cta={secondaryAction.id}
+								onClick={() => handleSecondaryAction(secondaryAction.id)}
+								sx={{
+									minHeight: isMobile ? 44 : 36,
+									borderRadius: 1.5,
+									borderColor: "#4b4e5a",
+									color: "#e8e9f0",
+									fontSize: 13,
+									fontWeight: 600,
+									textTransform: "none",
+									"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+									"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
+								}}
+							>
+								{secondaryAction.label}
+							</Button>
+						)}
+						{showPasteSecondary && (
+							<Button
+								fullWidth
+								variant="outlined"
+								data-secondary-cta="paste-front"
+								onClick={() => void readClipboardImageForFace("front")}
+								sx={{
+									minHeight: isMobile ? 44 : 36,
+									borderRadius: 1.5,
+									borderColor: "#4b4e5a",
+									color: "#e8e9f0",
+									fontSize: 13,
+									fontWeight: 600,
+									textTransform: "none",
+									"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
+									"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
+								}}
+							>
+								Dán ảnh
+							</Button>
+						)}
+					</>
+				)}
+			</Stack>
+		);
+	};
+
 	if (isLoadingDesign) {
 		return (
-			<Container maxWidth="md" sx={{ py: 6, minHeight: "50vh" }}>
-				{loadError ? (
-					<Alert
-						severity="error"
-						action={
-							<Button onClick={() => void router.replace("/builder/keychain")}>
-								Bắt đầu thiết kế mới
-							</Button>
-						}
-					>
-						{loadError}
-					</Alert>
-				) : (
-					<Typography role="status">Đang tải snapshot thiết kế…</Typography>
-				)}
-			</Container>
+			<Box
+				sx={{
+					height: "100dvh",
+					minHeight: "100dvh",
+					display: "flex",
+					flexDirection: "column",
+					bgcolor: "#101116",
+					color: "#f5f6fa",
+				}}
+			>
+				<BuilderTopBar
+					hasTwo={false}
+					activeId="A"
+					canCreateVariant={false}
+					backdrop={stageBackdrop}
+					onBackdropChange={setStageBackdrop}
+					inspectionEnabled={false}
+					pilotModeEnabled={false}
+					moreButtonRef={moreButtonRef}
+					onCreateB={handleCreateVariantB}
+					onSelectVariant={handleSwitchVariant}
+					onOpenCompare={handleOpenCompare}
+					onDeleteActiveVariant={handleDeleteActiveVariant}
+					onToggleInspection={handleToggleInspection}
+					onResetDesign={() => dispatchAction({ type: "reset" })}
+				/>
+				<Container
+					maxWidth="sm"
+					sx={{
+						flex: 1,
+						display: "flex",
+						flexDirection: "column",
+						justifyContent: "center",
+						alignItems: "center",
+						py: 6,
+					}}
+				>
+					{loadError ? (
+						<Paper
+							sx={{
+								width: "100%",
+								p: 2.5,
+								bgcolor: "#191a20",
+								color: "#f5f6fa",
+								border: "1px solid #353744",
+								borderRadius: 2,
+							}}
+						>
+							<Stack spacing={1.5}>
+								<Alert severity="error" variant="filled">
+									{loadError}
+								</Alert>
+								<Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
+									<Button
+										fullWidth
+										variant="contained"
+										onClick={() => handlePrimaryAction("retry-load")}
+										sx={{
+											minHeight: 44,
+											bgcolor: "#f47a28",
+											color: "#101116",
+											fontWeight: 750,
+											textTransform: "none",
+											"&:hover": { bgcolor: "#ff8a36" },
+										}}
+									>
+										Thử lại
+									</Button>
+									<Button
+										fullWidth
+										variant="outlined"
+										onClick={() => handleSecondaryAction("fresh-start")}
+										sx={{
+											minHeight: 44,
+											borderColor: "#4b4e5a",
+											color: "#e8e9f0",
+											fontWeight: 600,
+											textTransform: "none",
+										}}
+									>
+										Bắt đầu thiết kế mới
+									</Button>
+								</Stack>
+							</Stack>
+						</Paper>
+					) : (
+						<Stack direction="row" spacing={1.25} alignItems="center" role="status">
+							<CircularProgress size={22} sx={{ color: "#f47a28" }} />
+							<Typography variant="body1" fontWeight={600}>
+								Đang tải thiết kế…
+							</Typography>
+						</Stack>
+					)}
+				</Container>
+			</Box>
 		);
 	}
+
 	return (
 		<Box
+			data-keychain-builder-root="true"
 			sx={{
-				height: { md: "calc(100dvh - 72px)" },
-				minHeight: "calc(100vh - 72px)",
+				height: "100dvh",
+				minHeight: "100dvh",
+				display: "flex",
+				flexDirection: "column",
 				bgcolor: "#101116",
 				color: "#fff",
-				py: { xs: 0.5, md: 0.5 },
-				pb: {
-					xs: "calc(12px + env(safe-area-inset-bottom))",
-					md: "calc(6px + env(safe-area-inset-bottom))",
-				},
-				overflow: { md: "hidden" },
-				overflowX: "hidden",
-				"& button": { minHeight: { xs: 32, md: 28 }, textTransform: "none", fontSize: { xs: 11.5, md: 11.5 } },
+				overflow: "hidden",
 				"& input": { fontSize: 16 },
+				"@media (prefers-reduced-motion: reduce)": {
+					"& *, & *::before, & *::after": {
+						animationDuration: "0.01ms !important",
+						animationIterationCount: "1 !important",
+						transitionDuration: "0.01ms !important",
+						scrollBehavior: "auto !important",
+					},
+				},
 			}}
 		>
 			<input
@@ -2007,521 +2405,171 @@ export function KeychainBuilder() {
 					}
 				}}
 			/>
-			<Container maxWidth="xl" sx={{ height: { md: "100%" }, px: { xs: 1, md: 1.25 } }}>
-				<Stack spacing={{ xs: 0.5, md: 0.4 }} sx={{ height: { md: "100%" }, minHeight: 0 }}>
-					<VariantCompareBar
-						hasTwo={twoVariantsActive}
-						activeId={variantState.activeId}
-						canCreate={Boolean(config.front.url)}
-						compareButtonRef={compareButtonRef}
-						inspectionEnabled={inspectionEnabled}
-						inspectionButtonRef={inspectionButtonRef}
-						onToggleInspection={handleToggleInspection}
-						pilotModeEnabled={pilotModeEnabled}
-						onCreateB={handleCreateVariantB}
-						onSelect={handleSwitchVariant}
-						onOpenCompare={handleOpenCompare}
-						onDeleteActive={handleDeleteActiveVariant}
-					/>
-					<Box
-						sx={{
-							display: "grid",
-							gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.45fr) minmax(420px, 1fr)" },
-							gridTemplateRows: {
-								xs: "auto",
-								md: inspectionEnabled ? "minmax(0, 1fr) auto" : "minmax(0, 1fr)",
-							},
-							gap: { xs: 0.5, md: 0.75 },
-							alignItems: "stretch",
-							flex: { md: 1 },
-							minHeight: 0,
-							height: { md: "100%" },
-						}}
-					>
-						<Paper
-							aria-label="Bản xem trước móc khóa"
-							onDragOver={(event) => {
-								event.preventDefault();
-								setStageDragOver(true);
-							}}
-							onDragLeave={() => setStageDragOver(false)}
-							onDrop={(event) => {
-								event.preventDefault();
-								setStageDragOver(false);
-								const extracted = extractSingleImageFile({
-									files: event.dataTransfer?.files,
-									items: event.dataTransfer?.items,
-								});
-								if (extracted.status === "multiple") {
-									notify(extracted.message, "warning");
-									return;
-								}
-								if (extracted.status === "single") {
-									handleGlobalImageInput(extracted.file, false);
-								}
-							}}
-							sx={{
-								position: { md: "relative" },
-								top: 0,
-								minHeight: { xs: "60vh", md: 0 },
-								height: { xs: "62vh", md: "100%" },
-								display: "flex",
-								flexDirection: "column",
-								overflow: "hidden",
-								bgcolor: "#191a20",
-								color: "inherit",
-								p: { xs: 0.6, md: 0.75 },
-								border: "1px solid",
-								borderColor: stageDragOver ? "#f47a28" : "#2c2d34",
-								borderRadius: 2,
-								backgroundImage: "radial-gradient(#30313a 0.7px, transparent 0.7px)",
-								backgroundSize: "18px 18px",
-							}}
-						>
-							{session.preview === "2d" ? (
-								<Preview2D
-									config={config}
-									view={session.view}
-									backdrop={stageBackdrop}
-									onBackdropChange={setStageBackdrop}
-									frameOverride={frameOverride}
-									geometryStatus={dieCut.status}
-									geometryError={dieCut.error}
-									geometryErrorCode={dieCut.errorCode}
-									onRetryDieCut={handleRetryDieCut}
-									onReplaceFrontImage={triggerFrontPicker}
-									onOpenSmartCrop={handleOpenSmartCrop}
-									onOpenSolidBg={handleOpenSolidBg}
-									onNotify={notifyPreviewError}
-									technicalOverlay={
-										inspectionEnabled
-											? {
-													enabled: true,
-													layers: inspectionLayers,
-													whiteMask: technicalInspection.whiteMaskBundle,
-											  }
-											: undefined
-									}
-									on3D={() => {
-										dispatch({ type: "set-preview", preview: "3d" });
-										trackKeychainAction("keychain_view_change", { mode: "3d" });
-									}}
-									dispatch={(action) => {
-										dispatchAction(action);
-										if (action.type === "set-view")
-											trackKeychainAction("keychain_view_change", { mode: "2d" });
-									}}
-								/>
-							) : (
-								<StageBackdropContext.Provider value={stageBackdrop}>
-									<LazyPreview3D
-										config={config}
-										view={session.view}
-										backdrop={stageBackdrop}
-										onBackdropChange={setStageBackdrop}
-										dispatch={dispatchAction}
-										onNotify={notifyPreviewError}
-										frameOverride={frameOverride}
-										geometryStatus={dieCut.status}
-										geometryError={dieCut.error}
-										geometryErrorCode={dieCut.errorCode}
-										onRetryDieCut={handleRetryDieCut}
-										onReplaceFrontImage={triggerFrontPicker}
-										onOpenSmartCrop={handleOpenSmartCrop}
-										onOpenSolidBg={handleOpenSolidBg}
-										onCameraPresetChange={handleCameraPreset3dChange}
-										onBack={() => {
-											dispatch({ type: "set-preview", preview: "2d" });
-											trackKeychainAction("keychain_view_change", { mode: "2d" });
-										}}
-									/>
-								</StageBackdropContext.Provider>
-							)}
-						</Paper>
 
-						{/* Desktop: collapsible technical inspection draft docked below preview stage */}
-						{inspectionEnabled && (
-							<Paper
-								data-tech-desktop-panel="true"
-								sx={{
-									display: { xs: "none", md: "block" },
-									gridColumn: { md: "1 / 2" },
-									gridRow: { md: "2" },
-									maxHeight: "34vh",
-									overflowY: "auto",
-									minWidth: 0,
-									bgcolor: "#191a20",
-									color: "inherit",
-									border: "1px solid #3a3d4a",
-									borderRadius: 2,
-									p: 1,
-									boxShadow: "none",
-								}}
-							>
-								<TechnicalInspectionPanel
-									inspection={technicalInspection}
-									layers={inspectionLayers}
-									onToggleLayer={handleToggleInspectionLayer}
-									activeVariantId={variantState.activeId}
-									hasTwoVariants={twoVariantsActive}
-									activePreview={session.preview}
-									onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
-									onClose={handleDisableInspection}
-									pilotModeEnabled={pilotModeEnabled}
-									rolloutGate={rolloutGate}
-									onOpenPilotExport={handleOpenPilotExport}
-								/>
-							</Paper>
-						)}
+			<BuilderTopBar
+				hasTwo={twoVariantsActive}
+				activeId={variantState.activeId}
+				canCreateVariant={Boolean(config.front.url)}
+				backdrop={stageBackdrop}
+				onBackdropChange={setStageBackdrop}
+				inspectionEnabled={inspectionEnabled}
+				pilotModeEnabled={pilotModeEnabled}
+				moreButtonRef={moreButtonRef}
+				onCreateB={handleCreateVariantB}
+				onSelectVariant={handleSwitchVariant}
+				onOpenCompare={handleOpenCompare}
+				onDeleteActiveVariant={handleDeleteActiveVariant}
+				onToggleInspection={handleToggleInspection}
+				onResetDesign={() => dispatchAction({ type: "reset" })}
+			/>
 
-						{/* Mobile: compact 4-group Bottom Sheet launcher + natural-flow Export section */}
-						<Stack
-							spacing={0.6}
-							sx={{ display: { xs: "flex", md: "none" }, minWidth: 0 }}
-						>
-							<Box
-								role="group"
-								aria-label="Nhóm tùy chỉnh móc khóa"
-								sx={{
-									display: "grid",
-									gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-									gap: 0.45,
-								}}
-							>
-								{MOBILE_SHEET_GROUPS.map((group) => (
-									<Button
-										key={group.id}
-										ref={(node) => {
-											launcherRefs.current[group.id] = node;
-										}}
-										variant={activeSheet === group.id ? "contained" : "outlined"}
-										aria-expanded={activeSheet === group.id}
-										onClick={() => openSheet(group.id)}
-										sx={{
-											minWidth: 0,
-											minHeight: 34,
-											height: 34,
-											px: 0.4,
-											fontSize: 11,
-											fontWeight: 600,
-											whiteSpace: "nowrap",
-											borderColor: activeSheet === group.id ? "#f47a28" : "#383942",
-											bgcolor: activeSheet === group.id ? "#f47a28" : "#191a20",
-											color: "#fff",
-										}}
-									>
-										{group.shortLabel}
-									</Button>
-								))}
-							</Box>
-							<Paper
-								sx={{
-									p: 0.85,
-									bgcolor: "#191a20",
-									color: "inherit",
-									border: "1px solid #2c2d34",
-									borderRadius: 1.5,
-									boxShadow: "none",
-								}}
-							>
-								<Stack spacing={0.5}>
-									<Typography
-										variant="caption"
-										role="status"
-										sx={{
-											color: exportBlocker ? "#ffbe8c" : "#9ad3a6",
-											fontSize: 11,
-											lineHeight: 1.3,
-										}}
-									>
-										{exportBlocker
-											? exportBlocker.message
-											: "Sẵn sàng xuất PNG giới thiệu · không phải file sản xuất."}
-									</Typography>
-									<Stack direction="row" spacing={0.5}>
-										<Button
-											fullWidth
-											variant="contained"
-											disabled={isLoadingDesign || exportStatus === "pending"}
-											onClick={handleExportButtonClick}
-											sx={{
-												minHeight: 36,
-												bgcolor: "#f47a28",
-												color: "#fff",
-												fontSize: 12,
-												fontWeight: 750,
-												"&:hover": { bgcolor: "#ff8a36" },
-											}}
-										>
-											Xuất PNG
-										</Button>
-										<Button
-											fullWidth
-											variant="outlined"
-											disabled={isLoadingDesign}
-											onClick={handleProofButtonClick}
-											sx={{
-												minHeight: 36,
-												borderColor: "#4b4e5a",
-												color: "#f3f4f6",
-												fontSize: 11.5,
-												fontWeight: 650,
-												"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
-											}}
-										>
-											Bản duyệt 2 mặt
-										</Button>
-									</Stack>
-								</Stack>
-							</Paper>
-						</Stack>
-
-						{/* Desktop: action-first 5-panel sidebar */}
-						<Box
-							sx={{
-								display: { xs: "none", md: "grid" },
-								gridColumn: { md: "2" },
-								gridRow: { md: "1 / -1" },
-								gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-								gap: 0.5,
-								alignContent: "start",
-								minWidth: 0,
-								minHeight: 0,
-								height: "100%",
-								overflowX: "hidden",
-								overflowY: "auto",
-								bgcolor: "#191a20",
-								border: "1px solid #2c2d34",
-								borderRadius: 2,
-								p: 0.25,
-								"& .keychain-panel": { minWidth: 0, flexShrink: 0 },
-								"& .keychain-panel-01, & .keychain-panel-02, & .keychain-panel-05": {
-									gridColumn: "1 / -1",
-								},
-								"& .keychain-panel .MuiButton-root": {
-									minHeight: 28,
-									fontSize: 10,
-									lineHeight: 1.1,
-									py: 0.2,
-								},
-								"& .keychain-panel-03 .MuiButton-root": { minHeight: 30 },
-								"& .keychain-panel-04 .MuiButton-root": { minHeight: 34 },
-								"& .keychain-panel-05 .MuiButton-root": { minHeight: 34 },
-							}}
-						>
-							<Panel title="01" label="Ảnh mặt trước" id="keychain-panel-front">
-								{renderFrontContent()}
-							</Panel>
-							<Panel title="02" label="Hình dáng & móc" id="keychain-panel-shape">
-								{renderShapeContent()}
-							</Panel>
-							<Panel title="03" label="Mặt sau" id="keychain-panel-back">
-								{renderBackContent()}
-							</Panel>
-							<Panel title="04" label="Chất liệu" id="keychain-panel-material">
-								{renderMaterialContent()}
-							</Panel>
-							<Panel title="05" label="Xuất file" id="keychain-panel-export">
-								{exportBlocker && (
-									<Typography
-										variant="caption"
-										role="status"
-										sx={{ display: "block", color: "#ffbe8c", mb: 0.5 }}
-									>
-										{exportBlocker.message}
-									</Typography>
-								)}
-								<Button
-									fullWidth
-									variant="contained"
-									disabled={isLoadingDesign || exportStatus === "pending"}
-									onClick={handleExportButtonClick}
-									sx={{
-										mt: 0.25,
-										minHeight: 34,
-										bgcolor: "#f47a28",
-										fontWeight: 750,
-										"&:hover": { bgcolor: "#ff8a36" },
-									}}
-								>
-									Xuất PNG
-								</Button>
-								<Button
-									fullWidth
-									variant="outlined"
-									disabled={isLoadingDesign}
-									onClick={handleProofButtonClick}
-									sx={{
-										mt: 0.5,
-										minHeight: 34,
-										borderColor: "#4b4e5a",
-										color: "#f3f4f6",
-										fontWeight: 650,
-										"&:hover": { borderColor: "#f47a28", bgcolor: "rgba(244,122,40,0.08)" },
-									}}
-								>
-									Tải bản duyệt 2 mặt
-								</Button>
-							</Panel>
-						</Box>
-					</Box>
-				</Stack>
-
-				<Drawer
-					anchor="bottom"
-					open={Boolean(activeSheet)}
-					onClose={() => closeSheet(true)}
-					ModalProps={{ disableRestoreFocus: true }}
-					SlideProps={{
-						onExited: () => {
-							const targetGroup = lastLauncherRef.current;
-							if (restoreFocusOnExitRef.current && targetGroup) {
-								launcherRefs.current[targetGroup]?.focus();
-							}
-						},
+			<Box
+				sx={{
+					flex: 1,
+					minHeight: 0,
+					display: { xs: "flex", md: "grid" },
+					flexDirection: { xs: "column" },
+					gridTemplateColumns: { md: "minmax(0, 1.85fr) minmax(350px, 420px)" },
+					gridTemplateRows: {
+						md: inspectionEnabled ? "minmax(0, 1fr) auto" : "minmax(0, 1fr)",
+					},
+					gap: { xs: 0, md: 1 },
+					p: { xs: 0, md: 1 },
+					overflow: "hidden",
+				}}
+			>
+				<Paper
+					aria-label="Bản xem trước móc khóa"
+					onDragOver={(event) => {
+						event.preventDefault();
+						setStageDragOver(true);
 					}}
-					slotProps={{
-						backdrop: {
-							sx: { bgcolor: "rgba(0, 0, 0, 0.28)" },
-						},
+					onDragLeave={() => setStageDragOver(false)}
+					onDrop={(event) => {
+						event.preventDefault();
+						setStageDragOver(false);
+						const extracted = extractSingleImageFile({
+							files: event.dataTransfer?.files,
+							items: event.dataTransfer?.items,
+						});
+						if (extracted.status === "multiple") {
+							notify(extracted.message, "warning");
+							return;
+						}
+						if (extracted.status === "single") {
+							handleGlobalImageInput(extracted.file, false);
+						}
 					}}
-					sx={{ display: { xs: "block", md: "none" } }}
-					PaperProps={{
-						sx: {
-							maxHeight: "48vh",
-							bgcolor: "#191a20",
-							color: "#fff",
-							borderTop: "1px solid #2c2d34",
-							borderTopLeftRadius: 16,
-							borderTopRightRadius: 16,
-							outline: "none",
-							display: "flex",
-							flexDirection: "column",
-							"& button": { minHeight: 44, textTransform: "none" },
-							"& .MuiTypography-subtitle2": { textTransform: "none" },
-						},
+					sx={{
+						position: "relative",
+						flex: { xs: "1 1 0", md: "unset" },
+						minHeight: { xs: 240, md: 0 },
+						height: { md: "100%" },
+						minWidth: 0,
+						display: "flex",
+						flexDirection: "column",
+						overflow: "hidden",
+						bgcolor: "#15161c",
+						color: "inherit",
+						p: { xs: 0.65, md: 0.85 },
+						border: { xs: 0, md: "1px solid" },
+						borderColor: stageDragOver ? "#f47a28" : "#2c2d34",
+						borderRadius: { xs: 0, md: 2 },
+						backgroundImage: "radial-gradient(#30313a 0.7px, transparent 0.7px)",
+						backgroundSize: "18px 18px",
 					}}
 				>
-					<Stack
-						direction="row"
-						alignItems="center"
-						justifyContent="space-between"
-						sx={{
-							px: 1.5,
-							py: 0.75,
-							borderBottom: "1px solid #2c2d34",
-							position: "sticky",
-							top: 0,
-							bgcolor: "#191a20",
-							zIndex: 1,
-						}}
-					>
-						<Typography variant="subtitle2" fontWeight={700}>
-							{activeSheetMeta?.title || "Tùy chỉnh"}
-						</Typography>
-						<Button
-							onClick={() => closeSheet(true)}
-							sx={{ minHeight: 44, minWidth: 44, color: "#ffbe8c", fontWeight: 600, textTransform: "none" }}
-						>
-							Đóng
-						</Button>
-					</Stack>
-					<Box
-						sx={{
-							overflowY: "auto",
-							px: 1.5,
-							pt: 1.25,
-							pb: "calc(16px + env(safe-area-inset-bottom))",
-							"& input": { fontSize: 16 },
-						}}
-					>
-						{activeSheet === "front" && renderFrontContent()}
-						{activeSheet === "shape" && renderShapeContent()}
-						{activeSheet === "back" && renderBackContent()}
-						{activeSheet === "material" && renderMaterialContent()}
-					</Box>
-				</Drawer>
-
-				{/* Mobile Technical Inspection Draft Bottom Sheet (<= 48vh, focus restore) */}
-				<Drawer
-					anchor="bottom"
-					open={inspectionSheetOpen}
-					onClose={() => handleCloseInspectionSheet(true)}
-					ModalProps={{ disableRestoreFocus: true }}
-					SlideProps={{
-						onExited: () => {
-							if (restoreInspectionFocusRef.current) {
-								restoreInspectionFocusRef.current = false;
-								inspectionButtonRef.current?.focus();
+					{session.preview === "2d" ? (
+						<Preview2D
+							config={config}
+							view={session.view}
+							backdrop={stageBackdrop}
+							onBackdropChange={setStageBackdrop}
+							showBackdropControl={false}
+							delegateRecoveryActions={true}
+							isDemoSample={isDemoSample}
+							webglFallbackReason={webglFallbackReason}
+							onRetry3D={handleRetry3D}
+							frameOverride={frameOverride}
+							geometryStatus={dieCut.status}
+							geometryError={dieCut.error}
+							geometryErrorCode={dieCut.errorCode}
+							onRetryDieCut={handleRetryDieCut}
+							onReplaceFrontImage={triggerFrontPicker}
+							onOpenSmartCrop={handleOpenSmartCrop}
+							onOpenSolidBg={handleOpenSolidBg}
+							onNotify={notifyPreviewError}
+							technicalOverlay={
+								inspectionEnabled
+									? {
+											enabled: true,
+											layers: inspectionLayers,
+											whiteMask: technicalInspection.whiteMaskBundle,
+									  }
+									: undefined
 							}
-						},
-					}}
-					slotProps={{
-						backdrop: {
-							sx: { bgcolor: "rgba(0, 0, 0, 0.28)" },
-						},
-					}}
-					sx={{ display: { xs: "block", md: "none" } }}
-					PaperProps={{
-						"data-tech-mobile-sheet": "true",
-						sx: {
-							maxHeight: "48vh",
-							bgcolor: "#191a20",
-							color: "#fff",
-							borderTop: "1px solid #3a3d4a",
-							borderTopLeftRadius: 16,
-							borderTopRightRadius: 16,
-							outline: "none",
-							display: "flex",
-							flexDirection: "column",
-							"& button": { minHeight: 44, textTransform: "none" },
-						},
-					}}
-				>
-					<Stack
-						direction="row"
-						alignItems="center"
-						justifyContent="space-between"
-						spacing={0.5}
+							on3D={() => {
+								setWebglFallbackReason(null);
+								dispatch({ type: "set-preview", preview: "3d" });
+								trackKeychainAction("keychain_view_change", { mode: "3d" });
+							}}
+							dispatch={(action) => {
+								dispatchAction(action);
+								if (action.type === "set-view")
+									trackKeychainAction("keychain_view_change", { mode: "2d" });
+							}}
+						/>
+					) : (
+						<StageBackdropContext.Provider value={stageBackdrop}>
+							<LazyPreview3D
+								key={preview3dRetryKey}
+								config={config}
+								view={session.view}
+								backdrop={stageBackdrop}
+								onBackdropChange={setStageBackdrop}
+								showBackdropControl={false}
+								delegateRecoveryActions={true}
+								dispatch={dispatchAction}
+								onNotify={notifyPreviewError}
+								onWebglFallback={handleWebglFallback}
+								frameOverride={frameOverride}
+								geometryStatus={dieCut.status}
+								geometryError={dieCut.error}
+								geometryErrorCode={dieCut.errorCode}
+								onRetryDieCut={handleRetryDieCut}
+								onReplaceFrontImage={triggerFrontPicker}
+								onOpenSmartCrop={handleOpenSmartCrop}
+								onOpenSolidBg={handleOpenSolidBg}
+								onCameraPresetChange={handleCameraPreset3dChange}
+								onBack={() => {
+									dispatch({ type: "set-preview", preview: "2d" });
+									trackKeychainAction("keychain_view_change", { mode: "2d" });
+								}}
+							/>
+						</StageBackdropContext.Provider>
+					)}
+				</Paper>
+
+				{/* Desktop: collapsible technical inspection draft docked below preview stage */}
+				{inspectionEnabled && (
+					<Paper
+						data-tech-desktop-panel="true"
 						sx={{
-							px: 1.5,
-							py: 0.5,
-							borderBottom: "1px solid #2c2d34",
-							position: "sticky",
-							top: 0,
-							bgcolor: "#191a20",
-							zIndex: 1,
-						}}
-					>
-						<Typography variant="body2" fontWeight={700} sx={{ color: "#ffd58a" }}>
-							Kỹ thuật (nháp)
-						</Typography>
-						<Stack direction="row" spacing={0.5} alignItems="center">
-							<Button
-								onClick={handleDisableInspection}
-								aria-label="Tắt kiểm tra kỹ thuật nháp"
-								sx={{ minHeight: 44, minWidth: 44, color: "#ff9f96", fontWeight: 600, textTransform: "none" }}
-							>
-								Tắt
-							</Button>
-							<Button
-								onClick={() => handleCloseInspectionSheet(true)}
-								sx={{ minHeight: 44, minWidth: 44, color: "#ffbe8c", fontWeight: 600, textTransform: "none" }}
-							>
-								Đóng
-							</Button>
-						</Stack>
-					</Stack>
-					<Box
-						sx={{
+							display: { xs: "none", md: "block" },
+							gridColumn: { md: "1 / 2" },
+							gridRow: { md: "2" },
+							maxHeight: "34vh",
 							overflowY: "auto",
-							px: 1.25,
-							pt: 1,
-							pb: "calc(16px + env(safe-area-inset-bottom))",
+							minWidth: 0,
+							bgcolor: "#191a20",
+							color: "inherit",
+							border: "1px solid #3a3d4a",
+							borderRadius: 2,
+							p: 1,
+							boxShadow: "none",
 						}}
 					>
 						<TechnicalInspectionPanel
-							compact
 							inspection={technicalInspection}
 							layers={inspectionLayers}
 							onToggleLayer={handleToggleInspectionLayer}
@@ -2529,217 +2577,489 @@ export function KeychainBuilder() {
 							hasTwoVariants={twoVariantsActive}
 							activePreview={session.preview}
 							onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
+							onClose={handleDisableInspection}
 							pilotModeEnabled={pilotModeEnabled}
 							rolloutGate={rolloutGate}
 							onOpenPilotExport={handleOpenPilotExport}
 						/>
-					</Box>
-				</Drawer>
+					</Paper>
+				)}
 
-				<SmartCropEditor
-					open={smartCropOpen}
-					sourceUrl={smartCropSourceUrl}
-					config={config}
-					onClose={handleCloseSmartCrop}
-					onConfirm={handleConfirmSmartCrop}
-					onUseFrame={handleUseFrameFromSmartCrop}
-					onReplaceImage={handleReplaceFrontFromSmartCrop}
-				/>
-				<SolidBgRemovalEditor
-					open={solidBgOpen}
-					sourceUrl={solidBgSourceUrl}
-					mediaStore={mediaStore}
-					config={config}
-					onClose={handleCloseSolidBg}
-					onConfirm={handleConfirmSolidBg}
-					onKeepBackgroundInFrame={handleKeepBackgroundInFrame}
-				/>
-				<OpaqueAcrylicDialog
-					acrylicId={pendingAcrylic}
-					onCancel={() => setPendingAcrylic(null)}
-					onConfirm={(acrylicId) => {
-						dispatch({ type: "confirm-opaque", acrylicId });
-						trackKeychainAction("keychain_acrylic_transition", {
-							acrylic_id: acrylicId,
-							print_sides: 1,
-							result: "confirmed",
-						});
-						setPendingAcrylic(null);
-					}}
-				/>
-				<ExportDialog
-					open={exportOpen}
-					busy={exportStatus === "pending" || uploadOrProcessingBusy}
-					activeView={session.view}
-					activeVariantLabel={activeVariantLabel}
-					exportedFace={lastExportedFace}
-					resizeDisclosure={
-						doesConfigRequireExportResize(config, mediaStore)
-							? "Ảnh độ phân giải lớn (>2048 px) sẽ được thu gọn về tối đa 2048 px khi lưu liên kết (giữ nguyên nền trong suốt); bản xem trước trên máy vẫn giữ độ phân giải gốc."
-							: null
-					}
-					error={exportBlocker ? exportBlocker.message : exportError}
-					link={exportLink}
-					onClose={() => setExportOpen(false)}
-					onExport={(scope, scale) => void onExport(scope, scale)}
-					canExport={exportReady}
-					renderPreview={renderExportPreview}
-				/>
-				<Dialog
-					open={Boolean(pendingReplaceConfirm)}
-					onClose={handleCancelPendingReplace}
-					maxWidth="xs"
-					fullWidth
-					PaperProps={{
-						sx: {
-							bgcolor: "#191a20",
-							color: "#fff",
-							border: "1px solid #34353d",
-							borderRadius: 2,
-							"& button": { textTransform: "none", minHeight: 44 },
-						},
+				{/* Mobile: Collapsible Rounded 5-Tab Bottom Sheet (no separate fixed viewport footer) */}
+				<Paper
+					data-mobile-bottom-sheet="true"
+					elevation={0}
+					sx={{
+						display: { xs: "flex", md: "none" },
+						flexDirection: "column",
+						flexShrink: 0,
+						minWidth: 0,
+						bgcolor: "#191a20",
+						color: "#fff",
+						borderTop: "1px solid #30323d",
+						borderTopLeftRadius: 18,
+						borderTopRightRadius: 18,
+						overflow: "hidden",
 					}}
 				>
-					<DialogTitle sx={{ fontWeight: 700, fontSize: 16 }}>
-						{pendingReplaceConfirm?.target.confirmTitle || "Thay ảnh mặt trước?"}
-					</DialogTitle>
-					<DialogContent>
-						<Typography variant="body2" sx={{ color: "#d5d7e0", lineHeight: 1.5 }}>
-							{pendingReplaceConfirm?.target.confirmDescription ||
-								"Xác nhận để thay ảnh hiện tại bằng ảnh vừa chọn."}
-						</Typography>
-					</DialogContent>
-					<DialogActions
+					<Button
+						fullWidth
+						data-mobile-sheet-toggle="true"
+						aria-expanded={mobileSheetExpanded}
+						aria-label={mobileSheetExpanded ? "Thu gọn bảng tùy chỉnh" : "Mở bảng tùy chỉnh"}
+						onClick={() => setMobileSheetExpanded((current) => !current)}
 						sx={{
-							px: 2.5,
-							pb: 2,
-							flexDirection: { xs: "column-reverse", sm: "row" },
-							gap: 1,
+							minHeight: 44,
+							height: 44,
+							py: 0,
+							borderRadius: 0,
+							color: "#b7bac8",
+							display: "flex",
+							flexDirection: "column",
+							alignItems: "center",
+							justifyContent: "center",
+							gap: 0.4,
+							textTransform: "none",
+							"&:hover": { bgcolor: "rgba(255,255,255,0.04)" },
+							"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: -2 },
 						}}
 					>
-						<Button
-							onClick={handleCancelPendingReplace}
-							sx={{ width: { xs: "100%", sm: "auto" }, color: "#c5c6ce" }}
-						>
-							Hủy
-						</Button>
-						<Button
-							variant="contained"
-							onClick={handleConfirmPendingReplace}
+						<Box
+							aria-hidden="true"
 							sx={{
-								width: { xs: "100%", sm: "auto" },
-								bgcolor: "#f47a28",
-								color: "#111217",
-								fontWeight: 700,
-								"&:hover": { bgcolor: "#ff8a36" },
+								width: 38,
+								height: 4,
+								borderRadius: 999,
+								bgcolor: "#565968",
+							}}
+						/>
+						<Typography variant="caption" sx={{ fontSize: 11, color: "#c2c5d2", lineHeight: 1 }}>
+							{mobileSheetExpanded ? "Thu gọn tùy chỉnh" : "Mở tùy chỉnh"}
+						</Typography>
+					</Button>
+
+					<Box
+						role="tablist"
+						aria-label="Nhóm tùy chỉnh móc khóa"
+						sx={{
+							display: "flex",
+							flexDirection: "row",
+							gap: 0.5,
+							px: 1,
+							pb: 0.65,
+							overflowX: "auto",
+							scrollbarWidth: "none",
+							"&::-webkit-scrollbar": { display: "none" },
+						}}
+					>
+						{BUILDER_TABS.map((tab) => {
+							const selected = activeTab === tab.id;
+							return (
+								<Button
+									key={tab.id}
+									role="tab"
+									aria-selected={selected}
+									data-builder-tab={tab.id}
+									onClick={() => selectTab(tab.id, true)}
+									sx={{
+										minWidth: 44,
+										minHeight: 44,
+										height: 44,
+										px: 1.25,
+										borderRadius: 1.5,
+										flexShrink: 0,
+										whiteSpace: "nowrap",
+										border: "1px solid",
+										borderColor: selected ? "#f47a28" : "#343642",
+										bgcolor: selected ? "#f47a28" : "#22242d",
+										color: selected ? "#101116" : "#e8e9f0",
+										fontSize: 12.5,
+										fontWeight: selected ? 750 : 600,
+										textTransform: "none",
+										"&:hover": { bgcolor: selected ? "#ff8a36" : "#2b2d38" },
+										"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 1 },
+									}}
+								>
+									{tab.label}
+								</Button>
+							);
+						})}
+					</Box>
+
+					{mobileSheetExpanded && (
+						<Box
+							role="tabpanel"
+							aria-label={BUILDER_TABS.find((t) => t.id === activeTab)?.title}
+							data-mobile-sheet-body="true"
+							sx={{
+								maxHeight: "30dvh",
+								overflowY: "auto",
+								px: 1.25,
+								py: 1,
+								borderTop: "1px solid #262831",
 							}}
 						>
-							Thay ảnh {pendingReplaceConfirm?.target.targetLabel.toLowerCase() || "mặt trước"}
+							{renderTabContent(activeTab)}
+						</Box>
+					)}
+
+					{renderPrimaryActionFooter("mobile")}
+				</Paper>
+
+				{/* Desktop: Contextual 5-Tab Right Panel with Sticky Footer outside scrolling controls */}
+				<Paper
+					data-desktop-right-panel="true"
+					elevation={0}
+					sx={{
+						display: { xs: "none", md: "flex" },
+						flexDirection: "column",
+						gridColumn: { md: "2" },
+						gridRow: { md: "1 / -1" },
+						minWidth: 0,
+						minHeight: 0,
+						height: "100%",
+						overflow: "hidden",
+						bgcolor: "#191a20",
+						color: "#fff",
+						border: "1px solid #2c2d34",
+						borderRadius: 2,
+					}}
+				>
+					<Box
+						role="tablist"
+						aria-label="Nhóm tùy chỉnh móc khóa"
+						sx={{
+							display: "flex",
+							flexWrap: "wrap",
+							gap: 0.5,
+							p: 1,
+							borderBottom: "1px solid #282a34",
+							flexShrink: 0,
+						}}
+					>
+						{BUILDER_TABS.map((tab) => {
+							const selected = activeTab === tab.id;
+							return (
+								<Button
+									key={tab.id}
+									role="tab"
+									aria-selected={selected}
+									data-builder-tab={tab.id}
+									onClick={() => setActiveTab(tab.id)}
+									sx={{
+										flex: "1 1 auto",
+										minWidth: 64,
+										minHeight: 36,
+										px: 1,
+										borderRadius: 1.25,
+										whiteSpace: "nowrap",
+										border: "1px solid",
+										borderColor: selected ? "#f47a28" : "#343642",
+										bgcolor: selected ? "#f47a28" : "#22242d",
+										color: selected ? "#101116" : "#e8e9f0",
+										fontSize: 12,
+										fontWeight: selected ? 750 : 600,
+										textTransform: "none",
+										"&:hover": { bgcolor: selected ? "#ff8a36" : "#2b2d38" },
+										"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 1 },
+									}}
+								>
+									{tab.label}
+								</Button>
+							);
+						})}
+					</Box>
+
+					<Box
+						role="tabpanel"
+						aria-label={BUILDER_TABS.find((t) => t.id === activeTab)?.title}
+						data-desktop-panel-scroll="true"
+						sx={{
+							flex: 1,
+							minHeight: 0,
+							overflowY: "auto",
+							overflowX: "hidden",
+							p: 1.5,
+						}}
+					>
+						{renderTabContent(activeTab)}
+					</Box>
+
+					<Box data-desktop-sticky-footer="true" sx={{ flexShrink: 0 }}>
+						{renderPrimaryActionFooter("desktop")}
+					</Box>
+				</Paper>
+			</Box>
+
+			{/* Mobile Technical Inspection Draft Bottom Sheet (<= 48vh, focus restore) */}
+			<Drawer
+				anchor="bottom"
+				open={inspectionSheetOpen}
+				onClose={() => handleCloseInspectionSheet(true)}
+				ModalProps={{ disableRestoreFocus: true }}
+				SlideProps={{
+					onExited: () => {
+						if (restoreInspectionFocusRef.current) {
+							restoreInspectionFocusRef.current = false;
+							moreButtonRef.current?.focus();
+						}
+					},
+				}}
+				slotProps={{
+					backdrop: {
+						sx: { bgcolor: "rgba(0, 0, 0, 0.28)" },
+					},
+				}}
+				sx={{ display: { xs: "block", md: "none" } }}
+				PaperProps={{
+					"data-tech-mobile-sheet": "true",
+					sx: {
+						maxHeight: "48vh",
+						bgcolor: "#191a20",
+						color: "#fff",
+						borderTop: "1px solid #3a3d4a",
+						borderTopLeftRadius: 16,
+						borderTopRightRadius: 16,
+						outline: "none",
+						display: "flex",
+						flexDirection: "column",
+						"& button": { minHeight: 44, textTransform: "none" },
+					},
+				}}
+			>
+				<Stack
+					direction="row"
+					alignItems="center"
+					justifyContent="space-between"
+					spacing={0.5}
+					sx={{
+						px: 1.5,
+						py: 0.5,
+						borderBottom: "1px solid #2c2d34",
+						position: "sticky",
+						top: 0,
+						bgcolor: "#191a20",
+						zIndex: 1,
+					}}
+				>
+					<Typography variant="body2" fontWeight={700} sx={{ color: "#ffd58a" }}>
+						Kỹ thuật (nháp)
+					</Typography>
+					<Stack direction="row" spacing={0.5} alignItems="center">
+						<Button
+							onClick={handleDisableInspection}
+							aria-label="Tắt kiểm tra kỹ thuật nháp"
+							sx={{ minHeight: 44, minWidth: 44, color: "#ff9f96", fontWeight: 600, textTransform: "none" }}
+						>
+							Tắt
 						</Button>
-					</DialogActions>
-				</Dialog>
-				<CustomerProofDialog
-					open={proofOpen}
-					designRevision={session.revisions.config}
-					activeVariantId={variantState.activeId}
-					activeVariantLabel={activeVariantLabel}
-					blockerMessage={exportBlocker ? exportBlocker.message : null}
-					onClose={() => setProofOpen(false)}
-					renderProof={renderCustomerProof}
-					onDownloadComplete={handleProofDownloadComplete}
-				/>
-				{pilotModeEnabled && pilotDialogMounted && (
-					<LazyInternalPilotExportDialog
-						open={pilotDialogOpen}
-						designRevision={session.revisions.config}
-						geometryRevision={session.revisions.geometry}
+						<Button
+							onClick={() => handleCloseInspectionSheet(true)}
+							sx={{ minHeight: 44, minWidth: 44, color: "#ffbe8c", fontWeight: 600, textTransform: "none" }}
+						>
+							Đóng
+						</Button>
+					</Stack>
+				</Stack>
+				<Box
+					sx={{
+						overflowY: "auto",
+						px: 1.25,
+						pt: 1,
+						pb: "calc(16px + env(safe-area-inset-bottom))",
+					}}
+				>
+					<TechnicalInspectionPanel
+						compact
+						inspection={technicalInspection}
+						layers={inspectionLayers}
+						onToggleLayer={handleToggleInspectionLayer}
 						activeVariantId={variantState.activeId}
 						hasTwoVariants={twoVariantsActive}
-						onClose={handleClosePilotExport}
+						activePreview={session.preview}
+						onSwitchTo2d={() => dispatch({ type: "set-preview", preview: "2d" })}
+						pilotModeEnabled={pilotModeEnabled}
 						rolloutGate={rolloutGate}
-						whiteMaskFrontMode={
-							session.config.acrylicId === "clear" && session.config.backMode === "white"
-								? "solid-fill-backing-draft"
-								: "artwork-alpha"
-						}
-						evaluateEligibility={evaluatePilotEligibility}
-						buildPackage={buildPilotPackageAction}
+						onOpenPilotExport={handleOpenPilotExport}
 					/>
-				)}
-				{compareSnapshot.slots.B && (
-					<VariantCompareDialog
-						open={compareOpen}
-						activeId={compareSnapshot.activeId}
-						variantA={compareSnapshot.slots.A}
-						variantB={compareSnapshot.slots.B}
-						activeView={session.view}
-						renderPreview={renderVariantComparePreview}
-						onSelect={handleSwitchVariant}
-						onClose={handleCloseCompare}
-						onExited={() => {
-							if (restoreCompareFocusRef.current) {
-								restoreCompareFocusRef.current = false;
-								compareButtonRef.current?.focus();
-							}
-						}}
-					/>
-				)}
-				<Snackbar
-					open={Boolean(toast)}
-					autoHideDuration={4500}
-					onClose={() => setToast(null)}
-					anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-					transitionDuration={0}
-					sx={{ bottom: { xs: "calc(16px + env(safe-area-inset-bottom))", md: 24 } }}
-				>
-					<Alert
-						onClose={() => setToast(null)}
-						severity={toast?.severity || "info"}
-						variant="filled"
-						sx={{ width: "100%", "& .MuiAlert-action > button": { minWidth: 44, minHeight: 44 } }}
-					>
-						{toast?.message}
-					</Alert>
-				</Snackbar>
-			</Container>
-		</Box>
-	);
-}
+				</Box>
+			</Drawer>
 
-function Panel({
-	title,
-	label,
-	id,
-	children,
-}: {
-	title: string;
-	label: string;
-	id?: string;
-	children: React.ReactNode;
-}) {
-	return (
-		<Paper
-			id={id}
-			className={`keychain-panel keychain-panel-${title}`}
-			sx={{
-				p: { xs: 1.25, md: 0.65 },
-				bgcolor: "#191a20",
-				color: "inherit",
-				border: { xs: "1px solid #2c2d34", md: 0 },
-				borderRadius: { xs: 2, md: 0 },
-				boxShadow: "none",
-				"& .MuiButton-root": { borderRadius: { md: 1 }, fontSize: { md: 11 }, px: { md: 0.75 } },
-				"& .MuiTypography-caption": { lineHeight: { md: 1.15 }, fontSize: { md: 10 } },
-				"& .MuiTypography-subtitle2": { fontSize: { md: 12 } },
-			}}
-		>
-			<Stack direction="row" spacing={0.75} alignItems="center" sx={{ mb: { xs: 1, md: 0.25 } }}>
-				<Box sx={{ color: "#ff7a23", fontSize: 11, fontWeight: 800 }}>{title}</Box>
-				<Typography variant="subtitle2" fontWeight={700}>
-					{label}
-				</Typography>
-			</Stack>
-			{children}
-		</Paper>
+			<SmartCropEditor
+				open={smartCropOpen}
+				sourceUrl={smartCropSourceUrl}
+				config={config}
+				onClose={handleCloseSmartCrop}
+				onConfirm={handleConfirmSmartCrop}
+				onUseFrame={handleUseFrameFromSmartCrop}
+				onReplaceImage={handleReplaceFrontFromSmartCrop}
+			/>
+			<SolidBgRemovalEditor
+				open={solidBgOpen}
+				sourceUrl={solidBgSourceUrl}
+				mediaStore={mediaStore}
+				config={config}
+				onClose={handleCloseSolidBg}
+				onConfirm={handleConfirmSolidBg}
+				onKeepBackgroundInFrame={handleKeepBackgroundInFrame}
+			/>
+			<OpaqueAcrylicDialog
+				acrylicId={pendingAcrylic}
+				onCancel={() => setPendingAcrylic(null)}
+				onConfirm={(acrylicId) => {
+					dispatch({ type: "confirm-opaque", acrylicId });
+					trackKeychainAction("keychain_acrylic_transition", {
+						acrylic_id: acrylicId,
+						print_sides: 1,
+						result: "confirmed",
+					});
+					setPendingAcrylic(null);
+				}}
+			/>
+			<ExportChoiceSheet
+				open={exportChooserOpen}
+				activeVariantLabel={activeVariantLabel}
+				onClose={() => setExportChooserOpen(false)}
+				onExited={handleExportChooserExited}
+				onChooseShowcasePng={handleChooseShowcaseFromSheet}
+				onChooseCustomerProof={handleChooseProofFromSheet}
+			/>
+			<ExportDialog
+				open={exportOpen}
+				busy={exportStatus === "pending" || uploadOrProcessingBusy}
+				activeView={session.view}
+				activeVariantLabel={activeVariantLabel}
+				exportedFace={lastExportedFace}
+				resizeDisclosure={
+					doesConfigRequireExportResize(config, mediaStore)
+						? "Ảnh độ phân giải lớn (>2048 px) sẽ được thu gọn về tối đa 2048 px khi lưu liên kết (giữ nguyên nền trong suốt); bản xem trước trên máy vẫn giữ độ phân giải gốc."
+						: null
+				}
+				error={exportBlocker ? exportBlocker.message : exportError}
+				link={exportLink}
+				onClose={() => setExportOpen(false)}
+				onExited={focusVisiblePrimaryOrFallback}
+				onExport={(scope, scale) => void onExport(scope, scale)}
+				canExport={exportReady}
+				renderPreview={renderExportPreview}
+			/>
+			<Dialog
+				open={Boolean(pendingReplaceConfirm)}
+				onClose={handleCancelPendingReplace}
+				maxWidth="xs"
+				fullWidth
+				PaperProps={{
+					sx: {
+						bgcolor: "#191a20",
+						color: "#fff",
+						border: "1px solid #34353d",
+						borderRadius: 2,
+						"& button": { textTransform: "none", minHeight: 44 },
+					},
+				}}
+			>
+				<DialogTitle sx={{ fontWeight: 700, fontSize: 16 }}>
+					{pendingReplaceConfirm?.target.confirmTitle || "Thay ảnh mặt trước?"}
+				</DialogTitle>
+				<DialogContent>
+					<Typography variant="body2" sx={{ color: "#d5d7e0", lineHeight: 1.5 }}>
+						{pendingReplaceConfirm?.target.confirmDescription ||
+							"Xác nhận để thay ảnh hiện tại bằng ảnh vừa chọn."}
+					</Typography>
+				</DialogContent>
+				<DialogActions
+					sx={{
+						px: 2.5,
+						pb: 2,
+						flexDirection: { xs: "column-reverse", sm: "row" },
+						gap: 1,
+					}}
+				>
+					<Button
+						onClick={handleCancelPendingReplace}
+						sx={{ width: { xs: "100%", sm: "auto" }, color: "#c5c6ce" }}
+					>
+						Hủy
+					</Button>
+					<Button
+						variant="contained"
+						onClick={handleConfirmPendingReplace}
+						sx={{
+							width: { xs: "100%", sm: "auto" },
+							bgcolor: "#f47a28",
+							color: "#111217",
+							fontWeight: 700,
+							"&:hover": { bgcolor: "#ff8a36" },
+						}}
+					>
+						Thay ảnh {pendingReplaceConfirm?.target.targetLabel.toLowerCase() || "mặt trước"}
+					</Button>
+				</DialogActions>
+			</Dialog>
+			<CustomerProofDialog
+				open={proofOpen}
+				designRevision={session.revisions.config}
+				activeVariantId={variantState.activeId}
+				activeVariantLabel={activeVariantLabel}
+				blockerMessage={exportBlocker ? exportBlocker.message : null}
+				onClose={() => setProofOpen(false)}
+				onExited={focusVisiblePrimaryOrFallback}
+				renderProof={renderCustomerProof}
+				onDownloadComplete={handleProofDownloadComplete}
+			/>
+			{pilotModeEnabled && pilotDialogMounted && (
+				<LazyInternalPilotExportDialog
+					open={pilotDialogOpen}
+					designRevision={session.revisions.config}
+					geometryRevision={session.revisions.geometry}
+					activeVariantId={variantState.activeId}
+					hasTwoVariants={twoVariantsActive}
+					onClose={handleClosePilotExport}
+					rolloutGate={rolloutGate}
+					whiteMaskFrontMode={
+						session.config.acrylicId === "clear" && session.config.backMode === "white"
+							? "solid-fill-backing-draft"
+							: "artwork-alpha"
+					}
+					evaluateEligibility={evaluatePilotEligibility}
+					buildPackage={buildPilotPackageAction}
+				/>
+			)}
+			{compareSnapshot.slots.B && (
+				<VariantCompareDialog
+					open={compareOpen}
+					activeId={compareSnapshot.activeId}
+					variantA={compareSnapshot.slots.A}
+					variantB={compareSnapshot.slots.B}
+					activeView={session.view}
+					renderPreview={renderVariantComparePreview}
+					onSelect={handleSwitchVariant}
+					onClose={handleCloseCompare}
+					onExited={() => {
+						if (restoreCompareFocusRef.current) {
+							restoreCompareFocusRef.current = false;
+							moreButtonRef.current?.focus();
+						}
+					}}
+				/>
+			)}
+			<Snackbar
+				open={Boolean(toast)}
+				autoHideDuration={4500}
+				onClose={() => setToast(null)}
+				anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+				transitionDuration={0}
+				sx={{ bottom: { xs: "calc(16px + env(safe-area-inset-bottom))", md: 24 } }}
+			>
+				<Alert
+					onClose={() => setToast(null)}
+					severity={toast?.severity || "info"}
+					variant="filled"
+					sx={{ width: "100%", "& .MuiAlert-action > button": { minWidth: 44, minHeight: 44 } }}
+				>
+					{toast?.message}
+				</Alert>
+			</Snackbar>
+		</Box>
 	);
 }

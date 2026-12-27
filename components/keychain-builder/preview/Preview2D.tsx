@@ -27,6 +27,11 @@ type Props = {
 	view: "front" | "back";
 	backdrop?: StageBackdropId;
 	onBackdropChange?: (backdrop: StageBackdropId) => void;
+	showBackdropControl?: boolean;
+	delegateRecoveryActions?: boolean;
+	isDemoSample?: boolean;
+	webglFallbackReason?: string | null;
+	onRetry3D?: () => void;
 	dispatch: (action: KeychainAction) => void;
 	on3D?: () => void;
 	onNotify?: (message: string) => void;
@@ -59,6 +64,11 @@ export function Preview2D({
 	view,
 	backdrop = "dark",
 	onBackdropChange,
+	showBackdropControl = false,
+	delegateRecoveryActions = false,
+	isDemoSample = false,
+	webglFallbackReason = null,
+	onRetry3D,
 	dispatch,
 	on3D,
 	onNotify,
@@ -282,25 +292,27 @@ export function Preview2D({
 			<Stack
 				className="keychain-preview-header"
 				direction="row"
-				spacing={0.4}
+				spacing={0.5}
 				alignItems="center"
 				justifyContent="space-between"
 				flexWrap="nowrap"
 				sx={{
-					height: { xs: 32, md: 28 },
-					minHeight: { xs: 32, md: 28 },
-					flex: { xs: "0 0 32px", md: "0 0 28px" },
+					height: { xs: 44, md: 34 },
+					minHeight: { xs: 44, md: 34 },
+					flex: { xs: "0 0 44px", md: "0 0 34px" },
 					minWidth: 0,
 					overflowX: "auto",
 					overflowY: "hidden",
 					scrollbarWidth: "none",
 					"&::-webkit-scrollbar": { display: "none" },
 					"&& .MuiButton-root": {
-						height: { xs: 28, md: 24 },
-						minHeight: { xs: 28, md: 24 },
-						minWidth: { xs: 28, md: 24 },
+						height: { xs: 44, md: 30 },
+						minHeight: { xs: 44, md: 30 },
+						minWidth: { xs: 44, md: 36 },
 						py: 0,
 						flexShrink: 0,
+						textTransform: "none",
+						"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 1 },
 					},
 				}}
 			>
@@ -308,13 +320,13 @@ export function Preview2D({
 					role="group"
 					aria-label="Chọn mặt xem"
 					direction="row"
-					spacing={0.2}
+					spacing={0.25}
 					flexShrink={0}
 					sx={{
-						p: 0,
+						p: 0.2,
 						bgcolor: "#22232a",
 						border: "1px solid #36373e",
-						borderRadius: 1,
+						borderRadius: 1.5,
 					}}
 				>
 					{(["front", "back"] as const).map((face) => (
@@ -325,29 +337,54 @@ export function Preview2D({
 							variant={view === face ? "contained" : "text"}
 							onClick={() => dispatch({ type: "set-view", view: face })}
 							sx={{
-								minWidth: 0,
-								px: { xs: 0.75, md: 0.8 },
-								fontSize: 11,
+								minWidth: { xs: 44, md: 68 },
+								px: { xs: 1.1, md: 1.2 },
+								fontSize: { xs: 12.5, md: 12 },
+								fontWeight: view === face ? 750 : 600,
 								whiteSpace: "nowrap",
 								lineHeight: 1,
-								borderRadius: "7px",
+								borderRadius: 1.15,
 								bgcolor: view === face ? "#f47a28" : "transparent",
-								color: "white",
-								"&:hover": { bgcolor: view === face ? "#ff8a36" : "#303139" },
+								color: view === face ? "#101116" : "#e8e9f0",
+								boxShadow: "none",
+								"&:hover": { bgcolor: view === face ? "#ff8a36" : "#303139", boxShadow: "none" },
 							}}
 						>
 							{face === "front" ? "Mặt trước" : "Mặt sau"}
 						</Button>
 					))}
 				</Stack>
-				<Stack direction="row" spacing={0.35} alignItems="center" flexShrink={0}>
-					<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
-					<Stack role="group" aria-label="Chế độ xem" direction="row" spacing={0.2} flexShrink={0}>
+				<Stack direction="row" spacing={0.4} alignItems="center" flexShrink={0}>
+					{showBackdropControl && (
+						<PreviewBackdropControl backdrop={backdrop} onChange={onBackdropChange} />
+					)}
+					<Stack
+						role="group"
+						aria-label="Chế độ xem"
+						direction="row"
+						spacing={0.25}
+						flexShrink={0}
+						sx={{
+							p: 0.2,
+							bgcolor: "#22232a",
+							border: "1px solid #36373e",
+							borderRadius: 1.5,
+						}}
+					>
 						<Button
 							size="small"
-							variant="outlined"
+							variant="contained"
 							aria-current="true"
-							sx={{ color: "#c5c6ce", borderColor: "#45464e", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}
+							sx={{
+								bgcolor: "#f47a28",
+								color: "#101116",
+								fontWeight: 750,
+								borderRadius: 1.15,
+								px: { xs: 1, md: 0.9 },
+								fontSize: { xs: 12.5, md: 12 },
+								boxShadow: "none",
+								"&:hover": { bgcolor: "#ff8a36", boxShadow: "none" },
+							}}
 						>
 							2D
 						</Button>
@@ -356,7 +393,14 @@ export function Preview2D({
 								size="small"
 								onClick={on3D}
 								aria-label="Xem 3D"
-								sx={{ color: "#c5c6ce", borderRadius: "7px", px: { xs: 0.7, md: 0.6 }, fontSize: 11 }}
+								sx={{
+									color: "#e8e9f0",
+									fontWeight: 600,
+									borderRadius: 1.15,
+									px: { xs: 1, md: 0.9 },
+									fontSize: { xs: 12.5, md: 12 },
+									"&:hover": { bgcolor: "#303139" },
+								}}
 							>
 								3D
 							</Button>
@@ -430,141 +474,169 @@ export function Preview2D({
 										flex: "1 1 auto",
 										minHeight: 0,
 										maxWidth: "88%",
-										maxHeight: "58%",
+										maxHeight: delegateRecoveryActions ? "82%" : "58%",
 										objectFit: "contain",
 										borderRadius: 1,
 									}}
 								/>
 							)}
-							<Stack
-								spacing={1}
-								alignItems="center"
-								sx={{
-									px: 1.75,
-									py: 1.25,
-									maxWidth: 420,
-									width: "100%",
-									borderRadius: 1.5,
-									bgcolor: palette.chipBg,
-									border: `1px solid ${palette.chipBorder}`,
-								}}
-							>
-								<Typography
-									variant="caption"
-									fontWeight={700}
-									sx={{ color: palette.statusText, letterSpacing: 0.2 }}
-								>
-									Mặt trước ·{" "}
-									{geometryStatus === "error"
-										? "Cần xử lý đường cắt"
-										: geometryStatus === "processing"
-											? "Đang tạo đường cắt…"
-											: "Chưa có đường cắt"}
-								</Typography>
-								<Typography
-									role={geometryStatus === "error" ? "alert" : "status"}
-									variant="body2"
+							{delegateRecoveryActions ? (
+								<Box
+									data-diecut-stage-context="true"
 									sx={{
-										textAlign: "center",
-										color:
-											geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
-										fontSize: 12.5,
-										lineHeight: 1.4,
+										px: 1.25,
+										py: 0.45,
+										borderRadius: 999,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
 									}}
 								>
-									{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
-										? "Có chi tiết nằm xa hình chính"
-										: geometryError ||
-											(geometryStatus === "processing"
-												? "Đang phân tích viền ảnh mặt trước…"
-												: "Chọn ảnh mặt trước để tạo đường cắt.")}
-								</Typography>
-								{geometryStatus === "error" && Boolean(config.front.url) && (
-									<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
-										{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+									<Typography
+										variant="caption"
+										fontWeight={600}
+										sx={{ color: palette.statusText, fontSize: 11.5 }}
+									>
+										Ảnh gốc · Mặt trước
+									</Typography>
+								</Box>
+							) : (
+								<Stack
+									spacing={1}
+									alignItems="center"
+									sx={{
+										px: 1.75,
+										py: 1.25,
+										maxWidth: 420,
+										width: "100%",
+										borderRadius: 1.5,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
+									}}
+								>
+									<Typography
+										variant="caption"
+										fontWeight={700}
+										sx={{ color: palette.statusText, letterSpacing: 0.2 }}
+									>
+										Mặt trước ·{" "}
+										{geometryStatus === "error"
+											? "Cần xử lý đường cắt"
+											: geometryStatus === "processing"
+												? "Đang tạo đường cắt…"
+												: "Chưa có đường cắt"}
+									</Typography>
+									<Typography
+										role={geometryStatus === "error" ? "alert" : "status"}
+										variant="body2"
+										sx={{
+											textAlign: "center",
+											color:
+												geometryStatus === "error" ? palette.chipErrorText : palette.statusText,
+											fontSize: 12.5,
+											lineHeight: 1.4,
+										}}
+									>
+										{geometryStatus === "error" && geometryErrorCode === "DISCONNECTED_COMPONENTS"
+											? "Có chi tiết nằm xa hình chính"
+											: geometryError ||
+												(geometryStatus === "processing"
+													? "Đang phân tích viền ảnh mặt trước…"
+													: "Chọn ảnh mặt trước để tạo đường cắt.")}
+									</Typography>
+									{geometryStatus === "error" && Boolean(config.front.url) && (
+										<Stack direction="row" spacing={0.75} flexWrap="wrap" justifyContent="center" useFlexGap>
+											{onOpenSmartCrop && geometryErrorCode === "DISCONNECTED_COMPONENTS" && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onOpenSmartCrop}
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+														"&:hover": { bgcolor: "#ff8a36" },
+													}}
+												>
+													Chọn vùng cắt
+												</Button>
+											)}
+											{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onOpenSolidBg}
+													data-open-solid-bg-stage="true"
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+														"&:hover": { bgcolor: "#ff8a36" },
+													}}
+												>
+													Tách nền
+												</Button>
+											)}
+											{onRetryDieCut &&
+												isRetryableDieCutError(geometryErrorCode) &&
+												!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
+												<Button
+													size="small"
+													variant="contained"
+													onClick={onRetryDieCut}
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														bgcolor: "#f47a28",
+														color: "#111217",
+														fontWeight: 700,
+														textTransform: "none",
+														"&:hover": { bgcolor: "#ff8a36" },
+													}}
+												>
+													Thử lại
+												</Button>
+											)}
 											<Button
 												size="small"
 												variant="contained"
-												onClick={onOpenSmartCrop}
+												onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
 												sx={{
 													minHeight: { xs: 44, md: 32 },
-													bgcolor: "#f47a28",
-													color: "#111217",
-													fontWeight: 700,
-													"&:hover": { bgcolor: "#ff8a36" },
-												}}
-											>
-												Chọn vùng cắt
-											</Button>
-										)}
-										{onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED" && (
-											<Button
-												size="small"
-												variant="contained"
-												onClick={onOpenSolidBg}
-												data-open-solid-bg-stage="true"
-												sx={{
-													minHeight: { xs: 44, md: 32 },
-													bgcolor: "#f47a28",
-													color: "#111217",
-													fontWeight: 700,
-													"&:hover": { bgcolor: "#ff8a36" },
-												}}
-											>
-												Tách nền
-											</Button>
-										)}
-										{onRetryDieCut &&
-											isRetryableDieCutError(geometryErrorCode) &&
-											!(onOpenSolidBg && geometryErrorCode === "SOURCE_REMOVAL_FAILED") && (
-											<Button
-												size="small"
-												variant="contained"
-												onClick={onRetryDieCut}
-												sx={{
-													minHeight: { xs: 44, md: 32 },
-													bgcolor: "#f47a28",
-													color: "#111217",
-													fontWeight: 700,
-													"&:hover": { bgcolor: "#ff8a36" },
-												}}
-											>
-												Thử lại
-											</Button>
-										)}
-										<Button
-											size="small"
-											variant="contained"
-											onClick={() => dispatch({ type: "select-frame", frameId: "heart" })}
-											sx={{
-												minHeight: { xs: 44, md: 32 },
-												bgcolor: "#2d303b",
-												color: "#ffffff",
-												border: "1px solid #5c5f6e",
-												fontWeight: 600,
-												"&:hover": { bgcolor: "#3a3e4c" },
-											}}
-										>
-											Dùng khung có sẵn
-										</Button>
-										{onReplaceFrontImage && (
-											<Button
-												size="small"
-												variant="outlined"
-												onClick={onReplaceFrontImage}
-												sx={{
-													minHeight: { xs: 44, md: 32 },
-													borderColor: "#75788a",
-													color: palette.statusText,
+													bgcolor: "#2d303b",
+													color: "#ffffff",
+													border: "1px solid #5c5f6e",
 													fontWeight: 600,
+													textTransform: "none",
+													"&:hover": { bgcolor: "#3a3e4c" },
 												}}
 											>
-												Chọn ảnh khác
+												{geometryErrorCode === "SOURCE_REMOVAL_FAILED"
+													? "Giữ nền trong khung"
+													: "Dùng khung có sẵn"}
 											</Button>
-										)}
-									</Stack>
-								)}
-							</Stack>
+											{onReplaceFrontImage && (
+												<Button
+													size="small"
+													variant="outlined"
+													onClick={onReplaceFrontImage}
+													sx={{
+														minHeight: { xs: 44, md: 32 },
+														borderColor: "#75788a",
+														color: palette.statusText,
+														fontWeight: 600,
+														textTransform: "none",
+													}}
+												>
+													Chọn ảnh khác
+												</Button>
+											)}
+										</Stack>
+									)}
+								</Stack>
+							)}
 						</Box>
 					) : (
 						<Box
@@ -633,9 +705,104 @@ export function Preview2D({
 									ringMetrics={ringMetrics}
 									layers={technicalOverlay.layers}
 									whiteMask={technicalOverlay.whiteMask}
-									isDemoSample={false}
+									isDemoSample={isDemoSample}
 									hasEmptyOverlay={false}
 								/>
+							)}
+							{isDemoSample && !webglFallbackReason && (
+								<Stack
+									data-demo-sample-banner="true"
+									direction="row"
+									spacing={0.75}
+									alignItems="center"
+									sx={{
+										position: "absolute",
+										left: "50%",
+										bottom: 10,
+										transform: "translateX(-50%)",
+										maxWidth: "calc(100% - 20px)",
+										px: 1.25,
+										py: 0.5,
+										borderRadius: 999,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
+										pointerEvents: "none",
+									}}
+								>
+									<Box
+										component="span"
+										sx={{
+											px: 0.7,
+											py: 0.15,
+											borderRadius: 999,
+											bgcolor: "#f47a28",
+											color: "#101116",
+											fontSize: 11,
+											fontWeight: 750,
+											whiteSpace: "nowrap",
+										}}
+									>
+										Ảnh mẫu
+									</Box>
+									<Typography
+										variant="caption"
+										noWrap
+										sx={{ color: palette.statusText, fontSize: 11.5, fontWeight: 500 }}
+									>
+										Kéo thả hoặc dán ảnh của bạn
+									</Typography>
+								</Stack>
+							)}
+							{webglFallbackReason && (
+								<Stack
+									role="alert"
+									data-webgl-fallback-banner="true"
+									direction={{ xs: "column", sm: "row" }}
+									spacing={0.75}
+									alignItems="center"
+									justifyContent="space-between"
+									sx={{
+										position: "absolute",
+										left: 10,
+										right: 10,
+										bottom: 10,
+										px: 1.25,
+										py: 0.85,
+										borderRadius: 1.75,
+										bgcolor: palette.chipBg,
+										border: `1px solid ${palette.chipBorder}`,
+									}}
+								>
+									<Typography
+										data-fallback-error-text="true"
+										variant="caption"
+										sx={{ color: palette.chipErrorText, fontSize: 12, fontWeight: 600 }}
+									>
+										{webglFallbackReason}
+									</Typography>
+									{onRetry3D && (
+										<Button
+											size="small"
+											variant="contained"
+											data-retry-3d-button="true"
+											onClick={onRetry3D}
+											sx={{
+												minHeight: { xs: 44, md: 32 },
+												px: 1.5,
+												bgcolor: "#f47a28",
+												color: "#101116",
+												fontWeight: 750,
+												whiteSpace: "nowrap",
+												textTransform: "none",
+												flexShrink: 0,
+												"&:hover": { bgcolor: "#ff8a36" },
+												"&:focus-visible": { outline: "2px solid #f47a28", outlineOffset: 2 },
+											}}
+										>
+											Thử lại 3D
+										</Button>
+									)}
+								</Stack>
 							)}
 						</Box>
 					)}

@@ -12,7 +12,7 @@ The builder SHALL display primary own-image selection and a clearly labeled loca
 #### Scenario: Empty session offers own-image upload and labeled local sample
 - **GIVEN** a guest opens `/builder/keychain` with no `?design=<id>` query parameter
 - **WHEN** the initial 2D preview loads
-- **THEN** primary actions to select own artwork ("Chọn ảnh của bạn") and try a clearly labeled local sample ("Thử mẫu") are immediately visible without searching deep controls
+- **THEN** “Chọn ảnh” is the sole prominent action and the clearly labeled local sample is immediately visible with a secondary sample selector
 - **AND** trying the sample renders the high-resolution owned local sample across 2D, 3D, transforms, and die-cut with zero media upload requests and blocks server snapshot saving until the guest chooses their own artwork
 
 #### Scenario: Selecting own artwork replaces sample and loaded snapshot bypasses sample
@@ -67,28 +67,39 @@ The builder SHALL present plain-language alpha guidance without silently alterin
 - **AND** it distinguishes disconnected artwork, empty artwork and transient processing failures, offers a relevant remedy and retries the failed step only when retry can help
 
 ### Requirement: Action-first control hierarchy and resilient 2D/3D fallback
-The builder SHALL prioritize artwork selection ahead of shape/ring/size controls on desktop, provide a spacious mobile preview paired with Bottom Sheet control groups without a fixed sticky footer, default to 2D without WebGL, and recover from both 3D initialization errors and runtime WebGL context loss back to 2D with full design and face preservation.
+The builder SHALL default to 2D preview, use a minimalist canvas-first layout with compact chrome and a `"Thêm"` overflow menu, expose at most one contextual primary action and progress alone while waiting, pair a spacious mobile canvas with a collapsible rounded tabbed Bottom Sheet and safe-area-aware CTA clear of crop handles, enforce `>= 44×44` CSS px mobile targets, and recover from WebGL failure back to 2D with `"Thử lại 3D"`.
+
+#### Scenario: First-time guest sees minimal canvas-first entry with one clear action
+- **GIVEN** a guest opens `/builder/keychain` on mobile (`360×800` or `390×844`) or desktop (`1366×768`) with no `?design=<id>` parameter
+- **WHEN** the initial 2D preview renders
+- **THEN** no WebGL context or eager 3D/GLB/HDR/AI request is created, the stage dominates the viewport with a small labeled `"Ảnh mẫu"` preview, a single `"Kéo thả hoặc dán ảnh"` prompt, and one prominent primary action (`"Chọn ảnh"`)
+- **AND** secondary tools (`+ So sánh A/B`, `Kỹ thuật (nháp)`, stage backdrop, Reset) are tucked inside `"Thêm"` and zero competing `"Xuất PNG"` buttons compete while no real artwork is loaded
 
 #### Scenario: Mobile guest edits key options via Bottom Sheet without a fixed sticky footer
-- **GIVEN** a guest opens `/builder/keychain` on a narrow mobile viewport (360×800 or 390×844)
-- **WHEN** the guest views the builder and edits artwork, shape, ring, back face, or material
-- **THEN** the `60vh` preview stage and compact canvas controls (`PreviewToolbar`, 2D/3D header) remain uncluttered with no fixed bottom sticky footer obstructing the viewport
-- **AND** a compact group launcher row below the preview (`Ảnh · Dáng & móc · Mặt sau · Chất liệu`) opens a Bottom Sheet (max height ~48vh) with a subtle backdrop so the preview remains visible above while editing, provides a clear Close control that restores keyboard focus to the triggering group button, places the Export section naturally below in document flow, and enforces ≥44×44 CSS px touch targets on primary action and sheet controls
+- **GIVEN** a guest has loaded real artwork on a narrow mobile viewport (`360×800` or `390×844`)
+- **WHEN** the guest interacts with the rounded Bottom Sheet tabs (`Ảnh`, `Kiểu cắt`, `Khoen`, `Mặt sau`, `Mica`)
+- **THEN** only the active group renders (e.g., `Kiểu cắt` shows 2 shape chips, size quick chips, and a `Viền cắt` slider with right-aligned millimeter value), the keychain and hanging lug stay visible above the sheet, the sheet can collapse, visible primary interactive controls meet `>= 44×44` CSS px with zero horizontal overflow or toolbar clipping, the safe-area-aware action row stays within the sheet or editor without a separate viewport footer and never overlaps crop handles, and closing restores focus to the triggering control
+
+#### Scenario: Desktop right panel keeps sticky primary CTA fully visible without clipping
+- **GIVEN** a guest views `/builder/keychain` on desktop (`1366×768`)
+- **WHEN** the builder transitions across empty, processing (progress only), recovery (`Chọn vùng cắt` / `Tách nền`), editing (`Dùng vùng này` / `Dùng ảnh này`), and ready (`Tải bản xem trước`) states
+- **THEN** the stage occupies roughly two-thirds width, the contextual right panel displays the matching action or progress in a fully visible sticky footer (never clipped below the fold), color labels display without truncation (`"Xanh dương"`), and fixed-frame border controls display Vietnamese `"Viền cắt"`
+- **AND** clicking `"Tải bản xem trước"` lets the guest choose between showcase PNG export (`ExportDialog`) and dual-face customer proof (`CustomerProofDialog`)
 
 #### Scenario: 3D initialization failure or runtime WebGL context loss falls back cleanly to 2D
 - **GIVEN** a guest has configured a two-face design with a custom back image and opens 3D preview
 - **WHEN** WebGL is unavailable on initialization or a runtime `webglcontextlost` event fires on the 3D canvas
-- **THEN** the builder displays a clear fallback action back to 2D
-- **AND** returning to 2D preserves the selected face, artwork, transforms, and showcase PNG export capability
+- **THEN** the builder returns automatically to 2D with a calm `"Thử lại 3D"` control
+- **AND** the selected face, artwork, transforms, and export capabilities remain intact
 
 ### Requirement: Transparent export confirmation and actionable blocked states
-The builder SHALL display a concise inline Vietnamese reason above the showcase PNG export action whenever export is not yet ready, SHALL keep the export button actionable so clicking it while blocked guides and navigates directly to the required remediation control, and SHALL disclose active face, hardware scope, resolution scale, save/share behavior, and a manual link-copy fallback inside the export dialog.
+The builder SHALL replace blocked downloads with an inline Vietnamese reason and direct remediation or progress, SHALL show the download chooser only for the current ready design, and SHALL disclose active face, hardware scope, resolution scale, save/share behavior, and a manual link-copy fallback inside the export dialog.
 
 #### Scenario: Blocked export state explains why and guides directly to the missing input
 - **GIVEN** a guest has no real front image, is viewing the local sample, is missing a custom back image while `backMode` is `"custom"`, or has a pending/failed die-cut calculation
-- **WHEN** the guest views or clicks the export button
-- **THEN** the builder shows a plain Vietnamese 1-line status above the button explaining the exact blocker
-- **AND** clicking the button while blocked surfaces actionable guidance and directs the guest to the matching fix (opening front image selection, opening the `"Mặt sau"` Bottom Sheet or scrolling to the back panel, or highlighting the die-cut/frame option) instead of leaving an unresponsive disabled button
+- **WHEN** the builder evaluates the next action
+- **THEN** the builder explains the blocker once at its fix location and shows progress alone for pending work
+- **AND** when action is possible the primary control opens front selection, custom-back controls, background review, crop or the appropriate retry without exposing an unusable export action
 
 #### Scenario: Export dialog discloses active face, scope, and snapshot storage before confirmation
 - **GIVEN** a guest opens the export dialog for a ready design while viewing the front or back face
@@ -217,13 +228,13 @@ The builder SHALL provide Dark (default), Neutral, and Light stage backdrops sha
 - **AND** when WebGL is unavailable or fails, the guest returns cleanly to 2D on the same backdrop with full PNG export capability
 
 ### Requirement: Accessible separation of model viewing and face-labeled artwork alignment
-The builder SHALL separate stage viewing controls from printed artwork alignment controls into distinct labeled accessible groups, state clearly which artwork face alignment actions affect, support keyboard and reduced-motion operation, and maintain ≥44×44 CSS px primary touch targets on mobile without crowding the 60vh preview or causing overflow.
+The builder SHALL separate stage viewing controls from printed artwork alignment controls into distinct labeled accessible groups, state clearly which artwork face alignment actions affect, support keyboard and reduced-motion operation, and maintain ≥44×44 CSS px primary touch targets on mobile without crowding the responsive preview or causing overflow.
 
 #### Scenario: Model viewing and artwork alignment controls are clearly distinguished on desktop and mobile
 - **GIVEN** a guest is viewing a design in 2D or 3D on desktop (1440×900, 1024×768) or mobile (390×844, 360×800)
 - **WHEN** the guest inspects or operates the preview controls with touch, mouse, or keyboard
 - **THEN** camera/view controls and printed artwork alignment controls appear in distinct labeled groups that identify whether edits target the front image or custom back image, and 3D guidance clarifies that dragging the canvas orbits the model rather than moving artwork
-- **AND** primary interactive preview controls are keyboard operable with explicit pressed/current states, meet ≥44×44 CSS px touch targets on mobile without horizontal page overflow, and preserve the 60vh preview stage, ≤48vh Bottom Sheet, and absence of a fixed sticky footer
+- **AND** primary interactive preview controls are keyboard operable with explicit pressed/current states, meet ≥44×44 CSS px touch targets on mobile without horizontal page overflow, and keep artwork and hardware visible above the collapsible sheet with an unobstructed action row
 
 #### Scenario: The die-cut front stays registered during editing
 - **GIVEN** die-cut mode with the front artwork as the edit target in 2D or 3D
@@ -302,13 +313,12 @@ When enhanced 3D preview is active and `ring-06` is selected, the builder SHALL 
 - **THEN** the builder renders the legacy 2D `RingPlane` sprite with zero procedural ball-chain geometry, zero GLB/HDRI fetches, and zero changes to 2D preview or showcase PNG exports
 
 ### Requirement: Accessible preview-first A/B comparison layout across desktop and mobile
-The builder SHALL place A/B variant controls outside the preview header and desktop panel order, keep controls minimal before comparison starts, enforce ≥44×44 CSS px touch targets with zero horizontal page overflow on mobile, maintain WCAG AA ≥4.5:1 contrast across all three stage backdrops, and preserve the 60vh mobile preview, ≤48vh Bottom Sheet, and absence of a fixed sticky footer.
+The builder SHALL keep A/B comparison creation inside `"Thêm"` when only one variant exists, surface a compact `[PA A | PA B]` switcher in the top builder bar once a second variant is created, keep controls free of overflow with `>= 44×44` CSS px mobile touch targets, and maintain WCAG AA `>= 4.5:1` contrast across Dark, Neutral, and Light stage backdrops.
 
 #### Scenario: Mobile and desktop layouts preserve preview-first ergonomics with A/B controls active
-- **GIVEN** a guest creates `Phương án B` on desktop (1440×900, 1024×768) or mobile (390×844, 360×800) across Dark, Neutral, or Light stage backdrops
-- **WHEN** the guest switches between `Phương án A` and `Phương án B`, opens or closes `"Đối chiếu A/B"`, or deletes a variant using touch or keyboard
-- **THEN** the desktop 5-panel sidebar order (`01` through `05`), mobile `60vh` preview stage, `<= 48vh` Bottom Sheet with focus restore, and absence of a fixed sticky footer remain intact with zero horizontal page overflow
-- **AND** all primary A/B variant controls expose Vietnamese labels, explicit pressed/current states, keyboard focus restoration, ≥44×44 CSS px touch targets on mobile, and WCAG AA ≥4.5:1 contrast on every stage backdrop
+- **GIVEN** a guest opens `"Thêm"` and creates `Phương án B` on desktop (`1366×768`) or mobile (`390×844`, `360×800`)
+- **WHEN** the guest switches between `Phương án A` and `Phương án B`, opens or closes `"Đối chiếu A/B"`, or deletes a variant
+- **THEN** the top bar shows the compact `[PA A | PA B]` switcher with Vietnamese labels, keyboard focus restoration, explicit `aria-pressed` states, zero horizontal overflow, `>= 44×44` CSS px mobile touch targets, and WCAG AA `>= 4.5:1` contrast across all three stage backdrops
 
 ### Requirement: Local-only dual-face customer proof sheet rendering
 The builder SHALL render a local-only dual-face customer proof PNG on an offscreen 2D canvas with front and back views side by side at the same scale across all five back modes, without WebGL dependency, server uploads, or automatic snapshot persistence.
@@ -342,13 +352,12 @@ The customer proof flow SHALL enforce existing export blockers including demo-sa
 - **THEN** the builder discards the stale render result without mixing artwork or specs across variants, discloses the active variant in the proof modal, and records `keychain_export` with `variant: "customer-proof"` only on completed real-artwork downloads without duplicating GA4 and Umami events
 
 ### Requirement: Accessible preview-first customer proof entry across desktop and mobile
-The builder SHALL place the `"Tải bản duyệt 2 mặt"` action in Panel 05 on desktop and the natural document-flow export area on mobile, preserving the five-panel desktop order, 60vh mobile preview, <=48vh Bottom Sheet, absence of a fixed sticky footer, and >=44×44 CSS px touch targets.
+The builder SHALL expose `"Bản duyệt 2 mặt"` from the `"Tải bản xem trước"` chooser on both desktop and mobile while keeping primary mobile proof controls at `>= 44×44` CSS px touch targets with zero horizontal page overflow.
 
 #### Scenario: Desktop and mobile layouts remain uncluttered and keyboard accessible with proof entry
-- **GIVEN** a guest opens `/builder/keychain` on desktop (`1440×900`, `1024×768`) or mobile (`390×844`, `360×800`)
-- **WHEN** the guest opens, inspects, and closes the customer proof modal via touch or keyboard
-- **THEN** the desktop five-panel sidebar order (`01` through `05`), mobile `60vh` preview, `<= 48vh` Bottom Sheet, and absence of a fixed sticky footer remain intact with zero horizontal page overflow
-- **AND** primary mobile proof controls meet `>= 44×44` CSS px touch targets and readable contrast across modal surfaces
+- **GIVEN** a guest has a ready design on desktop (`1366×768`) or mobile (`390×844`, `360×800`)
+- **WHEN** the guest clicks `"Tải bản xem trước"` and selects `"Tải bản duyệt 2 mặt"`
+- **THEN** the existing local-only `CustomerProofDialog` opens with `>= 44×44` CSS px primary controls, readable contrast, and zero server uploads
 
 ### Requirement: Versioned unapproved-draft workshop profile and truthful mm/DPI technical metrics
 The builder SHALL evaluate technical inspection metrics against a static versioned workshop profile explicitly marked `unapproved-draft` outside `KeychainConfig` v1, CMS snapshots, and catalog approvals, SHALL report physical bounds and hardware-lug dimensions truthfully without modifying the measured geometry or claiming factory sign-off, and SHALL compute effective source DPI for active front and custom-back faces without uploading media.
@@ -403,13 +412,17 @@ When A/B variant comparison is active or configuration changes occur rapidly, te
 - **AND** opening `"Đối chiếu A/B"` continues to render clean static 2D previews with zero technical overlays and zero WebGL canvases
 
 ### Requirement: Accessible progressive-disclosure technical inspection across backdrops and viewports
-The builder SHALL expose technical inspection behind a compact opt-in toggle (`"Kỹ thuật (nháp)"`) that defaults to OFF, SHALL preserve the desktop five-panel order and mobile preview-first ergonomics (`60vh` stage, `<= 48vh` Bottom Sheet with focus restore, no fixed sticky footer, `>= 44×44` CSS px touch targets, zero overflow), and SHALL maintain WCAG AA `>= 4.5:1` contrast with non-color-only cues across all three stage backdrops without obstructing the top ring axis.
+The builder SHALL expose technical inspection (`"Kỹ thuật (nháp)"`) inside the `"Thêm"` menu defaulting to OFF, preserving compact viewport ergonomics, `>= 44×44` CSS px primary mobile touch targets, zero horizontal overflow, and WCAG AA `>= 4.5:1` contrast with non-color-only cues across all three stage backdrops.
 
 #### Scenario: Desktop and mobile inspection UI and overlays remain legible and ergonomic across all three backdrops
-- **GIVEN** a guest or operator opens `/builder/keychain` on desktop (`1440×900`, `1024×768`) or mobile (`390×844`, `360×800`) across Dark, Neutral, and Light stage backdrops
-- **WHEN** the user opens and operates `"Kỹ thuật (nháp)"` via touch or keyboard, toggles inspection layers, inspects preflight items, and closes the mobile Bottom Sheet
-- **THEN** desktop preserves panels `01` through `05` in order with a collapsible inspection area, mobile preserves the `60vh` preview, four-button customization launcher row, `<= 48vh` Bottom Sheet with focus restoration on close, absence of a fixed sticky footer, `>= 44×44` CSS px primary touch targets, and zero horizontal page overflow
-- **AND** 2D technical overlays use high-contrast double-stroke rendering and dark legible stage chips (`>= 4.5:1` contrast across all three backdrops) placed clear of the top hanging hardware axis and accompanied by non-color-only labels, legends, or patterns
+- **GIVEN** a guest or operator opens `/builder/keychain` on desktop (`1366×768`) or mobile (`390×844`, `360×800`) across Dark, Neutral, and Light stage backdrops
+- **WHEN** they open `"Thêm"`, toggle `"Kỹ thuật (nháp)"`, inspect layers/preflight items (plus `?pilot=1` internal pilot access when enabled), and close the inspection panel/sheet
+- **THEN** the default guest screen stays uncluttered, mobile controls meet `>= 44×44` CSS px with zero horizontal overflow, focus returns to a visible trigger and overlays maintain readable double-stroke contrast across all three backdrops
+
+#### Scenario: Technical inspection preserves pilot isolation
+- **WHEN** either the allowed rollout mode or `?pilot=1` is absent
+- **THEN** no pilot wording or controls appear in the customer menu or export chooser
+- **AND** when both conditions are satisfied the internal action stays inside technical inspection and retains its independent eligibility checks
 
 ### Requirement: Internal-only workshop pilot entry and customer flow isolation
 The builder SHALL gate all internal workshop pilot export controls behind `?pilot=1` inside the technical inspection panel, SHALL keep default customer routes and Panel 05 completely free of pilot UI, and SHALL run strictly locally with zero uploads, CMS writes, analytics changes, or WebGL dependency while preserving desktop and mobile ergonomics and accessibility.

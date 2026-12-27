@@ -153,21 +153,21 @@ test("both previews share the same 3D-baseline toolbar and mobile preview height
 	assert.deepEqual(orderedLabels.map((label) => toolbar.indexOf(label)), [...orderedLabels].map((label) => toolbar.indexOf(label)).sort((a, b) => a - b));
 	assert.match(toolbar, /aria-label="Điều khiển góc nhìn"/);
 	assert.match(toolbar, /aria-label=\{`Căn chỉnh \$\{artworkLabel\}`\}/);
-	assert.match(toolbar, /width: \{ xs: 32, md: 26 \}/);
-	assert.match(toolbar, /minHeight: \{ xs: 32, md: 26 \}/);
+	assert.match(toolbar, /width: \{ xs: 44, md: 28 \}/);
+	assert.match(toolbar, /minHeight: \{ xs: 44, md: 28 \}/);
 	assert.match(toolbar, /overflowX: \{ xs: "auto", md: "visible" \}/);
 	assert.match(toolbar, /"& > svg": \{ fontSize: 16 \}/);
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
 	const loading = await readFile(path.join(root, "components/keychain-builder/preview/Preview3DLoading.tsx"), "utf8");
-	assert.match(builder, /minHeight: \{ xs: "60vh", md: 0 \}/);
-	assert.match(builder, /height: \{ xs: "62vh", md: "100%" \}/);
+	assert.match(builder, /data-mobile-bottom-sheet="true"/);
+	assert.match(builder, /data-desktop-sticky-footer="true"/);
 	assert.match(builder, /loading: \(\) => <Preview3DLoading \/>/);
 	assert.match(builder, /StageBackdropContext\.Provider value=\{stageBackdrop\}/);
 	assert.match(loading, /<PreviewToolbar[\s\S]*?disabled/);
 	assert.match(preview2d, /className="keychain-preview-header"/);
 	assert.match(preview3d, /className="keychain-preview-header"/);
-	assert.match(preview2d, /height: \{ xs: 32, md: 28 \}/);
-	assert.match(preview3d, /height: \{ xs: 32, md: 28 \}/);
+	assert.match(preview2d, /height: \{ xs: 44, md: 34 \}/);
+	assert.match(preview3d, /height: \{ xs: 44, md: 34 \}/);
 	const backdropControl = await readFile(path.join(root, "components/keychain-builder/preview/PreviewBackdropControl.tsx"), "utf8");
 	assert.match(backdropControl, /LightbulbOutlinedIcon/);
 	assert.match(backdropControl, /<Popover/);
@@ -246,24 +246,31 @@ test("empty stage keeps preview clean and exposes own-image upload and isolated 
 	}
 });
 
-test("desktop prioritizes front image above shape, mobile uses Bottom Sheet without fixed sticky footer, and 3D handles webglcontextlost", async () => {
+test("canvas-first layout uses 5 tabs, collapsible rounded mobile sheet without fixed footer, desktop sticky footer, and 3D handles webglcontextlost with 2D fallback", async () => {
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
-	const frontIdx = builder.indexOf('title="01" label="Ảnh mặt trước"');
-	const shapeIdx = builder.indexOf('title="02" label="Hình dáng & móc"');
-	assert.ok(frontIdx > 0 && shapeIdx > frontIdx, "desktop puts 01 Ảnh mặt trước before 02 Hình dáng & móc");
+	const topBar = await readFile(path.join(root, "components/keychain-builder/controls/BuilderTopBar.tsx"), "utf8");
+	const shapeControls = await readFile(path.join(root, "components/keychain-builder/controls/ShapeControls.tsx"), "utf8");
+	const appearance = await readFile(path.join(root, "components/keychain-builder/controls/AppearanceControls.tsx"), "utf8");
+	const preview2d = await readFile(path.join(root, "components/keychain-builder/preview/Preview2D.tsx"), "utf8");
 	assert.doesNotMatch(builder, /position: "fixed"/, "no fixed mobile sticky footer");
-	assert.match(builder, /anchor="bottom"/);
-	assert.match(builder, /maxHeight: "48vh"/);
-	assert.match(builder, /rgba\(0, 0, 0, 0\.28\)/);
-	assert.match(builder, /launcherRefs\.current\[targetGroup\]\?\.focus\(\)/);
-	assert.match(builder, /shortLabel: "Ảnh"/);
-	assert.match(builder, /shortLabel: "Dáng & móc"/);
-	assert.match(builder, /shortLabel: "Mặt sau"/);
-	assert.match(builder, /shortLabel: "Chất liệu"/);
+	assert.match(builder, /data-mobile-bottom-sheet="true"/);
+	assert.match(builder, /data-mobile-sheet-toggle="true"/);
+	assert.match(builder, /data-desktop-sticky-footer="true"/);
+	assert.match(builder, /borderTopLeftRadius: 18/);
+	for (const tabLabel of ['label: "Ảnh"', 'label: "Kiểu cắt"', 'label: "Khoen"', 'label: "Mặt sau"', 'label: "Mica"']) {
+		assert.ok(builder.includes(tabLabel), `missing 5-tab entry: ${tabLabel}`);
+	}
+	assert.match(topBar, /height: 48/);
+	assert.match(topBar, /Thêm/);
+	assert.match(shapeControls, /Viền cắt/);
+	assert.doesNotMatch(shapeControls, /Cut border/);
+	assert.doesNotMatch(appearance, /textOverflow: "ellipsis"/);
+	assert.match(preview2d, /Thử lại 3D/);
 	const preview3d = await readFile(path.join(root, "components/keychain-builder/preview/Preview3D.tsx"), "utf8");
 	assert.match(preview3d, /addEventListener\("webglcontextlost", handleContextLost\)/);
 	assert.match(preview3d, /removeEventListener\("webglcontextlost", handleContextLost\)/);
 	assert.match(preview3d, /event\.preventDefault\(\)/);
+	assert.match(preview3d, /onWebglFallback/);
 });
 
 test("input upload, back controls, and export dialog expose drop/paste guidance, disclosure, and manual copy fallback", async () => {
@@ -461,17 +468,22 @@ test("Preview3D wires enhanced PBR environment, ACES tone mapping, 3D hardware, 
 
 test("A/B variant comparison keeps single preview stage, zero modal WebGL canvases, active-variant export disclosure, and preserved layout invariants", async () => {
 	const builder = await readFile(path.join(root, "components/keychain-builder/KeychainBuilder.tsx"), "utf8");
-	const bar = await readFile(path.join(root, "components/keychain-builder/controls/VariantCompareBar.tsx"), "utf8");
+	const topBar = await readFile(path.join(root, "components/keychain-builder/controls/BuilderTopBar.tsx"), "utf8");
 	const compareDialog = await readFile(path.join(root, "components/keychain-builder/controls/VariantCompareDialog.tsx"), "utf8");
 	const exportDialog = await readFile(path.join(root, "components/keychain-builder/ExportDialog.tsx"), "utf8");
+	const choiceSheet = await readFile(path.join(root, "components/keychain-builder/ExportChoiceSheet.tsx"), "utf8");
 
-	// Single stage: VariantCompareBar sits outside .keychain-preview-header and outside the desktop 5-panel grid
-	const barIdx = builder.indexOf("<VariantCompareBar");
-	const gridIdx = builder.indexOf('gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.45fr) minmax(420px, 1fr)" }');
-	const panel01Idx = builder.indexOf('title="01" label="Ảnh mặt trước"');
-	assert.ok(barIdx > 0 && gridIdx > barIdx && panel01Idx > gridIdx, "VariantCompareBar is outside preview header and outside 5-panel sidebar");
-	assert.doesNotMatch(bar, /keychain-preview-header|<Canvas/);
+	// Single stage: BuilderTopBar sits outside .keychain-preview-header and outside the desktop right panel
+	const barIdx = builder.indexOf("<BuilderTopBar");
+	const panelIdx = builder.indexOf('data-desktop-right-panel="true"');
+	assert.ok(barIdx > 0 && panelIdx > barIdx, "BuilderTopBar sits above stage and desktop panel");
+	assert.doesNotMatch(topBar, /keychain-preview-header|<Canvas/);
 	assert.doesNotMatch(compareDialog, /<Canvas|@react-three|Preview3D|webgl/i, "comparison modal renders static 2D previews with zero WebGL canvas");
+
+	// ExportChoiceSheet routes cleanly to showcase PNG and local proof with zero pilot wording
+	assert.match(choiceSheet, /Tải ảnh PNG giới thiệu/);
+	assert.match(choiceSheet, /Tải bản duyệt 2 mặt/);
+	assert.doesNotMatch(choiceSheet.replace(/\/\*[\s\S]*?\*\//g, ""), /pilot|xưởng|ZIP/i);
 
 	// ExportDialog discloses active variant when provided while keeping existing copy intact
 	assert.match(exportDialog, /activeVariantLabel\?: string/);
@@ -482,17 +494,17 @@ test("A/B variant comparison keeps single preview stage, zero modal WebGL canvas
 	assert.match(builder, /revokeUnusedLocalUrls\(mediaStore/);
 	assert.doesNotMatch(builder, /mediaStore\.revoke\(/, "all per-face revokes route through reference-safe revokeUnusedLocalUrls");
 
-	// Accessible controls & compact bar sizing on VariantCompareBar & VariantCompareDialog
-	assert.match(bar, /role="group"/);
-	assert.match(bar, /aria-label="Chọn phương án so sánh"/);
-	assert.match(bar, /aria-pressed=\{active\}/);
-	assert.match(bar, /minHeight: \{ xs: 26, md: 22 \}/);
+	// Accessible controls & 44px mobile sizing on BuilderTopBar & VariantCompareDialog
+	assert.match(topBar, /role="group"/);
+	assert.match(topBar, /aria-label="Chọn phương án so sánh"/);
+	assert.match(topBar, /aria-pressed=\{active\}/);
+	assert.match(topBar, /minHeight: \{ xs: 44, md: 32 \}/);
 	assert.match(compareDialog, /URL\.revokeObjectURL\(url\)/);
 	assert.match(compareDialog, /onExited/);
 
 	// Layout invariants preserved
-	assert.match(builder, /minHeight: \{ xs: "60vh", md: 0 \}/);
-	assert.match(builder, /maxHeight: "48vh"/);
+	assert.match(builder, /data-mobile-bottom-sheet="true"/);
+	assert.match(builder, /data-desktop-sticky-footer="true"/);
 	assert.doesNotMatch(builder, /position: "fixed"/);
 });
 

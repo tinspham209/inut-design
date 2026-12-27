@@ -1,5 +1,5 @@
 import { Seo } from "@/components/common";
-import { BuilderLayout } from "@/components/layout";
+import { KeychainBuilderLayout } from "@/components/layout";
 import { NextPageWithLayout } from "@/models/common";
 import { SITE_URL } from "@/utils/siteUrl";
 import dynamic from "next/dynamic";
@@ -21,7 +21,7 @@ const KeychainBuilderPage: NextPageWithLayout = () => (
 	</>
 );
 
-KeychainBuilderPage.Layout = BuilderLayout;
+KeychainBuilderPage.Layout = KeychainBuilderLayout;
 export default KeychainBuilderPage;
 
 // Keep request-dependent pages out of the shared prerender cache.
