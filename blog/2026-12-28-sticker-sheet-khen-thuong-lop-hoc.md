@@ -28,7 +28,7 @@ Hãy bắt đầu bằng số người, số lượt và thời gian sử dụng
 - Nếu người đặt chọn dự phòng 10%, thêm 16 miếng, thành **176 miếng**.
 - Nếu bản dàn được duyệt có 12 miếng dùng được mỗi tờ, làm tròn 176 ÷ 12 lên thành **15 tờ**, tương ứng 180 miếng.
 
-Đây là phép tính minh họa, không phải thông số cố định của xưởng. Nếu không phải ai cũng nhận ở mỗi lượt, hãy thay số người hoặc số lượt bằng kế hoạch thực tế. 
+Đây là phép tính minh họa, không phải thông số cố định của xưởng. Nếu không phải ai cũng nhận ở mỗi lượt, hãy thay số người hoặc số lượt bằng kế hoạch thực tế.
 
 Với nhiều nhóm hình, tổng 180 miếng chưa chắc đủ từng nhóm. Giả sử mỗi tờ có 4 miếng cho mỗi nhóm trong ba nhóm, 15 tờ chỉ có **60 miếng mỗi nhóm**. Nếu riêng nhóm “Hoàn thành” cần 80 miếng, hãy điều chỉnh bản dàn hoặc tính số tờ theo nhóm cần nhiều nhất rồi kiểm lại các nhóm còn lại. Trao đổi tỷ lệ với xưởng; không mặc định mọi tỷ lệ trộn biến thể đều thực hiện được.
 
