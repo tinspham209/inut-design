@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "f6b744437860fd784a23df803ee3b3e45208c263ae2629b7131f1666d0fa74cf",
-  "generatedAt": "2026-12-27T16:45:52.810Z",
-  "sourceCommit": "20be8417100d4f8dae20f9f2c7fbe3e0de13ce47",
-  "documentCount": 704,
-  "documentsHash": "f6b744437860fd784a23df803ee3b3e45208c263ae2629b7131f1666d0fa74cf",
+  "version": "b7f58d4e2ca3bedf1d59dc77b46b4346ebad6f5e0d079f111b75a481b8b1b6db",
+  "generatedAt": "2026-12-28T03:13:08.979Z",
+  "sourceCommit": "c82500d4ded757c92658c371355c4eac9ec195f4",
+  "documentCount": 705,
+  "documentsHash": "b7f58d4e2ca3bedf1d59dc77b46b4346ebad6f5e0d079f111b75a481b8b1b6db",
   "fieldAllowList": [
     "id",
     "kind",
@@ -2098,6 +2098,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "60f66a7e0d8e05c63d3b98c9a580d0597d87be52d953f5fe4dc3fb2e47619443",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-sheet-khen-thuong-lop-hoc",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "In Sticker Sheet Khen Thưởng Cho Lớp Học: Tính Số Miếng Theo Lượt Dùng",
+      "url": "/blog/sticker-sheet-khen-thuong-lop-hoc",
+      "summary": "\nMột tờ sticker khen thưởng cần đủ miếng cho kế hoạch sử dụng, không chỉ có hình đẹp. Tính từ số lượt thưởng giúp giáo viên hoặc trung tâm chuẩn bị số tờ và brief rõ ràng hơn.\n\n",
+      "keywords": "in sticker sheet khen thuong cho lop hoc: tinh so mieng theo luot dung blog sticker-sheet-khen-thuong-lop-hoc mot to sticker khen thuong can du mieng cho ke hoach su dung, khong chi co hinh dep. tinh tu so luot thuong giup giao vien hoac trung tam chuan bi so to va brief ro rang hon. mot to sticker khen thuong can du mieng cho ke hoach su dung, khong chi co hinh dep. tinh tu so luot thuong giup giao vien hoac trung tam chuan bi so to va brief ro rang hon. mot thiet ke lap hay nhieu bieu cam? neu cac luot thuong co cung muc dich, mot hinh lap tren to giup ban chia va theo doi so luong don gian. neu muon thay doi loi dong vien theo hoat dong, hay can nhac nhieu nhom hinh, chang han “hoan thanh”, “co gang” va “hop tac”. cac hinh la loi ghi nhan hoat dong, khong phai nhan danh gia gia tri cua hoc sinh. truoc khi dan trang, ghi so luot du kien cho tung nhom thay vi chi ghi tong so hinh. chon cau ngan, chu de doc o kich thuoc du kien. so nhom va ty le lap nen duoc the hien ro tren ban dan de nguoi duyet kiem tra. tinh so mieng can dung truoc khi chon kho hay bat dau bang so nguoi, so luot va thoi gian su dung. vi du minh hoa: mot lop co 20 nguoi, du kien moi nguoi nhan mot mieng o moi luot, voi 2 luot moi tuan trong 4 tuan: 20 × 2 × 4 = 160 mieng . neu nguoi dat chon du phong 10%, them 16 mieng, thanh 176 mieng . neu ban dan duoc duyet co 12 mieng dung duoc moi to, lam tron 176 ÷ 12 len thanh 15 to , tuong ung 180 mieng. day la phep tinh minh hoa, khong phai thong so co dinh cua xuong. neu khong phai ai cung nhan o moi luot, hay thay so nguoi hoac so luot bang ke hoach thuc te. voi nhieu nhom hinh, tong 180 mieng chua chac du tung nhom. gia su moi to co 4 mieng cho moi nhom trong ba nhom, 15 to chi co 60 mieng moi nhom . neu rieng nhom “hoan thanh” can 80 mieng, hay dieu chinh ban dan hoac tinh so to theo nhom can nhieu nhat roi kiem lai cac nhom con lai. trao doi ty le voi xuong; khong mac dinh moi ty le tron bien the deu thuc hien duoc. sau khi biet so mieng va kich thuoc du kien, ban co the tham khao cach chon kho sticker sheet a5 hoac a6 cho bo hinh cua minh. kho va so mieng cuoi cung can dua tren ban dan duoc duyet. duyet o kich thuoc that do o trong tren vo hoac vi tri du dinh dan, roi chon kich thuoc khong che chu hay dong viet. in ban dan tren giay dung ty le de kiem tra bo cuc, khoang cach va do doc duoc cua chu. ban giay chi giup kiem tra hinh thuc, khong xac nhan do bam hoac do de boc cua vat lieu. neu dac tinh su dung quan trong, hay trao doi ve viec thu tren giay hoac vo cung quy cach truoc khi chot. khong mac dinh tem boc ra khong rach hay co the dan lai. khong dat sticker len da. brief gui xuong mot brief de kiem tra nen co kho du kien, so nhom hinh, kich thuoc tung hinh, so mieng tung hinh tren moi to, so to, muc dich su dung, be mat dan, thoi diem can nhan va tep artwork do ban co hoac co quyen su dung. chang han, voi phep tinh tren, brief minh hoa co the ghi: lop 20 nguoi, 2 luot moi tuan trong 4 tuan; can 176 mieng gom du phong; du kien 3 nhom, moi nhom 4 mieng tren mot to va 15 to. neu nhom “hoan thanh” can 80 mieng, ghi them yeu cau dieu chinh vi ban dan minh hoa chi cho 60 mieng nhom do. kich thuoc, kho, be mat, thoi diem nhan va artwork can duoc bo sung theo nhu cau thuc te. gui so lop va luot dung, so mieng theo mau cung kich thuoc du kien qua dich vu sticker sheet de thong nhat ban dan. truoc khi in, hay xac nhan rieng ban dan, so luong, vat lieu va tien do. https://inutdesign.com/services/sticker/sticker-sheet tinh luot dung, kiem tung nhom tren ban dan roi chot so to. thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "0bd2844966869244df241bf76f1a34ae6bcdc11d5b94e30929de55f77e03b537",
       "sourcePrecedence": 20
     },
     {
