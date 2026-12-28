@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "2feb1c9450b7d175411f3bfa41801db1a3aa3babb1a9b27aa42607e5eef51418",
-  "generatedAt": "2026-12-28T08:02:21.368Z",
-  "sourceCommit": "5a7bc46bdb8ce0408931c884f5f228086d003fbe",
-  "documentCount": 706,
-  "documentsHash": "2feb1c9450b7d175411f3bfa41801db1a3aa3babb1a9b27aa42607e5eef51418",
+  "version": "e91cdf4ff4bbb2836ed7b8a90a309a6e480de4148a190949eed69149094161b4",
+  "generatedAt": "2026-12-28T12:08:09.422Z",
+  "sourceCommit": "ff7bf470e66cca333a8ca72f98393752344349fe",
+  "documentCount": 707,
+  "documentsHash": "e91cdf4ff4bbb2836ed7b8a90a309a6e480de4148a190949eed69149094161b4",
   "fieldAllowList": [
     "id",
     "kind",
@@ -382,6 +382,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "c78cc75031d0d7f3b6560ae1cc535ab91aa400bc6bfe9708bb8a28b795f6fd8f",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:anh-in-moc-khoa-mica-bao-nhieu-pixel",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Ảnh in móc khóa mica cần bao nhiêu pixel? Kiểm tra độ nét trước khi đặt",
+      "url": "/blog/anh-in-moc-khoa-mica-bao-nhieu-pixel",
+      "summary": "\nẢnh in móc khóa mica cần bao nhiêu pixel phụ thuộc vào kích thước phần ảnh thực sự được in. Chỉ số pixel giúp bạn ước tính mật độ ảnh ở kích thước đó, sau đó vẫn cần xem file gốc và kiểm tra chi tiết trước khi đặt.\n\n",
+      "keywords": "anh in moc khoa mica can bao nhieu pixel? kiem tra do net truoc khi dat blog anh-in-moc-khoa-mica-bao-nhieu-pixel anh in moc khoa mica can bao nhieu pixel phu thuoc vao kich thuoc phan anh thuc su duoc in. chi so pixel giup ban uoc tinh mat do anh o kich thuoc do, sau do van can xem file goc va kiem tra chi tiet truoc khi dat. anh in moc khoa mica can bao nhieu pixel phu thuoc vao kich thuoc phan anh thuc su duoc in. chi so pixel giup ban uoc tinh mat do anh o kich thuoc do, sau do van can xem file goc va kiem tra chi tiet truoc khi dat. tinh pixel theo kich thuoc phan anh in do chieu ngang vung anh se in , khong lay toan bo chieu ngang mieng mica thanh pham neu co them vien trong hoac phan lo treo. doi milimet sang inch bang cach chia cho 25,4, roi nhan voi mat do pixel tren inch (ppi) mong muon: pixel can co = chieu ngang anh in (mm) ÷ 25,4 × ppi , lam tron len so nguyen. co the tinh tuong tu cho chieu cao neu can kiem tra ca hai chieu. vi du vung anh rong 40 mm : o moc tham khao 300 ppi , phep tinh 40 ÷ 25,4 × 300 cho khoang 472,4, lam tron len la 473 pixel theo chieu ngang. adobe cung neu 300 ppi la mot moc thuong dung cho anh in xem gan trong huong dan do phan giai anh in . day la moc tham khao, khong phai loi dam bao anh hay ban in se net. neu da biet so pixel, tinh nguoc lai: ppi = pixel ÷ (chieu ngang anh in tinh bang mm ÷ 25,4) . van voi vung rong 40 mm: anh rong 240 px co mat do khoang 152 ppi . anh rong 600 px co mat do khoang 381 ppi . hai con so chi mo ta mat do tai kich thuoc in do. anh 600 px co the van mo neu file nguon von bi nhoe hoac nen manh; nhieu pixel khong tu tao ra chi tiet ro. sau khi crop, dung so pixel con lai neu chi chon mot phan anh de in, hay xem kich thuoc pixel cua phan con lai sau crop , khong dung chieu rong cua toan bo anh ban dau. vi du phan duoc giu lai rong 600 px va du kien in rong 40 mm thi mat do cua phan do khoang 381 ppi. neu thay doi vung crop, hay kiem tra lai so pixel va phep tinh. co the can nhac thu nho vung anh in de tang mat do ppi tu cung mot file, nhung chi chon phuong an nay khi bo cuc van phu hop va chu, logo, chi tiet quan trong con de doc o kich thuoc that. xem them cach giu hinh nhan dien khi thu nho artwork de can nhac duong bao va vi tri treo. kiem tra chat luong anh, khong chi con so tim file goc: uu tien anh hoac artwork goc thay vi anh chup man hinh hay ban da chuyen tiep qua nhieu ung dung, vi ban sao co the bi giam kich thuoc hoac nen. xem chi tiet quan trong: kiem tra mat, duong net, chu va logo trong file. anh da mo, rung hoac co vet nen co the van mo du so pixel dap ung phep tinh. khong nham dpi metadata voi chi tiet: doi con so dpi trong thong tin file ma khong thay doi so pixel khong bo sung chi tiet. phong lon anh cung khong khoi phuc thong tin da mat; xu ly ai khong dam bao tai tao chinh xac ban goc. uu tien vector cho chu va logo: neu co, gui file vector goc; neu can ve lai, hay dung noi dung ma ban co quyen su dung hoac chinh sua. kiem tra lai net va chinh ta truoc khi duyet. xem o kich thuoc thuc: dat artwork theo kich thuoc du kien va xem hoac in nhap giay ty le 100% de kiem tra bo cuc, do doc. ban giay khong thay the mau mica; khi do net hoac chi tiet nho dac biet quan trong, hay trao doi de duyet ban in thuc te neu can. de chuan bi them thong tin ve kich thuoc, hai mat va artwork, xem checklist dat moc khoa mica va huong dan chuan bi file, duyet in . gui anh de trao doi truoc khi dat chuan bi file goc, kich thuoc vung anh muon in va ghi chu nhung chi tiet can giu ro. xem dich vu moc khoa mica in theo yeu cau cua inut design de gui yeu cau va trao doi ve file truoc khi duyet. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "225916839b2eced6782984ca313cb8d63a516615b3fb68db8492af1ec8cff711",
       "sourcePrecedence": 20
     },
     {
