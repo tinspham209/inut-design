@@ -516,6 +516,7 @@ export const MOC_KHOA_MICA_DATA: ProductPageData = {
 			"Cắt laser die-cut theo mọi hình dáng — tròn, vuông, hình nhân vật, logo phức tạp đều ok.",
 			"Khoen khóa inox chắc chắn — đa dạng kiểu móc, xích, dây da tùy chọn.",
 			"Đặt từ số lượng ít — phù hợp cả cá nhân lẫn doanh nghiệp, fandom, team.",
+			"Nếu làm merch để bán, có thể đặt tên artist hoặc tên shop ngắn trên mặt sau để khách dễ tìm lại. Nếu muốn giữ trọn artwork hai mặt, dùng card đóng gói thay thế; kiểm tra chữ ở kích thước thật và trao đổi quy cách trước khi in.",
 		],
 		highlights: [
 			{
