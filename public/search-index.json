@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "45080e59827d330f8feacaef11554aba07ae30a74e836eac8f136c56b9c3bec0",
-  "generatedAt": "2026-12-29T06:54:07.046Z",
-  "sourceCommit": "5b0db652ec888028dedc6f0c0f3c2ba8219384da",
-  "documentCount": 708,
-  "documentsHash": "45080e59827d330f8feacaef11554aba07ae30a74e836eac8f136c56b9c3bec0",
+  "version": "23c80143311d9e6d861932027a2a080665c389050904b93b3fdcbbae5d5aef4f",
+  "generatedAt": "2026-12-29T08:12:32.436Z",
+  "sourceCommit": "ace44fea5a87b9e37ffb176653d05daa191dd6c2",
+  "documentCount": 709,
+  "documentsHash": "23c80143311d9e6d861932027a2a080665c389050904b93b3fdcbbae5d5aef4f",
   "fieldAllowList": [
     "id",
     "kind",
@@ -2189,6 +2189,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "9996a55975d1097001e7a5014c5f364a67b825f5f28ba15243216a68784dfb8a",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:tem-nhan-dong-lanh-nhiet-do-dan-va-bao-quan",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Tem Nhãn Đông Lạnh: Phân Biệt Nhiệt Độ Dán Và Nhiệt Độ Bảo Quản",
+      "url": "/blog/tem-nhan-dong-lanh-nhiet-do-dan-va-bao-quan",
+      "summary": "\nTem bám khi dán ở khu đóng gói nhưng bong sau khi vào kho đông; hoặc tem không bám ngay từ đầu trên túi đã lạnh. Hai tình huống này cần xem xét những điều kiện khác nhau. Trước khi đặt tem nhãn đông lạnh, hãy ghi lại nhiệt độ lúc dán và nhiệt độ bảo quản để trao đổi với xưởng.\n\n",
+      "keywords": "tem nhan dong lanh: phan biet nhiet do dan va nhiet do bao quan blog tem-nhan-dong-lanh-nhiet-do-dan-va-bao-quan tem bam khi dan o khu dong goi nhung bong sau khi vao kho dong; hoac tem khong bam ngay tu dau tren tui da lanh. hai tinh huong nay can xem xet nhung dieu kien khac nhau. truoc khi dat tem nhan dong lanh, hay ghi lai nhiet do luc dan va nhiet do bao quan de trao doi voi xuong. tem bam khi dan o khu dong goi nhung bong sau khi vao kho dong; hoac tem khong bam ngay tu dau tren tui da lanh. hai tinh huong nay can xem xet nhung dieu kien khac nhau. truoc khi dat tem nhan dong lanh, hay ghi lai nhiet do luc dan va nhiet do bao quan de trao doi voi xuong. hai thong so nhiet do khac nhau nhiet do dan toi thieu la dieu kien luc nhan tiep xuc voi be mat bao bi. nhiet do su dung la dai nhiet ma nhan da dan duoc thiet ke de chiu trong qua trinh su dung. tai lieu avery dennison ve nhan nhiet do lanh phan biet hai thong so nay; bang danh muc keo khu vuc asean cung trinh bay chung rieng theo tung cau truc. vi du gia dinh : neu mot datasheet yeu cau dan tren be mat tu +5°c nhung cho biet nhan su dung duoc o -20°c, khong the suy ra rang nhan ay dan duoc truc tiep o -20°c. day chi la vi du doc so, khong phai thong so san pham cua inut. khi doi chieu tai lieu, can dung ma vat lieu, cau truc keo va trang thai be mat du kien; mot con so rieng le khong mo ta toan bo dieu kien. ba tinh huong can ghi nhan truoc khi chot dan kho roi cap dong: ghi nhiet do be mat luc dan, thoi gian cho theo huong dan vat lieu va nhiet do luu kho. nhan bam ban dau chua du de ket luan nhan se phu hop suot thoi gian bao quan. neu chua do nhiet do o khu dong goi, hay ghi ro de bo sung khi trao doi. dan sau khi cap dong: ghi nhiet do be mat bao bi va kha nang co suong hoac bang. nho xuong kiem tra cau truc keo danh cho dieu kien thuc te; khong mac dinh rang chi lau kho la du. loai bao bi va thoi diem dan deu anh huong den cach chon vat lieu. bai chon decal nhan theo be mat bao bi giup ban nhan dien them be mat can mo ta. qua van chuyen va trung bay: ghi lai khoang nhiet va dieu kien ngung tu co the gap o tung cong doan, cung thao tac cam nam hoac xep chong. can mang co the phuc vu yeu cau khac cua nhan, nhung khong tu chung nhan keo chiu duoc chuoi lanh. hay dung bao bi rong hoac mau thu phu hop, khong thay doi quy trinh bao quan thuc pham de thu tem. kiem nhan tren mau bao bi that truoc khi thu, cung xuong chot cau truc keo, be mat va huong dan cua nha san xuat vat lieu. dan mau dung vi tri va dieu kien du kien trong san xuat. voi tui co nep gap, hay xem them cach thu tem tren tui zip truoc khi in de chon vi tri phu hop. kiem tra do bam ban dau, sau thoi gian luu kho du kien va sau cac thao tac tuong ung voi thuc te. ghi lai mep co bat len khong, nhan co dich chuyen hoac bong khong, chu va ma con doc duoc khong. neu so sanh hai mau, chi thay mot yeu to de de nhan biet khac biet. mot phep thu don le khong dam bao ket qua cho moi lo va dieu kien. khong ra dong thuc pham de thu; neu chua co datasheet hoac mau phu hop, hay hoi xuong truoc khi quyet dinh. brief gui xuong gom nhung gi? gui loai hoac ma bao bi, vi tri dan, thoi diem dan truoc hay sau cap dong, nhiet do luc dan va nhiet do su dung. mo ta be mat kho hay am, thoi gian luu, cac thao tac du kien, kich thuoc, so luong va anh mau. neu chua do, ghi “chua ro” thay vi uoc luong nhu mot thong so da xac nhan. vi du: tui bao bi thuc pham rong, dan mat truoc truoc khi cap dong; nhiet do luc dan: chua ro ; nhiet do bao quan: chua ro ; be mat kho khi dong goi; can kiem nhan sau luu kho va van chuyen. bo sung kich thuoc, so luong va anh tui khi gui yeu cau. gui mau bao bi va thong tin nhiet do dan, nhiet do bao quan de trao doi ve decal nhan mac voi inut design . https://inutdesign.com/services/an-pham-bao-bi/decal-nhan-mac thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "221a701bc58301f84684cf4f94c29f8a351badbe200a3dfb523373e35f512151",
       "sourcePrecedence": 20
     },
     {
