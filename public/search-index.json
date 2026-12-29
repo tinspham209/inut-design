@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "23c80143311d9e6d861932027a2a080665c389050904b93b3fdcbbae5d5aef4f",
-  "generatedAt": "2026-12-29T08:12:32.436Z",
-  "sourceCommit": "ace44fea5a87b9e37ffb176653d05daa191dd6c2",
-  "documentCount": 709,
-  "documentsHash": "23c80143311d9e6d861932027a2a080665c389050904b93b3fdcbbae5d5aef4f",
+  "version": "fc543785c8bddc9f2fa68f54c193bfe8167268b31916fc90ec26855e47c6aa2f",
+  "generatedAt": "2026-12-29T12:11:59.806Z",
+  "sourceCommit": "b6d7936aa33d40280fdabc81013fd5eef0cf68a1",
+  "documentCount": 710,
+  "documentsHash": "fc543785c8bddc9f2fa68f54c193bfe8167268b31916fc90ec26855e47c6aa2f",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1214,6 +1214,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "b2018b7a2d8d5704dcd4a0e9b55f6e45f3ab6352f8327f50057837b1376083c2",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-chon-tui-va-the-dong-goi",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Đóng Gói Móc Khóa Mica Để Bán: Chọn Túi Và Thẻ Theo Thành Phẩm",
+      "url": "/blog/moc-khoa-mica-chon-tui-va-the-dong-goi",
+      "summary": "\nMóc khóa mica vừa với thẻ giấy chưa chắc đã vừa túi khi gắn thêm khoen. Trước khi chọn túi đựng móc khóa mica, hãy nghĩ đến cách khách lấy hàng và thử với thành phẩm đã lắp đầy đủ.\n\n",
+      "keywords": "dong goi moc khoa mica de ban: chon tui va the theo thanh pham blog moc-khoa-mica-chon-tui-va-the-dong-goi moc khoa mica vua voi the giay chua chac da vua tui khi gan them khoen. truoc khi chon tui dung moc khoa mica, hay nghi den cach khach lay hang va thu voi thanh pham da lap day du. moc khoa mica vua voi the giay chua chac da vua tui khi gan them khoen. truoc khi chon tui dung moc khoa mica, hay nghi den cach khach lay hang va thu voi thanh pham da lap day du. chon cach dong theo noi ban o quay co mau trung bay va hang du tru xep theo ma, ban co the lay tung chiec va dong khi khach chon. neu khach tu lay tai shop, thu tui rieng hoac the treo ghi ro ma giup viec chon va kiem hang thuan tien hon. voi don giao online, can nhac cach giu cac phan cung khong cha truc tiep vao nhau trong goi. day la nhung phuong an de thu, khong phai quy tac bat buoc hay bao dam hang se khong tray. cach ban cung anh huong thoi gian chuan bi: dong san can cho xep cac tui hoan chinh, con dong tai quay can vat lieu va khoang thao tac. hay thu ca hai voi so luong nho truoc khi chon cach phu hop voi nguoi ban va dien tich quay. do ca chiec moc khoa da lap dat mau hoan chinh canh thuoc, do phan rong va cao nhat bao gom ca khoen, day hoac xich. xoay hay gap khoen nhu khi dat trong tui roi thu lai: kich thuoc artwork khong phai kich thuoc cua ca thanh pham. neu dang can nhac cac kieu khoen, doc them cach chon phu kien de thu cung mau. kiem tra khoang huu dung ben trong tui, khong tinh mep han hay phan dan. cho san pham vao va lay ra vai lan, thu dong mieng tui voi ca do day cua khoen va the. neu can treo, thu tren moc ke thuc te; vung lo treo tui hoac the can duoc tinh rieng voi vi tri giu san pham. tranh chot so luong chi tu kich thuoc ghi tren ban ve. mot kich thuoc cho ca bo co hop khong? gia su mau a co than mica rong hon, mau b co day dai hon, con mau c co khoen day hon. moi mau co the quyet dinh mot chieu hoac do day can thu. hay dua it nhat ba mau gioi han ay vao phuong an tui va the du dinh dung, thay vi chi thu mot mau o giua bo. neu ca bo vua cung tui nhung khoen che ten tren the, ban co the doi bo cuc giu san pham ma van giu artwork. neu mot mau khong vua, can nhac tui khac cho ma do. voi artwork o mat sau, the co the che hinh; hay bo tri mau trung bay hoac anh minh hoa de khach nhin dung ca hai mat san pham. checklist chot mau ghi lai ma mau, kich thuoc sau khi gan phu kien, loai tui va khoang huu dung, co dung the hay khong, cach treo hoac dat khay, so luong moi ma va nguoi phu trach dong goi. mot cach lap bang theo ma mau se giup doi chieu khi lay hang. thu tren mau that, chup truoc va sau khi dong, roi kiem dem theo ma. neu chua co mau, chi chot ban nhap va xac nhan kha nang cung cap tung hang muc truoc khi dat so luong. de trao doi ve dich vu moc khoa mica tai inut design , hay gui artwork, quy cach phu kien, so luong theo tung mau va cach trung bay hoac dong goi ban dang can nhac. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "a67391e9a2a5d609790ec1ca57bb904a1c9a6ae3d4379614d51af7b04535c2a4",
       "sourcePrecedence": 20
     },
     {
