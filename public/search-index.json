@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "580cd7c8f88ae7f87d70490066cff07ce3a4b185ae7ad1c2096786f36fe64b58",
-  "generatedAt": "2026-12-30T06:53:38.302Z",
-  "sourceCommit": "c0c309be678f1d716093e010e48d841a34f67e38",
-  "documentCount": 711,
-  "documentsHash": "580cd7c8f88ae7f87d70490066cff07ce3a4b185ae7ad1c2096786f36fe64b58",
+  "version": "b273518c5d0c306311fce848e04f1d3f329ca3380cbf5c233e8e7bff188b8cf6",
+  "generatedAt": "2026-12-30T08:01:49.811Z",
+  "sourceCommit": "8b569a542987c945b9ee56d96745c0effb8d3ac1",
+  "documentCount": 712,
+  "documentsHash": "b273518c5d0c306311fce848e04f1d3f329ca3380cbf5c233e8e7bff188b8cf6",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1786,6 +1786,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "f19f2fc1993a1a8bd887018aaad58346f9ab8cb71df2c91623ff8a92962882bb",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-dan-bia-so-tay-da-nhua",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Dán Bìa Sổ Tay Có Bám Không? Chọn Vị Trí Trên Bìa Da, Nhựa Và Giấy",
+      "url": "/blog/sticker-dan-bia-so-tay-da-nhua",
+      "summary": "\nMột miếng sticker nhìn đẹp nhưng bìa sổ thường xuyên mở đóng, góc cong và mép hay cọ xát. Trước khi dán trực tiếp, hãy xem lớp ngoài của bìa và cân nhắc cách trang trí phù hợp nếu bạn muốn giữ bìa gốc.\n\n",
+      "keywords": "sticker dan bia so tay co bam khong? chon vi tri tren bia da, nhua va giay blog sticker-dan-bia-so-tay-da-nhua mot mieng sticker nhin dep nhung bia so thuong xuyen mo dong, goc cong va mep hay co xat. truoc khi dan truc tiep, hay xem lop ngoai cua bia va can nhac cach trang tri phu hop neu ban muon giu bia goc. mot mieng sticker nhin dep nhung bia so thuong xuyen mo dong, goc cong va mep hay co xat. truoc khi dan truc tiep, hay xem lop ngoai cua bia va can nhac cach trang tri phu hop neu ban muon giu bia goc. kiem tra lop ngoai thuc te cua bia bia giay tho va bia giay co can mang tao hai be mat khac nhau. tuong tu, so bia nhua co the tron, mem hoac nham; da that co the chua dau, con da gia co nhieu loai lop phu. chi nhin anh khong du de nhan dang chinh xac vat lieu hay du doan sticker co bam khong. theo 3m, tiep xuc voi be mat, dau bui va do nham deu anh huong den su ket dinh . day la nguyen tac chung, khong phai phep thu hay thong so keo sticker cua inut. traveler’s company cung mo ta dau va dau tu nhien tren bia da cua hang ; dac diem do khong dai dien cho moi loai da. neu dang chon hieu ung cho hinh in, xem them so sanh bon chat lieu sticker . viec chon chat lieu van can di cung phep thu tren be mat du dinh dung. dan o dau neu muon giu bia? neu bia tuong thich va ban chap nhan dan truc tiep, hay uu tien vung phang tren bia truoc, cach song, duong may, cho cong va mep thuong co xat. dung dat hinh qua vung gap: chuyen dong khi dung so co the lam mep sticker chiu tac dong thuong xuyen. voi cuon so ban muon giu nguyen bia, chua ro vat lieu hoac thich thay hinh, can nhac mot ao boc roi phu hop voi so va thu sticker tren chinh vat lieu ao boc. ban cung co the trang tri trang lot hoac mot the roi dat trong so. cac lua chon nay giup ban can nhac vi tri trang tri ma khong can dan truc tiep len bia goc. thu mau truoc khi dat in cat mot manh giay cung co sticker du kien, uom len vi tri muon dan roi mo dong so nhu binh thuong. cach nay giup kiem tra bo cuc va xem hinh co vuong cho gap khong; giay uom khong thay the duoc thu do bam. sau do kiem tra sticker that tren bia mau hoac vat thu cung vat lieu, khong co gia tri, theo huong dan cua nha san xuat bia va keo. quan sat mep sau khi su dung thuong ngay. chi thu go tren vat thu neu huong dan cho phep; kiem tra ca dau de lai. neu mep bong hoac co dau khong mong muon, hay doi vi tri hay can nhac ao boc roi. khong dung con, dung moi, cha nham hoac phu them keo de xu ly bia. khi da chon duoc vi tri phu hop, tham khao cach can va dan sticker diecut de chuan bi thao tac. ket qua tren vat thu chi phan anh mau va dieu kien da kiem tra, khong bao dam cho moi cuon so. gui gi cho xuong? gui anh bia, vat lieu ban biet hoac ghi ro neu chua biet, vi tri muon dan, kich thuoc va so luong. cho xuong biet ban muon de hinh lau hay thuong xuyen thay doi, cung mau thu neu co. vi du, mot nguoi ban journal muon them logo nho nhung giu bia that co the can nhac ao boc phu hop sau khi thu sticker tren vat lieu ao; day la tinh huong gia dinh, khong phai ket qua thu cua inut. gui anh be mat va quy cach sticker can in de inut tu van . https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "98a7474c7395d98987ac0f0ecde15548adeb002090687ed15c750ba4487e1de2",
       "sourcePrecedence": 20
     },
     {
