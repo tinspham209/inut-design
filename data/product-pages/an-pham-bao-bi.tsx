@@ -78,6 +78,7 @@ export const DECAL_NHAN_MAC_DATA: ProductPageData = {
 		description:
 			"Nhãn mác là thứ khách nhìn đầu tiên trước khi quyết định mua. Decal nhãn mác in tại INUT: màu chuẩn Pantone/CMYK, cắt laser theo đúng cutline, bám dính tốt trên giấy, nhựa, thủy tinh và kim loại.",
 		bullets: [
+			"Với bộ quà gồm hũ nhỏ và hộp lớn, có thể giữ cùng nhận diện nhưng chọn kích thước tem riêng cho từng vị trí dán. Đo vùng dán trên bao bì thật, thử bản giấy đúng kích thước và gửi số lượng theo từng cỡ để INUT tư vấn bố cục trước khi in.",
 			"Cắt die-cut theo hình bất kỳ — tròn, oval, bo góc hoặc theo đúng contour thiết kế.",
 			"Chất liệu đa dạng: giấy couche, giấy kraft, PP trong, PP trắng, PET bạc, PET vàng — tư vấn đúng nền bao bì.",
 			"Lớp keo chuyên dụng theo bề mặt: keo thường, keo chịu nước, keo chịu nhiệt cho sản phẩm đông lạnh hoặc đồ uống.",
