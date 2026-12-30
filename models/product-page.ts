@@ -69,6 +69,7 @@ export interface ProductPageData {
 		image: string;
 		chips?: string[];
 		ctaLabel?: string;
+		builderCta?: { label: string; href: string; description: string };
 		secondaryCtaLabel?: string;
 		ticker?: string[];
 		stats?: ProductStat[];

@@ -491,6 +491,7 @@ export const MOC_KHOA_MICA_DATA: ProductPageData = {
 	],
 	hero: {
 		title: "Móc Khóa Mica In Hình",
+		builderCta: { label: "Tự thiết kế móc khóa", href: "/builder/keychain", description: "Tải hình lên, xem trước mẫu móc khóa và tải ảnh PNG để chia sẻ. Hoặc liên hệ INUT để được tư vấn và báo giá." },
 		description:
 			"In 2 mặt sắc nét, cắt laser theo ý bạn. Mica trong suốt — bền đẹp từ móc khóa idol đến quà tặng brand.",
 		image: `/services/an-pham-luu-niem/moc-khoa-mica/1.avif`,
