@@ -77,10 +77,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 							<Stack
 								direction={{ xs: "column", sm: "row" }}
 								spacing={2}
-								sx={{ pt: { xs: 1, md: 2 } }}
+								useFlexGap={!!builderCta}
+								sx={{
+									pt: { xs: 1, md: 2 },
+									...(builderCta && { flexWrap: "wrap", "& > *": { flexShrink: 0 } }),
+								}}
 							>
 								{builderCta && (
-									<Button variant="contained" color="primary" size="large" href={builderCta.href} sx={{ fontWeight: 700, px: 4 }}>
+									<Button
+										variant="contained"
+										color="primary"
+										size="large"
+										href={builderCta.href}
+										sx={{
+											fontWeight: 700,
+											px: 4,
+											color: "#111",
+											bgcolor: "#ff4d00",
+											"&:hover": { bgcolor: "#ff6a2a" },
+											"&:focus-visible": { outline: "3px solid white", outlineOffset: 3 },
+										}}
+									>
 										{builderCta.label}
 									</Button>
 								)}
