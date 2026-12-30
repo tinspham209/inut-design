@@ -9,6 +9,7 @@ interface HeroSectionProps {
 	image: string;
 	chips?: string[];
 	ctaLabel?: string;
+	builderCta?: { label: string; href: string; description: string };
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -17,6 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 	image,
 	chips = [],
 	ctaLabel = "Đặt in ngay",
+	builderCta,
 }) => {
 	return (
 		<Box
@@ -67,13 +69,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 							>
 								{description}
 							</Typography>
+							{builderCta && (
+								<Typography variant="body1" sx={{ color: "rgba(255,255,255,0.8)", maxWidth: 500 }}>
+									{builderCta.description}
+								</Typography>
+							)}
 							<Stack
 								direction={{ xs: "column", sm: "row" }}
 								spacing={2}
 								sx={{ pt: { xs: 1, md: 2 } }}
 							>
+								{builderCta && (
+									<Button variant="contained" color="primary" size="large" href={builderCta.href} sx={{ fontWeight: 700, px: 4 }}>
+										{builderCta.label}
+									</Button>
+								)}
 								<Button
-									variant="contained"
+									variant={builderCta ? "outlined" : "contained"}
 									color="primary"
 									size="large"
 									href="#order"

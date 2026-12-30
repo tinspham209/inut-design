@@ -573,6 +573,7 @@ export const LIGHTERS_CUSTOMIZE_DATA: ProductPageData = {
 	},
 	hero: {
 		title: "Bật lửa custom",
+		builderCta: { label: "Tự thiết kế bật lửa", href: "/builder/lighters", description: "Tải hình lên và xem trước thiết kế trên bật lửa. Hoặc liên hệ INUT để được tư vấn và báo giá." },
 		description:
 			"Bật lửa Cricket in theo thiết kế riêng. Liên hệ để xác nhận số lượng và tiến độ theo đơn.",
 		image: `/services/ca-nhan-hoa/skin-bat-lua-customize/1.avif`,

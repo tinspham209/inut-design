@@ -22,6 +22,7 @@ export const ProductPageTemplateV1: React.FC<ProductPageTemplateV1Props> = ({ da
 				image={data.hero.image}
 				chips={data.hero.chips}
 				ctaLabel={data.hero.ctaLabel}
+				builderCta={data.hero.builderCta}
 			/>
 
 			<Container sx={{ py: 4 }}>
