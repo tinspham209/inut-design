@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "b273518c5d0c306311fce848e04f1d3f329ca3380cbf5c233e8e7bff188b8cf6",
-  "generatedAt": "2026-12-30T09:13:47.566Z",
-  "sourceCommit": "d6afec6654652f17e1a26a2405f0fad1fe502338",
-  "documentCount": 712,
-  "documentsHash": "b273518c5d0c306311fce848e04f1d3f329ca3380cbf5c233e8e7bff188b8cf6",
+  "version": "cce94474f32dfbcc32a2c88618e06d5dad53eeb1e5d906dbb38236c808675fd5",
+  "generatedAt": "2026-12-30T12:09:42.229Z",
+  "sourceCommit": "3c4c3a187a4d5c9d71d13470c7b7ff9ad9c2d19f",
+  "documentCount": 713,
+  "documentsHash": "cce94474f32dfbcc32a2c88618e06d5dad53eeb1e5d906dbb38236c808675fd5",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1266,6 +1266,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "25e9e30b5a77d42ed8b8340f00db2dcd89102d9e17e13a395b465300eb52002a",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-nhieu-charm-cach-phoi",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Móc Khóa Mica Nhiều Charm: Cách Phối Để Không Che Artwork",
+      "url": "/blog/moc-khoa-mica-nhieu-charm-cach-phoi",
+      "summary": "\nMột móc khóa mica nhiều charm có thể gồm hình chính, hình nhỏ và dây trang trí. Mỗi chi tiết đẹp khi nằm trên bàn, nhưng lúc treo chung chúng có thể che nhau. Trước khi phối, hãy chọn phần bạn muốn người nhìn nhận ra ngay.\n\n",
+      "keywords": "moc khoa mica nhieu charm: cach phoi de khong che artwork blog moc-khoa-mica-nhieu-charm-cach-phoi mot moc khoa mica nhieu charm co the gom hinh chinh, hinh nho va day trang tri. moi chi tiet dep khi nam tren ban, nhung luc treo chung chung co the che nhau. truoc khi phoi, hay chon phan ban muon nguoi nhin nhan ra ngay. mot moc khoa mica nhieu charm co the gom hinh chinh, hinh nho va day trang tri. moi chi tiet dep khi nam tren ban, nhung luc treo chung chung co the che nhau. truoc khi phoi, hay chon phan ban muon nguoi nhin nhan ra ngay. chon hinh chinh truoc xac dinh mat artwork can nhin ro va danh dau chu hoac logo khong muon bi che. charm phu va day co the tao diem nhan quanh hinh chinh thay vi cung tranh vi tri noi bat. khong can gia dinh ca hai mat luon quay ra ngoai: cum co the xoay khi su dung. neu can chon huong treo cho tung mieng, xem them cach thiet ke silhouette moc khoa mica . so hai cach ghep treo cung khoen: cac chi tiet chung mot diem treo, phan dau noi gon nhung cac mieng de tu lai va che artwork. treo lech tang: dung diem hoac day noi khac nhau de mot chi tiet cao hon. hinh chinh co co hoi lo ro hon, doi lai cum dai hon va cac mieng van co the xoay, cham nhau. neu muon noi hai mieng qua cac lo rieng, hay hoi xuong ve kha nang gia cong, khoang mica con lai quanh lo va quy cach khoen. bai chon phu kien moc khoa mica giup ban chuan bi thong tin de kiem tra su tuong thich. thu mot cum hoan chinh truoc khi dat in va cat giay dung ty le tung mieng, dat canh ban phac chieu dai thuc cua phu kien. thu ca hai bo cuc tren cung mot diem treo roi so phan hinh va chu bi che. giay giup so bo cuc, khong chung minh va cham, do ben hay khoi luong cua cum that. khi co mau that da lap dung quy cach, treo vao quai tui hoac dau khoa o vi tri du dinh dung. quan sat luc dung yen, doi goc tui va mo, dong khoa nhu binh thuong: dau noi co can khong, hinh phu co che chu khong, mat mica co cham nhau hoac cham phan cung khong? neu vuong, chi thu doi vi tri hoac chieu dai day tren mau khi xuong cho phep; dung co keo, ep hay dung nhiet hoac keo. buoc nay kiem hinh dang va chuyen dong thong thuong, khong bao dam chong xuoc hay do ben. chua co mau that thi ghi phuong an da chon la du kien de xac nhan sau. vi du phoi charm mica day la vi du minh hoa, khong phai san pham da thu: charm chinh hinh meo co ten o goc, charm phu hinh sao va mot day mau. o phuong an a, ca ba treo cung diem va ngoi sao che ten. o phuong an b, ngoi sao nam cao hon, day chuyen sang ben. neu ten ro hon, ban co the chon b lam ban nhap; mau lap hoan chinh moi la buoc xac nhan. chuan bi brief cho xuong voi moi mau moc khoa treo tui nhieu charm, gui ban phac mot cum va ghi: ma cum; artwork rieng cho tung mieng va tung mat. diem ghep, huong mong muon va phan khong duoc che. kieu, chieu dai phu kien hoac anh tham khao; chieu dai tong the mong muon. so luong cum va so mieng cua moi loai trong mot cum. mong muon lap san hay tu lap; hoi kha nang san xuat va lap rap cu the truoc khi bao gia. gui artwork tung mieng, ban phac cach ghep, phu kien du kien va so luong cum qua dich vu moc khoa mica tai inut design de trao doi phuong an thuc hien. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "45b671da808075dc5a6c2e53ce0ab2beb4f8e2e527c572789070d74508e3a5fa",
       "sourcePrecedence": 20
     },
     {
