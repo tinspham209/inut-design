@@ -68,9 +68,4 @@ artifacts/migration/baseline/browser/*.png
 openspec/idea/builder-keychain
 
 motion-studio/output
-motion-studio/timelines/full-25s-horizontal.json
-motion-studio/timelines/full-25s-vertical.json
-motion-studio/timelines/poc-6s.json
-motion-studio/timelines/v2-15s.json
-motion-studio/timelines/v2-20s-voiced.json
-motion-studio/timelines/v3-launch-30s.json
+motion-studio/timelines
