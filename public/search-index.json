@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "6a18f09ed8bc07c1331dd8d7b684aaad203afc3e616b3dfe45703f22d3b07b2a",
-  "generatedAt": "2026-12-30T02:54:01.573Z",
-  "sourceCommit": "70761e7b28b9f98ff61f6f5252db49875e45fe0c",
-  "documentCount": 710,
-  "documentsHash": "6a18f09ed8bc07c1331dd8d7b684aaad203afc3e616b3dfe45703f22d3b07b2a",
+  "version": "12d04e1a603e43d3febc1d2ad019a5f5ebcb2f170dff5021368d6343d1f127ad",
+  "generatedAt": "2026-12-30T03:10:53.950Z",
+  "sourceCommit": "a38599e4fd7b0d815268073ba11b7ed36c43d231",
+  "documentCount": 711,
+  "documentsHash": "12d04e1a603e43d3febc1d2ad019a5f5ebcb2f170dff5021368d6343d1f127ad",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1773,6 +1773,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "7d503759d435a00fbeed6a01a31e6715703afbaec7660ffff7e668681fc503bd",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:sticker-can-mo-hay-can-bong-duoi-den-quay",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Cán Mờ Hay Cán Bóng? Kiểm Tra Độ Dễ Đọc Dưới Đèn Quầy",
+      "url": "/blog/sticker-can-mo-hay-can-bong-duoi-den-quay",
+      "summary": "\nMột mẫu sticker nhìn đẹp trên màn hình có thể cần được xem lại khi đặt dưới đèn quầy. Nếu đang phân vân giữa cán mờ và cán bóng, hãy kiểm tra cả hình ảnh lẫn dòng chữ quan trọng bằng hai mẫu thật trước khi quyết định.\n\n",
+      "keywords": "sticker can mo hay can bong? kiem tra do de doc duoi den quay blog sticker-can-mo-hay-can-bong-duoi-den-quay mot mau sticker nhin dep tren man hinh co the can duoc xem lai khi dat duoi den quay. neu dang phan van giua can mo va can bong, hay kiem tra ca hinh anh lan dong chu quan trong bang hai mau that truoc khi quyet dinh. mot mau sticker nhin dep tren man hinh co the can duoc xem lai khi dat duoi den quay. neu dang phan van giua can mo va can bong, hay kiem tra ca hinh anh lan dong chu quan trong bang hai mau that truoc khi quyet dinh. can mo va can bong khac nhau o cach nhin the nao? be mat mo co ve ngoai khong bong, con be mat bong co do ong ro hon. trong phan gioi thieu vat lieu nhan, avery mo ta nhan trang mo giup giam choi va nhan bong co the lam mau trong song dong hon . day la mo ta ve vat lieu cua avery, khong phai thong so hay bao dam cho moi loai sticker cua inut. mot hinh minh hoa trong noi bat va mot dong chu de doc la hai tieu chi khac nhau. duoi den quay, vung phan sang co the xuat hien khac nhau tuy goc nhin va mau cu the. vi vay, dung chon chi theo anh chup hay ket luan mot kieu hoan thien luon de doc hon trong moi dieu kien. bai nay xet artwork in thong thuong tren nen duc. neu ban dang chon nen dan truoc, xem them so sanh bon chat lieu sticker de can nhac theo be mat su dung. so sanh hai mau duoi anh sang tai quay hoi xuong xem chat lieu ban chon co lam duoc ca hai kieu hoan thien hay khong va cach xem mau thuc te. de phep so sanh co y nghia, dung cung artwork, cung chat lieu nen va cung kich thuoc thanh pham; chi thay kieu hoan thien. khong dung hai thiet ke hoac hai kich thuoc khac nhau roi quy toan bo khac biet cho lop hoan thien. dat lan luot hai mau tai vi tri du dinh trung bay, duoi anh sang thuc te cua quay. nhin tu khoang cach khach thuong dung va thu nhung goc nhin khach co the gap. voi moi mau, hay ghi lai: tu hoac phan logo cu the nao kho nhan ra khi anh den phan vao mau? hinh anh va mau sac tao cam giac the nao o goc nhin do? khi doi vi tri nhin, phan kho doc co tro nen ro hon khong? sau do can nhac dieu nao quan trong hon voi mau cua ban: hinh anh co do ong theo y thich, hay dong chu can duoc nhan ra ngay. ket qua chi phan anh cap mau va dieu kien da thu; neu doi vi tri hoac anh sang, nen xem lai. vi du voi nhan merchandise gia su mot quay co hai mau sticker giong het nhau, cung nen duc va kich thuoc: ca hai deu co ten thuong hieu cung dong gia nho. mot mau can mo, mot mau can bong. nguoi ban dat tung mau o vi tri du kien, dung tai cho khach thuong xem roi ghi ro chu nao bi anh den lam kho doc. day la vi du gia dinh, khong phai ket qua thu nghiem cua inut. neu mau co hinh dep hon nhung dong gia kho doc tai vi tri ay, hay thu doi goc dat hoac dieu chinh bo cuc, kich thuoc chu roi xem lai mau truoc khi chot. khong co mau that? lua chon luc nay chi la tam thoi. ban giay dung de kiem bo cuc va kich thuoc khong mo phong chinh xac phan xa cua lop hoan thien. gui gi cho xuong truoc khi dat? gui artwork, kich thuoc du kien, anh vi tri va anh sang tai quay; danh dau chu hoac logo can uu tien doc. hoi ro hai kieu can co ap dung duoc cho chat lieu da chon khong va co the xem mau nhu the nao. bai chuan bi file va duyet in giup ban ra soat thong tin truoc khi xac nhan. ban co the gui cac thong tin do qua dich vu in sticker diecut cua inut design de trao doi phuong an phu hop voi mau cua minh. https://inutdesign.com/services/sticker/sticker-diecut thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "f19f2fc1993a1a8bd887018aaad58346f9ab8cb71df2c91623ff8a92962882bb",
       "sourcePrecedence": 20
     },
     {
