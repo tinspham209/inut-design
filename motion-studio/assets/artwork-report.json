@@ -1,0 +1,42 @@
+{
+  "front": {
+    "src": "INUT-RGB.png",
+    "dst": "/Users/tin.phamv/work/personal/inut-design/motion-studio/assets/front-inut-rgb.png",
+    "orig": [
+      1021,
+      1300
+    ],
+    "placed": [
+      1005,
+      1280,
+      98,
+      84
+    ]
+  },
+  "back": {
+    "src": "INUT-CMYK.png",
+    "dst": "/Users/tin.phamv/work/personal/inut-design/motion-studio/assets/back-inut-cmyk.png",
+    "orig": [
+      1049,
+      1298
+    ],
+    "placed": [
+      1034,
+      1280,
+      83,
+      84
+    ]
+  },
+  "overlap": {
+    "canvas": [
+      1200,
+      1440
+    ],
+    "iou": 0.825,
+    "backInsideFrontRatio": 0.851,
+    "bothPixels": 767097,
+    "frontOnlyPixels": 27930,
+    "backOnlyPixels": 134712,
+    "overlapPreview": "/Users/tin.phamv/work/personal/inut-design/motion-studio/assets/silhouette-overlap.png"
+  }
+}

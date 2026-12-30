@@ -1,0 +1,42 @@
+{
+  "name": "inut-keychain-motion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-artwork.mjs",
+    "capture:poc": "node scripts/capture-poc.mjs",
+    "capture:desktop": "node scripts/capture-desktop.mjs",
+    "capture:mobile": "node scripts/capture-mobile.mjs",
+    "render:poc": "node scripts/render-all.mjs --only=poc",
+    "render:full": "node scripts/render-all.mjs --only=full",
+    "render:all": "node scripts/render-all.mjs",
+    "verify": "node scripts/verify-outputs.mjs",
+    "v2:capture": "node scripts/capture-v2-states.mjs && node scripts/align-v2-states.mjs",
+    "v2:render:proof": "node scripts/render-v2.mjs --only=proof",
+    "v2:render:all": "node scripts/render-v2.mjs --only=all",
+    "v2:verify": "node scripts/verify-v2.mjs",
+    "v3:art": "node scripts/generate-v3-artworks.mjs",
+    "v3:capture": "node scripts/capture-v3-assets.mjs && node scripts/align-v3.mjs && node scripts/key-v3-alpha.mjs",
+    "v3:audio": "node scripts/build-v3-audio.mjs",
+    "v3:render:proofs": "node scripts/render-v3.mjs --only=proofs",
+    "v3:render:masters": "node scripts/render-v3.mjs --only=masters",
+    "v3:verify": "node scripts/verify-v3.mjs",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.280",
+    "@remotion/cli": "^4.0.280",
+    "@remotion/renderer": "^4.0.280",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "playwright": "^1.52.0",
+    "sharp": "^0.33.5",
+    "typescript": "^5.8.0"
+  }
+}
