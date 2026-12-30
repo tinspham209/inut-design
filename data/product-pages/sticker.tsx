@@ -712,6 +712,10 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 			label: "Cách bố cục sticker sheet nhiều hình để dễ nhìn, dễ bóc",
 			href: "/blog/bo-cuc-sticker-sheet-de-de-boc",
 		},
+		{
+			label: "Tính số miếng sticker khen thưởng theo lượt dùng",
+			href: "/blog/sticker-sheet-khen-thuong-lop-hoc",
+		},
 	],
 	hero: {
 		title: "Sticker Sheet",
@@ -832,7 +836,7 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 				},
 				{
 					title: "Giáo dục",
-					description: "Sticker khen thưởng học sinh, trẻ em yêu thích.",
+					description: "Sticker khen thưởng cho lớp học: chọn lời động viên bằng tiếng Việt hoặc tiếng Anh theo độ tuổi và mục đích sử dụng.",
 					icon: <WorkspacePremiumIcon fontSize="small" />,
 				},
 				{
