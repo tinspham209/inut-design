@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "ab196d4aca69ed0b91592517402f93b734a413a7539cb20ce99c166bda26f1eb",
-  "generatedAt": "2026-12-31T08:03:45.327Z",
-  "sourceCommit": "296321efe25f60d42d60012b35d9db5d5a123e92",
-  "documentCount": 715,
-  "documentsHash": "ab196d4aca69ed0b91592517402f93b734a413a7539cb20ce99c166bda26f1eb",
+  "version": "e503416d8aa3fab4701c8f48686eb9267a2fc2efe6f977ffc460d9f686008d3c",
+  "generatedAt": "2026-12-31T12:07:09.364Z",
+  "sourceCommit": "ed93fab2207a751404a337138f470fe8cc8e03c7",
+  "documentCount": 716,
+  "documentsHash": "e503416d8aa3fab4701c8f48686eb9267a2fc2efe6f977ffc460d9f686008d3c",
   "fieldAllowList": [
     "id",
     "kind",
@@ -434,6 +434,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "897dbd3bb8ff5b202ad5938d1a328d8cd3f176e81419993bbb82b6ff2ffdff0d",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:bao-quan-sticker-chua-dan-truoc-khi-dung",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Sticker Chưa Dán Để Lâu Có Bị Cong Hay Mất Keo Không? Cách Bảo Quản Trước Khi Dùng",
+      "url": "/blog/bao-quan-sticker-chua-dan-truoc-khi-dung",
+      "summary": "\nSticker chưa bóc lớp đế có thể thay đổi khi lưu kho. Xem cách giữ tờ phẳng, theo dõi lô và thử mẫu trước khi bán hoặc đặt in thêm.\n\n",
+      "keywords": "sticker chua dan de lau co bi cong hay mat keo khong? cach bao quan truoc khi dung blog bao-quan-sticker-chua-dan-truoc-khi-dung sticker chua boc lop de co the thay doi khi luu kho. xem cach giu to phang, theo doi lo va thu mau truoc khi ban hoac dat in them. sticker chua boc lop de co the thay doi khi luu kho. xem cach giu to phang, theo doi lo va thu mau truoc khi ban hoac dat in them. in mot dot de ban dan khac voi viec dan ngay. to sticker dep luc nhan van co the bi cong hoac thay doi kha nang bam sau thoi gian luu giu, tuy vat lieu va moi truong. sap xep hang giup ban kiem tra truoc moi dot dung. thoi gian luu kho khac do ben sau khi dan thoi gian luu kho la khoang sticker con tren lop de truoc khi su dung. do ben sau khi dan lai noi ve san pham da duoc dan len mot be mat va tiep xuc voi dieu kien su dung. hai khoang thoi gian nay khong the thay the cho nhau; cung khong co mot han chung phu hop voi moi loai sticker va cach luu giu. neu can giu hang nhieu thang, hay trao doi voi xuong truoc khi chot ve chat lieu, thoi gian du kien, nhip ban va dieu kien kho. avery phan biet tuoi luu kho va tuoi su dung trong huong dan cho san pham cua ho; cac con so cua hang khong tu dong ap dung cho sticker khac. giu sticker chua boc lop de nhu the nao? giu nguyen lop de den khi can dung. dat sticker o noi kho, sach, tranh nang truc tiep, nguon nhiet va am. neu bao goi ban dau con phu hop va sach, hay giu hang trong bao; dat to phang tren mat du rong, tranh gap to hoac ep mep. de rieng cac lo de de theo doi ngay nhan. o quay ban, ban co the lay ra tung luong nho va giu phan con lai trong hop co ngan rieng. dung ho nong, dung dung moi hay ep manh de xu ly to bi cong. huong dan bao quan va dong goi cua vograce cung goi y giu to phang khi chuan bi hang; hay chon cach bao ve phu hop. kiem lo cu truoc khi mo ban ghi ngay nhan va ma lo de biet hang nao can kiem truoc. quan sat xem to co cong, mep co nang hoac mau co thay doi khong. lay mot mau dai dien, thu dan tren be mat tuong duong voi du kien su dung theo huong dan cua vat lieu; so voi mau da duyet neu con luu. kiem tra ngay va kiem tra lai sau khoang thoi gian phu hop voi huong dan. bai can chinh sticker diecut khi dan co them goi y cho thao tac thu. mot mau thu khong bao dam toan bo lo deu giong nhau. neu van thay bat thuong hoac chua ro ket qua, hay cach ly lo va hoi xuong, kem anh cung thong tin ve dieu kien luu giu. mot dau hieu rieng le chua du de ket luan nguyen nhan hay dieu kien doi tra. chon luong in theo nhip dung vi du gia dinh: shop dung 20 to moi tuan thi trong 4 tuan can 80 to. neu dat 200 to va giu nguyen nhip dung, luong do tuong ung khoang 10 tuan. nhu cau co the khong deu hoac artwork co the doi, vi vay hay can nhac ca chi phi va cho luu kho truoc khi quyet dinh. checklist duyet sticker pack giup ban ra lai artwork va quy cach truoc khi dat. khi trao doi voi xuong, hay chuan bi loai sticker, kich thuoc, artwork, so to, toc do dung, thoi gian du dinh luu, noi de hang va be mat du kien. gui kich thuoc, so to va thoi gian du dinh dung dan de trao doi ve dich vu in sticker sheet tai inut design . https://inutdesign.com/services/sticker/sticker-sheet thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "63431a8d536a20bd7fe72aeff3e27a1377a9c8b460fbdd1c77e4a128e6c5a41a",
       "sourcePrecedence": 20
     },
     {
