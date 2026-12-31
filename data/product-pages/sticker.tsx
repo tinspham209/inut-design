@@ -739,7 +739,7 @@ export const STICKER_SHEET_DATA: ProductPageData = {
 			"In UV sắc nét kết hợp cán màng mờ hoặc bóng — màu rực rỡ, chống nước, chống trầy và bền lâu.",
 			"Hỗ trợ dàn trang (layout) sticker miễn phí — INUT sắp xếp khoa học để tối đa số lượng hình trên một tờ.",
 			"Gửi số lượng hình, kích thước từng artwork và số tờ dự kiến để xác nhận bố cục trước khi in.",
-			"Nếu cần tem tên cho nhiều người, chuẩn bị danh sách tên đúng dấu, mã mẫu và số miếng cho từng tên để trao đổi phương án in. Trước khi duyệt, đối chiếu từng tên trên bản thiết kế và tổng số miếng.",
+			"Nếu cần tem tên cho nhiều người, chuẩn bị danh sách tên đúng dấu, mã mẫu và số miếng cho từng tên để trao đổi phương án in. Với tem tên cho đồ dùng, đo vùng dán trước: bút, thước cần tem gọn theo phần trống; hộp bút hoặc thân bình có thể dùng cỡ lớn hơn nếu đủ chỗ. Ghi kích thước và số miếng theo từng nhóm, rồi kiểm tra tên có đọc rõ ở tỷ lệ thật. Trước khi duyệt, đối chiếu từng tên trên bản thiết kế và tổng số miếng.",
 		],
 		highlights: [
 			{
