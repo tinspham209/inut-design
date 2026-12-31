@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "3b7360bc8ebfabceaa4007d8b3c177e1f820315fde738398e782a198a2714361",
-  "generatedAt": "2026-12-31T07:18:41.706Z",
-  "sourceCommit": "0e5cc39191d58a4752e36806e85d6aff473fbd77",
-  "documentCount": 714,
-  "documentsHash": "3b7360bc8ebfabceaa4007d8b3c177e1f820315fde738398e782a198a2714361",
+  "version": "ab196d4aca69ed0b91592517402f93b734a413a7539cb20ce99c166bda26f1eb",
+  "generatedAt": "2026-12-31T08:03:45.327Z",
+  "sourceCommit": "296321efe25f60d42d60012b35d9db5d5a123e92",
+  "documentCount": 715,
+  "documentsHash": "ab196d4aca69ed0b91592517402f93b734a413a7539cb20ce99c166bda26f1eb",
   "fieldAllowList": [
     "id",
     "kind",
@@ -2254,6 +2254,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "9996a55975d1097001e7a5014c5f364a67b825f5f28ba15243216a68784dfb8a",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:tem-nhan-chai-lo-tai-su-dung-giu-hay-go-nhan",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Tem Nhãn Chai Lọ Tái Sử Dụng: Nên Giữ Hay Thay Nhãn Sau Mỗi Lần Refill?",
+      "url": "/blog/tem-nhan-chai-lo-tai-su-dung-giu-hay-go-nhan",
+      "summary": "\nMột chai được dùng nhiều vòng không có nghĩa toàn bộ tem cũng dùng lại. Logo có thể cần giữ, còn mùi, biến thể, lô hay ngày có thể thay đổi. Trước khi đặt tem nhãn chai lọ tái sử dụng, hãy xác định phần nào đi cùng vỏ và phần nào phải cập nhật để thông tin cũ không gây nhầm lẫn.\n\n",
+      "keywords": "tem nhan chai lo tai su dung: nen giu hay thay nhan sau moi lan refill? blog tem-nhan-chai-lo-tai-su-dung-giu-hay-go-nhan mot chai duoc dung nhieu vong khong co nghia toan bo tem cung dung lai. logo co the can giu, con mui, bien the, lo hay ngay co the thay doi. truoc khi dat tem nhan chai lo tai su dung, hay xac dinh phan nao di cung vo va phan nao phai cap nhat de thong tin cu khong gay nham lan. mot chai duoc dung nhieu vong khong co nghia toan bo tem cung dung lai. logo co the can giu, con mui, bien the, lo hay ngay co the thay doi. truoc khi dat tem nhan chai lo tai su dung, hay xac dinh phan nao di cung vo va phan nao phai cap nhat de thong tin cu khong gay nham lan. giu nhan, thay nhan hay chia hai vung? co ba cach to chuc nhan tuy cach cua hang nhan va dung lai chai: giu phan nhan dien: phu hop khi noi dung tren phan do van dung trong ca vong doi du kien cua vo. kiem tra chu va mep nhan sau moi vong su dung. thay toan bo nhan: chon khi chai thu hoi duoc dan moi va thong tin tren nhan can thay theo san pham. can tinh ca thoi gian thao nhan cu va chuan bi vung dan moi. chia hai vung: giu logo rieng, dat thong tin thay doi tren mot nhan khac. chua du cho de thay phan nay ma khong che hoac de lo thong tin cu. vi du, mot shop dung cung loai chai cho cung dong san pham nhung doi mui giua cac lan nap. shop co the giu vung thuong hieu va thay vung ghi mui cung thong tin bien doi theo quy trinh cua minh, roi thu tren chai tuong duong. neu chai chuyen sang dong khac, dung giu nhan mang thong tin sai. chu thuong hieu can xac dinh noi dung phai giu hoac cap nhat theo quy dinh va quy trinh ap dung cho san pham. thu gom vo cung khong dong nghia voi nap lai. chang han, chuong trinh thu hoi vo cua cocoon yeu cau giu nhan nhan dien khi nhan vo; muc tieu do khac viec chuan bi chai cho mot lan refill tiep theo. chon theo cach thu hoi chu khong chi theo mat nhan khi trao doi ve tem nhan refill, hay mo ta dieu gi se xay ra voi vo sau khi khach dung xong. theo bang thuat ngu keo cua avery dennison , keo co dinh, keo thao duoc va loai tach trong quy trinh rua chuyen dung la nhung huong khac nhau. ten goi khong thay the duoc viec xac nhan ma vat lieu va dieu kien su dung cu the. nhan chong am, can bong hay co mat nhua trong chua chung minh duoc rang nhan chai lo de thao. voi loai wash-off, can don vi cung cap va van hanh xac nhan dung ma vat lieu cung quy trinh rua phu hop. bai chon decal theo be mat bao bi giup ban xem them yeu to be mat va do am khi dan; quyet dinh giu hay thay nhan con phu thuoc vong thu hoi. thu mot vong truoc khi in nhieu chuan bi hai chai mau rong cung loai va lop phu, voi nhan cung kich thuoc. lam theo chi dan cua nha cung cap va quy trinh xu ly san co cua shop; khong thu tuy tien tren chai dang chua hang hoac dang su dung. ghi thoi diem dan va khoang su dung du kien. trong qua trinh dung mau, quan sat mep nhan va do ro cua chu. khi den buoc thu hoi, thu thao hoac thay phan nhan theo cach da duoc xac nhan. ghi lai can keo, thong tin cu con lo, thay doi tren be mat va vung dan moi co sach khong. neu ket qua chua phu hop, mang mau va ghi chep hoi xuong ve ma keo hoac cach tach rieng nhan thong tin. mot vai mau qua vong thu ngan khong bao dam ket qua cho moi lo. brief gui xuong de trao doi ve decal nhan mac cho chai refill, hay chuan bi anh hoac mau chai rong cung chat lieu, lop phu, duong cong va vung dan; danh dau phan can giu va phan can thay. kem tinh huong, chu ky ve sinh thuc te da duoc don vi su dung xac nhan, dieu kien am hoac nhiet, so luong theo tung kich thuoc va ket qua thu. neu chua co mau keo phu hop, hoi xuong truoc khi chot phuong an. gui anh chai hoac hu thuc, vung giu va thay nhan, quy trinh dung lai cung ket qua mau cho dich vu decal nhan mac cua inut design de trao doi phuong an. https://inutdesign.com/services/an-pham-bao-bi/decal-nhan-mac thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "887fb750b3e815d42f97bf5431882e7fc6a99633914b753522d8706611a6dd09",
       "sourcePrecedence": 20
     },
     {
