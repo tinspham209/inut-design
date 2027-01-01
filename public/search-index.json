@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "62ba55eb85f9bcd4cfb754800ef45e4cf00e4c6cf894fa59fb3ffaa3947fc901",
-  "generatedAt": "2027-01-01T05:56:39.484Z",
-  "sourceCommit": "4cf2e43451fb2eed701d56f7101956d6065eece3",
-  "documentCount": 717,
-  "documentsHash": "62ba55eb85f9bcd4cfb754800ef45e4cf00e4c6cf894fa59fb3ffaa3947fc901",
+  "version": "f27c19300248bab5631126cb2839b277cc649377b25b57672b6de62116f03ac1",
+  "generatedAt": "2027-01-01T08:07:37.447Z",
+  "sourceCommit": "094d439e3809986367013a37b523624d486e493c",
+  "documentCount": 718,
+  "documentsHash": "f27c19300248bab5631126cb2839b277cc649377b25b57672b6de62116f03ac1",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1760,6 +1760,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "841632b39369c92b41c215d7b281bb5d3aa1d3737aedba89151a0e5cdae82710",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:skin-macbook-mat-day-kiem-chan-de",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Dán Skin Mặt Đáy MacBook: Kiểm Tra Chân Đế Và Lỗ Khoét Trước Khi Đặt",
+      "url": "/blog/skin-macbook-mat-day-kiem-chan-de",
+      "summary": "\nMặt đáy ít được nhìn khi mở MacBook nhưng thường tiếp xúc với nơi đặt máy. Một miếng skin đẹp chưa đủ để biết có vừa hay không: bạn cần đối chiếu model, chân đế, ốc và các chi tiết chức năng trước khi đặt hoặc bóc giấy đế.\n\n",
+      "keywords": "dan skin mat day macbook: kiem tra chan de va lo khoet truoc khi dat blog skin-macbook-mat-day-kiem-chan-de mat day it duoc nhin khi mo macbook nhung thuong tiep xuc voi noi dat may. mot mieng skin dep chua du de biet co vua hay khong: ban can doi chieu model, chan de, oc va cac chi tiet chuc nang truoc khi dat hoac boc giay de. mat day it duoc nhin khi mo macbook nhung thuong tiep xuc voi noi dat may. mot mieng skin dep chua du de biet co vua hay khong: ban can doi chieu model, chan de, oc va cac chi tiet chuc nang truoc khi dat hoac boc giay de. co can them skin mat day khong? neu ban chu yeu muon thay hoa tiet khi mang may, chon mat lung co the da du. neu muon thiet ke dong bo ca phan ngoai khi cam hoac lat may, ban co the can nhac them mat day. khong nhat thiet phai chon full ba mat chi vi muon trang tri macbook: hay chon pham vi theo thoi quen dung va phan ban muon nhin thay. chang han, skin macbook caro do co lua chon mat lung, mat day, phan phim/ke tay va full ba mat. hay xac nhan dung phan minh muon truoc khi dat. skin khong thay the chan cao su hay tui chong soc; neu ban can mang may trong tui, van nen chon cach bao ve phu hop. ba vi tri can doi chieu tren dung model truoc tien, xac dinh ten model va thong tin doi may. ban co the xem cach tim ten model laptop ; nam, chip va kich co cung huu ich khi trao doi. cac doi may co the khac nhau, vi vay dung chi chon theo hinh dang hoac kich thuoc gan giong. khi xem mat day va mau mieng dan, hay doi chieu ba nhom vi tri: chan de: xem vi tri chan cao su va vung go quanh tung chan, noi mep lo khoet can co khoang phu hop. oc vit: tim vi tri cac oc tren may va phan khoet du kien tren mieng, thay vi doan theo mot anh mau khac. khe thong gio hoac chi tiet chuc nang neu co: kiem tra theo dung may cua ban; khong phai moi macbook deu co khe o mat day. apple khuyen nghi giu thong thoang va khong dua vat vao khe thong gio . neu chua ro, tat may va chup mat day cung vi tri can hoi. che so serial va nhan ca nhan truoc khi gui anh. anh mot mau san pham chi giup hinh dung thiet ke, khong xac nhan duong cat cho moi model; hay hoi xuong ve dung may cua ban. uom nguyen de roi quyet dinh khi nhan mieng skin mat day macbook, dat mieng con nguyen giay de len dung mat va dung huong, khong keo cang. kiem lan luot cac vi tri da ghi nhan truoc khi boc. tham khao huong dan tu dan skin macbook de xem cach uom va can; bai nay tap trung vao quyet dinh truoc khi dan. vi du, neu bon lo chan deu lech cung mot huong, hay kiem tra lai model va huong dat mieng. neu ba lo khop nhung mep mot lo vuong go chan, chup can vi tri do va hoi xuong; chi tu dau hieu nay chua the ket luan nguyen nhan. anh tong the cung giup nguoi ho tro thay cach ban da dat mieng. neu vung cat trum len chi tiet chuc nang hoac mieng khong khop, dung truoc khi boc giay de va dung co ep mieng dan. khong cat truc tiep tren may, dung nhiet hay kim de xu ly. giu mieng con nguyen va trao doi ve model cung vi tri dang vuong truoc khi quyet dinh buoc tiep theo. gui gi de chot mat day? de cuoc trao doi ro rang, hay gui ten model cung nam, chip va co may neu co; mau thiet ke; va mat ban muon dan. kem mot anh tong the mat day da che serial, them anh can vung can hoi neu ban da nhan mieng hoac dang phan van ve vi tri khoet. mo ta diem chua khop va giu nguyen giay de trong luc cho xac nhan. xem mau skin macbook cua inut skin va xac nhan model, mat dan truoc khi dat . https://inutdesign.com/skin/skin-laptop thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "3a328ca9fcd1f89bdf8cdccd79870b51add062d5e88b36d8c6bc902d8b48376c",
       "sourcePrecedence": 20
     },
     {
