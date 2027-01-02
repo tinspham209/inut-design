@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "e0442fa499e2c7afed4e4da78be18e84b0b804f9b605ecbb5fc9e5c5d279d75c",
-  "generatedAt": "2027-01-02T03:07:12.244Z",
-  "sourceCommit": "daf1c6e77c5f4d120c5c9cbccf58c9e81ff25871",
-  "documentCount": 720,
-  "documentsHash": "e0442fa499e2c7afed4e4da78be18e84b0b804f9b605ecbb5fc9e5c5d279d75c",
+  "version": "ca7c8c8e9742feac214642144b77074bba7092515e501185dc0c93ca4cdd4c1c",
+  "generatedAt": "2027-01-02T08:06:13.564Z",
+  "sourceCommit": "3abbe9e1a613ebdc556749bd163ca31ffaa94443",
+  "documentCount": 721,
+  "documentsHash": "ca7c8c8e9742feac214642144b77074bba7092515e501185dc0c93ca4cdd4c1c",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1227,6 +1227,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "355c1e2b2a33617a86cc4cc0d4afa018bb143be64534907cc99900c96f8b55fa",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-5cm-tinh-ca-vien-va-lo-treo",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Móc khóa mica 5 cm tính cả viền và lỗ treo không? Phân biệt cỡ hình in và thành phẩm",
+      "url": "/blog/moc-khoa-mica-5cm-tinh-ca-vien-va-lo-treo",
+      "summary": "\n“Móc khóa 5 cm” có thể chỉ hình in, thân mica gồm viền và tai treo, hoặc cả món đã gắn khoen. Hãy ghi riêng ba kích thước để trao đổi với xưởng và kiểm tra món quà có vừa bao bì dự kiến hay không.\n\n",
+      "keywords": "moc khoa mica 5 cm tinh ca vien va lo treo khong? phan biet co hinh in va thanh pham blog moc-khoa-mica-5cm-tinh-ca-vien-va-lo-treo “moc khoa 5 cm” co the chi hinh in, than mica gom vien va tai treo, hoac ca mon da gan khoen. hay ghi rieng ba kich thuoc de trao doi voi xuong va kiem tra mon qua co vua bao bi du kien hay khong. “moc khoa 5 cm” co the chi hinh in, than mica gom vien va tai treo, hoac ca mon da gan khoen. hay ghi rieng ba kich thuoc de trao doi voi xuong va kiem tra mon qua co vua bao bi du kien hay khong. ba kich thuoc nen ghi rieng vung in la khung bao quanh phan artwork ban can nhin thay, khong tinh khoang canvas trong. do ca chieu rong va chieu cao cua hinh. neu can kiem tra do net o co du kien, ban co the xem them cach tinh pixel cho anh in moc khoa mica . than mica la phan nam trong duong cat, gom vien trong suot quanh artwork va tai treo lien than neu thiet ke co tai. do chieu ngang va chieu doc tu cac mep ngoai cua duong cat; canh dai la so lon hon trong hai chieu. phep do nay khong tinh khoen roi. chang han, vograce quy dinh voi san pham cua ho rang kich thuoc duoc chon tinh theo canh dai cua than, bao gom vien va phan lo treo. moi xuong co the dung cach goi khac, vi vay hay thong nhat tren ban duyet co ghi kich thuoc. tong the co phu kien la chieu rong va chieu dai thuc cua mon da lap khoen hoac phu kien, do theo tu the treo hay cach dat vao tui ma ban can kiem tra. khoen co the xoay va cac phan co the chong len nhau, nen dung chi cong duong kinh khoen vao chieu dai than. ghi ro tu the do va nho xuong xac nhan khi bao bi co gioi han chat. than 5 cm khong co nghia hinh in cao 5 cm hay hinh dung hai ban phac gia dinh , cung co than cao 50 mm: mot than rong 24 mm, than kia rong 42 mm. ca hai co canh dai 50 mm, nhung dang rong se chiem dien tich khac va tao cam giac khac khi cam hoac dat tren card. day chi la vi du, khong phai kich thuoc chuan cua xuong. artwork co the nho hon than vi can chua vien va tai treo. neu ban muon hinh in cao 50 mm , hay ghi muc tieu do va de nghi xuong phac kich thuoc than rieng. khong nen tu tru mot muc vien hay tai co dinh cho moi hinh: duong bao va cach bo tri cua tung mau khac nhau. tuong tu, neu tui chi cho phep ca mon dai toi da 70 mm, hay ghi “tong chieu dai da gan khoen khong qua 70 mm”, thay vi goi than mica la 70 mm. cac con so nay chi minh hoa; xuong can xac nhan phuong an thuc te truoc khi chot mau. thu ty le truoc khi dat so luong in ban phac o ty le 100%, co duong bao than va mot doan thuoc tham chieu. do lai doan thuoc tren giay de kiem tra ty le in, sau do cat giay theo duong bao va dat len card hoac vao tui du kien. so sanh dang hep va dang rong se giup ban hinh dung khoang trong quanh mau. dung dung kich thuoc hien thi tren man hinh lam thuoc do. ban giay khong cho biet do day, do ben hay kich thuoc phu kien that. neu tui hoac hop vua sat, hay yeu cau kiem tra mau da lap dung loai khoen. ban cung co the xem them cach kiem tra silhouette moc khoa de can nhac duong bao cua thiet ke. neu dung builder inut, ban co the chon co va xem phoi canh de trao doi y tuong. hinh png mo phong chi de tham khao, khong phai ban cat may hay bao dam kich thuoc thuc. hay yeu cau xuong xac nhan kich thuoc tren ban duyet truoc khi chot. ghi brief sao cho de doi chieu mot dong brief minh hoa co the viet: “mau a, artwork uu tien cao 40 mm; than du kien cao toi da 50 mm; tong khi gan khoen toi da 70 mm; gui ban duyet ghi ro rong va cao; so luong vi du 20 chiec, can xac nhan quy cach.” cac so nay chi de giai thich cach ghi, khong phai muc toi thieu hay cam ket kha thi. khi nhung gioi han mau thuan, hay noi ro ban uu tien co hinh in hay gioi han bao bi de cung xuong dieu chinh. ban co the tham khao them checklist chuan bi khi dat moc khoa mica de tap hop file va thong tin can trao doi. gui artwork, co vung in, co than mong muon va gioi han bao bi qua dich vu moc khoa mica cua inut design de xuong xac nhan quy cach. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "eff2c696da2bacb2c836be6e965c8f85f52013015558d5b2da15dce776d2967d",
       "sourcePrecedence": 20
     },
     {
