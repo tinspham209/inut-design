@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "ca7c8c8e9742feac214642144b77074bba7092515e501185dc0c93ca4cdd4c1c",
-  "generatedAt": "2027-01-02T08:06:13.564Z",
-  "sourceCommit": "3abbe9e1a613ebdc556749bd163ca31ffaa94443",
-  "documentCount": 721,
-  "documentsHash": "ca7c8c8e9742feac214642144b77074bba7092515e501185dc0c93ca4cdd4c1c",
+  "version": "57cbf59e484fe837010fbce34e163a0a8d2f52158cf9664a7e112a108d51b7cc",
+  "generatedAt": "2027-01-02T12:00:25.701Z",
+  "sourceCommit": "3075158f32a39bdcd8004ac0ade39c3e5e4dbda7",
+  "documentCount": 722,
+  "documentsHash": "57cbf59e484fe837010fbce34e163a0a8d2f52158cf9664a7e112a108d51b7cc",
   "fieldAllowList": [
     "id",
     "kind",
@@ -2332,6 +2332,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "9996a55975d1097001e7a5014c5f364a67b825f5f28ba15243216a68784dfb8a",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:tem-dan-mep-hop-do-hai-mat-truoc-khi-in",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Tem Dán Mép Hộp Quà: Đo Phần Nắp Và Thân Trước Khi In",
+      "url": "/blog/tem-dan-mep-hop-do-hai-mat-truoc-khi-in",
+      "summary": "\nTem dán mép hộp quà vắt qua nắp và thân có thể làm hộp trông gọn gàng khi trao tặng. Trước khi in, hãy đo từng vùng trên hộp đã đóng và thử cách người nhận mở: logo đẹp trên file vẫn có thể nằm ngay góc gập hoặc đường xé.\n\n",
+      "keywords": "tem dan mep hop qua: do phan nap va than truoc khi in blog tem-dan-mep-hop-do-hai-mat-truoc-khi-in tem dan mep hop qua vat qua nap va than co the lam hop trong gon gang khi trao tang. truoc khi in, hay do tung vung tren hop da dong va thu cach nguoi nhan mo: logo dep tren file van co the nam ngay goc gap hoac duong xe. tem dan mep hop qua vat qua nap va than co the lam hop trong gon gang khi trao tang. truoc khi in, hay do tung vung tren hop da dong va thu cach nguoi nhan mo: logo dep tren file van co the nam ngay goc gap hoac duong xe. tem trang tri hoac giu nap khong mac nhien la tem chong gia, cung khong thay bang dong thung van chuyen. neu can dau hieu boc ro, hay trao doi rieng ve cach chon tem bao hanh theo muc dich . voi tem logo thong thuong, truoc het hay xac dinh vai tro va vi tri dan nhu trong bai sticker diecut cho bao bi . do hai vung tren hop da dong dat hop that o trang thai se giao cho nguoi nhan. do chieu ngang vung phang co the dan, roi do rieng chieu dai tren nap va chieu dai xuong than. dung mot dai giay uom theo duong di qua canh, ghi lai doan chuyen canh va huong mo. chieu rong cua nap khong tu dong la tong chieu dai cua tem. vi du gia dinh: phan tren nap dai 30 mm, phan xuong than 20 mm va doan chuyen canh do theo dai giay la 3 mm. tong 30 + 20 + 3 = 53 mm chi la kich thuoc uom ban dau. con can xem do cong, do bam va quy cach cat tren hop cu the; khong dung con so nay lam chuan cho moi hop. dat tron logo trong mot vung phang; neu muon, de loi cam on o vung con lai. danh dau duong gap tren file tham chieu de cung xem bo cuc, khong bien dau do thanh duong cat. neu chua ro be mat hop, xem them cach thu tem tren hop giay kraft hoac hop can mang . thu cach mo truoc khi duyet ban giay giup kiem tra huong va kha nang doc chu, nhung khong chung minh do bam. hay de nghi xuong xac nhan vat lieu phu hop va thu tem co keo that tren hop mau khong chua hang. quan sat khi dong, khi luu kho hoac xep theo cach ban thuc te, roi mo bang thao tac nguoi nhan thuong dung. tem co giu vi tri hay bong som? chu co bi gap vao canh? neu muon giu hop, lop giay hoac lop phu co bi keo xo, hong khi mo khong? khong dung luc ep, dao hay dung moi de cuu mau. neu tem bong hoac hop hong, chup anh va trao doi voi xuong ve viec doi vi tri, doi co hoac vat lieu. mot lan thu khong bao dam kha nang niem phong hay an ninh. neu muon mo hop ma logo van nguyen, co the tach logo tren nap va dung tem khac o mep. cach chon vi tri theo duong mo cung la dieu avery luu y khi chon nhan niem phong ; cau truc san pham cua ho khong mac dinh ap dung cho tem inut. brief gui xuong de xuong hieu cach dung sticker dan nap hop, hay gui: loai hoac ma hop, anh hop da dong va vi tri duong mo. chieu ngang, chieu dai tren nap, chieu dai xuong than va doan chuyen canh neu co. mau logo, vi tri chu, so luong theo tung co va mong muon khi mo. dieu kien dan, luu kho, giao hang va anh ket qua thu neu da co. gui anh hop da dong va kich thuoc hai phan tem de inut tu van decal nhan mac . https://inutdesign.com/services/an-pham-bao-bi/decal-nhan-mac thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "9f157644480fcd5133a3a95bc89fc01111352485cf929d60f3cee924b82c00c0",
       "sourcePrecedence": 20
     },
     {
