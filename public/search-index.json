@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "019549de43efb6d460042510b45a2b11104dcb11a40f6ee4016ea8407c5f7885",
-  "generatedAt": "2027-01-01T12:11:27.732Z",
-  "sourceCommit": "f0c6b0dab0c30f62c8b040e2155edc3ad7ac9659",
-  "documentCount": 719,
-  "documentsHash": "019549de43efb6d460042510b45a2b11104dcb11a40f6ee4016ea8407c5f7885",
+  "version": "e0442fa499e2c7afed4e4da78be18e84b0b804f9b605ecbb5fc9e5c5d279d75c",
+  "generatedAt": "2027-01-02T03:07:12.244Z",
+  "sourceCommit": "daf1c6e77c5f4d120c5c9cbccf58c9e81ff25871",
+  "documentCount": 720,
+  "documentsHash": "e0442fa499e2c7afed4e4da78be18e84b0b804f9b605ecbb5fc9e5c5d279d75c",
   "fieldAllowList": [
     "id",
     "kind",
@@ -1240,6 +1240,19 @@
       "productType": "Blog",
       "facetSlugs": [],
       "sourceHash": "9bca381e80923009defab1aa444d20983ad5d59dc4391dec299d288de85835ec",
+      "sourcePrecedence": 20
+    },
+    {
+      "id": "blog:moc-khoa-mica-cap-doi-chon-hai-mau",
+      "kind": "blog",
+      "kindLabel": "Bài viết",
+      "title": "Thiết Kế Móc Khóa Mica Cặp Đôi: Chọn Hai Mẫu Có Câu Chuyện Chung",
+      "url": "/blog/moc-khoa-mica-cap-doi-chon-hai-mau",
+      "summary": "\nHai chiếc móc khóa có thể đẹp khi chụp cạnh nhau, nhưng lúc mỗi người mang một chiếc, hình có còn dễ hiểu và chữ có còn rõ? Với artist hoặc shop chuẩn bị quà tặng, thiết kế móc khóa mica cặp đôi bắt đầu bằng việc chọn hai artwork vừa có câu chuyện chung vừa đứng riêng được.\n\n",
+      "keywords": "thiet ke moc khoa mica cap doi: chon hai mau co cau chuyen chung blog moc-khoa-mica-cap-doi-chon-hai-mau hai chiec moc khoa co the dep khi chup canh nhau, nhung luc moi nguoi mang mot chiec, hinh co con de hieu va chu co con ro? voi artist hoac shop chuan bi qua tang, thiet ke moc khoa mica cap doi bat dau bang viec chon hai artwork vua co cau chuyen chung vua dung rieng duoc. hai chiec moc khoa co the dep khi chup canh nhau, nhung luc moi nguoi mang mot chiec, hinh co con de hieu va chu co con ro? voi artist hoac shop chuan bi qua tang, thiet ke moc khoa mica cap doi bat dau bang viec chon hai artwork vua co cau chuyen chung vua dung rieng duoc. hai chiec giong nhau hay hai hinh bo tro? truoc khi ve chi tiet, hay chon moi lien he ma nguoi nhan co the nhan ra. hai chiec cung bieu tuong nhung doi ten hoac mau giup bo qua thong nhat, trong khi moi nguoi van co mot diem rieng. mot huong khac la ve hai vat trong cung cau chuyen, chang han may va mua do ban tu thiet ke. chung co the dung chung net ve va bang mau ma khong can giong het nhau. khi tach bo, moi hinh van co nhan vat hoac bieu tuong hoan chinh de nguoi mang nhan ra. ban cung co the dung hai nua cua mot hinh nhu mot lien ket thi giac. hay thu lam duong bao cua tung chiec du ro va them chi tiet rieng cho moi nua. dat canh nhau chi la cach kiem bo cuc: dung mac dinh hai mieng se ghep khit hoac co co cau noi. neu can ghep vat ly, ghi yeu cau rieng de xuong danh gia truoc khi chot. duyet tung chiec truoc, roi dat canh nhau in hai artwork len giay theo kich thuoc du dinh, cat thu va dat diem treo theo cung huong de mo phong cach nhin. lan luot nhin tung chiec tren ban, roi dat chung canh nhau: chu co doc duoc khong, hinh co can doi khong va phan quan trong co qua gan mep hoac diem treo khong? ban giay giup ban hinh dung ty le va bo cuc, khong chung minh mau in hay do ben thanh pham. khi gui file, ghi kich thuoc mong muon va chua phan trao doi ve khoang trong quanh diem treo de xuong kiem tra. dung mac dinh mot kich thuoc lo hoac duong vien co dinh cho moi hinh. mot cap o day la hai chiec rieng , khong phai hai mat cua mot chiec. neu moi chiec con co hinh truoc va sau, hay danh dau chieu doc cua tung mat; bai thiet ke hai mat moc khoa mica giup ban chuan bi phan nay. anh dat canh nhau va ban xem truoc khong thay the viec xac nhan mau, vung lot trang va thanh pham voi xuong. tinh so cap va so chiec le gia su shop chuan bi 20 bo, moi bo gom mot chiec a va mot chiec b, roi can them 3 chiec a de ban le. so can ghi la 23 chiec a, 20 chiec b , tong cong 43 chiec : tuong ung 20 bo va 3 chiec a le. con so nay chi la vi du tinh so luong, khong xac dinh dieu kien nhan don hay so luong toi thieu cho nhieu mau. dat ma a va b nhat quan tren file, bang theo doi va anh duyet. voi moi ma, ghi hinh tung mat, kich thuoc mong muon va so chiec; o dong tong hop ghi so bo cung phan le. luu hai ban duyet rieng va mot anh bo cuc dat canh nhau de nguoi kiem de doi chieu. neu co them bien the, tham khao cach lap bang quan ly ma mau truoc khi cong so luong. gui brief de xuong xac nhan mot brief de kiem co the ghi: cap a/b; so luong a 23, b 20; noi dung mat truoc va sau cua tung ma; kich thuoc mong muon; phu kien; cach du dinh dong goi; va ngay ban can nhan. dinh kem hai artwork, hai ban duyet rieng va anh bo cuc chung, roi ghi ro chi tiet nao can xuong tu van. neu du dinh ban theo bo, hay mo ta cach dat hai chiec vao tui hoac tren the; huong dan chon tui va the dong goi co them nhung diem can kiem. gui hai artwork cung so bo va so chiec le qua dich vu in moc khoa mica cua inut design de xuong kiem tra yeu cau cua ban. https://inutdesign.com/services/an-pham-luu-niem/moc-khoa-mica thong tin lien he inut design - dich vu thiet ke va in an tai da nang sdt/zalo : 0327 124 321 facebook : facebook.com/inutdesign dia chi : k574/5 ong ich khiem, da nang, viet nam",
+      "productType": "Blog",
+      "facetSlugs": [],
+      "sourceHash": "7d157b1b2ec8e0bd728f3c258bee92d24a01e0189eabf63c809cc76c9dd1c870",
       "sourcePrecedence": 20
     },
     {
